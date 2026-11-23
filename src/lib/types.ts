@@ -1075,6 +1075,7 @@ export const SCHEMA_CONFIGS: SchemaConfig[] = [
   { pattern: 'additions/tasksAdd.json5', schemaFile: 'task-additions.schema.json' },
   { pattern: 'additions/editions.json5', schemaFile: 'edition.schema.json' },
   { pattern: 'additions/seasonalPerks.json5', schemaFile: 'seasonal-perk.schema.json' },
+  { pattern: 'previews/untar-control.json', schemaFile: 'season-preview.schema.json' },
   { pattern: 'additions/craftsAdd.json5', schemaFile: 'craft-additions.schema.json' },
   { pattern: 'additions/storyChapters.json5', schemaFile: 'story-chapter.schema.json' },
   { pattern: 'additions/itemsAdd.json5', schemaFile: 'item-additions.schema.json' },

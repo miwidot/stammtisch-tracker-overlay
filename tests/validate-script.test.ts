@@ -234,6 +234,7 @@ describe('scripts/validate helpers', () => {
       ...listJson5Files(join(srcDir, 'overrides', 'locales')).map(
         (file) => `overrides/locales/${file}`
       ),
+      'previews/untar-control.json',
       'suppressions/tasks.json5',
       'suppressions/wiki-incorrect.json5',
       'divergences/tasks.json5',
