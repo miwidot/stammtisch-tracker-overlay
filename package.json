@@ -56,10 +56,10 @@
     "@vitest/spy": "5.1.0",
     "ajv": "^8.20.0",
     "expect-type": "1.4.0",
-    "fallow": "3.40.0",
+    "fallow": "3.43.0",
     "json5": "^2.2.3",
-    "markdownlint": "0.42.0",
-    "prettier": "3.9.10",
+    "markdownlint": "0.42.2",
+    "prettier": "3.10.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   },
