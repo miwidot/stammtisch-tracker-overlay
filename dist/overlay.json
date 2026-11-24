@@ -6856,7 +6856,16 @@
       "title": "Prepare for Escape",
       "defaultStashLevel": 3,
       "defaultCultistCircleLevel": 0,
-      "traderRepBonus": {}
+      "traderRepBonus": {
+        "prapor": 0.2,
+        "therapist": 0.2,
+        "fence": 0.2,
+        "skier": 0.2,
+        "peacekeeper": 0.2,
+        "mechanic": 0.2,
+        "ragman": 0.2,
+        "jaeger": 0.2
+      }
     },
     "edge_of_darkness": {
       "id": "edge_of_darkness",
@@ -22389,8 +22398,8 @@
     }
   },
   "$meta": {
-    "version": "1.188",
-    "generated": "2026-11-24T00:07:05.221Z",
-    "sha256": "dff612ccf19c0a4396c85f8b7d06cae0a3939ec45d9edc3ab5eec7b72bdbd1e3"
+    "version": "1.189",
+    "generated": "2026-11-24T00:14:53.358Z",
+    "sha256": "90c3be5748bb31cf092297e0aca2e55be3d73d8a27359ca1afad99f386e9213c"
   }
 }
