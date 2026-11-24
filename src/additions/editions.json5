@@ -36,7 +36,20 @@
     title: 'Prepare for Escape',
     defaultStashLevel: 3,
     defaultCultistCircleLevel: 0,
-    traderRepBonus: {},
+    // Was: no bonus. Battlestate lists initial trader loyalty; both profile templates set +0.2.
+    // Proof: https://store.steampowered.com/app/4090970/
+    // Amount (Prepare To Escape > bear/usec > trader.initialStanding.default):
+    // https://github.com/SP-Tushonka/server-csharp/blob/1da1729a866a0df43f00c59be98b6930929d0f35/Libraries/SPTushonka.Server.Assets/SPT_Data/database/templates/profiles.json
+    traderRepBonus: {
+      prapor: 0.2,
+      therapist: 0.2,
+      fence: 0.2,
+      skier: 0.2,
+      peacekeeper: 0.2,
+      mechanic: 0.2,
+      ragman: 0.2,
+      jaeger: 0.2,
+    },
   },
 
   edge_of_darkness: {
