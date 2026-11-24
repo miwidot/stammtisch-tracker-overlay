@@ -95,16 +95,8 @@
   // docs/CONTRIBUTING.md ("Corrections Deliberately Not Made") so the bar for
   // re-adding one stays visible. Dropped entries are recoverable from git history.
 
-  // District Patrol - quest XP reworked in 1.1.0.0
+  // District Patrol
   // Proof: https://escapefromtarkov.fandom.com/wiki/District_Patrol
-  // Verified: the 1.1-pve data; wiki agrees.
-  //
-  // The 1.1.0.0 patch consolidated quest XP to a small set of standard
-  // values; tarkov.dev still serves stale pre-1.1 values for the tasks marked
-  // "quest XP reworked in 1.1.0.0" in this file, in every mode. Both the wiki
-  // and the 1.1-pve data agree on the corrected
-  // values, and each entry is recorded in src/divergences/tasks.json5
-  // (status: converged).
   '64e7b9bffd30422ed03dad38': {
     traderRequirements: [
       {
@@ -115,7 +107,6 @@
         value: 2,
       }, // Was: [] (player level requirement, minPlayerLevel 20)
     ],
-    experience: 10000, // Was: 8300 (all modes, stale pre-1.1 value)
   },
 
   // Glory to CPSU - Part 1 (obsolete duplicate; issues #302 PvE, #350 seasonal)
@@ -131,10 +122,9 @@
     disabled: true, // Was: active (served by all 3 upstream modes)
   },
 
-  // Escort - quest XP reworked in 1.1.0.0
+  // Escort
   // Proof: https://escapefromtarkov.fandom.com/wiki/Escort
   //        https://github.com/tarkovtracker-org/tarkov-data-overlay/issues/360
-  // Verified: the 1.1-pve data; wiki agrees.
   //
   // minPlayerLevel 36, the Prapor LL4 tier floor: upstream's 46 is neither an
   // explicit client `Level` condition (neither the 1.1 PvE nor the 1.1 regular
@@ -156,14 +146,6 @@
         value: 4,
       }, // Was: [] (player level requirement, minPlayerLevel 46)
     ],
-    experience: 65000, // Was: 155000 (all modes, stale pre-1.1 value)
-  },
-
-  // Decontamination Service - quest XP reworked in 1.1.0.0
-  // Proof: https://escapefromtarkov.fandom.com/wiki/Decontamination_Service
-  // Verified: the 1.1-pve data; wiki agrees.
-  '5c0d1c4cd0928202a02a6f5c': {
-    experience: 65000, // Was: 12500 (all modes, stale pre-1.1 value)
   },
 
   // Gendarmerie - Mall Cop (historical task removed from EFT; issue #325)
@@ -194,28 +176,14 @@
   },
 
   // -------------------------------------------------------------------------
-  // EFT 1.1.0.0 quest experience rework - WIKI LAGS on these pages.
-  //
-  // The 1.1.0.0 patch notes state the Season 1 task-reward rebalance applies
-  // to all game modes ("The following changes apply to all game modes: PvP
-  // Season, PvP Zone, and PvE Zone"), the 1.1-pve data carries a single
-  // mode-free value for each of these rewards (no gameMode splits; every
-  // reward lists regular + pve + pvp-season editions), and the wiki has
-  // already been updated to the consolidated 1.1 figures for the other
-  // reworked quests above - these pages simply have not caught up yet (they
-  // still show the pre-1.1 value for regular). tarkov.dev serves the stale
-  // pre-1.1 value in EVERY mode, so the correction is mode-uniform and lives
-  // here in the base overrides. See src/divergences/tasks.json5 (status:
-  // converged).
-  //
-  // These previously lived in src/overrides/modes/pve/tasks.json5 as
-  // PvE-only corrections while regular was still pinned to the (stale) wiki;
-  // moved here once the all-modes 1.1 rework was established.
+  // Upstream now supplies the 1.1 XP corrections in all three game modes:
+  // https://github.com/the-hideout/tarkov-data-manager/pull/904
+  // Independent loyalty gates, level and objective corrections remain below.
+  // Converged XP values stay monitored in src/divergences/tasks.json5.
   // -------------------------------------------------------------------------
 
-  // Surveillance - quest XP reworked in 1.1.0.0 (wiki lags)
+  // Surveillance
   // Proof: https://escapefromtarkov.fandom.com/wiki/Surveillance
-  // Verified: the 1.1-pve data; wiki still shows the old value.
   '639135e8c115f907b14700aa': {
     traderRequirements: [
       {
@@ -226,12 +194,10 @@
         value: 2,
       }, // Was: [] (player level requirement, minPlayerLevel 25)
     ],
-    experience: 10000, // Was: 12000 (all modes, stale pre-1.1 value)
   },
 
-  // Private Club - quest XP reworked in 1.1.0.0 (wiki lags)
+  // Private Club
   // Proof: https://escapefromtarkov.fandom.com/wiki/Private_Club
-  // Verified: the 1.1-pve data; wiki still shows the old value.
   '675c3582f6ddc329a90f9c6d': {
     traderRequirements: [
       {
@@ -242,12 +208,10 @@
         value: 1,
       }, // Was: [] (player level requirement, minPlayerLevel 24)
     ],
-    experience: 3000, // Was: 11000 (all modes, stale pre-1.1 value)
   },
 
-  // Properties All Around - quest XP reworked in 1.1.0.0 (wiki lags)
+  // Properties All Around
   // Proof: https://escapefromtarkov.fandom.com/wiki/Properties_All_Around
-  // Verified: the 1.1-pve data; wiki still shows the old value.
   '6573397ef3f8344c4575cd87': {
     traderRequirements: [
       {
@@ -258,7 +222,6 @@
         value: 2,
       }, // Was: [] (player level requirement, minPlayerLevel 22)
     ],
-    experience: 10000, // Was: 6600 (all modes, stale pre-1.1 value)
   },
 
   // Tier-2 tasks with no start condition at all (loyalty implied by tier)
@@ -403,9 +366,8 @@
     ],
   },
 
-  // Unique Experience - quest XP reworked in 1.1.0.0 (wiki lags)
+  // Unique Experience
   // Proof: https://escapefromtarkov.fandom.com/wiki/Unique_Experience
-  // Verified: the 1.1-pve data; wiki still shows the old value.
   '675c1ff1a757ddd00404f0aa': {
     traderRequirements: [
       {
@@ -416,12 +378,10 @@
         value: 4,
       }, // Was: [] (player level requirement, minPlayerLevel 35)
     ],
-    experience: 65000, // Was: 32000 (all modes, stale pre-1.1 value)
   },
 
-  // Reconnaissance - quest XP reworked in 1.1.0.0 (wiki lags)
+  // Reconnaissance
   // Proof: https://escapefromtarkov.fandom.com/wiki/Reconnaissance
-  // Verified: the 1.1-pve data; wiki still shows the old value.
   '626bd75c71bd851e971b82a5': {
     traderRequirements: [
       {
@@ -432,40 +392,10 @@
         value: 3,
       }, // Was: [] (player level requirement, minPlayerLevel 18)
     ],
-    experience: 28000, // Was: 7500 (all modes, stale pre-1.1 value)
   },
 
-  // Hell on Earth - Part 1 - quest XP reworked in 1.1.0.0
-  // Proof: https://escapefromtarkov.fandom.com/wiki/Hell_on_Earth_-_Part_1
-  // Verified: the 1.1-pve data; wiki agrees.
-  '666314b0acf8442f8b0531a1': {
-    experience: 3000, // Was: 2300 (all modes, stale pre-1.1 value)
-  },
-
-  // Hell on Earth - Part 2 - quest XP reworked in 1.1.0.0 (wiki lags)
-  // Proof: https://escapefromtarkov.fandom.com/wiki/Hell_on_Earth_-_Part_2
-  // Verified: the 1.1-pve data; wiki still shows the old value.
-  '666314b2a9290f9e0806cca3': {
-    experience: 28000, // Was: 16000 (all modes, stale pre-1.1 value)
-  },
-
-  // A Difficult Choice - quest XP reworked in 1.1.0.0 (wiki lags)
-  // Proof: https://escapefromtarkov.fandom.com/wiki/A_Difficult_Choice
-  // Verified: the 1.1-pve data; wiki still shows the old value.
-  '5edac34d0bb72a50635c2bfa': {
-    experience: 65000, // Was: 27500 (all modes, stale pre-1.1 value)
-  },
-
-  // Beneath The Streets - quest XP reworked in 1.1.0.0 (wiki lags)
-  // Proof: https://escapefromtarkov.fandom.com/wiki/Beneath_The_Streets
-  // Verified: the 1.1-pve data; wiki still shows the old value.
-  '66aba85403e0ee3101042877': {
-    experience: 65000, // Was: 24000 (all modes, stale pre-1.1 value)
-  },
-
-  // Crisis - quest XP reworked in 1.1.0.0 (wiki lags)
+  // Crisis
   // Proof: https://escapefromtarkov.fandom.com/wiki/Crisis
-  // Verified: the 1.1-pve data; wiki still shows the old value.
   '60e71c48c1bfa3050473b8e5': {
     traderRequirements: [
       {
@@ -476,12 +406,10 @@
         value: 4,
       }, // Was: [] (player level requirement, minPlayerLevel 38)
     ],
-    experience: 65000, // Was: 34000 (all modes, stale pre-1.1 value)
   },
 
-  // Job for a Patriot - quest XP reworked in 1.1.0.0 (wiki lags)
+  // Job for a Patriot
   // Proof: https://escapefromtarkov.fandom.com/wiki/Job_for_a_Patriot
-  // Verified: the 1.1-pve data; wiki still shows the old value.
   '64f5deac39e45b527a7c4232': {
     traderRequirements: [
       {
@@ -492,7 +420,6 @@
         value: 2,
       }, // Was: [] (player level requirement, minPlayerLevel 25)
     ],
-    experience: 10000, // Was: 18000 (all modes, stale pre-1.1 value)
     objectives: {
       // The kill location moved to Streets of Tarkov, Shoreline and Ground Zero
       // (both variants). tarkov.dev still serves the pre-1.1 Lighthouse,
@@ -601,9 +528,8 @@
     wikiLink: 'https://escapefromtarkov.fandom.com/wiki/Immunity_(quest)', // Was: https://escapefromtarkov.fandom.com/wiki/Immunity
   },
 
-  // No Swiping - quest XP reworked in 1.1.0.0
+  // No Swiping
   // Proof: https://escapefromtarkov.fandom.com/wiki/No_Swiping
-  // Verified: the 1.1-pve data; wiki agrees.
   '658027799634223183395339': {
     traderRequirements: [
       {
@@ -614,12 +540,10 @@
         value: 1,
       }, // Was: [] (player level requirement, minPlayerLevel 24)
     ],
-    experience: 3000, // Was: 12000 (all modes, stale pre-1.1 value)
   },
 
-  // Debtor - quest XP reworked in 1.1.0.0
+  // Debtor
   // Proof: https://escapefromtarkov.fandom.com/wiki/Debtor
-  // Verified: the 1.1-pve data; wiki agrees.
   // BEAR-only quest (issues #288, #291). The factionName patch (Was: Any) was
   // retired 2026-10-19: upstream now serves BEAR in all three modes.
   '639dbaf17c898a131e1cffff': {
@@ -632,12 +556,10 @@
         value: 2,
       }, // Was: [] (player level requirement, minPlayerLevel 31)
     ],
-    experience: 10000, // Was: 13200 (all modes, stale pre-1.1 value)
   },
 
-  // Pyramid Scheme - quest XP reworked in 1.1.0.0
+  // Pyramid Scheme
   // Proof: https://escapefromtarkov.fandom.com/wiki/Pyramid_Scheme
-  // Verified: the 1.1-pve data; wiki agrees.
   '6572e876dc0d635f633a5714': {
     // Loyalty gate kept on Skier despite the wiki naming Peacekeeper.
     //
@@ -660,12 +582,10 @@
         value: 3,
       }, // Was: [] (player level requirement, minPlayerLevel 28)
     ],
-    experience: 28000, // Was: 12400 (all modes, stale pre-1.1 value)
   },
 
-  // Shooter Born in Heaven - quest XP reworked in 1.1.0.0
+  // Shooter Born in Heaven
   // Proof: https://escapefromtarkov.fandom.com/wiki/Shooter_Born_in_Heaven
-  // Verified: the 1.1-pve data; wiki agrees.
   '5c0bde0986f77479cf22c2f8': {
     traderRequirements: [
       {
@@ -676,7 +596,6 @@
         value: 4,
       }, // Was: [] (player level requirement, minPlayerLevel 14)
     ],
-    experience: 65000, // Was: 55000 (all modes, stale pre-1.1 value)
   },
 
   // Ice Cream Cones - Optional visit to Woods' ZB-014 bunker.
@@ -773,16 +692,8 @@
     },
   },
 
-  // Dandies - quest XP reworked in 1.1.0.0
-  // Proof: https://escapefromtarkov.fandom.com/wiki/Dandies
-  // Verified: the 1.1-pve data; wiki agrees.
-  '65734c186dc1e402c80dc19e': {
-    experience: 10000, // Was: 11000 (all modes, stale pre-1.1 value)
-  },
-
-  // Scavenger - quest XP reworked in 1.1.0.0
+  // Scavenger
   // Proof: https://escapefromtarkov.fandom.com/wiki/Scavenger
-  // Verified: the 1.1-pve data; wiki agrees.
   '5c112d7e86f7740d6f647486': {
     traderRequirements: [
       {
@@ -793,7 +704,6 @@
         value: 3,
       }, // Was: [] (player level requirement, minPlayerLevel 29)
     ],
-    experience: 28000, // Was: 10000 (all modes, stale pre-1.1 value)
   },
 
   // Forester's Duty - Objective descriptions incorrect
