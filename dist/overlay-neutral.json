@@ -7035,10 +7035,10 @@
         "name": "ex_interchange_pmc_sniper",
         "cues": [
           {
-            "type": "flare"
+            "type": "green_flare"
           }
         ],
-        "reference": "https://json.tarkov.dev/regular/maps_en"
+        "reference": "https://escapefromtarkov.fandom.com/wiki/Interchange#Extractions"
       }
     },
     "5714dc692459777137212e12": {
@@ -27342,13 +27342,13 @@
     ]
   },
   "$source": {
-    "version": "1.187",
-    "generated": "2026-11-23T18:24:32.217Z",
-    "sha256": "8bec7b71748e7d877da2e04b3e7d38b85942033baa7bcd30caf30cc2d7e97b2b"
+    "version": "1.188",
+    "generated": "2026-11-24T00:07:05.221Z",
+    "sha256": "dff612ccf19c0a4396c85f8b7d06cae0a3939ec45d9edc3ab5eec7b72bdbd1e3"
   },
   "$meta": {
-    "version": "1.187",
-    "generated": "2026-11-23T18:24:32.217Z",
-    "sha256": "853077d97efed3e633563256c09b378b0fe3c276af2ed5cd1e37acf9c69f17d4"
+    "version": "1.188",
+    "generated": "2026-11-24T00:07:05.221Z",
+    "sha256": "b5e3a3881c920cfef5c35700d2c13ab8d72320814d67038272cfc749d0b1f7d7"
   }
 }
