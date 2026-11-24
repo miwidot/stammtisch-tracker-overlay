@@ -2880,8 +2880,7 @@
           },
           "value": 2
         }
-      ],
-      "experience": 10000
+      ]
     },
     "639135b04ed9512be67647d7": {
       "disabled": true
@@ -2899,11 +2898,7 @@
           },
           "value": 4
         }
-      ],
-      "experience": 65000
-    },
-    "5c0d1c4cd0928202a02a6f5c": {
-      "experience": 65000
+      ]
     },
     "64e7b99017ab941a6f7bf9d7": {
       "disabled": true
@@ -2926,8 +2921,7 @@
           },
           "value": 2
         }
-      ],
-      "experience": 10000
+      ]
     },
     "675c3582f6ddc329a90f9c6d": {
       "traderRequirements": [
@@ -2941,8 +2935,7 @@
           },
           "value": 1
         }
-      ],
-      "experience": 3000
+      ]
     },
     "6573397ef3f8344c4575cd87": {
       "traderRequirements": [
@@ -2956,8 +2949,7 @@
           },
           "value": 2
         }
-      ],
-      "experience": 10000
+      ]
     },
     "60e71b9bbd90872cb85440f3": {
       "traderRequirements": [
@@ -3087,8 +3079,7 @@
           },
           "value": 4
         }
-      ],
-      "experience": 65000
+      ]
     },
     "626bd75c71bd851e971b82a5": {
       "traderRequirements": [
@@ -3102,20 +3093,7 @@
           },
           "value": 3
         }
-      ],
-      "experience": 28000
-    },
-    "666314b0acf8442f8b0531a1": {
-      "experience": 3000
-    },
-    "666314b2a9290f9e0806cca3": {
-      "experience": 28000
-    },
-    "5edac34d0bb72a50635c2bfa": {
-      "experience": 65000
-    },
-    "66aba85403e0ee3101042877": {
-      "experience": 65000
+      ]
     },
     "60e71c48c1bfa3050473b8e5": {
       "traderRequirements": [
@@ -3129,8 +3107,7 @@
           },
           "value": 4
         }
-      ],
-      "experience": 65000
+      ]
     },
     "64f5deac39e45b527a7c4232": {
       "traderRequirements": [
@@ -3145,7 +3122,6 @@
           "value": 2
         }
       ],
-      "experience": 10000,
       "objectives": {
         "64f5deac39e45b527a7c4235": {
           "description": "Eliminate 10 PMCs with AK-12 with the proprietary suppressor and PS-320 scope on Streets of Tarkov, Shoreline, or Ground Zero",
@@ -3244,8 +3220,7 @@
           },
           "value": 1
         }
-      ],
-      "experience": 3000
+      ]
     },
     "639dbaf17c898a131e1cffff": {
       "traderRequirements": [
@@ -3259,8 +3234,7 @@
           },
           "value": 2
         }
-      ],
-      "experience": 10000
+      ]
     },
     "6572e876dc0d635f633a5714": {
       "traderRequirements": [
@@ -3274,8 +3248,7 @@
           },
           "value": 3
         }
-      ],
-      "experience": 28000
+      ]
     },
     "5c0bde0986f77479cf22c2f8": {
       "traderRequirements": [
@@ -3289,8 +3262,7 @@
           },
           "value": 4
         }
-      ],
-      "experience": 65000
+      ]
     },
     "59675d6c86f7740a842fc482": {
       "objectives": {
@@ -3402,9 +3374,6 @@
         }
       }
     },
-    "65734c186dc1e402c80dc19e": {
-      "experience": 10000
-    },
     "5c112d7e86f7740d6f647486": {
       "traderRequirements": [
         {
@@ -3417,8 +3386,7 @@
           },
           "value": 3
         }
-      ],
-      "experience": 28000
+      ]
     },
     "66ab9da7eb102b9bcd08591c": {
       "traderRequirements": [
@@ -22398,8 +22366,8 @@
     }
   },
   "$meta": {
-    "version": "1.189",
-    "generated": "2026-11-24T00:14:53.358Z",
-    "sha256": "90c3be5748bb31cf092297e0aca2e55be3d73d8a27359ca1afad99f386e9213c"
+    "version": "1.190",
+    "generated": "2026-11-24T14:56:56.323Z",
+    "sha256": "d3f03c45096380222314ef4efaaf2755d74d1669e8b1aef355e14a16d9edbfbf"
   }
 }
