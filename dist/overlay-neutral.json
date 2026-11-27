@@ -262,6 +262,421 @@
             }
           ]
         }
+      },
+      "tasksAdd": {
+        "6a763f35ce9a947b4d0918b6": {
+          "id": "6a763f35ce9a947b4d0918b6",
+          "name": "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/name",
+          "normalizedName": "scope-the-clearing",
+          "wikiLink": "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/wikiLink",
+          "trader": {
+            "id": "58330581ace78e27b8b10cee",
+            "name": "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/trader/name"
+          },
+          "map": {
+            "id": "5704e4dad2720bb55b8b4567",
+            "name": "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/map/name"
+          },
+          "factionName": "Any",
+          "kappaRequired": false,
+          "experience": 15000,
+          "taskRequirements": [
+            {
+              "task": {
+                "id": "6a763df2161e4b45b1015663",
+                "name": "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/taskRequirements/0/task/name"
+              },
+              "status": [
+                "complete"
+              ]
+            }
+          ],
+          "objectives": [
+            {
+              "id": "6a763f75f576e81b8e6b8f67",
+              "description": "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f75f576e81b8e6b8f67/description",
+              "type": "plantItem",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f75f576e81b8e6b8f67/maps/5704e4dad2720bb55b8b4567/name"
+                }
+              ],
+              "optional": false,
+              "count": 1,
+              "items": [
+                {
+                  "id": "5b4391a586f7745321235ab2",
+                  "name": "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f75f576e81b8e6b8f67/items/5b4391a586f7745321235ab2/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f75f576e81b8e6b8f67/items/5b4391a586f7745321235ab2/shortName"
+                }
+              ]
+            },
+            {
+              "id": "6a763f7f1ededcaf200ca692",
+              "description": "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f7f1ededcaf200ca692/description",
+              "type": "plantItem",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f7f1ededcaf200ca692/maps/5704e4dad2720bb55b8b4567/name"
+                }
+              ],
+              "optional": false,
+              "count": 1,
+              "items": [
+                {
+                  "id": "5b4391a586f7745321235ab2",
+                  "name": "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f7f1ededcaf200ca692/items/5b4391a586f7745321235ab2/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f7f1ededcaf200ca692/items/5b4391a586f7745321235ab2/shortName"
+                }
+              ]
+            },
+            {
+              "id": "6a763f8ad239ab959b01b406",
+              "description": "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f8ad239ab959b01b406/description",
+              "type": "plantItem",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f8ad239ab959b01b406/maps/5704e4dad2720bb55b8b4567/name"
+                }
+              ],
+              "optional": false,
+              "count": 1,
+              "items": [
+                {
+                  "id": "5b4391a586f7745321235ab2",
+                  "name": "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f8ad239ab959b01b406/items/5b4391a586f7745321235ab2/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f8ad239ab959b01b406/items/5b4391a586f7745321235ab2/shortName"
+                }
+              ]
+            }
+          ],
+          "finishRewards": {
+            "items": [
+              {
+                "item": {
+                  "id": "569668774bdc2da2298b4568",
+                  "name": "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/0/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/0/item/shortName"
+                },
+                "count": 1800
+              },
+              {
+                "item": {
+                  "id": "68c2940aecc41cc5490bd40e",
+                  "name": "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/1/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/1/item/shortName"
+                },
+                "count": 1
+              },
+              {
+                "item": {
+                  "id": "68d566b2aa07af2e14059e01",
+                  "name": "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/2/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/2/item/shortName"
+                },
+                "count": 3
+              },
+              {
+                "item": {
+                  "id": "6570900858b315e8b70a8a98",
+                  "name": "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/3/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/3/item/shortName"
+                },
+                "count": 1
+              }
+            ]
+          }
+        },
+        "6a764462e432ba0a190a7fe9": {
+          "id": "6a764462e432ba0a190a7fe9",
+          "name": "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/name",
+          "normalizedName": "ease-the-move",
+          "wikiLink": "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/wikiLink",
+          "trader": {
+            "id": "5935c25fb3acc3127c3d8cd9",
+            "name": "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/trader/name"
+          },
+          "map": {
+            "id": "5704e4dad2720bb55b8b4567",
+            "name": "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/map/name"
+          },
+          "factionName": "Any",
+          "kappaRequired": false,
+          "experience": 20000,
+          "taskRequirements": [
+            {
+              "task": {
+                "id": "6a763f35ce9a947b4d0918b6",
+                "name": "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/taskRequirements/0/task/name"
+              },
+              "status": [
+                "complete"
+              ]
+            }
+          ],
+          "objectives": [
+            {
+              "id": "6a7644d7cd5859d2bae67b94",
+              "description": "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644d7cd5859d2bae67b94/description",
+              "type": "mark",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644d7cd5859d2bae67b94/maps/5704e4dad2720bb55b8b4567/name"
+                }
+              ],
+              "optional": false,
+              "count": 1,
+              "markerItem": {
+                "id": "5991b51486f77447b112d44f",
+                "name": "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644d7cd5859d2bae67b94/markerItem/name",
+                "shortName": "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644d7cd5859d2bae67b94/markerItem/shortName"
+              }
+            },
+            {
+              "id": "6a7644e7e4bd2d87892d3cfb",
+              "description": "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644e7e4bd2d87892d3cfb/description",
+              "type": "mark",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644e7e4bd2d87892d3cfb/maps/5704e4dad2720bb55b8b4567/name"
+                }
+              ],
+              "optional": false,
+              "count": 1,
+              "markerItem": {
+                "id": "5991b51486f77447b112d44f",
+                "name": "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644e7e4bd2d87892d3cfb/markerItem/name",
+                "shortName": "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644e7e4bd2d87892d3cfb/markerItem/shortName"
+              }
+            },
+            {
+              "id": "6a7644f49281c8eb4d773659",
+              "description": "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644f49281c8eb4d773659/description",
+              "type": "mark",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644f49281c8eb4d773659/maps/5704e4dad2720bb55b8b4567/name"
+                }
+              ],
+              "optional": false,
+              "count": 1,
+              "markerItem": {
+                "id": "5991b51486f77447b112d44f",
+                "name": "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644f49281c8eb4d773659/markerItem/name",
+                "shortName": "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644f49281c8eb4d773659/markerItem/shortName"
+              }
+            }
+          ],
+          "finishRewards": {
+            "items": [
+              {
+                "item": {
+                  "id": "5696686a4bdc2da3298b456a",
+                  "name": "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/0/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/0/item/shortName"
+                },
+                "count": 2000
+              },
+              {
+                "item": {
+                  "id": "65290f395ae2ae97b80fdf2d",
+                  "name": "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/1/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/1/item/shortName"
+                },
+                "count": 1
+              },
+              {
+                "item": {
+                  "id": "65293c38fc460e50a509cb25",
+                  "name": "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/2/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/2/item/shortName"
+                },
+                "count": 3
+              },
+              {
+                "item": {
+                  "id": "67600a42b32eb5d23e0eb459",
+                  "name": "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/3/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/3/item/shortName"
+                },
+                "count": 3
+              }
+            ]
+          }
+        },
+        "6a76466e752258ce02073d07": {
+          "id": "6a76466e752258ce02073d07",
+          "name": "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/name",
+          "normalizedName": "cut-down-to-the-root",
+          "wikiLink": "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/wikiLink",
+          "trader": {
+            "id": "5c0647fdd443bc2504c2d371",
+            "name": "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/trader/name"
+          },
+          "map": {
+            "id": "5704e4dad2720bb55b8b4567",
+            "name": "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/map/name"
+          },
+          "factionName": "Any",
+          "kappaRequired": false,
+          "experience": 30000,
+          "taskRequirements": [
+            {
+              "task": {
+                "id": "6a763f35ce9a947b4d0918b6",
+                "name": "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/taskRequirements/0/task/name"
+              },
+              "status": [
+                "complete"
+              ]
+            }
+          ],
+          "failConditions": [
+            {
+              "id": "6a885cb77a04e88acf792a55",
+              "type": "taskStatus",
+              "description": "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/failConditions/6a885cb77a04e88acf792a55/description",
+              "task": {
+                "id": "6a885ad91006f9d30a0ed61b",
+                "name": "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/failConditions/6a885cb77a04e88acf792a55/task/name"
+              },
+              "status": [
+                "complete"
+              ]
+            }
+          ],
+          "objectives": [
+            {
+              "id": "6a76466e752258ce02073d0b",
+              "description": "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/objectives/6a76466e752258ce02073d0b/description",
+              "type": "shoot",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/objectives/6a76466e752258ce02073d0b/maps/5704e4dad2720bb55b8b4567/name"
+                }
+              ],
+              "optional": false,
+              "count": 15,
+              "shotType": "kill",
+              "targetNames": [
+                "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/objectives/6a76466e752258ce02073d0b/targetNames/0",
+                "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/objectives/6a76466e752258ce02073d0b/targetNames/1",
+                "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/objectives/6a76466e752258ce02073d0b/targetNames/2",
+                "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/objectives/6a76466e752258ce02073d0b/targetNames/3"
+              ]
+            }
+          ],
+          "finishRewards": {
+            "items": [
+              {
+                "item": {
+                  "id": "5449016a4bdc2d6f028b456f",
+                  "name": "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/finishRewards/items/0/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/finishRewards/items/0/item/shortName"
+                },
+                "count": 450000
+              },
+              {
+                "item": {
+                  "id": "5d235bb686f77443f4331278",
+                  "name": "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/finishRewards/items/1/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/finishRewards/items/1/item/shortName"
+                },
+                "count": 1
+              },
+              {
+                "item": {
+                  "id": "59faff1d86f7746c51718c9c",
+                  "name": "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/finishRewards/items/2/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/finishRewards/items/2/item/shortName"
+                },
+                "count": 2
+              }
+            ]
+          }
+        },
+        "6a885ad91006f9d30a0ed61b": {
+          "id": "6a885ad91006f9d30a0ed61b",
+          "name": "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/name",
+          "normalizedName": "preserve-a-valuable-piece",
+          "wikiLink": "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/wikiLink",
+          "trader": {
+            "id": "638f541a29ffd1183d187f57",
+            "name": "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/trader/name"
+          },
+          "map": {
+            "id": "5704e4dad2720bb55b8b4567",
+            "name": "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/map/name"
+          },
+          "factionName": "Any",
+          "kappaRequired": false,
+          "experience": 40000,
+          "availableDelaySecondsMin": 5,
+          "availableDelaySecondsMax": 5,
+          "taskRequirements": [
+            {
+              "task": {
+                "id": "6a76466e752258ce02073d07",
+                "name": "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/taskRequirements/0/task/name"
+              },
+              "status": [
+                "active"
+              ]
+            }
+          ],
+          "failConditions": [
+            {
+              "id": "6a885c4c5e697e17aae6524a",
+              "type": "taskStatus",
+              "description": "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/failConditions/6a885c4c5e697e17aae6524a/description",
+              "task": {
+                "id": "6a76466e752258ce02073d07",
+                "name": "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/failConditions/6a885c4c5e697e17aae6524a/task/name"
+              },
+              "status": [
+                "complete"
+              ]
+            }
+          ],
+          "objectives": [
+            {
+              "id": "6a885ad91006f9d30a0ed61d",
+              "description": "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/objectives/6a885ad91006f9d30a0ed61d/description",
+              "type": "shoot",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/objectives/6a885ad91006f9d30a0ed61d/maps/5704e4dad2720bb55b8b4567/name"
+                }
+              ],
+              "optional": false,
+              "count": 7,
+              "shotType": "kill",
+              "targetNames": [
+                "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/objectives/6a885ad91006f9d30a0ed61d/targetNames/0"
+              ]
+            }
+          ],
+          "finishRewards": {
+            "items": [
+              {
+                "item": {
+                  "id": "62987dfc402c7f69bf010923",
+                  "name": "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/finishRewards/items/0/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/finishRewards/items/0/item/shortName"
+                },
+                "count": 1
+              }
+            ]
+          }
+        }
       }
     },
     "pvp-season": {
@@ -3198,12 +3613,7 @@
           },
           "value": 3
         }
-      ],
-      "objectives": {
-        "6193dabd5f6468204470571f": {
-          "count": 7
-        }
-      }
+      ]
     },
     "6663148ca9290f9e0806cca1": {
       "wikiLink": "@tt:overlay:/tasks/6663148ca9290f9e0806cca1/wikiLink"
@@ -20145,6 +20555,87 @@
       "@tt:overlay:/modes/pve/tasks/5c51aac186f77432ea65c552/taskRequirements/1/task/name": "Shooter Born in Heaven",
       "@tt:overlay:/modes/pve/tasks/5c51aac186f77432ea65c552/taskRequirements/2/task/name": "The Tarkov Shooter - Part 4",
       "@tt:overlay:/modes/pve/tasks/5c51aac186f77432ea65c552/taskRequirements/3/task/name": "Sew it Good - Part 2",
+      "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/name": "Scope the Clearing",
+      "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/wikiLink": "https://escapefromtarkov.fandom.com/wiki/Scope_the_Clearing",
+      "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/trader/name": "Skier",
+      "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/map/name": "Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/taskRequirements/0/task/name": "A Familiar Face...",
+      "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f75f576e81b8e6b8f67/description": "Plant the first Wi-Fi Camera at the smuggler train platform on Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f75f576e81b8e6b8f67/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f75f576e81b8e6b8f67/items/5b4391a586f7745321235ab2/name": "WI-FI Camera",
+      "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f75f576e81b8e6b8f67/items/5b4391a586f7745321235ab2/shortName": "Camera",
+      "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f7f1ededcaf200ca692/description": "Plant the second Wi-Fi Camera at the smuggler train platform on Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f7f1ededcaf200ca692/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f7f1ededcaf200ca692/items/5b4391a586f7745321235ab2/name": "WI-FI Camera",
+      "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f7f1ededcaf200ca692/items/5b4391a586f7745321235ab2/shortName": "Camera",
+      "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f8ad239ab959b01b406/description": "Plant the third Wi-Fi Camera at the Woods transit on Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f8ad239ab959b01b406/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f8ad239ab959b01b406/items/5b4391a586f7745321235ab2/name": "WI-FI Camera",
+      "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f8ad239ab959b01b406/items/5b4391a586f7745321235ab2/shortName": "Camera",
+      "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/0/item/name": "Euros",
+      "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/0/item/shortName": "EUR",
+      "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/1/item/name": "Custom Guns NL545 (GP) 5.45x39 assault rifle",
+      "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/1/item/shortName": "NL545 GP",
+      "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/2/item/name": "AK-74 5.45x39 Magpul PMAG 30 GEN M3 30-round magazine (FDE)",
+      "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/2/item/shortName": "GEN M3",
+      "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/3/item/name": "5.45x39mm 7N40 ammo pack (120 pcs)",
+      "@tt:overlay:/modes/pve/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/3/item/shortName": "7N40",
+      "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/name": "Ease the Move",
+      "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/wikiLink": "https://escapefromtarkov.fandom.com/wiki/Ease_the_Move",
+      "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/trader/name": "Peacekeeper",
+      "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/map/name": "Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/taskRequirements/0/task/name": "Scope the Clearing",
+      "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644d7cd5859d2bae67b94/description": "Locate and mark the first Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644d7cd5859d2bae67b94/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644d7cd5859d2bae67b94/markerItem/name": "MS2000 Marker",
+      "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644d7cd5859d2bae67b94/markerItem/shortName": "MS2000",
+      "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644e7e4bd2d87892d3cfb/description": "Locate and mark the second Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644e7e4bd2d87892d3cfb/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644e7e4bd2d87892d3cfb/markerItem/name": "MS2000 Marker",
+      "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644e7e4bd2d87892d3cfb/markerItem/shortName": "MS2000",
+      "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644f49281c8eb4d773659/description": "Locate and mark the Rogue stash at the grotto with an MS2000 Marker on Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644f49281c8eb4d773659/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644f49281c8eb4d773659/markerItem/name": "MS2000 Marker",
+      "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644f49281c8eb4d773659/markerItem/shortName": "MS2000",
+      "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/0/item/name": "Dollars",
+      "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/0/item/shortName": "USD",
+      "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/1/item/name": "SIG MCX-SPEAR 6.8x51 assault rifle",
+      "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/1/item/shortName": "SPEAR 6.8",
+      "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/2/item/name": "AR-10 7.62x51 Lancer L7AWM 20-round magazine",
+      "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/2/item/shortName": "L7AWM",
+      "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/3/item/name": "6.8x51mm SIG FMJ ammo pack (20 pcs)",
+      "@tt:overlay:/modes/pve/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/3/item/shortName": "FMJ",
+      "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/name": "Cut Down to the Root",
+      "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/wikiLink": "https://escapefromtarkov.fandom.com/wiki/Cut_Down_to_the_Root",
+      "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/trader/name": "Jaeger",
+      "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/map/name": "Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/taskRequirements/0/task/name": "Scope the Clearing",
+      "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/failConditions/6a885cb77a04e88acf792a55/description": "Complete Preserve a Valuable Piece",
+      "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/failConditions/6a885cb77a04e88acf792a55/task/name": "Preserve a Valuable Piece",
+      "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/objectives/6a76466e752258ce02073d0b/description": "Eliminate Rogues on Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/objectives/6a76466e752258ce02073d0b/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/objectives/6a76466e752258ce02073d0b/targetNames/0": "Rogue",
+      "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/objectives/6a76466e752258ce02073d0b/targetNames/1": "Big Pipe",
+      "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/objectives/6a76466e752258ce02073d0b/targetNames/2": "Birdeye",
+      "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/objectives/6a76466e752258ce02073d0b/targetNames/3": "Knight",
+      "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/finishRewards/items/0/item/name": "Roubles",
+      "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/finishRewards/items/0/item/shortName": "RUB",
+      "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/finishRewards/items/1/item/name": "S I C C organizational pouch",
+      "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/finishRewards/items/1/item/shortName": "S I C C",
+      "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/finishRewards/items/2/item/name": "Physical Bitcoin",
+      "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/finishRewards/items/2/item/shortName": "0.2BTC",
+      "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/name": "Preserve a Valuable Piece",
+      "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/wikiLink": "https://escapefromtarkov.fandom.com/wiki/Preserve_a_Valuable_Piece",
+      "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/trader/name": "Lightkeeper",
+      "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/map/name": "Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/taskRequirements/0/task/name": "Cut Down to the Root",
+      "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/failConditions/6a885c4c5e697e17aae6524a/description": "Complete Cut Down to the Root",
+      "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/failConditions/6a885c4c5e697e17aae6524a/task/name": "Cut Down to the Root",
+      "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/objectives/6a885ad91006f9d30a0ed61d/description": "Eliminate PMC operatives on Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/objectives/6a885ad91006f9d30a0ed61d/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/objectives/6a885ad91006f9d30a0ed61d/targetNames/0": "any PMC operatives",
+      "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/finishRewards/items/0/item/name": "Substation marked key",
+      "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/finishRewards/items/0/item/shortName": "Substation",
       "@tt:overlay:/modes/pvp-season/tasks/5ae4495086f77443c122bc40/finishRewards/items/0/item/name": "Roubles",
       "@tt:overlay:/modes/pvp-season/tasks/5ae4495086f77443c122bc40/finishRewards/items/0/item/shortName": "RUB",
       "@tt:overlay:/modes/pvp-season/tasks/5ae4495086f77443c122bc40/finishRewards/items/1/item/name": "Hazard 4 Takedown sling backpack (MultiCam)",
@@ -27319,13 +27810,13 @@
     ]
   },
   "$source": {
-    "version": "1.190",
-    "generated": "2026-11-24T14:56:56.323Z",
-    "sha256": "d3f03c45096380222314ef4efaaf2755d74d1669e8b1aef355e14a16d9edbfbf"
+    "version": "1.191",
+    "generated": "2026-11-27T17:58:07.208Z",
+    "sha256": "1b6c3268ac638d5b62b39734d7f25e4f2883f8ee478fb76d627f5a78d9c035c3"
   },
   "$meta": {
-    "version": "1.190",
-    "generated": "2026-11-24T14:56:56.323Z",
-    "sha256": "9083d9752ea0c164e2ccece9e1fe858b4dcc62887e769f66bc90c9913626692e"
+    "version": "1.191",
+    "generated": "2026-11-27T17:58:07.208Z",
+    "sha256": "b1f4fd725b6be7bff3351aefe7545a66df9b8caf393176d229d9c4623a361487"
   }
 }
