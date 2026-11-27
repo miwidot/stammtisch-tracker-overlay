@@ -275,6 +275,14 @@ export interface TaskAddition {
   factionName?: string;
   requiredPrestige?: { id?: string; name: string; prestigeLevel: number };
   objectives: TaskObjectiveAdd[];
+  /** Other task completions that fail this task. */
+  failConditions?: Array<{
+    id: string;
+    type: 'taskStatus';
+    description?: string;
+    task: TaskRequirement['task'];
+    status: ['complete'];
+  }>;
   taskRequirements?: TaskRequirement[];
   taskRequirementGroups?: TaskRequirementGroup[];
   traderRequirements?: TraderRequirement[];

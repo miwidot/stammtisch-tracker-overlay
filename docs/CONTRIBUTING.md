@@ -130,7 +130,9 @@ and/or an in-game screenshot. Reference entities by tarkov.dev id where availabl
 Always set `id` to the same value as the top-level key. The key format depends
 on the file — match the existing entries:
 
-- `tasksAdd`, `editions`: local `snake_case` keys (e.g. `my_event_task`)
+- `tasksAdd`, `editions`: local `snake_case` keys (e.g. `my_event_task`) for locally assigned IDs.
+  If a captured game quest already has a canonical ID, use it as both the key and
+  `id` so EFT logs, saved progress and consumer rules resolve the same quest.
 - `storyChapters`: local kebab-case keys
 - `seasonalPerks`, `craftsAdd`: the source tarkov.dev/BSG id (a 24-char hex id),
   because these mirror upstream entities by id

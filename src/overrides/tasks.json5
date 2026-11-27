@@ -496,13 +496,8 @@
     ], // Was: + Postman Pat - Part 2 (no Quest condition in either capture)
   },
 
-  // Long Road - Scav kill count reworked in 1.1.0.0 (wiki lags)
+  // Long Road - Skier LL3 gate
   // Proof: https://escapefromtarkov.fandom.com/wiki/Long_Road
-  //
-  // The 1.1-pve data reads CounterCreator value 7 (single mode-free
-  // condition); tarkov.dev serves the stale pre-1.1 count (4) in every mode
-  // and the wiki still shows the old figure. Previously shipped as a PvE-only
-  // correction.
   '6193850f60b34236ee0483de': {
     traderRequirements: [
       {
@@ -513,11 +508,6 @@
         value: 3,
       }, // Was: [] (player level requirement, minPlayerLevel 20)
     ],
-    objectives: {
-      '6193dabd5f6468204470571f': {
-        count: 7, // Was: 4 (all modes, stale pre-1.1 value)
-      },
-    },
   },
 
   // Immunity - wikiLink points to the skill page instead of the quest page
