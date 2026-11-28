@@ -3834,9 +3834,6 @@
     "6752f6d83038f7df520c83e8": {
       "minPlayerLevel": 20
     },
-    "5ae4495086f77443c122bc40": {
-      "minPlayerLevel": 25
-    },
     "5936d90786f7742b1420ba5b": {
       "traderRequirements": [
         {
@@ -27403,13 +27400,13 @@
     ]
   },
   "$source": {
-    "version": "1.194",
-    "generated": "2026-11-28T23:01:23.430Z",
-    "sha256": "0772307aa8a709ee4833ba40d7e0b3862f4d1d26896add188857276aa69af69f"
+    "version": "1.195",
+    "generated": "2026-11-28T23:06:40.088Z",
+    "sha256": "2e49942e55e6b2c98882c01ce9b1efb5176f4f07278950a6bbc777b66fdc0f45"
   },
   "$meta": {
-    "version": "1.194",
-    "generated": "2026-11-28T23:01:23.430Z",
-    "sha256": "b49a4f96c94a7151d17cf909cb860c578dd46f783c0b69c8b77c3495e77f3f5e"
+    "version": "1.195",
+    "generated": "2026-11-28T23:06:40.088Z",
+    "sha256": "f0f129f217e3f1f38345dac08d97c6f63db7455a569c3920520d2f351d22c759"
   }
 }
