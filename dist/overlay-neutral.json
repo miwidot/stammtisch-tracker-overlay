@@ -6145,6 +6145,16 @@
           "value": 1
         }
       ]
+    },
+    "6a763df2161e4b45b1015663": {
+      "objectives": {
+        "6a763e19bd8de85aeadb9ae9": {
+          "exitStatus": [
+            "Survived",
+            "Runner"
+          ]
+        }
+      }
     }
   },
   "craftsAdd": {
@@ -17678,108 +17688,6 @@
         ]
       }
     },
-    "6a763df2161e4b45b1015663": {
-      "id": "6a763df2161e4b45b1015663",
-      "name": "@tt:overlay:/tasks/6a763df2161e4b45b1015663/name",
-      "normalizedName": "a-familiar-face",
-      "wikiLink": "@tt:overlay:/tasks/6a763df2161e4b45b1015663/wikiLink",
-      "trader": {
-        "id": "58330581ace78e27b8b10cee",
-        "name": "@tt:overlay:/tasks/6a763df2161e4b45b1015663/trader/name"
-      },
-      "map": {
-        "id": "5704e4dad2720bb55b8b4567",
-        "name": "@tt:overlay:/tasks/6a763df2161e4b45b1015663/map/name"
-      },
-      "minPlayerLevel": 7,
-      "kappaRequired": false,
-      "lightkeeperRequired": false,
-      "factionName": "Any",
-      "experience": 15000,
-      "taskRequirements": [],
-      "traderRequirements": [
-        {
-          "id": "6ae3200ac11e11de972d874b",
-          "requirementType": "level",
-          "compareMethod": ">=",
-          "value": 2,
-          "trader": {
-            "id": "58330581ace78e27b8b10cee",
-            "name": "@tt:overlay:/tasks/6a763df2161e4b45b1015663/traderRequirements/6ae3200ac11e11de972d874b/trader/name"
-          }
-        }
-      ],
-      "objectives": [
-        {
-          "id": "6a763e19bd8de85aeadb9ae9",
-          "description": "@tt:overlay:/tasks/6a763df2161e4b45b1015663/objectives/6a763e19bd8de85aeadb9ae9/description",
-          "type": "extract",
-          "maps": [
-            {
-              "id": "5704e4dad2720bb55b8b4567",
-              "name": "@tt:overlay:/tasks/6a763df2161e4b45b1015663/objectives/6a763e19bd8de85aeadb9ae9/maps/5704e4dad2720bb55b8b4567/name"
-            }
-          ],
-          "exitName": "EXFIL_Train",
-          "exitStatus": [
-            "Survived",
-            "Runner"
-          ],
-          "wearing": [
-            [
-              {
-                "id": "5b44d22286f774172b0c9de8",
-                "name": "@tt:overlay:/tasks/6a763df2161e4b45b1015663/objectives/6a763e19bd8de85aeadb9ae9/wearing/0/5b44d22286f774172b0c9de8/name",
-                "shortName": "@tt:overlay:/tasks/6a763df2161e4b45b1015663/objectives/6a763e19bd8de85aeadb9ae9/wearing/0/5b44d22286f774172b0c9de8/shortName"
-              }
-            ],
-            [
-              {
-                "id": "67ab2f28dafe3b22670c9116",
-                "name": "@tt:overlay:/tasks/6a763df2161e4b45b1015663/objectives/6a763e19bd8de85aeadb9ae9/wearing/1/67ab2f28dafe3b22670c9116/name",
-                "shortName": "@tt:overlay:/tasks/6a763df2161e4b45b1015663/objectives/6a763e19bd8de85aeadb9ae9/wearing/1/67ab2f28dafe3b22670c9116/shortName"
-              }
-            ],
-            [
-              {
-                "id": "68a89146212dbbeead0d5636",
-                "name": "@tt:overlay:/tasks/6a763df2161e4b45b1015663/objectives/6a763e19bd8de85aeadb9ae9/wearing/2/68a89146212dbbeead0d5636/name",
-                "shortName": "@tt:overlay:/tasks/6a763df2161e4b45b1015663/objectives/6a763e19bd8de85aeadb9ae9/wearing/2/68a89146212dbbeead0d5636/shortName"
-              }
-            ],
-            [
-              {
-                "id": "609e8540d5c319764c2bc2e9",
-                "name": "@tt:overlay:/tasks/6a763df2161e4b45b1015663/objectives/6a763e19bd8de85aeadb9ae9/wearing/3/609e8540d5c319764c2bc2e9/name",
-                "shortName": "@tt:overlay:/tasks/6a763df2161e4b45b1015663/objectives/6a763e19bd8de85aeadb9ae9/wearing/3/609e8540d5c319764c2bc2e9/shortName"
-              }
-            ]
-          ],
-          "optional": false,
-          "count": 1
-        }
-      ],
-      "finishRewards": {
-        "items": [
-          {
-            "count": 1800,
-            "item": {
-              "id": "569668774bdc2da2298b4568",
-              "name": "@tt:overlay:/tasks/6a763df2161e4b45b1015663/finishRewards/items/0/item/name",
-              "shortName": "@tt:overlay:/tasks/6a763df2161e4b45b1015663/finishRewards/items/0/item/shortName"
-            }
-          },
-          {
-            "count": 2,
-            "item": {
-              "id": "69413241b1ce1e5fbb09ed0a",
-              "name": "@tt:overlay:/tasks/6a763df2161e4b45b1015663/finishRewards/items/1/item/name",
-              "shortName": "@tt:overlay:/tasks/6a763df2161e4b45b1015663/finishRewards/items/1/item/shortName"
-            }
-          }
-        ]
-      }
-    },
     "6aba40a15ef26da1360746b8": {
       "id": "6aba40a15ef26da1360746b8",
       "name": "@tt:overlay:/tasks/6aba40a15ef26da1360746b8/name",
@@ -19053,252 +18961,6 @@
           "optional": false
         }
       ]
-    },
-    "6a763f35ce9a947b4d0918b6": {
-      "id": "6a763f35ce9a947b4d0918b6",
-      "name": "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/name",
-      "normalizedName": "scope-the-clearing",
-      "wikiLink": "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/wikiLink",
-      "trader": {
-        "id": "58330581ace78e27b8b10cee",
-        "name": "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/trader/name"
-      },
-      "map": {
-        "id": "5704e4dad2720bb55b8b4567",
-        "name": "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/map/name"
-      },
-      "factionName": "Any",
-      "kappaRequired": false,
-      "experience": 15000,
-      "taskRequirements": [
-        {
-          "task": {
-            "id": "6a763df2161e4b45b1015663",
-            "name": "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/taskRequirements/0/task/name"
-          },
-          "status": [
-            "complete"
-          ]
-        }
-      ],
-      "objectives": [
-        {
-          "id": "6a763f75f576e81b8e6b8f67",
-          "description": "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f75f576e81b8e6b8f67/description",
-          "type": "plantItem",
-          "maps": [
-            {
-              "id": "5704e4dad2720bb55b8b4567",
-              "name": "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f75f576e81b8e6b8f67/maps/5704e4dad2720bb55b8b4567/name"
-            }
-          ],
-          "optional": false,
-          "count": 1,
-          "items": [
-            {
-              "id": "5b4391a586f7745321235ab2",
-              "name": "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f75f576e81b8e6b8f67/items/5b4391a586f7745321235ab2/name",
-              "shortName": "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f75f576e81b8e6b8f67/items/5b4391a586f7745321235ab2/shortName"
-            }
-          ]
-        },
-        {
-          "id": "6a763f7f1ededcaf200ca692",
-          "description": "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f7f1ededcaf200ca692/description",
-          "type": "plantItem",
-          "maps": [
-            {
-              "id": "5704e4dad2720bb55b8b4567",
-              "name": "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f7f1ededcaf200ca692/maps/5704e4dad2720bb55b8b4567/name"
-            }
-          ],
-          "optional": false,
-          "count": 1,
-          "items": [
-            {
-              "id": "5b4391a586f7745321235ab2",
-              "name": "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f7f1ededcaf200ca692/items/5b4391a586f7745321235ab2/name",
-              "shortName": "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f7f1ededcaf200ca692/items/5b4391a586f7745321235ab2/shortName"
-            }
-          ]
-        },
-        {
-          "id": "6a763f8ad239ab959b01b406",
-          "description": "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f8ad239ab959b01b406/description",
-          "type": "plantItem",
-          "maps": [
-            {
-              "id": "5704e4dad2720bb55b8b4567",
-              "name": "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f8ad239ab959b01b406/maps/5704e4dad2720bb55b8b4567/name"
-            }
-          ],
-          "optional": false,
-          "count": 1,
-          "items": [
-            {
-              "id": "5b4391a586f7745321235ab2",
-              "name": "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f8ad239ab959b01b406/items/5b4391a586f7745321235ab2/name",
-              "shortName": "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f8ad239ab959b01b406/items/5b4391a586f7745321235ab2/shortName"
-            }
-          ]
-        }
-      ],
-      "finishRewards": {
-        "items": [
-          {
-            "item": {
-              "id": "569668774bdc2da2298b4568",
-              "name": "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/0/item/name",
-              "shortName": "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/0/item/shortName"
-            },
-            "count": 1800
-          },
-          {
-            "item": {
-              "id": "68c2940aecc41cc5490bd40e",
-              "name": "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/1/item/name",
-              "shortName": "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/1/item/shortName"
-            },
-            "count": 1
-          },
-          {
-            "item": {
-              "id": "68d566b2aa07af2e14059e01",
-              "name": "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/2/item/name",
-              "shortName": "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/2/item/shortName"
-            },
-            "count": 3
-          },
-          {
-            "item": {
-              "id": "6570900858b315e8b70a8a98",
-              "name": "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/3/item/name",
-              "shortName": "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/3/item/shortName"
-            },
-            "count": 1
-          }
-        ]
-      }
-    },
-    "6a764462e432ba0a190a7fe9": {
-      "id": "6a764462e432ba0a190a7fe9",
-      "name": "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/name",
-      "normalizedName": "ease-the-move",
-      "wikiLink": "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/wikiLink",
-      "trader": {
-        "id": "5935c25fb3acc3127c3d8cd9",
-        "name": "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/trader/name"
-      },
-      "map": {
-        "id": "5704e4dad2720bb55b8b4567",
-        "name": "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/map/name"
-      },
-      "factionName": "Any",
-      "kappaRequired": false,
-      "experience": 20000,
-      "taskRequirements": [
-        {
-          "task": {
-            "id": "6a763f35ce9a947b4d0918b6",
-            "name": "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/taskRequirements/0/task/name"
-          },
-          "status": [
-            "complete"
-          ]
-        }
-      ],
-      "objectives": [
-        {
-          "id": "6a7644d7cd5859d2bae67b94",
-          "description": "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644d7cd5859d2bae67b94/description",
-          "type": "mark",
-          "maps": [
-            {
-              "id": "5704e4dad2720bb55b8b4567",
-              "name": "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644d7cd5859d2bae67b94/maps/5704e4dad2720bb55b8b4567/name"
-            }
-          ],
-          "optional": false,
-          "count": 1,
-          "markerItem": {
-            "id": "5991b51486f77447b112d44f",
-            "name": "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644d7cd5859d2bae67b94/markerItem/name",
-            "shortName": "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644d7cd5859d2bae67b94/markerItem/shortName"
-          }
-        },
-        {
-          "id": "6a7644e7e4bd2d87892d3cfb",
-          "description": "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644e7e4bd2d87892d3cfb/description",
-          "type": "mark",
-          "maps": [
-            {
-              "id": "5704e4dad2720bb55b8b4567",
-              "name": "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644e7e4bd2d87892d3cfb/maps/5704e4dad2720bb55b8b4567/name"
-            }
-          ],
-          "optional": false,
-          "count": 1,
-          "markerItem": {
-            "id": "5991b51486f77447b112d44f",
-            "name": "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644e7e4bd2d87892d3cfb/markerItem/name",
-            "shortName": "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644e7e4bd2d87892d3cfb/markerItem/shortName"
-          }
-        },
-        {
-          "id": "6a7644f49281c8eb4d773659",
-          "description": "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644f49281c8eb4d773659/description",
-          "type": "mark",
-          "maps": [
-            {
-              "id": "5704e4dad2720bb55b8b4567",
-              "name": "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644f49281c8eb4d773659/maps/5704e4dad2720bb55b8b4567/name"
-            }
-          ],
-          "optional": false,
-          "count": 1,
-          "markerItem": {
-            "id": "5991b51486f77447b112d44f",
-            "name": "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644f49281c8eb4d773659/markerItem/name",
-            "shortName": "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644f49281c8eb4d773659/markerItem/shortName"
-          }
-        }
-      ],
-      "finishRewards": {
-        "items": [
-          {
-            "item": {
-              "id": "5696686a4bdc2da3298b456a",
-              "name": "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/0/item/name",
-              "shortName": "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/0/item/shortName"
-            },
-            "count": 2000
-          },
-          {
-            "item": {
-              "id": "65290f395ae2ae97b80fdf2d",
-              "name": "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/1/item/name",
-              "shortName": "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/1/item/shortName"
-            },
-            "count": 1
-          },
-          {
-            "item": {
-              "id": "65293c38fc460e50a509cb25",
-              "name": "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/2/item/name",
-              "shortName": "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/2/item/shortName"
-            },
-            "count": 3
-          },
-          {
-            "item": {
-              "id": "67600a42b32eb5d23e0eb459",
-              "name": "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/3/item/name",
-              "shortName": "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/3/item/shortName"
-            },
-            "count": 3
-          }
-        ]
-      }
     }
   },
   "traderTaskGroups": {
@@ -22279,25 +21941,6 @@
       "@tt:overlay:/tasks/625d7005a4eb80027c4f2e09/objectives/62602c89a4eb80027c4f2e0f/description": "Survive and extract from the location",
       "@tt:overlay:/tasks/625d7005a4eb80027c4f2e09/objectives/62602c89a4eb80027c4f2e0f/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
       "@tt:overlay:/tasks/625d7005a4eb80027c4f2e09/finishRewards/traderStanding/0/trader/name": "Lightkeeper",
-      "@tt:overlay:/tasks/6a763df2161e4b45b1015663/name": "A Familiar Face...",
-      "@tt:overlay:/tasks/6a763df2161e4b45b1015663/wikiLink": "https://escapefromtarkov.fandom.com/wiki/A_Familiar_Face...",
-      "@tt:overlay:/tasks/6a763df2161e4b45b1015663/trader/name": "Skier",
-      "@tt:overlay:/tasks/6a763df2161e4b45b1015663/map/name": "Lighthouse",
-      "@tt:overlay:/tasks/6a763df2161e4b45b1015663/traderRequirements/6ae3200ac11e11de972d874b/trader/name": "Skier",
-      "@tt:overlay:/tasks/6a763df2161e4b45b1015663/objectives/6a763e19bd8de85aeadb9ae9/description": "Extract from Lighthouse through the Armored Train while wearing a Kirasa-N or NFM THOR CRV body armor",
-      "@tt:overlay:/tasks/6a763df2161e4b45b1015663/objectives/6a763e19bd8de85aeadb9ae9/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
-      "@tt:overlay:/tasks/6a763df2161e4b45b1015663/objectives/6a763e19bd8de85aeadb9ae9/wearing/0/5b44d22286f774172b0c9de8/name": "BNTI Kirasa-N body armor",
-      "@tt:overlay:/tasks/6a763df2161e4b45b1015663/objectives/6a763e19bd8de85aeadb9ae9/wearing/0/5b44d22286f774172b0c9de8/shortName": "Kirasa-N",
-      "@tt:overlay:/tasks/6a763df2161e4b45b1015663/objectives/6a763e19bd8de85aeadb9ae9/wearing/1/67ab2f28dafe3b22670c9116/name": "BNTI Kirasa-N body armor (Green)",
-      "@tt:overlay:/tasks/6a763df2161e4b45b1015663/objectives/6a763e19bd8de85aeadb9ae9/wearing/1/67ab2f28dafe3b22670c9116/shortName": "Kirasa-N",
-      "@tt:overlay:/tasks/6a763df2161e4b45b1015663/objectives/6a763e19bd8de85aeadb9ae9/wearing/2/68a89146212dbbeead0d5636/name": "NFM THOR Concealable Reinforced Vest body armor (Head Eyes)",
-      "@tt:overlay:/tasks/6a763df2161e4b45b1015663/objectives/6a763e19bd8de85aeadb9ae9/wearing/2/68a89146212dbbeead0d5636/shortName": "THOR CRV",
-      "@tt:overlay:/tasks/6a763df2161e4b45b1015663/objectives/6a763e19bd8de85aeadb9ae9/wearing/3/609e8540d5c319764c2bc2e9/name": "NFM THOR Concealable Reinforced Vest body armor",
-      "@tt:overlay:/tasks/6a763df2161e4b45b1015663/objectives/6a763e19bd8de85aeadb9ae9/wearing/3/609e8540d5c319764c2bc2e9/shortName": "THOR CRV",
-      "@tt:overlay:/tasks/6a763df2161e4b45b1015663/finishRewards/items/0/item/name": "Euros",
-      "@tt:overlay:/tasks/6a763df2161e4b45b1015663/finishRewards/items/0/item/shortName": "EUR",
-      "@tt:overlay:/tasks/6a763df2161e4b45b1015663/finishRewards/items/1/item/name": "CENS ProFlex DX5 tactical earplug",
-      "@tt:overlay:/tasks/6a763df2161e4b45b1015663/finishRewards/items/1/item/shortName": "ProFlex",
       "@tt:overlay:/tasks/6aba40a15ef26da1360746b8/name": "Halloween: Rumors",
       "@tt:overlay:/tasks/6aba40a15ef26da1360746b8/wikiLink": "https://escapefromtarkov.fandom.com/wiki/Halloween:_Rumors",
       "@tt:overlay:/tasks/6aba40a15ef26da1360746b8/trader/name": "Skier",
@@ -22530,57 +22173,7 @@
       "@tt:overlay:/tasks/placeholder_to_the_light_trust_but_verify/objectives/placeholder_to_the_light_trust_but_verify_obj01/questItem/name": "Hard drive with false data",
       "@tt:overlay:/tasks/placeholder_to_the_light_trust_but_verify/objectives/placeholder_to_the_light_trust_but_verify_obj01/maps/5b0fc42d86f7744a585f9105/name": "The Lab",
       "@tt:overlay:/tasks/placeholder_to_the_light_trust_but_verify/objectives/placeholder_to_the_light_trust_but_verify_obj02/description": "Extract from The Lab through the Ventilation Shaft (In one raid)",
-      "@tt:overlay:/tasks/placeholder_to_the_light_trust_but_verify/objectives/placeholder_to_the_light_trust_but_verify_obj02/maps/5b0fc42d86f7744a585f9105/name": "The Lab",
-      "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/name": "Scope the Clearing",
-      "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/wikiLink": "https://escapefromtarkov.fandom.com/wiki/Scope_the_Clearing",
-      "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/trader/name": "Skier",
-      "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/map/name": "Lighthouse",
-      "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/taskRequirements/0/task/name": "A Familiar Face...",
-      "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f75f576e81b8e6b8f67/description": "Plant the first Wi-Fi Camera at the smuggler train platform on Lighthouse",
-      "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f75f576e81b8e6b8f67/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
-      "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f75f576e81b8e6b8f67/items/5b4391a586f7745321235ab2/name": "WI-FI Camera",
-      "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f75f576e81b8e6b8f67/items/5b4391a586f7745321235ab2/shortName": "Camera",
-      "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f7f1ededcaf200ca692/description": "Plant the second Wi-Fi Camera at the smuggler train platform on Lighthouse",
-      "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f7f1ededcaf200ca692/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
-      "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f7f1ededcaf200ca692/items/5b4391a586f7745321235ab2/name": "WI-FI Camera",
-      "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f7f1ededcaf200ca692/items/5b4391a586f7745321235ab2/shortName": "Camera",
-      "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f8ad239ab959b01b406/description": "Plant the third Wi-Fi Camera at the Woods transit on Lighthouse",
-      "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f8ad239ab959b01b406/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
-      "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f8ad239ab959b01b406/items/5b4391a586f7745321235ab2/name": "WI-FI Camera",
-      "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/objectives/6a763f8ad239ab959b01b406/items/5b4391a586f7745321235ab2/shortName": "Camera",
-      "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/0/item/name": "Euros",
-      "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/0/item/shortName": "EUR",
-      "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/1/item/name": "Custom Guns NL545 (GP) 5.45x39 assault rifle",
-      "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/1/item/shortName": "NL545 GP",
-      "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/2/item/name": "AK-74 5.45x39 Magpul PMAG 30 GEN M3 30-round magazine (FDE)",
-      "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/2/item/shortName": "GEN M3",
-      "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/3/item/name": "5.45x39mm 7N40 ammo pack (120 pcs)",
-      "@tt:overlay:/tasks/6a763f35ce9a947b4d0918b6/finishRewards/items/3/item/shortName": "7N40",
-      "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/name": "Ease the Move",
-      "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/wikiLink": "https://escapefromtarkov.fandom.com/wiki/Ease_the_Move",
-      "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/trader/name": "Peacekeeper",
-      "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/map/name": "Lighthouse",
-      "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/taskRequirements/0/task/name": "Scope the Clearing",
-      "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644d7cd5859d2bae67b94/description": "Locate and mark the first Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
-      "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644d7cd5859d2bae67b94/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
-      "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644d7cd5859d2bae67b94/markerItem/name": "MS2000 Marker",
-      "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644d7cd5859d2bae67b94/markerItem/shortName": "MS2000",
-      "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644e7e4bd2d87892d3cfb/description": "Locate and mark the second Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
-      "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644e7e4bd2d87892d3cfb/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
-      "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644e7e4bd2d87892d3cfb/markerItem/name": "MS2000 Marker",
-      "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644e7e4bd2d87892d3cfb/markerItem/shortName": "MS2000",
-      "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644f49281c8eb4d773659/description": "Locate and mark the Rogue stash at the grotto with an MS2000 Marker on Lighthouse",
-      "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644f49281c8eb4d773659/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
-      "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644f49281c8eb4d773659/markerItem/name": "MS2000 Marker",
-      "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/objectives/6a7644f49281c8eb4d773659/markerItem/shortName": "MS2000",
-      "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/0/item/name": "Dollars",
-      "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/0/item/shortName": "USD",
-      "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/1/item/name": "SIG MCX-SPEAR 6.8x51 assault rifle",
-      "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/1/item/shortName": "SPEAR 6.8",
-      "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/2/item/name": "AR-10 7.62x51 Lancer L7AWM 20-round magazine",
-      "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/2/item/shortName": "L7AWM",
-      "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/3/item/name": "6.8x51mm SIG FMJ ammo pack (20 pcs)",
-      "@tt:overlay:/tasks/6a764462e432ba0a190a7fe9/finishRewards/items/3/item/shortName": "FMJ"
+      "@tt:overlay:/tasks/placeholder_to_the_light_trust_but_verify/objectives/placeholder_to_the_light_trust_but_verify_obj02/maps/5b0fc42d86f7744a585f9105/name": "The Lab"
     },
     "de": {
       "@tt:overlay:/tasks/657315e270bb0b8dba00cc48/objectives/65733e571b7e7ed95fcd2f0c/description": "Nutze die kostenpflichtige Fahrzeug-Extraktion auf Ground Zero",
@@ -27810,13 +27403,13 @@
     ]
   },
   "$source": {
-    "version": "1.193",
-    "generated": "2026-11-28T14:23:38.988Z",
-    "sha256": "391e7061ce091e7b222ed36bf0a5ca76d26afd9466d23bb92d62ba50ef6910c1"
+    "version": "1.194",
+    "generated": "2026-11-28T23:01:23.430Z",
+    "sha256": "0772307aa8a709ee4833ba40d7e0b3862f4d1d26896add188857276aa69af69f"
   },
   "$meta": {
-    "version": "1.193",
-    "generated": "2026-11-28T14:23:38.988Z",
-    "sha256": "fc7fb21f7eff969328e51d4a8ecc09a9733c631598c106546eadf40b3b49dd9d"
+    "version": "1.194",
+    "generated": "2026-11-28T23:01:23.430Z",
+    "sha256": "b49a4f96c94a7151d17cf909cb860c578dd46f783c0b69c8b77c3495e77f3f5e"
   }
 }
