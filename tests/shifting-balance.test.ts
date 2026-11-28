@@ -17,9 +17,13 @@ const jaeger = '6a76466e752258ce02073d07';
 const lightkeeper = '6a885ad91006f9d30a0ed61b';
 
 const { srcDir, distDir } = getProjectPaths();
-const additions = loadJson5File<Record<string, TaskAddition>>(
+const sharedAdditions = loadJson5File<Record<string, TaskAddition>>(
+  join(srcDir, 'additions', 'tasksAdd.json5')
+);
+const pveAdditions = loadJson5File<Record<string, TaskAddition>>(
   join(srcDir, 'additions', 'modes', 'pve', 'tasksAdd.json5')
 );
+const additions = { ...sharedAdditions, ...pveAdditions };
 
 function unlockStatus(id: string, taskStatuses: Record<string, number>, nowSeconds = 105) {
   const entry = additions[id];
@@ -43,15 +47,16 @@ function unlockStatus(id: string, taskStatuses: Record<string, number>, nowSecon
 }
 
 describe('Shifting Balance additions', () => {
-  it('publishes the four canonical task IDs only in PvE in both formats', () => {
+  it('publishes Scope and Ease in every mode and keeps the other follow-ups in PvE', () => {
     type Scope = { tasksAdd?: Record<string, unknown> };
     type Built = Scope & { modes: Record<string, Scope> };
 
     for (const file of ['overlay.json', 'overlay-neutral.json']) {
       const built = loadJsonFile<Built>(join(distDir, file));
       for (const id of [scope, ease, jaeger, lightkeeper]) {
-        expect(built.modes.pve?.tasksAdd?.[id]).toBeDefined();
-        expect(built.tasksAdd?.[id]).toBeUndefined();
+        const isShared = id === scope || id === ease;
+        expect(built.tasksAdd?.[id] !== undefined).toBe(isShared);
+        expect(built.modes.pve?.tasksAdd?.[id] !== undefined).toBe(!isShared);
         expect(built.modes.regular?.tasksAdd?.[id]).toBeUndefined();
         expect(built.modes['pvp-season']?.tasksAdd?.[id]).toBeUndefined();
       }
