@@ -17,16 +17,12 @@ const jaeger = '6a76466e752258ce02073d07';
 const lightkeeper = '6a885ad91006f9d30a0ed61b';
 
 const { srcDir, distDir } = getProjectPaths();
-const sharedAdditions = loadJson5File<Record<string, TaskAddition>>(
-  join(srcDir, 'additions', 'tasksAdd.json5')
-);
 const pveAdditions = loadJson5File<Record<string, TaskAddition>>(
   join(srcDir, 'additions', 'modes', 'pve', 'tasksAdd.json5')
 );
-const additions = { ...sharedAdditions, ...pveAdditions };
 
 function unlockStatus(id: string, taskStatuses: Record<string, number>, nowSeconds = 105) {
-  const entry = additions[id];
+  const entry = pveAdditions[id];
   if (!entry?.trader.id || !entry.map) throw new Error(`Incomplete task fixture: ${id}`);
   const task: TaskData = {
     id: entry.id,
@@ -47,31 +43,29 @@ function unlockStatus(id: string, taskStatuses: Record<string, number>, nowSecon
 }
 
 describe('Shifting Balance additions', () => {
-  it('publishes Scope and Ease in every mode and keeps the other follow-ups in PvE', () => {
+  it('leaves upstream quests out of additions and keeps the remaining follow-ups in PvE', () => {
     type Scope = { tasksAdd?: Record<string, unknown> };
-    type Built = Scope & { modes: Record<string, Scope> };
+    type Built = Scope & { modes: Record<string, Scope>; tasks: Record<string, unknown> };
 
     for (const file of ['overlay.json', 'overlay-neutral.json']) {
       const built = loadJsonFile<Built>(join(distDir, file));
-      for (const id of [scope, ease, jaeger, lightkeeper]) {
-        const isShared = id === scope || id === ease;
-        expect(built.tasksAdd?.[id] !== undefined).toBe(isShared);
-        expect(built.modes.pve?.tasksAdd?.[id] !== undefined).toBe(!isShared);
+      for (const id of [familiarFace, scope, ease, jaeger, lightkeeper]) {
+        expect(built.tasksAdd?.[id]).toBeUndefined();
+        expect(built.modes.pve?.tasksAdd?.[id] !== undefined).toBe(
+          id === jaeger || id === lightkeeper
+        );
         expect(built.modes.regular?.tasksAdd?.[id]).toBeUndefined();
         expect(built.modes['pvp-season']?.tasksAdd?.[id]).toBeUndefined();
       }
+      expect(built.tasks[familiarFace]).toEqual({
+        objectives: { '6a763e19bd8de85aeadb9ae9': { exitStatus: ['Survived', 'Runner'] } },
+      });
     }
   });
 
-  it('unlocks Scope, then the Peacekeeper and Jaeger jobs on completion', () => {
-    for (const [id, predecessor] of [
-      [scope, familiarFace],
-      [ease, scope],
-      [jaeger, scope],
-    ] as const) {
-      expect(unlockStatus(id, { [predecessor]: 2 })).toBe('blocked');
-      expect(unlockStatus(id, { [predecessor]: 4 })).toBe('available');
-    }
+  it('unlocks the PvE Jaeger job when Scope the Clearing is complete', () => {
+    expect(unlockStatus(jaeger, { [scope]: 2 })).toBe('blocked');
+    expect(unlockStatus(jaeger, { [scope]: 4 })).toBe('available');
   });
 
   it('unlocks Lightkeeper after Jaeger is active and preserves both completion failures', () => {
@@ -84,7 +78,7 @@ describe('Shifting Balance additions', () => {
       [jaeger, lightkeeper],
       [lightkeeper, jaeger],
     ] as const) {
-      expect(additions[failed]?.failConditions).toMatchObject([
+      expect(pveAdditions[failed]?.failConditions).toMatchObject([
         { type: 'taskStatus', task: { id: completed }, status: ['complete'] },
       ]);
     }

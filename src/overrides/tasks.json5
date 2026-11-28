@@ -3640,6 +3640,18 @@
     ],
   },
 
+  // A Familiar Face... (Skier)
+  // Proof: 1.3 client quest templates for regular PvP and Seasonal PvP list
+  // Survived and Runner. Upstream prepends ExpBonus to both statuses in all modes.
+  // https://json.tarkov.dev/regular/tasks (also /pve/tasks and /pvp-season/tasks)
+  '6a763df2161e4b45b1015663': {
+    objectives: {
+      '6a763e19bd8de85aeadb9ae9': {
+        exitStatus: ['Survived', 'Runner'], // Was: ExpBonus-prefixed statuses
+      },
+    },
+  },
+
   // The legacy Lightkeeper access-chain patches were retired after all eight
   // IDs disappeared from regular, pve and pvp-season upstream task data.
   // Proof: https://json.tarkov.dev/regular/tasks (also /pve/tasks, /pvp-season/tasks)
