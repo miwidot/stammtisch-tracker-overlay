@@ -4199,7 +4199,7 @@
   },
 
   // Both quests were reported in PvE and shown in regular PvP (client 1.3.5.1).
-  // Seasonal availability is inferred. Keep the canonical IDs for EFT log imports.
+  // A player confirmed both quests are available in Seasonal. Keep the canonical IDs for EFT log imports.
   // Scope the Clearing (Skier)
   // Proof: https://escapefromtarkov.fandom.com/wiki/Scope_the_Clearing
   '6a763f35ce9a947b4d0918b6': {
