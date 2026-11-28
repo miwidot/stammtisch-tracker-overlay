@@ -264,252 +264,6 @@
         }
       },
       "tasksAdd": {
-        "6a763f35ce9a947b4d0918b6": {
-          "id": "6a763f35ce9a947b4d0918b6",
-          "name": "Scope the Clearing",
-          "normalizedName": "scope-the-clearing",
-          "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Scope_the_Clearing",
-          "trader": {
-            "id": "58330581ace78e27b8b10cee",
-            "name": "Skier"
-          },
-          "map": {
-            "id": "5704e4dad2720bb55b8b4567",
-            "name": "Lighthouse"
-          },
-          "factionName": "Any",
-          "kappaRequired": false,
-          "experience": 15000,
-          "taskRequirements": [
-            {
-              "task": {
-                "id": "6a763df2161e4b45b1015663",
-                "name": "A Familiar Face..."
-              },
-              "status": [
-                "complete"
-              ]
-            }
-          ],
-          "objectives": [
-            {
-              "id": "6a763f75f576e81b8e6b8f67",
-              "description": "Plant the first Wi-Fi Camera at the smuggler train platform on Lighthouse",
-              "type": "plantItem",
-              "maps": [
-                {
-                  "id": "5704e4dad2720bb55b8b4567",
-                  "name": "Lighthouse"
-                }
-              ],
-              "optional": false,
-              "count": 1,
-              "items": [
-                {
-                  "id": "5b4391a586f7745321235ab2",
-                  "name": "WI-FI Camera",
-                  "shortName": "Camera"
-                }
-              ]
-            },
-            {
-              "id": "6a763f7f1ededcaf200ca692",
-              "description": "Plant the second Wi-Fi Camera at the smuggler train platform on Lighthouse",
-              "type": "plantItem",
-              "maps": [
-                {
-                  "id": "5704e4dad2720bb55b8b4567",
-                  "name": "Lighthouse"
-                }
-              ],
-              "optional": false,
-              "count": 1,
-              "items": [
-                {
-                  "id": "5b4391a586f7745321235ab2",
-                  "name": "WI-FI Camera",
-                  "shortName": "Camera"
-                }
-              ]
-            },
-            {
-              "id": "6a763f8ad239ab959b01b406",
-              "description": "Plant the third Wi-Fi Camera at the Woods transit on Lighthouse",
-              "type": "plantItem",
-              "maps": [
-                {
-                  "id": "5704e4dad2720bb55b8b4567",
-                  "name": "Lighthouse"
-                }
-              ],
-              "optional": false,
-              "count": 1,
-              "items": [
-                {
-                  "id": "5b4391a586f7745321235ab2",
-                  "name": "WI-FI Camera",
-                  "shortName": "Camera"
-                }
-              ]
-            }
-          ],
-          "finishRewards": {
-            "items": [
-              {
-                "item": {
-                  "id": "569668774bdc2da2298b4568",
-                  "name": "Euros",
-                  "shortName": "EUR"
-                },
-                "count": 1800
-              },
-              {
-                "item": {
-                  "id": "68c2940aecc41cc5490bd40e",
-                  "name": "Custom Guns NL545 (GP) 5.45x39 assault rifle",
-                  "shortName": "NL545 GP"
-                },
-                "count": 1
-              },
-              {
-                "item": {
-                  "id": "68d566b2aa07af2e14059e01",
-                  "name": "AK-74 5.45x39 Magpul PMAG 30 GEN M3 30-round magazine (FDE)",
-                  "shortName": "GEN M3"
-                },
-                "count": 3
-              },
-              {
-                "item": {
-                  "id": "6570900858b315e8b70a8a98",
-                  "name": "5.45x39mm 7N40 ammo pack (120 pcs)",
-                  "shortName": "7N40"
-                },
-                "count": 1
-              }
-            ]
-          }
-        },
-        "6a764462e432ba0a190a7fe9": {
-          "id": "6a764462e432ba0a190a7fe9",
-          "name": "Ease the Move",
-          "normalizedName": "ease-the-move",
-          "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Ease_the_Move",
-          "trader": {
-            "id": "5935c25fb3acc3127c3d8cd9",
-            "name": "Peacekeeper"
-          },
-          "map": {
-            "id": "5704e4dad2720bb55b8b4567",
-            "name": "Lighthouse"
-          },
-          "factionName": "Any",
-          "kappaRequired": false,
-          "experience": 20000,
-          "taskRequirements": [
-            {
-              "task": {
-                "id": "6a763f35ce9a947b4d0918b6",
-                "name": "Scope the Clearing"
-              },
-              "status": [
-                "complete"
-              ]
-            }
-          ],
-          "objectives": [
-            {
-              "id": "6a7644d7cd5859d2bae67b94",
-              "description": "Locate and mark the first Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
-              "type": "mark",
-              "maps": [
-                {
-                  "id": "5704e4dad2720bb55b8b4567",
-                  "name": "Lighthouse"
-                }
-              ],
-              "optional": false,
-              "count": 1,
-              "markerItem": {
-                "id": "5991b51486f77447b112d44f",
-                "name": "MS2000 Marker",
-                "shortName": "MS2000"
-              }
-            },
-            {
-              "id": "6a7644e7e4bd2d87892d3cfb",
-              "description": "Locate and mark the second Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
-              "type": "mark",
-              "maps": [
-                {
-                  "id": "5704e4dad2720bb55b8b4567",
-                  "name": "Lighthouse"
-                }
-              ],
-              "optional": false,
-              "count": 1,
-              "markerItem": {
-                "id": "5991b51486f77447b112d44f",
-                "name": "MS2000 Marker",
-                "shortName": "MS2000"
-              }
-            },
-            {
-              "id": "6a7644f49281c8eb4d773659",
-              "description": "Locate and mark the Rogue stash at the grotto with an MS2000 Marker on Lighthouse",
-              "type": "mark",
-              "maps": [
-                {
-                  "id": "5704e4dad2720bb55b8b4567",
-                  "name": "Lighthouse"
-                }
-              ],
-              "optional": false,
-              "count": 1,
-              "markerItem": {
-                "id": "5991b51486f77447b112d44f",
-                "name": "MS2000 Marker",
-                "shortName": "MS2000"
-              }
-            }
-          ],
-          "finishRewards": {
-            "items": [
-              {
-                "item": {
-                  "id": "5696686a4bdc2da3298b456a",
-                  "name": "Dollars",
-                  "shortName": "USD"
-                },
-                "count": 2000
-              },
-              {
-                "item": {
-                  "id": "65290f395ae2ae97b80fdf2d",
-                  "name": "SIG MCX-SPEAR 6.8x51 assault rifle",
-                  "shortName": "SPEAR 6.8"
-                },
-                "count": 1
-              },
-              {
-                "item": {
-                  "id": "65293c38fc460e50a509cb25",
-                  "name": "AR-10 7.62x51 Lancer L7AWM 20-round magazine",
-                  "shortName": "L7AWM"
-                },
-                "count": 3
-              },
-              {
-                "item": {
-                  "id": "67600a42b32eb5d23e0eb459",
-                  "name": "6.8x51mm SIG FMJ ammo pack (20 pcs)",
-                  "shortName": "FMJ"
-                },
-                "count": 3
-              }
-            ]
-          }
-        },
         "6a76466e752258ce02073d07": {
           "id": "6a76466e752258ce02073d07",
           "name": "Cut Down to the Root",
@@ -19299,6 +19053,252 @@
           "optional": false
         }
       ]
+    },
+    "6a763f35ce9a947b4d0918b6": {
+      "id": "6a763f35ce9a947b4d0918b6",
+      "name": "Scope the Clearing",
+      "normalizedName": "scope-the-clearing",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Scope_the_Clearing",
+      "trader": {
+        "id": "58330581ace78e27b8b10cee",
+        "name": "Skier"
+      },
+      "map": {
+        "id": "5704e4dad2720bb55b8b4567",
+        "name": "Lighthouse"
+      },
+      "factionName": "Any",
+      "kappaRequired": false,
+      "experience": 15000,
+      "taskRequirements": [
+        {
+          "task": {
+            "id": "6a763df2161e4b45b1015663",
+            "name": "A Familiar Face..."
+          },
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "objectives": [
+        {
+          "id": "6a763f75f576e81b8e6b8f67",
+          "description": "Plant the first Wi-Fi Camera at the smuggler train platform on Lighthouse",
+          "type": "plantItem",
+          "maps": [
+            {
+              "id": "5704e4dad2720bb55b8b4567",
+              "name": "Lighthouse"
+            }
+          ],
+          "optional": false,
+          "count": 1,
+          "items": [
+            {
+              "id": "5b4391a586f7745321235ab2",
+              "name": "WI-FI Camera",
+              "shortName": "Camera"
+            }
+          ]
+        },
+        {
+          "id": "6a763f7f1ededcaf200ca692",
+          "description": "Plant the second Wi-Fi Camera at the smuggler train platform on Lighthouse",
+          "type": "plantItem",
+          "maps": [
+            {
+              "id": "5704e4dad2720bb55b8b4567",
+              "name": "Lighthouse"
+            }
+          ],
+          "optional": false,
+          "count": 1,
+          "items": [
+            {
+              "id": "5b4391a586f7745321235ab2",
+              "name": "WI-FI Camera",
+              "shortName": "Camera"
+            }
+          ]
+        },
+        {
+          "id": "6a763f8ad239ab959b01b406",
+          "description": "Plant the third Wi-Fi Camera at the Woods transit on Lighthouse",
+          "type": "plantItem",
+          "maps": [
+            {
+              "id": "5704e4dad2720bb55b8b4567",
+              "name": "Lighthouse"
+            }
+          ],
+          "optional": false,
+          "count": 1,
+          "items": [
+            {
+              "id": "5b4391a586f7745321235ab2",
+              "name": "WI-FI Camera",
+              "shortName": "Camera"
+            }
+          ]
+        }
+      ],
+      "finishRewards": {
+        "items": [
+          {
+            "item": {
+              "id": "569668774bdc2da2298b4568",
+              "name": "Euros",
+              "shortName": "EUR"
+            },
+            "count": 1800
+          },
+          {
+            "item": {
+              "id": "68c2940aecc41cc5490bd40e",
+              "name": "Custom Guns NL545 (GP) 5.45x39 assault rifle",
+              "shortName": "NL545 GP"
+            },
+            "count": 1
+          },
+          {
+            "item": {
+              "id": "68d566b2aa07af2e14059e01",
+              "name": "AK-74 5.45x39 Magpul PMAG 30 GEN M3 30-round magazine (FDE)",
+              "shortName": "GEN M3"
+            },
+            "count": 3
+          },
+          {
+            "item": {
+              "id": "6570900858b315e8b70a8a98",
+              "name": "5.45x39mm 7N40 ammo pack (120 pcs)",
+              "shortName": "7N40"
+            },
+            "count": 1
+          }
+        ]
+      }
+    },
+    "6a764462e432ba0a190a7fe9": {
+      "id": "6a764462e432ba0a190a7fe9",
+      "name": "Ease the Move",
+      "normalizedName": "ease-the-move",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Ease_the_Move",
+      "trader": {
+        "id": "5935c25fb3acc3127c3d8cd9",
+        "name": "Peacekeeper"
+      },
+      "map": {
+        "id": "5704e4dad2720bb55b8b4567",
+        "name": "Lighthouse"
+      },
+      "factionName": "Any",
+      "kappaRequired": false,
+      "experience": 20000,
+      "taskRequirements": [
+        {
+          "task": {
+            "id": "6a763f35ce9a947b4d0918b6",
+            "name": "Scope the Clearing"
+          },
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "objectives": [
+        {
+          "id": "6a7644d7cd5859d2bae67b94",
+          "description": "Locate and mark the first Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+          "type": "mark",
+          "maps": [
+            {
+              "id": "5704e4dad2720bb55b8b4567",
+              "name": "Lighthouse"
+            }
+          ],
+          "optional": false,
+          "count": 1,
+          "markerItem": {
+            "id": "5991b51486f77447b112d44f",
+            "name": "MS2000 Marker",
+            "shortName": "MS2000"
+          }
+        },
+        {
+          "id": "6a7644e7e4bd2d87892d3cfb",
+          "description": "Locate and mark the second Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+          "type": "mark",
+          "maps": [
+            {
+              "id": "5704e4dad2720bb55b8b4567",
+              "name": "Lighthouse"
+            }
+          ],
+          "optional": false,
+          "count": 1,
+          "markerItem": {
+            "id": "5991b51486f77447b112d44f",
+            "name": "MS2000 Marker",
+            "shortName": "MS2000"
+          }
+        },
+        {
+          "id": "6a7644f49281c8eb4d773659",
+          "description": "Locate and mark the Rogue stash at the grotto with an MS2000 Marker on Lighthouse",
+          "type": "mark",
+          "maps": [
+            {
+              "id": "5704e4dad2720bb55b8b4567",
+              "name": "Lighthouse"
+            }
+          ],
+          "optional": false,
+          "count": 1,
+          "markerItem": {
+            "id": "5991b51486f77447b112d44f",
+            "name": "MS2000 Marker",
+            "shortName": "MS2000"
+          }
+        }
+      ],
+      "finishRewards": {
+        "items": [
+          {
+            "item": {
+              "id": "5696686a4bdc2da3298b456a",
+              "name": "Dollars",
+              "shortName": "USD"
+            },
+            "count": 2000
+          },
+          {
+            "item": {
+              "id": "65290f395ae2ae97b80fdf2d",
+              "name": "SIG MCX-SPEAR 6.8x51 assault rifle",
+              "shortName": "SPEAR 6.8"
+            },
+            "count": 1
+          },
+          {
+            "item": {
+              "id": "65293c38fc460e50a509cb25",
+              "name": "AR-10 7.62x51 Lancer L7AWM 20-round magazine",
+              "shortName": "L7AWM"
+            },
+            "count": 3
+          },
+          {
+            "item": {
+              "id": "67600a42b32eb5d23e0eb459",
+              "name": "6.8x51mm SIG FMJ ammo pack (20 pcs)",
+              "shortName": "FMJ"
+            },
+            "count": 3
+          }
+        ]
+      }
     }
   },
   "traderTaskGroups": {
@@ -22776,8 +22776,8 @@
     }
   },
   "$meta": {
-    "version": "1.191",
-    "generated": "2026-11-27T17:58:07.208Z",
-    "sha256": "1b6c3268ac638d5b62b39734d7f25e4f2883f8ee478fb76d627f5a78d9c035c3"
+    "version": "1.192",
+    "generated": "2026-11-28T13:13:23.895Z",
+    "sha256": "76d64b48d389535af4c72fac538bb3c0e3eccce64d348a0ab8503c9d923145b1"
   }
 }
