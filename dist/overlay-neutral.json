@@ -18465,7 +18465,7 @@
           "dogTagLevel": 30,
           "optional": false,
           "foundInRaid": true,
-          "count": 3
+          "count": 2
         }
       ]
     },
@@ -22181,7 +22181,7 @@
       "@tt:overlay:/tasks/placeholder_to_the_light_a_time_to_gather_stones/wikiLink": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_A_Time_to_Gather_Stones",
       "@tt:overlay:/tasks/placeholder_to_the_light_a_time_to_gather_stones/trader/name": "Mechanic",
       "@tt:overlay:/tasks/placeholder_to_the_light_a_time_to_gather_stones/taskRequirements/0/task/name": "To the Light - A Time to Throw Stones",
-      "@tt:overlay:/tasks/placeholder_to_the_light_a_time_to_gather_stones/objectives/placeholder_to_the_light_a_time_to_gather_stones_obj01/description": "Hand over 3 found in raid PMC dogtags (Level 30 or higher)",
+      "@tt:overlay:/tasks/placeholder_to_the_light_a_time_to_gather_stones/objectives/placeholder_to_the_light_a_time_to_gather_stones_obj01/description": "Hand over 2 found in raid PMC dogtags (Level 30 or higher)",
       "@tt:overlay:/tasks/placeholder_to_the_light_a_time_to_gather_stones/objectives/placeholder_to_the_light_a_time_to_gather_stones_obj01/items/59f32bb586f774757e1e8442/name": "Dogtag BEAR",
       "@tt:overlay:/tasks/placeholder_to_the_light_a_time_to_gather_stones/objectives/placeholder_to_the_light_a_time_to_gather_stones_obj01/items/59f32c3b86f77472a31742f0/name": "Dogtag USEC",
       "@tt:overlay:/tasks/placeholder_to_the_light_a_time_to_gather_stones/objectives/placeholder_to_the_light_a_time_to_gather_stones_obj01/items/6662e9aca7e0b43baa3d5f74/name": "Dogtag BEAR",
@@ -27571,13 +27571,13 @@
     ]
   },
   "$source": {
-    "version": "1.198",
-    "generated": "2026-11-30T19:30:31.431Z",
-    "sha256": "53661347ddba76240b53b39d994a01bff3213c0b297eb2ade6246e0ba480ed9f"
+    "version": "1.199",
+    "generated": "2026-11-30T19:37:04.235Z",
+    "sha256": "6ceb0f7018166405285212aa093252d987be59dd9891855077a492ba12aa501f"
   },
   "$meta": {
-    "version": "1.198",
-    "generated": "2026-11-30T19:30:31.431Z",
-    "sha256": "8b5d46abe95b0976fd68c8674ae035d336192c637710601043837f4c23dc6949"
+    "version": "1.199",
+    "generated": "2026-11-30T19:37:04.235Z",
+    "sha256": "95335066ba07413356dfc585e7f048ee1a872169153b5a64c34c232970a319b9"
   }
 }
