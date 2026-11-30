@@ -636,9 +636,11 @@
   //
   // The EFT 1.3.5.1 SPT BE template requires completing The Other Side
   // (6a88255e8636c03a2d09ba37), matching in-game Regular and Seasonal PvP chains.
+  // PvE uses the same edge: a current PvE report (TarkovTracker#1586) shows
+  // Getting Acquainted stuck behind the retired Knock-Knock after the reporter
+  // completed the live chain, contradicting the older 1.1 PvE template.
   // Use the published overlay ID for The Other Side so existing completion
-  // and objective marks still apply. PvE has a separate addition for its
-  // previously recorded Knock-Knock requirement, pending current PvE evidence.
+  // and objective marks still apply.
   //
   // Upstream names all three Make Amends hand-ins (6391d90f..., 6391d912...,
   // 6391d914...) just "Make Amends" and they share objective IDs; the
@@ -669,7 +671,8 @@
     factionName: 'Any',
     experience: 32000,
     taskRequirements: [
-      // Was: Knock-Knock (625d7005a4eb80027c4f2e09). See the PvE addition for that mode.
+      // Was: Knock-Knock (625d7005a4eb80027c4f2e09) in PvE only (mode addition, now removed).
+      // PvE proof: https://github.com/tarkovtracker-org/TarkovTracker/issues/1586
       {
         task: {
           id: 'placeholder_to_the_light_the_other_side',
@@ -1900,10 +1903,9 @@
   // All seven wiki pages carry {{Historical content}} (issue #365), and
   // tarkov.dev dropped the IDs with the rest of the line (#886 above). They are
   // re-added from the same archived regular-mode data, unchanged except for
-  // `disabled: true`, because Getting Acquainted's only recorded start edge
-  // points at Knock-Knock: an addition may not reference a task that exists
-  // nowhere, while an edge into a disabled task keeps Getting Acquainted
-  // `unknown` for consumers that filter disabled tasks (docs/TASK_AVAILABILITY.md).
+  // `disabled: true`. Getting Acquainted no longer points at Knock-Knock in any
+  // mode, but older saved progress and imports can still name these IDs, so
+  // they stay resolvable as disabled tasks (docs/TASK_AVAILABILITY.md).
   // Consumers must keep filtering these out.
 
   // Network Provider - Part 1

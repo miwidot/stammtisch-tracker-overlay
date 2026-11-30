@@ -320,10 +320,15 @@ for EFT 1.3.5.1 explicitly requires it, and the in-game chains agree in both PvP
 modes. The prerequisite uses The Other Side's published overlay ID to preserve
 existing task and objective progress.
 
-PvE keeps the previously recorded Knock-Knock prerequisite
-(`625d7005a4eb80027c4f2e09`) in its mode-specific addition until a current PvE
-template verifies the start condition. The seven retired tasks of the old chain
-are present with `disabled: true` to resolve older references.
+PvE uses the same prerequisite, but it is unverified there: no current PvE
+template is available. A current PvE player report
+([TarkovTracker#1586](https://github.com/tarkovtracker-org/TarkovTracker/issues/1586))
+shows Getting Acquainted stuck behind the retired Knock-Knock
+(`625d7005a4eb80027c4f2e09`) after the reporter completed the live chain. That
+contradicts the older 1.1 PvE template, which still listed Knock-Knock, and The
+Other Side is the best available replacement. If a current PvE capture shows a
+different start condition, use that instead. The seven retired tasks of the old
+chain stay present with `disabled: true` so older references still resolve.
 
 The chapter-level `questUnlocks` entries that previously pointed at this task
 were removed from `src/additions/storyChapters.json5` along with it, so the
