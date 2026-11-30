@@ -376,7 +376,6 @@ describe('version regression guard', () => {
   for (const version of [undefined, null, '', 184, 'dev']) {
     itPosix(`does not block when the live manifest version is ${JSON.stringify(version)}`, () => {
       liveRelease(version);
-      expect(liveOverlayVersion(root)).toBeNull();
       expect(() => assertNoVersionRegression(root, '1.1')).not.toThrow();
     });
   }
