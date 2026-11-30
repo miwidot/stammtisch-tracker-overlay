@@ -27400,13 +27400,13 @@
     ]
   },
   "$source": {
-    "version": "1.195",
-    "generated": "2026-11-28T23:06:40.088Z",
-    "sha256": "2e49942e55e6b2c98882c01ce9b1efb5176f4f07278950a6bbc777b66fdc0f45"
+    "version": "1.196",
+    "generated": "2026-11-30T14:25:00.204Z",
+    "sha256": "b2e6178905294399330861c420dea06b67789961b1bffce52d652191efe49c8b"
   },
   "$meta": {
-    "version": "1.195",
-    "generated": "2026-11-28T23:06:40.088Z",
-    "sha256": "f0f129f217e3f1f38345dac08d97c6f63db7455a569c3920520d2f351d22c759"
+    "version": "1.196",
+    "generated": "2026-11-30T14:25:00.204Z",
+    "sha256": "45dc20412433f1a76223cbdea78d2cf54e883cfd4ae6ad9ff8513e752c3a4198"
   }
 }
