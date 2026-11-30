@@ -478,158 +478,6 @@
         }
       },
       "tasksAdd": {
-        "625d700cc48e6c62a440fab5": {
-          "id": "625d700cc48e6c62a440fab5",
-          "name": "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/name",
-          "normalizedName": "getting-acquainted",
-          "wikiLink": "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/wikiLink",
-          "trader": {
-            "id": "5a7c2eca46aef81a7ca2145d",
-            "name": "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/trader/name"
-          },
-          "map": {
-            "id": "5704e4dad2720bb55b8b4567",
-            "name": "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/map/name"
-          },
-          "minPlayerLevel": 0,
-          "kappaRequired": false,
-          "lightkeeperRequired": false,
-          "factionName": "Any",
-          "experience": 32000,
-          "taskRequirements": [
-            {
-              "task": {
-                "id": "625d7005a4eb80027c4f2e09",
-                "name": "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/taskRequirements/0/task/name"
-              },
-              "status": [
-                "complete"
-              ]
-            }
-          ],
-          "traderRequirements": [],
-          "objectives": [
-            {
-              "id": "6391e2f9e705511c8a4a1b85",
-              "description": "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/6391e2f9e705511c8a4a1b85/description",
-              "type": "findQuestItem",
-              "maps": [
-                {
-                  "id": "5704e4dad2720bb55b8b4567",
-                  "name": "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/6391e2f9e705511c8a4a1b85/maps/5704e4dad2720bb55b8b4567/name"
-                }
-              ],
-              "questItem": {
-                "id": "6331bb0d1aa9f42b804997a6",
-                "name": "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/6391e2f9e705511c8a4a1b85/questItem/name",
-                "shortName": "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/6391e2f9e705511c8a4a1b85/questItem/shortName"
-              },
-              "possibleLocations": [
-                {
-                  "map": {
-                    "id": "5704e4dad2720bb55b8b4567",
-                    "name": "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/6391e2f9e705511c8a4a1b85/possibleLocations/0/map/name"
-                  },
-                  "positions": [
-                    {
-                      "x": -122.0297,
-                      "y": 37.5548,
-                      "z": 94.43048
-                    },
-                    {
-                      "x": -116.7881,
-                      "y": 40.7411,
-                      "z": 88.89661
-                    },
-                    {
-                      "x": -64.5793,
-                      "y": 27.5448,
-                      "z": 112.52942
-                    }
-                  ]
-                }
-              ],
-              "optional": false,
-              "count": 1
-            },
-            {
-              "id": "6391e31bfa894f0a866afdec",
-              "description": "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/6391e31bfa894f0a866afdec/description",
-              "type": "findItem",
-              "items": [
-                {
-                  "id": "62e910aaf957f2915e0a5e36",
-                  "name": "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/6391e31bfa894f0a866afdec/items/62e910aaf957f2915e0a5e36/name",
-                  "shortName": "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/6391e31bfa894f0a866afdec/items/62e910aaf957f2915e0a5e36/shortName"
-                }
-              ],
-              "optional": false,
-              "foundInRaid": false,
-              "count": 1
-            },
-            {
-              "id": "6391e329c115f907b14700b1",
-              "description": "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/6391e329c115f907b14700b1/description",
-              "type": "giveQuestItem",
-              "questItem": {
-                "id": "6331bb0d1aa9f42b804997a6",
-                "name": "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/6391e329c115f907b14700b1/questItem/name",
-                "shortName": "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/6391e329c115f907b14700b1/questItem/shortName"
-              },
-              "optional": false,
-              "count": 1
-            },
-            {
-              "id": "63ab727b1287ef0b827d0c95",
-              "description": "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/63ab727b1287ef0b827d0c95/description",
-              "type": "visit",
-              "maps": [
-                {
-                  "id": "5704e4dad2720bb55b8b4567",
-                  "name": "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/63ab727b1287ef0b827d0c95/maps/5704e4dad2720bb55b8b4567/name"
-                }
-              ],
-              "zones": [
-                {
-                  "map": {
-                    "id": "5704e4dad2720bb55b8b4567",
-                    "name": "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/63ab727b1287ef0b827d0c95/zones/0/map/name"
-                  },
-                  "position": {
-                    "x": 442.23,
-                    "y": 24.11,
-                    "z": 460.69
-                  },
-                  "outline": [
-                    {
-                      "x": 429.81,
-                      "y": 18.26,
-                      "z": 447.88
-                    },
-                    {
-                      "x": 429.81,
-                      "y": 18.26,
-                      "z": 473.5
-                    },
-                    {
-                      "x": 454.66,
-                      "y": 18.26,
-                      "z": 473.5
-                    },
-                    {
-                      "x": 454.66,
-                      "y": 18.26,
-                      "z": 447.88
-                    }
-                  ],
-                  "top": 29.97,
-                  "bottom": 18.26
-                }
-              ],
-              "optional": false
-            }
-          ]
-        },
         "6a76466e752258ce02073d07": {
           "id": "6a76466e752258ce02073d07",
           "name": "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/name",
@@ -20765,25 +20613,6 @@
       "@tt:overlay:/modes/pve/tasks/683421515619c8e2a9031511/finishRewards/items/1/item/shortName": "RUB",
       "@tt:overlay:/modes/pve/tasks/683421515619c8e2a9031511/finishRewards/items/2/item/name": "Locked supply crate (Rare)",
       "@tt:overlay:/modes/pve/tasks/683421515619c8e2a9031511/finishRewards/items/2/item/shortName": "Supplies (Rare)",
-      "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/name": "To the Light - Getting Acquainted",
-      "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/wikiLink": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Getting_Acquainted",
-      "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/trader/name": "Mechanic",
-      "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/map/name": "Lighthouse",
-      "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/taskRequirements/0/task/name": "Knock-Knock",
-      "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/6391e2f9e705511c8a4a1b85/description": "Obtain the V3 Flash drive on Lighthouse",
-      "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/6391e2f9e705511c8a4a1b85/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
-      "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/6391e2f9e705511c8a4a1b85/questItem/name": "Secure Flash drive V3",
-      "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/6391e2f9e705511c8a4a1b85/questItem/shortName": "V3 Flash",
-      "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/6391e2f9e705511c8a4a1b85/possibleLocations/0/map/name": "Lighthouse",
-      "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/6391e31bfa894f0a866afdec/description": "Reflash the Radio transmitter",
-      "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/6391e31bfa894f0a866afdec/items/62e910aaf957f2915e0a5e36/name": "Digital secure DSP radio transmitter",
-      "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/6391e31bfa894f0a866afdec/items/62e910aaf957f2915e0a5e36/shortName": "DSPT",
-      "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/6391e329c115f907b14700b1/description": "Hand over the flash drive",
-      "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/6391e329c115f907b14700b1/questItem/name": "Secure Flash drive V3",
-      "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/6391e329c115f907b14700b1/questItem/shortName": "V3 Flash",
-      "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/63ab727b1287ef0b827d0c95/description": "Visit the Lighthouse building",
-      "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/63ab727b1287ef0b827d0c95/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
-      "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/objectives/63ab727b1287ef0b827d0c95/zones/0/map/name": "Lighthouse",
       "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/name": "Cut Down to the Root",
       "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/wikiLink": "https://escapefromtarkov.fandom.com/wiki/Cut_Down_to_the_Root",
       "@tt:overlay:/modes/pve/tasks/6a76466e752258ce02073d07/trader/name": "Jaeger",
@@ -27992,13 +27821,13 @@
     ]
   },
   "$source": {
-    "version": "1.200",
-    "generated": "2026-11-30T22:35:04.099Z",
-    "sha256": "0bf0af0cfa76a2021cb3b33e897d3cf3421d990232f5ec5f276956a6c98026f1"
+    "version": "1.201",
+    "generated": "2026-11-30T23:04:01.852Z",
+    "sha256": "726ec8d8401f7bfc3a4ff881b54f15f0f0f072f4578d2185af2490abd3d5452c"
   },
   "$meta": {
-    "version": "1.200",
-    "generated": "2026-11-30T22:35:04.099Z",
-    "sha256": "5e29b35dafa29c36840e71a59085bb35716d20847edff18fb17000e54565070d"
+    "version": "1.201",
+    "generated": "2026-11-30T23:04:01.852Z",
+    "sha256": "a9a35a9a190de99214cb61ed510255ec7fe783f07799221bc5258200ae2fc63f"
   }
 }
