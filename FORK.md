@@ -1,6 +1,6 @@
 # Fork-Abweichungen — Tarkov Stammtisch Daten-Overlay
 
-Privater Fork von [tarkovtracker-org/tarkov-data-overlay](https://github.com/tarkovtracker-org/tarkov-data-overlay) (**MIT**). Stand: Branch `sync/upstream-2026-11-21`, Upstream `main` = Version 1.184. Diese Datei wurde gegen `git diff --name-status upstream/main HEAD` abgeglichen.
+Privater Fork von [tarkovtracker-org/tarkov-data-overlay](https://github.com/tarkovtracker-org/tarkov-data-overlay) (**MIT**). Stand: Branch `sync/upstream-2026-11-30`, Upstream `main` = Version 1.195. Diese Datei wurde gegen `git diff --name-status upstream/main HEAD` abgeglichen.
 
 > ⚠️ **Namensverwirrung:** „Overlay" bedeutet bei uns drei Dinge.
 > Dieses Repo ist das **Spieldaten-Overlay**: Korrekturen an den Quest-/Item-Daten von tarkov.dev, reines JSON ohne Darstellung.
@@ -14,38 +14,45 @@ Zugehörig: App-Fork [`miwidot/stammtisch-tracker`](https://github.com/miwidot/s
 
 Der Tracker unterstützt **genau eine** Overlay-Quelle. Zeigt `OVERLAY_URL` auf eine eigene Datei, ist das Upstream-Overlay komplett weg, inklusive aller Korrekturen. Deshalb betreiben wir dieses Repo als Fork, der Upstream laufend einmerged, und bauen **eine** Datei aus Upstreams Stand.
 
-**Unsere deutschen Übersetzungen (`src/overrides/locales/de.json5`) sind seit den Upstream-PRs #280/#281 bei Upstream.** Dieser Fork trägt keine Daten- oder Übersetzungsänderungen mehr: `src/` und `dist/` sind identisch mit Upstream (`git diff upstream/main HEAD -- src dist` ist leer). Der Fork existiert heute wegen des **Katalog-Erzeugers** (unten) und weil Server und Cron aus unserem eigenen Remote arbeiten.
+**Unsere deutschen Übersetzungen (`src/overrides/locales/de.json5`) sind überwiegend bei Upstream** (PRs #280/#281 für Quests, #545 für die zehn Storyline-Kapitel). Daneben trägt dieser Fork eine **kleine, bewusste Datenabweichung**: die deutschen Storyline-Texte gehen über Upstreams hinaus (Kapitel-Notizen, Aktivierungs-Zusammenfassungen, Belohnungen und Freischalt-Notizen; 483 statt 457 Texte, die 457 von Upstream sind wortgleich enthalten). Dafür sind `src/schemas/locale-override.schema.json` und `src/lib/types.ts` erweitert. Unsere Fassung ist eine Obermenge von Upstream: bei einem Merge-Konflikt in `de.json5` gilt `git checkout --ours`, nachdem geprüft wurde, dass jeder Upstream-Schlüssel mit identischem Text enthalten ist. Ziel bleibt ein PR an Upstream.
+
+Der Fork existiert außerdem wegen des **Katalog-Erzeugers** (unten) und weil Server und Cron aus unserem eigenen Remote arbeiten.
 
 ---
 
 ## Was noch abweicht
 
-Gemessen mit `git diff --name-status upstream/main HEAD`: 19 Dateien, alle hinzugefügt außer zwei.
+Gemessen mit `git diff --name-status upstream/main HEAD`: 25 Dateien (1 gelöscht, 7 geändert, 17 neu).
 
 ### Gelöscht
 
-| Datei                    | Handgriff beim Merge                                              |
-| ------------------------ | ----------------------------------------------------------------- |
-| `.github/dependabot.yml` | Konflikt „deleted in HEAD": `git rm .github/dependabot.yml`       |
+| Datei                    | Handgriff beim Merge                                        |
+| ------------------------ | ----------------------------------------------------------- |
+| `.github/dependabot.yml` | Konflikt „deleted in HEAD": `git rm .github/dependabot.yml` |
 
 Kein Dependabot-Versions-Update im privaten Fork.
 
 ### Geändert
 
-| Datei          | Was                                                                                                                      |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `package.json` | zwei Zeilen unter `scripts`: `build:catalogs` und `parity` (Konfliktrisiko gering, nur bei Änderungen direkt daneben)     |
+| Datei                                                            | Was                                                                                                                   |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `package.json`                                                   | zwei Zeilen unter `scripts`: `build:catalogs` und `parity` (Konfliktrisiko gering, nur bei Änderungen direkt daneben) |
+| `src/overrides/locales/de.json5`                                 | zusätzliche deutsche Storyline-Texte (Obermenge von Upstream, siehe oben); Konflikt beim Merge vom 2026-11-30         |
+| `src/schemas/locale-override.schema.json`                        | erlaubt die zusätzlichen Storyline-Felder                                                                             |
+| `src/lib/types.ts`                                               | passende Typen                                                                                                        |
+| `docs/INTEGRATION.md`                                            | Hinweis zum Katalog-Erzeuger                                                                                          |
+| `tests/locale-override.test.ts`, `tests/neutral-overlay.test.ts` | Tests für die erweiterten Locale-Felder und das Neutral-Overlay                                                       |
 
 ### Neu (kosten beim Merge nichts)
 
-| Datei                                                                                                                         | Zweck                                                                                                       |
-| ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `FORK.md`                                                                                                                     | dieses Dokument                                                                                             |
-| `scripts/build-catalogs.ts`                                                                                                   | Erzeuger: Overlay bauen, Tracker-Produzent laufen lassen, Kataloge atomar veröffentlichen                   |
-| `scripts/producer/lib.ts`, `tracker.ts`, `https-server.ts`, `process.ts`, `tracker.lock.json`                                 | Bausteine dazu und der Pin auf den Tracker-Commit                                                           |
-| `scripts/producer/cron-run.sh`, `scripts/producer/prune-tools.ts`                                                             | Cron-Wrapper mit Discord-Alarm; optionales Aufräumen alter Tracker-Checkouts                                |
-| `scripts/parity.ts`, `scripts/parity/{catalogs,compare,normalize}.ts`                                                         | Paritätsprüfung gegen tarkovtracker.org                                                                     |
-| `tests/producer-lib.test.ts`, `producer-cron.test.ts`, `build-catalogs.test.ts`, `parity-normalize.test.ts`                   | Tests dazu                                                                                                  |
+| Datei                                                                                                       | Zweck                                                                                     |
+| ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `FORK.md`                                                                                                   | dieses Dokument                                                                           |
+| `scripts/build-catalogs.ts`                                                                                 | Erzeuger: Overlay bauen, Tracker-Produzent laufen lassen, Kataloge atomar veröffentlichen |
+| `scripts/producer/lib.ts`, `tracker.ts`, `https-server.ts`, `process.ts`, `tracker.lock.json`               | Bausteine dazu und der Pin auf den Tracker-Commit                                         |
+| `scripts/producer/cron-run.sh`, `scripts/producer/prune-tools.ts`                                           | Cron-Wrapper mit Discord-Alarm; optionales Aufräumen alter Tracker-Checkouts              |
+| `scripts/parity.ts`, `scripts/parity/{catalogs,compare,normalize}.ts`                                       | Paritätsprüfung gegen tarkovtracker.org                                                   |
+| `tests/producer-lib.test.ts`, `producer-cron.test.ts`, `build-catalogs.test.ts`, `parity-normalize.test.ts` | Tests dazu                                                                                |
 
 ### Nicht im Code, sondern in den GitHub-Einstellungen des Forks
 
@@ -56,11 +63,11 @@ Kein Dependabot-Versions-Update im privaten Fork.
 
 ## Remotes
 
-| Remote     | URL                                                  | Regel                                                                                  |
-| ---------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `origin`   | `git@github.com:miwidot/stammtisch-tracker-overlay.git` | Unser Fork. Hierhin pushen, Server und Cron holen von hier                          |
-| `mirror`   | `git@github.com:MiwiDots/tarkov-data-overlay.git`       | Öffentlicher Fork, **nur** für Pull Requests an Upstream                            |
-| `upstream` | `https://github.com/tarkovtracker-org/tarkov-data-overlay.git` | **Nie pushen** ohne ausdrückliche Rückfrage                                   |
+| Remote     | URL                                                            | Regel                                                      |
+| ---------- | -------------------------------------------------------------- | ---------------------------------------------------------- |
+| `origin`   | `git@github.com:miwidot/stammtisch-tracker-overlay.git`        | Unser Fork. Hierhin pushen, Server und Cron holen von hier |
+| `mirror`   | `git@github.com:MiwiDots/tarkov-data-overlay.git`              | Öffentlicher Fork, **nur** für Pull Requests an Upstream   |
+| `upstream` | `https://github.com/tarkovtracker-org/tarkov-data-overlay.git` | **Nie pushen** ohne ausdrückliche Rückfrage                |
 
 Vor jedem Push `git remote get-url origin` prüfen.
 
@@ -68,11 +75,11 @@ Vor jedem Push `git remote get-url origin` prüfen.
 
 ## Tags und Version
 
-Die Overlay-Version ist die **höchste Tag-Version `v*`, die in `HEAD` enthalten ist** (`git tag --merged HEAD --list 'v*'`, aktuell `v1.184`). Fehlen Upstream-Tags, baut ein frischer Klon oder der Server eine viel zu niedrige Version (so geschehen: 1.67 statt 1.184).
+Die Overlay-Version ist die **höchste Tag-Version `v*`, die in `HEAD` enthalten ist** (`git tag --merged HEAD --list 'v*'`, aktuell `v1.195`). Fehlen Upstream-Tags, baut ein frischer Klon oder der Server eine viel zu niedrige Version (so geschehen: 1.67 statt 1.184).
 
 - **`v1.0` bis `v1.7` zeigen jetzt auf Upstreams Commits** (alle liegen in `upstream/main`). Früher zeigten sie bei uns auf andere Commits (Altlast aus August 2026) und blockierten `git push --tags`.
 - **Unsere alten August-Tags sind erhalten** als `fork-2026-08/v1.0` bis `fork-2026-08/v1.7` (lokal und auf `origin`). `--merged HEAD --list 'v*'` zählt sie nicht mit, weil sie nicht mit `v` beginnen.
-- Beim Merge deshalb immer `git push origin --tags`; das lehnt jetzt keine Tags mehr ab. Nie mit `--force` überschreiben, ohne zu klären, welche Fassung gelten soll.
+- Beim Merge die fehlenden Upstream-Tags einzeln anlegen und pushen (siehe Ablauf unten). Nie mit `--force` überschreiben, ohne zu klären, welche Fassung gelten soll.
 - Wer mitten in einem noch nicht abgeschlossenen Merge baut, bekommt die alte Version: erst den Merge committen, dann bauen.
 
 ---
@@ -81,7 +88,7 @@ Die Overlay-Version ist die **höchste Tag-Version `v*`, die in `HEAD` enthalten
 
 Upstream checkt `dist/overlay.json` und `dist/overlay-neutral.json` ein. Bei uns liest niemand die eingecheckten Dateien, der Server baut selbst. Nach `npm run build` ist das Arbeitsverzeichnis schmutzig (neuer Zeitstempel und Hash): normal, verwerfen mit `git checkout -- dist/`. Nie selbst committen. Konfliktiert `dist/` bei einem Merge: `git checkout upstream/main -- dist`.
 
-⚠️ **Die eine Falle:** Wer ohne `npm run build` deployt, liefert upstreams Overlay aus. Heute gibt es keine eigenen Daten, aber die Falle kehrt zurück, sobald wir wieder etwas Eigenes in `src/` haben.
+⚠️ **Die eine Falle:** Wer ohne `npm run build` deployt, liefert upstreams Overlay aus. Die Falle ist real: unsere `de.json5` enthält mehr Storyline-Text als das eingecheckte `dist/` von Upstream. Wer ohne Build ausliefert, verliert diese Texte.
 
 ---
 
@@ -140,12 +147,14 @@ Der Tracker liest `OVERLAY_URL` zur Laufzeit; eine geänderte Overlay-Datei brau
 ## Upstream nachziehen
 
 ```bash
-git fetch upstream --tags
-git merge upstream/main      # Konflikt nur bei .github/dependabot.yml (git rm); dist/ kommt von upstream
+git fetch upstream --no-tags main
+git fetch upstream '+refs/tags/*:refs/upstream-tags/*'   # getrennt holen, mit origin-Tags vergleichen
+git merge upstream/main      # Konflikt bei .github/dependabot.yml (git rm) und, falls Upstream de.json5 anfasst, dort (Schlüssel vergleichen, dann unsere Fassung); dist/ kommt von upstream
 npm run validate
 npm run build                # Rauchtest, danach: git checkout -- dist/
 git remote get-url origin    # muss miwidot/stammtisch-tracker-overlay sein, NIE tarkovtracker-org
-git push origin --tags       # Pflicht: Upstream-Tags immer mit nach origin
+git tag v1.N refs/upstream-tags/v1.N   # nur Tags, die in HEAD enthalten und auf origin noch nicht da sind
+git push origin v1.N         # einzeln, nie --tags oder --force
 git push origin <branch>
 ```
 
@@ -157,14 +166,14 @@ Merge-Konflikt in `package.json` nur, wenn Upstream direkt neben unseren zwei `s
 
 ## Nützliche Upstream-Werkzeuge
 
-| Befehl                    | Zweck                                                                                   |
-| ------------------------- | --------------------------------------------------------------------------------------- |
-| `npm run build`           | erzeugt `dist/overlay.json`                                                             |
-| `npm run validate`        | prüft gegen die JSON-Schemata                                                           |
-| `npm run check-overrides` | meldet Korrekturen, die Upstream inzwischen selbst behoben hat                          |
-| `npm run status:locale de`| offene und veraltete Übersetzungen je Händler                                           |
-| `npm run wiki:compare`    | Abgleich gegen das Fandom-Wiki (liefert Kandidaten, keine Fehler)                       |
-| `npm run eft:audit`       | Datenabgleich gegen die Spieldaten                                                      |
+| Befehl                     | Zweck                                                             |
+| -------------------------- | ----------------------------------------------------------------- |
+| `npm run build`            | erzeugt `dist/overlay.json`                                       |
+| `npm run validate`         | prüft gegen die JSON-Schemata                                     |
+| `npm run check-overrides`  | meldet Korrekturen, die Upstream inzwischen selbst behoben hat    |
+| `npm run status:locale de` | offene und veraltete Übersetzungen je Händler                     |
+| `npm run wiki:compare`     | Abgleich gegen das Fandom-Wiki (liefert Kandidaten, keine Fehler) |
+| `npm run eft:audit`        | Datenabgleich gegen die Spieldaten                                |
 
 ---
 
@@ -175,4 +184,4 @@ Merge-Konflikt in `package.json` nur, wenn Upstream direkt neben unseren zwei `s
 - [ ] `npm run build:catalogs` (oder der nächste Cron-Lauf) erzeugt ein Release ohne Versions-Rückschritt, `producer-manifest.json` ist frisch
 - [ ] Ein bekannter deutscher Quest-Name kommt im laufenden Tracker an
 - [ ] Task-Anzahl im Tracker plausibel (nicht plötzlich rund 30 mehr: das hieße, das Upstream-Overlay fehlt)
-- [ ] `git push origin --tags` meldet keine abgelehnten Tags
+- [ ] Tag-Push meldet keine abgelehnten Tags
