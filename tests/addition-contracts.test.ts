@@ -49,6 +49,24 @@ function task(overrides: Record<string, unknown> = {}) {
 }
 
 describe('addition contracts', () => {
+  it('checks adapted task failure references rather than inferring the raw upstream shape', () => {
+    const raw = { id: 'failure', type: 'taskStatus', task: 'unlock', status: ['complete'] };
+    const upstream = context({
+      tasks: catalog({ unlock: { id: 'unlock', failConditions: [raw] } }),
+    });
+    const adapted = { ...raw, task: { id: 'unlock', name: 'Unlock' } };
+    const validate = (condition: Record<string, unknown>) =>
+      validateAdditionContracts(
+        'tasksAdd',
+        { synthetic_task: task({ failConditions: [condition] }) },
+        upstream
+      ).filter((entry) => entry.status === 'invalid');
+    expect(validate(adapted)).toEqual([]);
+    expect(validate(raw)).toMatchObject([{ field: 'failConditions.0.task' }]);
+    expect(validate({ ...adapted, task: { id: 'absent', name: 'Missing' } })).toMatchObject([
+      { field: 'failConditions.0.task.id' },
+    ]);
+  });
   it.each([
     ['globalVariable', ['variableId', 'compareMethod', 'value']],
     ['dialogue', ['traders']],

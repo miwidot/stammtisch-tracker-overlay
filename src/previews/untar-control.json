@@ -1,0 +1,644 @@
+{
+  "provisional": true,
+  "source": "https://t.me/escapefromtarkovEN/7003",
+  "season": {
+    "data": {
+      "id": "preview:untar-control",
+      "name": "preview:untar-control name",
+      "start": null,
+      "end": null,
+      "perks": {
+        "common": [
+          {
+            "id": "preview:untar-control:untar_control",
+            "name": "preview:untar-control:untar_control name",
+            "description": "preview:untar-control:untar_control description",
+            "points": null,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:tough_times",
+            "name": "preview:untar-control:tough_times name",
+            "description": "preview:untar-control:tough_times description",
+            "points": null,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:peace_market",
+            "name": "preview:untar-control:peace_market name",
+            "description": "preview:untar-control:peace_market description",
+            "points": null,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:no_insurance",
+            "name": "preview:untar-control:no_insurance name",
+            "description": "preview:untar-control:no_insurance description",
+            "points": null,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:supply_shortage",
+            "name": "preview:untar-control:supply_shortage name",
+            "description": "preview:untar-control:supply_shortage description",
+            "points": null,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:smart_pmcs",
+            "name": "preview:untar-control:smart_pmcs name",
+            "description": "preview:untar-control:smart_pmcs description",
+            "points": null,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          }
+        ],
+        "personal": [
+          {
+            "id": "preview:untar-control:fast_crafting",
+            "name": "preview:untar-control:fast_crafting name",
+            "description": "preview:untar-control:fast_crafting description",
+            "points": -2,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:refs_builders",
+            "name": "preview:untar-control:refs_builders name",
+            "description": "preview:untar-control:refs_builders description",
+            "points": -2,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:advanced_hideout",
+            "name": "preview:untar-control:advanced_hideout name",
+            "description": "preview:untar-control:advanced_hideout description",
+            "points": -4,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:introvert",
+            "name": "preview:untar-control:introvert name",
+            "description": "preview:untar-control:introvert description",
+            "points": -1,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:tap_rack_roll",
+            "name": "preview:untar-control:tap_rack_roll name",
+            "description": "preview:untar-control:tap_rack_roll description",
+            "points": -1,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:kleptomaniac",
+            "name": "preview:untar-control:kleptomaniac name",
+            "description": "preview:untar-control:kleptomaniac description",
+            "points": -2,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:the_tarkov_shooter",
+            "name": "preview:untar-control:the_tarkov_shooter name",
+            "description": "preview:untar-control:the_tarkov_shooter description",
+            "points": -2,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:hercules",
+            "name": "preview:untar-control:hercules name",
+            "description": "preview:untar-control:hercules description",
+            "points": -6,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:prodigy",
+            "name": "preview:untar-control:prodigy name",
+            "description": "preview:untar-control:prodigy description",
+            "points": -4,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:average",
+            "name": "preview:untar-control:average name",
+            "description": "preview:untar-control:average description",
+            "points": -8,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:extrovert",
+            "name": "preview:untar-control:extrovert name",
+            "description": "preview:untar-control:extrovert description",
+            "points": 3,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:incompetent",
+            "name": "preview:untar-control:incompetent name",
+            "description": "preview:untar-control:incompetent description",
+            "points": 8,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:personality_vacuum",
+            "name": "preview:untar-control:personality_vacuum name",
+            "description": "preview:untar-control:personality_vacuum description",
+            "points": 6,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:lockpicker",
+            "name": "preview:untar-control:lockpicker name",
+            "description": "preview:untar-control:lockpicker description",
+            "points": -1,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:friends_extract",
+            "name": "preview:untar-control:friends_extract name",
+            "description": "preview:untar-control:friends_extract description",
+            "points": -2,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:cold_blooded",
+            "name": "preview:untar-control:cold_blooded name",
+            "description": "preview:untar-control:cold_blooded description",
+            "points": -4,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:safecracker",
+            "name": "preview:untar-control:safecracker name",
+            "description": "preview:untar-control:safecracker description",
+            "points": -4,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:bushborne",
+            "name": "preview:untar-control:bushborne name",
+            "description": "preview:untar-control:bushborne description",
+            "points": -4,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:lucky",
+            "name": "preview:untar-control:lucky name",
+            "description": "preview:untar-control:lucky description",
+            "points": -1,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:schizo",
+            "name": "preview:untar-control:schizo name",
+            "description": "preview:untar-control:schizo description",
+            "points": 2,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:loose_tongue",
+            "name": "preview:untar-control:loose_tongue name",
+            "description": "preview:untar-control:loose_tongue description",
+            "points": 2,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:three_fingered",
+            "name": "preview:untar-control:three_fingered name",
+            "description": "preview:untar-control:three_fingered description",
+            "points": 2,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:shaky_aim",
+            "name": "preview:untar-control:shaky_aim name",
+            "description": "preview:untar-control:shaky_aim description",
+            "points": 3,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:no_scav_runs",
+            "name": "preview:untar-control:no_scav_runs name",
+            "description": "preview:untar-control:no_scav_runs description",
+            "points": 3,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:unlucky",
+            "name": "preview:untar-control:unlucky name",
+            "description": "preview:untar-control:unlucky description",
+            "points": 1,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:heavyweight",
+            "name": "preview:untar-control:heavyweight name",
+            "description": "preview:untar-control:heavyweight description",
+            "points": -2,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:marathon_runner",
+            "name": "preview:untar-control:marathon_runner name",
+            "description": "preview:untar-control:marathon_runner description",
+            "points": -5,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:youth",
+            "name": "preview:untar-control:youth name",
+            "description": "preview:untar-control:youth description",
+            "points": -6,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:sprinter",
+            "name": "preview:untar-control:sprinter name",
+            "description": "preview:untar-control:sprinter description",
+            "points": -4,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:exhaustion",
+            "name": "preview:untar-control:exhaustion name",
+            "description": "preview:untar-control:exhaustion description",
+            "points": 5,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:third_leg",
+            "name": "preview:untar-control:third_leg name",
+            "description": "preview:untar-control:third_leg description",
+            "points": 1,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:juice_time",
+            "name": "preview:untar-control:juice_time name",
+            "description": "preview:untar-control:juice_time description",
+            "points": -1,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:sailors_nostalgia",
+            "name": "preview:untar-control:sailors_nostalgia name",
+            "description": "preview:untar-control:sailors_nostalgia description",
+            "points": -2,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:diet",
+            "name": "preview:untar-control:diet name",
+            "description": "preview:untar-control:diet description",
+            "points": -1,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:thrombophilia",
+            "name": "preview:untar-control:thrombophilia name",
+            "description": "preview:untar-control:thrombophilia description",
+            "points": -6,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:hypodipsia",
+            "name": "preview:untar-control:hypodipsia name",
+            "description": "preview:untar-control:hypodipsia description",
+            "points": -2,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:polyphagia",
+            "name": "preview:untar-control:polyphagia name",
+            "description": "preview:untar-control:polyphagia description",
+            "points": -2,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:sturdy_bones",
+            "name": "preview:untar-control:sturdy_bones name",
+            "description": "preview:untar-control:sturdy_bones description",
+            "points": -2,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:coagulopathy",
+            "name": "preview:untar-control:coagulopathy name",
+            "description": "preview:untar-control:coagulopathy description",
+            "points": 3,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:hemophilia",
+            "name": "preview:untar-control:hemophilia name",
+            "description": "preview:untar-control:hemophilia description",
+            "points": 2,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:osteoporosis",
+            "name": "preview:untar-control:osteoporosis name",
+            "description": "preview:untar-control:osteoporosis description",
+            "points": 2,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:well_that_hurt",
+            "name": "preview:untar-control:well_that_hurt name",
+            "description": "preview:untar-control:well_that_hurt description",
+            "points": 1,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:polydipsia",
+            "name": "preview:untar-control:polydipsia name",
+            "description": "preview:untar-control:polydipsia description",
+            "points": 1,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:chronic_fatigue_syndrome",
+            "name": "preview:untar-control:chronic_fatigue_syndrome name",
+            "description": "preview:untar-control:chronic_fatigue_syndrome description",
+            "points": 1,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:dr_jekyll",
+            "name": "preview:untar-control:dr_jekyll name",
+            "description": "preview:untar-control:dr_jekyll description",
+            "points": 2,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:allergic",
+            "name": "preview:untar-control:allergic name",
+            "description": "preview:untar-control:allergic description",
+            "points": 2,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:peacekeepers_insurance",
+            "name": "preview:untar-control:peacekeepers_insurance name",
+            "description": "preview:untar-control:peacekeepers_insurance description",
+            "points": -4,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:street_tax",
+            "name": "preview:untar-control:street_tax name",
+            "description": "preview:untar-control:street_tax description",
+            "points": -2,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:no_repairs",
+            "name": "preview:untar-control:no_repairs name",
+            "description": "preview:untar-control:no_repairs description",
+            "points": 2,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:no_love_from_fence",
+            "name": "preview:untar-control:no_love_from_fence name",
+            "description": "preview:untar-control:no_love_from_fence description",
+            "points": 2,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:no_flea_market",
+            "name": "preview:untar-control:no_flea_market name",
+            "description": "preview:untar-control:no_flea_market description",
+            "points": 8,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:enhanced_secure_container",
+            "name": "preview:untar-control:enhanced_secure_container name",
+            "description": "preview:untar-control:enhanced_secure_container description",
+            "points": -2,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:kappa_protocol",
+            "name": "preview:untar-control:kappa_protocol name",
+            "description": "preview:untar-control:kappa_protocol description",
+            "points": -8,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:zero_to_hero",
+            "name": "preview:untar-control:zero_to_hero name",
+            "description": "preview:untar-control:zero_to_hero description",
+            "points": 2,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:deadline",
+            "name": "preview:untar-control:deadline name",
+            "description": "preview:untar-control:deadline description",
+            "points": 4,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          },
+          {
+            "id": "preview:untar-control:broken_secure_container",
+            "name": "preview:untar-control:broken_secure_container name",
+            "description": "preview:untar-control:broken_secure_container description",
+            "points": 6,
+            "exclusiveToPerks": [],
+            "imageLink": null
+          }
+        ]
+      }
+    },
+    "translations": ["$.data.name", "$.data.perks.*.*.name", "$.data.perks.*.*.description"]
+  },
+  "season_en": {
+    "data": {
+      "preview:untar-control name": "UNTAR Control",
+      "preview:untar-control:fast_crafting name": "Fast Crafting",
+      "preview:untar-control:fast_crafting description": "Start with Crafting at level 40 and gain Crafting experience twice as fast.",
+      "preview:untar-control:refs_builders name": "Ref’s Builders",
+      "preview:untar-control:refs_builders description": "Use GP Coins and Lega Medals to build Hideout zones.",
+      "preview:untar-control:advanced_hideout name": "Advanced Hideout",
+      "preview:untar-control:advanced_hideout description": "Start with several modules already built, including the Bitcoin Farm, Gym, and Scav Case.",
+      "preview:untar-control:introvert name": "Introvert",
+      "preview:untar-control:introvert description": "Gain skill experience 30% faster during solo play.",
+      "preview:untar-control:tap_rack_roll name": "Tap, Rack, Roll",
+      "preview:untar-control:tap_rack_roll description": "Start with Troubleshooting at level 40 and clear malfunctions without inspecting them first.",
+      "preview:untar-control:kleptomaniac name": "Kleptomaniac",
+      "preview:untar-control:kleptomaniac description": "Start with Search at level 40 and gain Search experience twice as fast.",
+      "preview:untar-control:the_tarkov_shooter name": "The Tarkov Shooter",
+      "preview:untar-control:the_tarkov_shooter description": "Start with Bolt-action Rifles at level 51.",
+      "preview:untar-control:hercules name": "Hercules",
+      "preview:untar-control:hercules description": "Start with level 20 Strength and Endurance.",
+      "preview:untar-control:prodigy name": "Prodigy",
+      "preview:untar-control:prodigy description": "Gain skill experience 20% faster.",
+      "preview:untar-control:average name": "Average",
+      "preview:untar-control:average description": "Start every character skill at level 30 and lock further skill progression.",
+      "preview:untar-control:extrovert name": "Extrovert",
+      "preview:untar-control:extrovert description": "Gain skill experience 30% slower during solo play.",
+      "preview:untar-control:incompetent name": "Incompetent",
+      "preview:untar-control:incompetent description": "Reduces skill progression by 100%.",
+      "preview:untar-control:personality_vacuum name": "Personality Vacuum",
+      "preview:untar-control:personality_vacuum description": "Charisma cannot improve. Traders charge 50% more for goods and services.",
+      "preview:untar-control:lockpicker name": "Lockpicker",
+      "preview:untar-control:lockpicker description": "Use a multitool to pick padlocks on doors and containers.",
+      "preview:untar-control:friends_extract name": "Friend’s Extract",
+      "preview:untar-control:friends_extract description": "Use an extra Scav extraction point in each PMC raid on maps that have one.",
+      "preview:untar-control:cold_blooded name": "Cold-Blooded",
+      "preview:untar-control:cold_blooded description": "Lower body temperature makes you harder to detect with thermal optics.",
+      "preview:untar-control:safecracker name": "Safecracker",
+      "preview:untar-control:safecracker description": "Mechanical keys and keycards have a 50% chance of retaining durability on use.",
+      "preview:untar-control:bushborne name": "Bushborne",
+      "preview:untar-control:bushborne description": "Move through vegetation without slowing down and generate 75% less noise.",
+      "preview:untar-control:lucky name": "Lucky",
+      "preview:untar-control:lucky description": "The poster hints at good fortune without describing a specific effect.",
+      "preview:untar-control:schizo name": "Schizo",
+      "preview:untar-control:schizo description": "Occasionally hear sounds that aren’t there.",
+      "preview:untar-control:loose_tongue name": "Loose Tongue",
+      "preview:untar-control:loose_tongue description": "Your character sometimes speaks after completing an action.",
+      "preview:untar-control:three_fingered name": "Three-Fingered",
+      "preview:untar-control:three_fingered description": "Reloading has a 15% chance of dropping a magazine.",
+      "preview:untar-control:shaky_aim name": "Shaky Aim",
+      "preview:untar-control:shaky_aim description": "Aiming for over 3 seconds triggers hand tremors, pain, and tunnel vision.",
+      "preview:untar-control:no_scav_runs name": "No Scav Runs",
+      "preview:untar-control:no_scav_runs description": "Scav runs are disabled.",
+      "preview:untar-control:unlucky name": "Unlucky",
+      "preview:untar-control:unlucky description": "Bad luck can occasionally have severe consequences.",
+      "preview:untar-control:heavyweight name": "Heavyweight",
+      "preview:untar-control:heavyweight description": "Move 5% slower, carry up to 30 kg more, and become overweight 5 kg later.",
+      "preview:untar-control:marathon_runner name": "Marathon Runner",
+      "preview:untar-control:marathon_runner description": "Arm and leg stamina drain 25% more slowly.",
+      "preview:untar-control:youth name": "Youth",
+      "preview:untar-control:youth description": "Energy drains 20% more slowly. Gain 25 arm and leg stamina points.",
+      "preview:untar-control:sprinter name": "Sprinter",
+      "preview:untar-control:sprinter description": "Run 15% faster.",
+      "preview:untar-control:exhaustion name": "Exhaustion",
+      "preview:untar-control:exhaustion description": "Lose 20 arm and leg stamina points.",
+      "preview:untar-control:third_leg name": "Third Leg",
+      "preview:untar-control:third_leg description": "Move 2% slower. Therapist sells items at a 5% discount.",
+      "preview:untar-control:juice_time name": "Juice Time",
+      "preview:untar-control:juice_time description": "Drinking juice gives a painkiller effect for 240 seconds.",
+      "preview:untar-control:sailors_nostalgia name": "Sailor’s Nostalgia",
+      "preview:untar-control:sailors_nostalgia description": "Canned fish grants +1 health regeneration for 600 seconds.",
+      "preview:untar-control:diet name": "Diet",
+      "preview:untar-control:diet description": "Using provisions consumes 50% less of the item.",
+      "preview:untar-control:thrombophilia name": "Thrombophilia",
+      "preview:untar-control:thrombophilia description": "Reduces the chance of bleeding by 100%.",
+      "preview:untar-control:hypodipsia name": "Hypodipsia",
+      "preview:untar-control:hypodipsia description": "Hydration drains 50% more slowly.",
+      "preview:untar-control:polyphagia name": "Polyphagia",
+      "preview:untar-control:polyphagia description": "Energy drains 45% more slowly.",
+      "preview:untar-control:sturdy_bones name": "Sturdy Bones",
+      "preview:untar-control:sturdy_bones description": "Halves the chance of fractures and cuts fall damage by 30%.",
+      "preview:untar-control:coagulopathy name": "Coagulopathy",
+      "preview:untar-control:coagulopathy description": "Any bleed immediately becomes a heavy bleed.",
+      "preview:untar-control:hemophilia name": "Hemophilia",
+      "preview:untar-control:hemophilia description": "Increases the chance of bleeding by 70%.",
+      "preview:untar-control:osteoporosis name": "Osteoporosis",
+      "preview:untar-control:osteoporosis description": "Raises fracture chance and fall damage by 50% each.",
+      "preview:untar-control:well_that_hurt name": "Well That Hurt!",
+      "preview:untar-control:well_that_hurt description": "Medkits use 33% more resource per use.",
+      "preview:untar-control:polydipsia name": "Polydipsia",
+      "preview:untar-control:polydipsia description": "Hydration drains 25% faster.",
+      "preview:untar-control:chronic_fatigue_syndrome name": "Chronic Fatigue Syndrome",
+      "preview:untar-control:chronic_fatigue_syndrome description": "Energy drains 20% faster.",
+      "preview:untar-control:dr_jekyll name": "Dr. Jekyll",
+      "preview:untar-control:dr_jekyll description": "Fresh Wound stays active for the rest of the raid.",
+      "preview:untar-control:allergic name": "Allergic",
+      "preview:untar-control:allergic description": "Become allergic to four random provision or medication items.",
+      "preview:untar-control:peacekeepers_insurance name": "Peacekeeper’s Insurance",
+      "preview:untar-control:peacekeepers_insurance description": "Buy gear insurance from Peacekeeper for euros.",
+      "preview:untar-control:street_tax name": "Street Tax",
+      "preview:untar-control:street_tax description": "Some Scavs pay you for protection once per week.",
+      "preview:untar-control:no_repairs name": "No Repairs",
+      "preview:untar-control:no_repairs description": "Traders cannot repair your items.",
+      "preview:untar-control:no_love_from_fence name": "No Love From Fence",
+      "preview:untar-control:no_love_from_fence description": "Start with −7.0 Fence reputation.",
+      "preview:untar-control:no_flea_market name": "No Flea Market",
+      "preview:untar-control:no_flea_market description": "Player trading on the Flea Market is disabled.",
+      "preview:untar-control:enhanced_secure_container name": "Enhanced Secure Container",
+      "preview:untar-control:enhanced_secure_container description": "Start with Epsilon X. Items stored inside keep their Found in Raid status through death.",
+      "preview:untar-control:kappa_protocol name": "Kappa Protocol",
+      "preview:untar-control:kappa_protocol description": "Start with the Kappa secure container.",
+      "preview:untar-control:zero_to_hero name": "Zero to Hero",
+      "preview:untar-control:zero_to_hero description": "Start with an empty character and no bonus items.",
+      "preview:untar-control:deadline name": "Deadline",
+      "preview:untar-control:deadline description": "Reach any ending within 30 days to avoid a seasonal character wipe.",
+      "preview:untar-control:broken_secure_container name": "Broken Secure Container",
+      "preview:untar-control:broken_secure_container description": "Container accepts only cash, keys, dogtags, stimulants, special equipment, certain containers, and Battle Pass documents.",
+      "preview:untar-control:untar_control name": "UNTAR Control",
+      "preview:untar-control:untar_control description": "UN troops control areas across Tarkov and are hostile to all Scavs and to PMCs who break the new rules.",
+      "preview:untar-control:tough_times name": "Tough Times",
+      "preview:untar-control:tough_times description": "Extraction access is limited and the Player Scav cooldown is significantly longer at the start of the season.",
+      "preview:untar-control:peace_market name": "Peace Market",
+      "preview:untar-control:peace_market description": "A global task unlocks the Flea Market for everyone, with few listing restrictions.",
+      "preview:untar-control:no_insurance name": "No Insurance",
+      "preview:untar-control:no_insurance description": "Insurance is unavailable.",
+      "preview:untar-control:supply_shortage name": "Supply Shortage",
+      "preview:untar-control:supply_shortage description": "Food, medical supplies, large backpacks, and explosives are scarce.",
+      "preview:untar-control:smart_pmcs name": "Smart PMCs",
+      "preview:untar-control:smart_pmcs description": "Gain skill experience 25% faster."
+    }
+  }
+}

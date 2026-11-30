@@ -1,0 +1,163 @@
+{
+  // PvE player report and game templates document this follow-up branch.
+  // Keep the canonical game IDs for EFT log imports and acceptance tracking.
+  // Cut Down to the Root (Jaeger)
+  // Proof: https://escapefromtarkov.fandom.com/wiki/Cut_Down_to_the_Root
+  '6a76466e752258ce02073d07': {
+    id: '6a76466e752258ce02073d07',
+    name: 'Cut Down to the Root',
+    normalizedName: 'cut-down-to-the-root',
+    wikiLink: 'https://escapefromtarkov.fandom.com/wiki/Cut_Down_to_the_Root',
+    trader: {
+      id: '5c0647fdd443bc2504c2d371',
+      name: 'Jaeger',
+    },
+    map: {
+      id: '5704e4dad2720bb55b8b4567',
+      name: 'Lighthouse',
+    },
+    factionName: 'Any',
+    kappaRequired: false,
+    experience: 30000,
+    taskRequirements: [
+      {
+        task: {
+          id: '6a763f35ce9a947b4d0918b6',
+          name: 'Scope the Clearing',
+        },
+        status: ['complete'],
+      },
+    ],
+    failConditions: [
+      {
+        id: '6a885cb77a04e88acf792a55',
+        type: 'taskStatus',
+        description: 'Complete Preserve a Valuable Piece',
+        task: {
+          id: '6a885ad91006f9d30a0ed61b',
+          name: 'Preserve a Valuable Piece',
+        },
+        status: ['complete'],
+      },
+    ],
+    objectives: [
+      {
+        id: '6a76466e752258ce02073d0b',
+        description: 'Eliminate Rogues on Lighthouse',
+        type: 'shoot',
+        maps: [
+          {
+            id: '5704e4dad2720bb55b8b4567',
+            name: 'Lighthouse',
+          },
+        ],
+        optional: false,
+        count: 15,
+        shotType: 'kill',
+        targetNames: ['Rogue', 'Big Pipe', 'Birdeye', 'Knight'],
+      },
+    ],
+    finishRewards: {
+      items: [
+        {
+          item: {
+            id: '5449016a4bdc2d6f028b456f',
+            name: 'Roubles',
+            shortName: 'RUB',
+          },
+          count: 450000,
+        },
+        {
+          item: {
+            id: '5d235bb686f77443f4331278',
+            name: 'S I C C organizational pouch',
+            shortName: 'S I C C',
+          },
+          count: 1,
+        },
+        {
+          item: {
+            id: '59faff1d86f7746c51718c9c',
+            name: 'Physical Bitcoin',
+            shortName: '0.2BTC',
+          },
+          count: 2,
+        },
+      ],
+    },
+  },
+
+  // The start condition requires Jaeger's task to be active, with a 5-second
+  // delay. Finishing either branch fails the other; acceptance alone does not.
+  // Preserve a Valuable Piece (Lightkeeper)
+  // Proof: https://escapefromtarkov.fandom.com/wiki/Preserve_a_Valuable_Piece
+  '6a885ad91006f9d30a0ed61b': {
+    id: '6a885ad91006f9d30a0ed61b',
+    name: 'Preserve a Valuable Piece',
+    normalizedName: 'preserve-a-valuable-piece',
+    wikiLink: 'https://escapefromtarkov.fandom.com/wiki/Preserve_a_Valuable_Piece',
+    trader: {
+      id: '638f541a29ffd1183d187f57',
+      name: 'Lightkeeper',
+    },
+    map: {
+      id: '5704e4dad2720bb55b8b4567',
+      name: 'Lighthouse',
+    },
+    factionName: 'Any',
+    kappaRequired: false,
+    experience: 40000,
+    availableDelaySecondsMin: 5,
+    availableDelaySecondsMax: 5,
+    taskRequirements: [
+      {
+        task: {
+          id: '6a76466e752258ce02073d07',
+          name: 'Cut Down to the Root',
+        },
+        status: ['active'],
+      },
+    ],
+    failConditions: [
+      {
+        id: '6a885c4c5e697e17aae6524a',
+        type: 'taskStatus',
+        description: 'Complete Cut Down to the Root',
+        task: {
+          id: '6a76466e752258ce02073d07',
+          name: 'Cut Down to the Root',
+        },
+        status: ['complete'],
+      },
+    ],
+    objectives: [
+      {
+        id: '6a885ad91006f9d30a0ed61d',
+        description: 'Eliminate PMC operatives on Lighthouse',
+        type: 'shoot',
+        maps: [
+          {
+            id: '5704e4dad2720bb55b8b4567',
+            name: 'Lighthouse',
+          },
+        ],
+        optional: false,
+        count: 7,
+        shotType: 'kill',
+        targetNames: ['any PMC operatives'],
+      },
+    ],
+    finishRewards: {
+      items: [
+        {
+          item: {
+            id: '62987dfc402c7f69bf010923',
+            name: 'Substation marked key',
+            shortName: 'Substation',
+          },
+          count: 1,
+        },
+      ],
+    },
+  },
+}

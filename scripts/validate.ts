@@ -138,7 +138,7 @@ export function validateFile(
   validators: ValidatorCache
 ): SchemaValidationResult {
   try {
-    const data = loadJson5File(filePath);
+    const data = displayPath.endsWith('.json') ? loadJsonFile(filePath) : loadJson5File(filePath);
 
     const validator = getValidator(displayPath, validators);
     // Unknown source data must not receive the same success result as checked data.
@@ -149,6 +149,7 @@ export function validateFile(
     // Skip empty plain objects - they're valid by convention.
     // Arrays/primitives/null should still be validated against schema.
     if (
+      displayPath.endsWith('.json5') &&
       displayPath !== 'additions/taskIdAliases.json5' &&
       isRecord(data) &&
       Object.keys(data).length === 0
@@ -436,7 +437,11 @@ export async function validateSourceFiles(): Promise<SchemaValidationResult[]> {
   const validators = initializeValidators();
   const localeIdIndex = await buildLocaleEntityIdIndex();
   // Keep the required-file check even when the recursive walk cannot discover it.
-  const files = new Set(['suppressions/tasks.json5', ...listSourceJson5Files(srcDir)]);
+  const files = new Set([
+    'suppressions/tasks.json5',
+    'previews/untar-control.json',
+    ...listSourceJson5Files(srcDir),
+  ]);
   return [...files].map((relativePath) => {
     const filePath = join(srcDir, relativePath);
     const result = validateTaskSourceFile(filePath, relativePath, validators);

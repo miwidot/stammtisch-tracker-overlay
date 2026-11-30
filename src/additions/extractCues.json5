@@ -73,11 +73,11 @@
 
   // Interchange
   '5714dbc024597771384a510d': {
-    // Path to River (Flare): marked as a flare extract by its public label; color unconfirmed
+    // Path to River (Flare): the extraction table specifies a green signal flare.
     '1e65f8bedbd9322074ae387892f0972883bdb794': {
       name: 'ex_interchange_pmc_sniper',
-      cues: [{ type: 'flare' }],
-      reference: 'https://json.tarkov.dev/regular/maps_en',
+      cues: [{ type: 'green_flare' }], // Was: flare
+      reference: 'https://escapefromtarkov.fandom.com/wiki/Interchange#Extractions',
     },
   },
 

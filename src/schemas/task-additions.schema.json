@@ -659,6 +659,26 @@
         },
         "type": "array"
       },
+      "failConditions": {
+        "description": "Other task completions that fail this task",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "type": { "type": "string", "const": "taskStatus" },
+            "description": { "type": "string" },
+            "task": { "$ref": "task-shared.schema.json#/definitions/prerequisite/properties/task" },
+            "status": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": { "type": "string", "const": "complete" }
+            }
+          },
+          "required": ["id", "type", "task", "status"]
+        }
+      },
       "taskRequirements": {
         "$ref": "task-shared.schema.json#/definitions/taskRequirements",
         "description": "Task prerequisites/requirements"

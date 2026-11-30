@@ -403,6 +403,18 @@ function getTaskAdditionsForMode(overlay: Overlay, gameMode: GameMode): TaskAddi
 
 ---
 
+## Provisional season catalogs
+
+[UNTAR Control](../src/previews/untar-control.json) is a standalone preview for
+planners, based on [Battlestate’s provisional poster](https://t.me/escapefromtarkovEN/7003).
+The file carries the Tarkov.dev `season` envelope and its English `season_en`
+dictionary, with `perks.common`, `perks.personal`, and Tarkov.dev point signs.
+Personal bonuses subtract points and drawbacks grant points. Preview IDs are
+namespaced and are specific to this artifact. The poster supplies no dates, asset
+URLs, or exclusions. Dates and image links are null, and the empty exclusions
+arrays reflect missing preview evidence. The versioned overlay artifacts and the
+active-season perk supplement keep their existing contracts.
+
 ## Applying Seasonal Perks
 
 `seasonalPerks` is a top-level raw-effect supplement keyed by BSG perk id.
