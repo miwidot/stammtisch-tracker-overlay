@@ -88,6 +88,14 @@
       }
     },
     "season_en": {
+      "$ref": "#/definitions/dictionary"
+    },
+    "season_de": {
+      "$ref": "#/definitions/dictionary"
+    }
+  },
+  "definitions": {
+    "dictionary": {
       "type": "object",
       "additionalProperties": false,
       "required": ["data"],
@@ -101,9 +109,7 @@
           }
         }
       }
-    }
-  },
-  "definitions": {
+    },
     "perk": {
       "type": "object",
       "additionalProperties": false,
