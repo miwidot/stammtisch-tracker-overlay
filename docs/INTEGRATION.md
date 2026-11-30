@@ -407,8 +407,9 @@ function getTaskAdditionsForMode(overlay: Overlay, gameMode: GameMode): TaskAddi
 
 [UNTAR Control](../src/previews/untar-control.json) is a standalone preview for
 planners, based on [Battlestate’s provisional poster](https://t.me/escapefromtarkovEN/7003).
-The file carries the Tarkov.dev `season` envelope and its English `season_en`
-dictionary, with `perks.common`, `perks.personal`, and Tarkov.dev point signs.
+The file carries the Tarkov.dev `season` envelope, its English `season_en`
+dictionary and an optional German `season_de` dictionary with the same keys, with
+`perks.common`, `perks.personal`, and Tarkov.dev point signs.
 Personal bonuses subtract points and drawbacks grant points. Preview IDs are
 namespaced and are specific to this artifact. The poster supplies no dates, asset
 URLs, or exclusions. Dates and image links are null, and the empty exclusions
