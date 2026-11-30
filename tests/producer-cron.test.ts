@@ -239,7 +239,7 @@ describe('pruneToolsDir', () => {
     utimesSync(dir, t, t);
   }
 
-  it('keeps the pinned checkout plus the newest others and lists the rest', () => {
+  itPosix('keeps the pinned checkout plus the newest others and lists the rest', () => {
     checkout('tracker-abcdef012345', 500); // pinned, oldest
     checkout('tracker-111111111111', 10);
     checkout('tracker-222222222222', 20);
@@ -278,13 +278,17 @@ describe('pruneToolsDir', () => {
     expect(existsSync(join(outside, '.producer-ready'))).toBe(true);
   });
 
-  it('refuses unsafe roots, bad keep values and a non-sha pin', () => {
+  it('refuses unsafe roots and bad keep values', () => {
     for (const bad of ['', '/', '/home', 'relative', process.env.HOME ?? '/root']) {
       expect(() => pruneToolsDir(bad, 2, COMMIT)).toThrow(/Refusing to prune/);
     }
     for (const keep of [0, -1, 1.5, Number.NaN]) {
       expect(() => pruneToolsDir(join(work, 'tools'), keep, COMMIT)).toThrow();
     }
+  });
+
+  // Needs a root the guard accepts, which it only does for POSIX paths.
+  itPosix('refuses a non-sha pin', () => {
     mkdirSync(join(work, 'tools'), { recursive: true });
     expect(() => pruneToolsDir(join(work, 'tools'), 2, 'main')).toThrow(/full sha/);
   });

@@ -295,8 +295,12 @@ describe('pruneReleases', () => {
     expect(existsSync(join(root, 'releases', '20260101T000000Z-0000000a'))).toBe(true);
   });
 
-  it('is a no-op without a releases directory and rejects bad keep values', () => {
+  // Needs a root the guard accepts, which it only does for POSIX paths.
+  itPosix('is a no-op without a releases directory', () => {
     expect(pruneReleases(root, 2)).toEqual([]);
+  });
+
+  it('rejects bad keep values', () => {
     for (const keep of [0, -1, 1.5, Number.NaN]) expect(() => pruneReleases(root, keep)).toThrow();
   });
 });
@@ -351,13 +355,13 @@ describe('version regression guard', () => {
     }
   );
 
-  it('refuses a lower version than the live release with both versions in the message', () => {
+  itPosix('refuses a lower version than the live release with both versions in the message', () => {
     liveRelease('1.184');
     expect(() => assertNoVersionRegression(root, '1.67')).toThrow(VersionRegressionError);
     expect(() => assertNoVersionRegression(root, '1.67')).toThrow(/1\.184 to 1\.67/);
   });
 
-  it('allows equal and higher versions', () => {
+  itPosix('allows equal and higher versions', () => {
     liveRelease('1.184');
     expect(() => assertNoVersionRegression(root, '1.184')).not.toThrow();
     expect(() => assertNoVersionRegression(root, '1.185')).not.toThrow();
@@ -368,15 +372,16 @@ describe('version regression guard', () => {
     expect(() => assertNoVersionRegression(root, '1.1')).not.toThrow();
   });
 
-  it.each([[undefined], [null], [''], [184], ['dev']])(
-    'does not block when the live manifest version is %j',
-    (version) => {
+  // currentRelease reads the `current` symlink, so a live release can only be staged on POSIX.
+  for (const version of [undefined, null, '', 184, 'dev']) {
+    itPosix(`does not block when the live manifest version is ${JSON.stringify(version)}`, () => {
       liveRelease(version);
+      expect(liveOverlayVersion(root)).toBeNull();
       expect(() => assertNoVersionRegression(root, '1.1')).not.toThrow();
-    }
-  );
+    });
+  }
 
-  it('does not block when the live manifest is corrupt', () => {
+  itPosix('does not block when the live manifest is corrupt', () => {
     liveRelease('1.184');
     writeFileSync(
       join(root, 'releases', '20261121T130000Z-aaaaaaaa', 'producer-manifest.json'),
