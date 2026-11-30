@@ -135,6 +135,57 @@
         },
         "675c15fbf7da9792a4059871": {
           "taskRequirements": []
+        },
+        "674605df60a98cad1b0ec799": {
+          "finishRewards": {
+            "items": [
+              {
+                "item": {
+                  "id": "569668774bdc2da2298b4568",
+                  "name": "Euros",
+                  "shortName": "EUR"
+                },
+                "count": 1650,
+                "attributes": {}
+              },
+              {
+                "item": {
+                  "id": "657eb3773271d8578610fe28",
+                  "name": "SIG MCX-SPEAR 6.8x51 assault rifle Default",
+                  "shortName": "SPEAR 6.8 Default"
+                },
+                "count": 1,
+                "attributes": {}
+              },
+              {
+                "item": {
+                  "id": "6529302b8c26af6326029fb7",
+                  "name": "6.8x51mm SIG FMJ",
+                  "shortName": "FMJ"
+                },
+                "count": 80,
+                "attributes": {}
+              },
+              {
+                "item": {
+                  "id": "65293c38fc460e50a509cb25",
+                  "name": "AR-10 7.62x51 Lancer L7AWM 20-round magazine",
+                  "shortName": "L7AWM"
+                },
+                "count": 3,
+                "attributes": {}
+              }
+            ],
+            "traderStanding": [],
+            "offerUnlock": [],
+            "skillLevelReward": [],
+            "traderUnlock": [],
+            "craftUnlock": [],
+            "achievement": [],
+            "customization": [],
+            "traderDialogueUnlock": [],
+            "locationUnlock": []
+          }
         }
       }
     },
@@ -261,6 +312,169 @@
               ]
             }
           ]
+        },
+        "674605df60a98cad1b0ec799": {
+          "finishRewards": {
+            "items": [
+              {
+                "item": {
+                  "id": "569668774bdc2da2298b4568",
+                  "name": "Euros",
+                  "shortName": "EUR"
+                },
+                "count": 1650,
+                "attributes": {}
+              },
+              {
+                "item": {
+                  "id": "657eb3773271d8578610fe28",
+                  "name": "SIG MCX-SPEAR 6.8x51 assault rifle Default",
+                  "shortName": "SPEAR 6.8 Default"
+                },
+                "count": 1,
+                "attributes": {}
+              },
+              {
+                "item": {
+                  "id": "6529302b8c26af6326029fb7",
+                  "name": "6.8x51mm SIG FMJ",
+                  "shortName": "FMJ"
+                },
+                "count": 80,
+                "attributes": {}
+              },
+              {
+                "item": {
+                  "id": "65293c38fc460e50a509cb25",
+                  "name": "AR-10 7.62x51 Lancer L7AWM 20-round magazine",
+                  "shortName": "L7AWM"
+                },
+                "count": 3,
+                "attributes": {}
+              }
+            ],
+            "traderStanding": [],
+            "offerUnlock": [],
+            "skillLevelReward": [],
+            "traderUnlock": [],
+            "craftUnlock": [],
+            "achievement": [],
+            "customization": [],
+            "traderDialogueUnlock": [],
+            "locationUnlock": []
+          }
+        },
+        "697878057aa1273126030fb0": {
+          "finishRewards": {
+            "items": [
+              {
+                "item": {
+                  "id": "5d235b4d86f7742e017bc88a",
+                  "name": "GP coin",
+                  "shortName": "GP"
+                },
+                "count": 250,
+                "attributes": {}
+              },
+              {
+                "item": {
+                  "id": "6656560053eaaa7a23349c86",
+                  "name": "Lega Medal",
+                  "shortName": "Lega"
+                },
+                "count": 1,
+                "attributes": {}
+              },
+              {
+                "item": {
+                  "id": "66572b3f6a723f7f005a066c",
+                  "name": "Locked weapon crate (Rare)",
+                  "shortName": "Weapons (Rare)"
+                },
+                "count": 1,
+                "attributes": {}
+              },
+              {
+                "item": {
+                  "id": "66572b88ac60f009f270d1dc",
+                  "name": "Locked supply crate (Rare)",
+                  "shortName": "Supplies (Rare)"
+                },
+                "count": 1,
+                "attributes": {}
+              },
+              {
+                "item": {
+                  "id": "66572bb3ac60f009f270d1df",
+                  "name": "Locked valuables crate (Rare)",
+                  "shortName": "Valuables (Rare)"
+                },
+                "count": 2,
+                "attributes": {}
+              }
+            ],
+            "traderStanding": [],
+            "offerUnlock": [],
+            "skillLevelReward": [],
+            "traderUnlock": [],
+            "craftUnlock": [],
+            "achievement": [],
+            "customization": [],
+            "traderDialogueUnlock": [],
+            "locationUnlock": []
+          }
+        },
+        "683421515619c8e2a9031511": {
+          "finishRewards": {
+            "traderStanding": [
+              {
+                "standing": 0.05,
+                "trader": {
+                  "id": "6617beeaa9cfa777ca915b7c",
+                  "name": "Ref",
+                  "normalizedName": "ref",
+                  "imageLink": "https://assets.tarkov.dev/6617beeaa9cfa777ca915b7c.webp"
+                }
+              }
+            ],
+            "items": [
+              {
+                "item": {
+                  "id": "5d235b4d86f7742e017bc88a",
+                  "name": "GP coin",
+                  "shortName": "GP"
+                },
+                "count": 35,
+                "attributes": {}
+              },
+              {
+                "item": {
+                  "id": "5449016a4bdc2d6f028b456f",
+                  "name": "Roubles",
+                  "shortName": "RUB"
+                },
+                "count": 2500000,
+                "attributes": {}
+              },
+              {
+                "item": {
+                  "id": "66572b88ac60f009f270d1dc",
+                  "name": "Locked supply crate (Rare)",
+                  "shortName": "Supplies (Rare)"
+                },
+                "count": 1,
+                "attributes": {}
+              }
+            ],
+            "offerUnlock": [],
+            "skillLevelReward": [],
+            "traderUnlock": [],
+            "craftUnlock": [],
+            "achievement": [],
+            "customization": [],
+            "traderDialogueUnlock": [],
+            "locationUnlock": []
+          }
         }
       },
       "tasksAdd": {
@@ -4057,6 +4271,7 @@
       ]
     },
     "59675ea386f77414b32bded2": {
+      "kappaRequired": false,
       "traderRequirements": [
         {
           "id": "overlay.59675ea386f77414b32bded2.54cb50c76803fa8b248b4571.level.>=.2",
@@ -6304,6 +6519,157 @@
           ]
         }
       }
+    },
+    "665eeca92f7aedcc900b0437": {
+      "finishRewards": {
+        "items": [
+          {
+            "item": {
+              "id": "66507eabf5ddb0818b085b68",
+              "name": "2A2-(b-TG) stimulant injector",
+              "shortName": "2A2-(b-TG)"
+            },
+            "count": 6,
+            "attributes": {}
+          },
+          {
+            "item": {
+              "id": "619cbf7d23893217ec30b689",
+              "name": "Injector case",
+              "shortName": "Injectors"
+            },
+            "count": 1,
+            "attributes": {}
+          }
+        ],
+        "traderStanding": [],
+        "offerUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": [],
+        "craftUnlock": [],
+        "achievement": [],
+        "customization": [],
+        "traderDialogueUnlock": [],
+        "locationUnlock": []
+      }
+    },
+    "684009026ceedc792c09b2a7": {
+      "finishRewards": {
+        "items": [
+          {
+            "item": {
+              "id": "707265736574000000000000",
+              "name": "TheAKGuy AK-50 .50 BMG anti-materiel rifle Default",
+              "shortName": "AK-50 Default"
+            },
+            "count": 1,
+            "attributes": {}
+          },
+          {
+            "item": {
+              "id": "67d418d0ffb910d21f04720e",
+              "name": "M82A1 .50 BMG 10-round magazine",
+              "shortName": "M82"
+            },
+            "count": 2,
+            "attributes": {}
+          },
+          {
+            "item": {
+              "id": "67dc255ee3028a8b120efc48",
+              "name": ".50 BMG M33",
+              "shortName": "M33"
+            },
+            "count": 50,
+            "attributes": {}
+          }
+        ],
+        "offerUnlock": [
+          {
+            "id": "68417fd7a033847f3d249da8",
+            "level": 4,
+            "item": {
+              "id": "67d41883f378a36c4706eeb7",
+              "name": "AK-50 .50 BMG muzzle brake",
+              "shortName": "AK-50 MB"
+            },
+            "count": 1,
+            "contains": [],
+            "attributes": [],
+            "trader": {
+              "id": "5a7c2eca46aef81a7ca2145d",
+              "name": "Mechanic",
+              "normalizedName": "mechanic",
+              "imageLink": "https://assets.tarkov.dev/5a7c2eca46aef81a7ca2145d.webp"
+            }
+          },
+          {
+            "id": "68417fe0b44477d8fdff72bb",
+            "level": 4,
+            "item": {
+              "id": "67d417c023ec241bb70d4896",
+              "name": "AK-50 M-LOK handguard with gas tube",
+              "shortName": "AK-50"
+            },
+            "count": 1,
+            "contains": [],
+            "attributes": [],
+            "trader": {
+              "id": "5a7c2eca46aef81a7ca2145d",
+              "name": "Mechanic",
+              "normalizedName": "mechanic",
+              "imageLink": "https://assets.tarkov.dev/5a7c2eca46aef81a7ca2145d.webp"
+            }
+          },
+          {
+            "id": "68417fe69be3ee48d121038e",
+            "level": 4,
+            "item": {
+              "id": "67d416e19bd76ef20f0e743b",
+              "name": "AK-50 dust cover",
+              "shortName": "AK-50 DC"
+            },
+            "count": 1,
+            "contains": [],
+            "attributes": [],
+            "trader": {
+              "id": "5a7c2eca46aef81a7ca2145d",
+              "name": "Mechanic",
+              "normalizedName": "mechanic",
+              "imageLink": "https://assets.tarkov.dev/5a7c2eca46aef81a7ca2145d.webp"
+            }
+          },
+          {
+            "id": "68417feb83deebef3064cfca",
+            "level": 4,
+            "item": {
+              "id": "67d4178bffb910d21f04720a",
+              "name": "AK-50 .50 BMG 24 inch barrel",
+              "shortName": "AK-50 24\""
+            },
+            "count": 1,
+            "contains": [],
+            "attributes": [],
+            "trader": {
+              "id": "5a7c2eca46aef81a7ca2145d",
+              "name": "Mechanic",
+              "normalizedName": "mechanic",
+              "imageLink": "https://assets.tarkov.dev/5a7c2eca46aef81a7ca2145d.webp"
+            }
+          }
+        ],
+        "traderStanding": [],
+        "skillLevelReward": [],
+        "traderUnlock": [],
+        "craftUnlock": [],
+        "achievement": [],
+        "customization": [],
+        "traderDialogueUnlock": [],
+        "locationUnlock": []
+      }
+    },
+    "596760e186f7741e11214d58": {
+      "kappaRequired": false
     }
   },
   "craftsAdd": {
@@ -22587,8 +22953,8 @@
     }
   },
   "$meta": {
-    "version": "1.199",
-    "generated": "2026-11-30T19:37:04.235Z",
-    "sha256": "6ceb0f7018166405285212aa093252d987be59dd9891855077a492ba12aa501f"
+    "version": "1.200",
+    "generated": "2026-11-30T22:35:04.099Z",
+    "sha256": "0bf0af0cfa76a2021cb3b33e897d3cf3421d990232f5ec5f276956a6c98026f1"
   }
 }

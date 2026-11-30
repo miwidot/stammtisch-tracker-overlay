@@ -135,6 +135,57 @@
         },
         "675c15fbf7da9792a4059871": {
           "taskRequirements": []
+        },
+        "674605df60a98cad1b0ec799": {
+          "finishRewards": {
+            "items": [
+              {
+                "item": {
+                  "id": "569668774bdc2da2298b4568",
+                  "name": "@tt:overlay:/modes/regular/tasks/674605df60a98cad1b0ec799/finishRewards/items/0/item/name",
+                  "shortName": "@tt:overlay:/modes/regular/tasks/674605df60a98cad1b0ec799/finishRewards/items/0/item/shortName"
+                },
+                "count": 1650,
+                "attributes": {}
+              },
+              {
+                "item": {
+                  "id": "657eb3773271d8578610fe28",
+                  "name": "@tt:overlay:/modes/regular/tasks/674605df60a98cad1b0ec799/finishRewards/items/1/item/name",
+                  "shortName": "@tt:overlay:/modes/regular/tasks/674605df60a98cad1b0ec799/finishRewards/items/1/item/shortName"
+                },
+                "count": 1,
+                "attributes": {}
+              },
+              {
+                "item": {
+                  "id": "6529302b8c26af6326029fb7",
+                  "name": "@tt:overlay:/modes/regular/tasks/674605df60a98cad1b0ec799/finishRewards/items/2/item/name",
+                  "shortName": "@tt:overlay:/modes/regular/tasks/674605df60a98cad1b0ec799/finishRewards/items/2/item/shortName"
+                },
+                "count": 80,
+                "attributes": {}
+              },
+              {
+                "item": {
+                  "id": "65293c38fc460e50a509cb25",
+                  "name": "@tt:overlay:/modes/regular/tasks/674605df60a98cad1b0ec799/finishRewards/items/3/item/name",
+                  "shortName": "@tt:overlay:/modes/regular/tasks/674605df60a98cad1b0ec799/finishRewards/items/3/item/shortName"
+                },
+                "count": 3,
+                "attributes": {}
+              }
+            ],
+            "traderStanding": [],
+            "offerUnlock": [],
+            "skillLevelReward": [],
+            "traderUnlock": [],
+            "craftUnlock": [],
+            "achievement": [],
+            "customization": [],
+            "traderDialogueUnlock": [],
+            "locationUnlock": []
+          }
         }
       }
     },
@@ -261,6 +312,169 @@
               ]
             }
           ]
+        },
+        "674605df60a98cad1b0ec799": {
+          "finishRewards": {
+            "items": [
+              {
+                "item": {
+                  "id": "569668774bdc2da2298b4568",
+                  "name": "@tt:overlay:/modes/pve/tasks/674605df60a98cad1b0ec799/finishRewards/items/0/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/674605df60a98cad1b0ec799/finishRewards/items/0/item/shortName"
+                },
+                "count": 1650,
+                "attributes": {}
+              },
+              {
+                "item": {
+                  "id": "657eb3773271d8578610fe28",
+                  "name": "@tt:overlay:/modes/pve/tasks/674605df60a98cad1b0ec799/finishRewards/items/1/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/674605df60a98cad1b0ec799/finishRewards/items/1/item/shortName"
+                },
+                "count": 1,
+                "attributes": {}
+              },
+              {
+                "item": {
+                  "id": "6529302b8c26af6326029fb7",
+                  "name": "@tt:overlay:/modes/pve/tasks/674605df60a98cad1b0ec799/finishRewards/items/2/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/674605df60a98cad1b0ec799/finishRewards/items/2/item/shortName"
+                },
+                "count": 80,
+                "attributes": {}
+              },
+              {
+                "item": {
+                  "id": "65293c38fc460e50a509cb25",
+                  "name": "@tt:overlay:/modes/pve/tasks/674605df60a98cad1b0ec799/finishRewards/items/3/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/674605df60a98cad1b0ec799/finishRewards/items/3/item/shortName"
+                },
+                "count": 3,
+                "attributes": {}
+              }
+            ],
+            "traderStanding": [],
+            "offerUnlock": [],
+            "skillLevelReward": [],
+            "traderUnlock": [],
+            "craftUnlock": [],
+            "achievement": [],
+            "customization": [],
+            "traderDialogueUnlock": [],
+            "locationUnlock": []
+          }
+        },
+        "697878057aa1273126030fb0": {
+          "finishRewards": {
+            "items": [
+              {
+                "item": {
+                  "id": "5d235b4d86f7742e017bc88a",
+                  "name": "@tt:overlay:/modes/pve/tasks/697878057aa1273126030fb0/finishRewards/items/0/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/697878057aa1273126030fb0/finishRewards/items/0/item/shortName"
+                },
+                "count": 250,
+                "attributes": {}
+              },
+              {
+                "item": {
+                  "id": "6656560053eaaa7a23349c86",
+                  "name": "@tt:overlay:/modes/pve/tasks/697878057aa1273126030fb0/finishRewards/items/1/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/697878057aa1273126030fb0/finishRewards/items/1/item/shortName"
+                },
+                "count": 1,
+                "attributes": {}
+              },
+              {
+                "item": {
+                  "id": "66572b3f6a723f7f005a066c",
+                  "name": "@tt:overlay:/modes/pve/tasks/697878057aa1273126030fb0/finishRewards/items/2/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/697878057aa1273126030fb0/finishRewards/items/2/item/shortName"
+                },
+                "count": 1,
+                "attributes": {}
+              },
+              {
+                "item": {
+                  "id": "66572b88ac60f009f270d1dc",
+                  "name": "@tt:overlay:/modes/pve/tasks/697878057aa1273126030fb0/finishRewards/items/3/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/697878057aa1273126030fb0/finishRewards/items/3/item/shortName"
+                },
+                "count": 1,
+                "attributes": {}
+              },
+              {
+                "item": {
+                  "id": "66572bb3ac60f009f270d1df",
+                  "name": "@tt:overlay:/modes/pve/tasks/697878057aa1273126030fb0/finishRewards/items/4/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/697878057aa1273126030fb0/finishRewards/items/4/item/shortName"
+                },
+                "count": 2,
+                "attributes": {}
+              }
+            ],
+            "traderStanding": [],
+            "offerUnlock": [],
+            "skillLevelReward": [],
+            "traderUnlock": [],
+            "craftUnlock": [],
+            "achievement": [],
+            "customization": [],
+            "traderDialogueUnlock": [],
+            "locationUnlock": []
+          }
+        },
+        "683421515619c8e2a9031511": {
+          "finishRewards": {
+            "traderStanding": [
+              {
+                "standing": 0.05,
+                "trader": {
+                  "id": "6617beeaa9cfa777ca915b7c",
+                  "name": "@tt:overlay:/modes/pve/tasks/683421515619c8e2a9031511/finishRewards/traderStanding/0/trader/name",
+                  "normalizedName": "ref",
+                  "imageLink": "https://assets.tarkov.dev/6617beeaa9cfa777ca915b7c.webp"
+                }
+              }
+            ],
+            "items": [
+              {
+                "item": {
+                  "id": "5d235b4d86f7742e017bc88a",
+                  "name": "@tt:overlay:/modes/pve/tasks/683421515619c8e2a9031511/finishRewards/items/0/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/683421515619c8e2a9031511/finishRewards/items/0/item/shortName"
+                },
+                "count": 35,
+                "attributes": {}
+              },
+              {
+                "item": {
+                  "id": "5449016a4bdc2d6f028b456f",
+                  "name": "@tt:overlay:/modes/pve/tasks/683421515619c8e2a9031511/finishRewards/items/1/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/683421515619c8e2a9031511/finishRewards/items/1/item/shortName"
+                },
+                "count": 2500000,
+                "attributes": {}
+              },
+              {
+                "item": {
+                  "id": "66572b88ac60f009f270d1dc",
+                  "name": "@tt:overlay:/modes/pve/tasks/683421515619c8e2a9031511/finishRewards/items/2/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/683421515619c8e2a9031511/finishRewards/items/2/item/shortName"
+                },
+                "count": 1,
+                "attributes": {}
+              }
+            ],
+            "offerUnlock": [],
+            "skillLevelReward": [],
+            "traderUnlock": [],
+            "craftUnlock": [],
+            "achievement": [],
+            "customization": [],
+            "traderDialogueUnlock": [],
+            "locationUnlock": []
+          }
         }
       },
       "tasksAdd": {
@@ -4057,6 +4271,7 @@
       ]
     },
     "59675ea386f77414b32bded2": {
+      "kappaRequired": false,
       "traderRequirements": [
         {
           "id": "overlay.59675ea386f77414b32bded2.54cb50c76803fa8b248b4571.level.>=.2",
@@ -6304,6 +6519,157 @@
           ]
         }
       }
+    },
+    "665eeca92f7aedcc900b0437": {
+      "finishRewards": {
+        "items": [
+          {
+            "item": {
+              "id": "66507eabf5ddb0818b085b68",
+              "name": "@tt:overlay:/tasks/665eeca92f7aedcc900b0437/finishRewards/items/0/item/name",
+              "shortName": "@tt:overlay:/tasks/665eeca92f7aedcc900b0437/finishRewards/items/0/item/shortName"
+            },
+            "count": 6,
+            "attributes": {}
+          },
+          {
+            "item": {
+              "id": "619cbf7d23893217ec30b689",
+              "name": "@tt:overlay:/tasks/665eeca92f7aedcc900b0437/finishRewards/items/1/item/name",
+              "shortName": "@tt:overlay:/tasks/665eeca92f7aedcc900b0437/finishRewards/items/1/item/shortName"
+            },
+            "count": 1,
+            "attributes": {}
+          }
+        ],
+        "traderStanding": [],
+        "offerUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": [],
+        "craftUnlock": [],
+        "achievement": [],
+        "customization": [],
+        "traderDialogueUnlock": [],
+        "locationUnlock": []
+      }
+    },
+    "684009026ceedc792c09b2a7": {
+      "finishRewards": {
+        "items": [
+          {
+            "item": {
+              "id": "707265736574000000000000",
+              "name": "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/items/0/item/name",
+              "shortName": "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/items/0/item/shortName"
+            },
+            "count": 1,
+            "attributes": {}
+          },
+          {
+            "item": {
+              "id": "67d418d0ffb910d21f04720e",
+              "name": "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/items/1/item/name",
+              "shortName": "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/items/1/item/shortName"
+            },
+            "count": 2,
+            "attributes": {}
+          },
+          {
+            "item": {
+              "id": "67dc255ee3028a8b120efc48",
+              "name": "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/items/2/item/name",
+              "shortName": "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/items/2/item/shortName"
+            },
+            "count": 50,
+            "attributes": {}
+          }
+        ],
+        "offerUnlock": [
+          {
+            "id": "68417fd7a033847f3d249da8",
+            "level": 4,
+            "item": {
+              "id": "67d41883f378a36c4706eeb7",
+              "name": "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/offerUnlock/68417fd7a033847f3d249da8/item/name",
+              "shortName": "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/offerUnlock/68417fd7a033847f3d249da8/item/shortName"
+            },
+            "count": 1,
+            "contains": [],
+            "attributes": [],
+            "trader": {
+              "id": "5a7c2eca46aef81a7ca2145d",
+              "name": "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/offerUnlock/68417fd7a033847f3d249da8/trader/name",
+              "normalizedName": "mechanic",
+              "imageLink": "https://assets.tarkov.dev/5a7c2eca46aef81a7ca2145d.webp"
+            }
+          },
+          {
+            "id": "68417fe0b44477d8fdff72bb",
+            "level": 4,
+            "item": {
+              "id": "67d417c023ec241bb70d4896",
+              "name": "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/offerUnlock/68417fe0b44477d8fdff72bb/item/name",
+              "shortName": "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/offerUnlock/68417fe0b44477d8fdff72bb/item/shortName"
+            },
+            "count": 1,
+            "contains": [],
+            "attributes": [],
+            "trader": {
+              "id": "5a7c2eca46aef81a7ca2145d",
+              "name": "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/offerUnlock/68417fe0b44477d8fdff72bb/trader/name",
+              "normalizedName": "mechanic",
+              "imageLink": "https://assets.tarkov.dev/5a7c2eca46aef81a7ca2145d.webp"
+            }
+          },
+          {
+            "id": "68417fe69be3ee48d121038e",
+            "level": 4,
+            "item": {
+              "id": "67d416e19bd76ef20f0e743b",
+              "name": "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/offerUnlock/68417fe69be3ee48d121038e/item/name",
+              "shortName": "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/offerUnlock/68417fe69be3ee48d121038e/item/shortName"
+            },
+            "count": 1,
+            "contains": [],
+            "attributes": [],
+            "trader": {
+              "id": "5a7c2eca46aef81a7ca2145d",
+              "name": "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/offerUnlock/68417fe69be3ee48d121038e/trader/name",
+              "normalizedName": "mechanic",
+              "imageLink": "https://assets.tarkov.dev/5a7c2eca46aef81a7ca2145d.webp"
+            }
+          },
+          {
+            "id": "68417feb83deebef3064cfca",
+            "level": 4,
+            "item": {
+              "id": "67d4178bffb910d21f04720a",
+              "name": "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/offerUnlock/68417feb83deebef3064cfca/item/name",
+              "shortName": "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/offerUnlock/68417feb83deebef3064cfca/item/shortName"
+            },
+            "count": 1,
+            "contains": [],
+            "attributes": [],
+            "trader": {
+              "id": "5a7c2eca46aef81a7ca2145d",
+              "name": "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/offerUnlock/68417feb83deebef3064cfca/trader/name",
+              "normalizedName": "mechanic",
+              "imageLink": "https://assets.tarkov.dev/5a7c2eca46aef81a7ca2145d.webp"
+            }
+          }
+        ],
+        "traderStanding": [],
+        "skillLevelReward": [],
+        "traderUnlock": [],
+        "craftUnlock": [],
+        "achievement": [],
+        "customization": [],
+        "traderDialogueUnlock": [],
+        "locationUnlock": []
+      }
+    },
+    "596760e186f7741e11214d58": {
+      "kappaRequired": false
     }
   },
   "craftsAdd": {
@@ -20355,6 +20721,14 @@
       "@tt:overlay:/modes/regular/prestige/68d3ddb4fc101237e601d774/storyRequirements/2/name": "Obtain the \"Ticket\"",
       "@tt:overlay:/modes/regular/prestige/68d3e6f46a7ba36646713fa6/storyRequirements/0/name": "The Ticket",
       "@tt:overlay:/modes/regular/tasks/67d03be712fb5f8fd2096332/objectives/67d03be712fb5f8fd2096334/description": "Eliminate PMC operatives inside The Labyrinth",
+      "@tt:overlay:/modes/regular/tasks/674605df60a98cad1b0ec799/finishRewards/items/0/item/name": "Euros",
+      "@tt:overlay:/modes/regular/tasks/674605df60a98cad1b0ec799/finishRewards/items/0/item/shortName": "EUR",
+      "@tt:overlay:/modes/regular/tasks/674605df60a98cad1b0ec799/finishRewards/items/1/item/name": "SIG MCX-SPEAR 6.8x51 assault rifle Default",
+      "@tt:overlay:/modes/regular/tasks/674605df60a98cad1b0ec799/finishRewards/items/1/item/shortName": "SPEAR 6.8 Default",
+      "@tt:overlay:/modes/regular/tasks/674605df60a98cad1b0ec799/finishRewards/items/2/item/name": "6.8x51mm SIG FMJ",
+      "@tt:overlay:/modes/regular/tasks/674605df60a98cad1b0ec799/finishRewards/items/2/item/shortName": "FMJ",
+      "@tt:overlay:/modes/regular/tasks/674605df60a98cad1b0ec799/finishRewards/items/3/item/name": "AR-10 7.62x51 Lancer L7AWM 20-round magazine",
+      "@tt:overlay:/modes/regular/tasks/674605df60a98cad1b0ec799/finishRewards/items/3/item/shortName": "L7AWM",
       "@tt:overlay:/modes/pve/tasks/666314b2a9290f9e0806cca3/taskRequirements/0/task/name": "Hell on Earth - Part 1",
       "@tt:overlay:/modes/pve/tasks/5bc480a686f7741af0342e29/taskRequirements/0/task/name": "The Tarkov Shooter - Part 3",
       "@tt:overlay:/modes/pve/tasks/597a0e5786f77426d66c0636/taskRequirements/0/task/name": "Chemical - Part 2",
@@ -20366,6 +20740,31 @@
       "@tt:overlay:/modes/pve/tasks/5c51aac186f77432ea65c552/taskRequirements/1/task/name": "Shooter Born in Heaven",
       "@tt:overlay:/modes/pve/tasks/5c51aac186f77432ea65c552/taskRequirements/2/task/name": "The Tarkov Shooter - Part 4",
       "@tt:overlay:/modes/pve/tasks/5c51aac186f77432ea65c552/taskRequirements/3/task/name": "Sew it Good - Part 2",
+      "@tt:overlay:/modes/pve/tasks/674605df60a98cad1b0ec799/finishRewards/items/0/item/name": "Euros",
+      "@tt:overlay:/modes/pve/tasks/674605df60a98cad1b0ec799/finishRewards/items/0/item/shortName": "EUR",
+      "@tt:overlay:/modes/pve/tasks/674605df60a98cad1b0ec799/finishRewards/items/1/item/name": "SIG MCX-SPEAR 6.8x51 assault rifle Default",
+      "@tt:overlay:/modes/pve/tasks/674605df60a98cad1b0ec799/finishRewards/items/1/item/shortName": "SPEAR 6.8 Default",
+      "@tt:overlay:/modes/pve/tasks/674605df60a98cad1b0ec799/finishRewards/items/2/item/name": "6.8x51mm SIG FMJ",
+      "@tt:overlay:/modes/pve/tasks/674605df60a98cad1b0ec799/finishRewards/items/2/item/shortName": "FMJ",
+      "@tt:overlay:/modes/pve/tasks/674605df60a98cad1b0ec799/finishRewards/items/3/item/name": "AR-10 7.62x51 Lancer L7AWM 20-round magazine",
+      "@tt:overlay:/modes/pve/tasks/674605df60a98cad1b0ec799/finishRewards/items/3/item/shortName": "L7AWM",
+      "@tt:overlay:/modes/pve/tasks/697878057aa1273126030fb0/finishRewards/items/0/item/name": "GP coin",
+      "@tt:overlay:/modes/pve/tasks/697878057aa1273126030fb0/finishRewards/items/0/item/shortName": "GP",
+      "@tt:overlay:/modes/pve/tasks/697878057aa1273126030fb0/finishRewards/items/1/item/name": "Lega Medal",
+      "@tt:overlay:/modes/pve/tasks/697878057aa1273126030fb0/finishRewards/items/1/item/shortName": "Lega",
+      "@tt:overlay:/modes/pve/tasks/697878057aa1273126030fb0/finishRewards/items/2/item/name": "Locked weapon crate (Rare)",
+      "@tt:overlay:/modes/pve/tasks/697878057aa1273126030fb0/finishRewards/items/2/item/shortName": "Weapons (Rare)",
+      "@tt:overlay:/modes/pve/tasks/697878057aa1273126030fb0/finishRewards/items/3/item/name": "Locked supply crate (Rare)",
+      "@tt:overlay:/modes/pve/tasks/697878057aa1273126030fb0/finishRewards/items/3/item/shortName": "Supplies (Rare)",
+      "@tt:overlay:/modes/pve/tasks/697878057aa1273126030fb0/finishRewards/items/4/item/name": "Locked valuables crate (Rare)",
+      "@tt:overlay:/modes/pve/tasks/697878057aa1273126030fb0/finishRewards/items/4/item/shortName": "Valuables (Rare)",
+      "@tt:overlay:/modes/pve/tasks/683421515619c8e2a9031511/finishRewards/traderStanding/0/trader/name": "Ref",
+      "@tt:overlay:/modes/pve/tasks/683421515619c8e2a9031511/finishRewards/items/0/item/name": "GP coin",
+      "@tt:overlay:/modes/pve/tasks/683421515619c8e2a9031511/finishRewards/items/0/item/shortName": "GP",
+      "@tt:overlay:/modes/pve/tasks/683421515619c8e2a9031511/finishRewards/items/1/item/name": "Roubles",
+      "@tt:overlay:/modes/pve/tasks/683421515619c8e2a9031511/finishRewards/items/1/item/shortName": "RUB",
+      "@tt:overlay:/modes/pve/tasks/683421515619c8e2a9031511/finishRewards/items/2/item/name": "Locked supply crate (Rare)",
+      "@tt:overlay:/modes/pve/tasks/683421515619c8e2a9031511/finishRewards/items/2/item/shortName": "Supplies (Rare)",
       "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/name": "To the Light - Getting Acquainted",
       "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/wikiLink": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Getting_Acquainted",
       "@tt:overlay:/modes/pve/tasks/625d700cc48e6c62a440fab5/trader/name": "Mechanic",
@@ -21139,6 +21538,28 @@
       "@tt:overlay:/tasks/6a5424ae135497b9df0c68be/traderRequirements/overlay.6a5424ae135497b9df0c68be.54cb57776803fa99248b456e.level.>=.1/trader/name": "Therapist",
       "@tt:overlay:/tasks/6a5ccda873f06065630d61b0/traderRequirements/overlay.6a5ccda873f06065630d61b0.5935c25fb3acc3127c3d8cd9.level.>=.2/trader/name": "Peacekeeper",
       "@tt:overlay:/tasks/6a5c1578f2689567c30eb0f3/traderRequirements/overlay.6a5c1578f2689567c30eb0f3.5935c25fb3acc3127c3d8cd9.level.>=.1/trader/name": "Peacekeeper",
+      "@tt:overlay:/tasks/665eeca92f7aedcc900b0437/finishRewards/items/0/item/name": "2A2-(b-TG) stimulant injector",
+      "@tt:overlay:/tasks/665eeca92f7aedcc900b0437/finishRewards/items/0/item/shortName": "2A2-(b-TG)",
+      "@tt:overlay:/tasks/665eeca92f7aedcc900b0437/finishRewards/items/1/item/name": "Injector case",
+      "@tt:overlay:/tasks/665eeca92f7aedcc900b0437/finishRewards/items/1/item/shortName": "Injectors",
+      "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/items/0/item/name": "TheAKGuy AK-50 .50 BMG anti-materiel rifle Default",
+      "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/items/0/item/shortName": "AK-50 Default",
+      "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/items/1/item/name": "M82A1 .50 BMG 10-round magazine",
+      "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/items/1/item/shortName": "M82",
+      "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/items/2/item/name": ".50 BMG M33",
+      "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/items/2/item/shortName": "M33",
+      "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/offerUnlock/68417fd7a033847f3d249da8/item/name": "AK-50 .50 BMG muzzle brake",
+      "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/offerUnlock/68417fd7a033847f3d249da8/item/shortName": "AK-50 MB",
+      "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/offerUnlock/68417fd7a033847f3d249da8/trader/name": "Mechanic",
+      "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/offerUnlock/68417fe0b44477d8fdff72bb/item/name": "AK-50 M-LOK handguard with gas tube",
+      "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/offerUnlock/68417fe0b44477d8fdff72bb/item/shortName": "AK-50",
+      "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/offerUnlock/68417fe0b44477d8fdff72bb/trader/name": "Mechanic",
+      "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/offerUnlock/68417fe69be3ee48d121038e/item/name": "AK-50 dust cover",
+      "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/offerUnlock/68417fe69be3ee48d121038e/item/shortName": "AK-50 DC",
+      "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/offerUnlock/68417fe69be3ee48d121038e/trader/name": "Mechanic",
+      "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/offerUnlock/68417feb83deebef3064cfca/item/name": "AK-50 .50 BMG 24 inch barrel",
+      "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/offerUnlock/68417feb83deebef3064cfca/item/shortName": "AK-50 24\"",
+      "@tt:overlay:/tasks/684009026ceedc792c09b2a7/finishRewards/offerUnlock/68417feb83deebef3064cfca/trader/name": "Mechanic",
       "@tt:overlay:/editions/standard/title": "Standard",
       "@tt:overlay:/editions/left_behind/title": "Left Behind",
       "@tt:overlay:/editions/prepare_for_escape/title": "Prepare for Escape",
@@ -27571,13 +27992,13 @@
     ]
   },
   "$source": {
-    "version": "1.199",
-    "generated": "2026-11-30T19:37:04.235Z",
-    "sha256": "6ceb0f7018166405285212aa093252d987be59dd9891855077a492ba12aa501f"
+    "version": "1.200",
+    "generated": "2026-11-30T22:35:04.099Z",
+    "sha256": "0bf0af0cfa76a2021cb3b33e897d3cf3421d990232f5ec5f276956a6c98026f1"
   },
   "$meta": {
-    "version": "1.199",
-    "generated": "2026-11-30T19:37:04.235Z",
-    "sha256": "95335066ba07413356dfc585e7f048ee1a872169153b5a64c34c232970a319b9"
+    "version": "1.200",
+    "generated": "2026-11-30T22:35:04.099Z",
+    "sha256": "5e29b35dafa29c36840e71a59085bb35716d20847edff18fb17000e54565070d"
   }
 }
