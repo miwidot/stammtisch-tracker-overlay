@@ -6,6 +6,8 @@
 #                           release's is refused before `current` flips (exit code 3 of the build)
 #                           and alerts separately; the last good release stays live.
 #   cron-run.sh check-age   alert when the live catalog release is older than STALE_HOURS
+#   cron-run.sh test-alert  send a test message and print the delivery path (bot|webhook|none);
+#                           exit 1 when nothing was delivered or the configured bot route was not used
 #
 # Example crontab (as the user that owns the checkout):
 #   17 */12 * * * /path/to/overlay/scripts/producer/cron-run.sh run
@@ -28,6 +30,16 @@
 #   ALERT_REPEAT_HOURS           minimum gap between repeated stale alerts, default 6
 #   DISCORD_SYSTEM_LOG_WEBHOOK   alert target. Never logged or echoed. If unset, ENV_FILE is
 #                                scanned for exactly that one variable (the file is not sourced).
+#   PRODUCER_ALERT_CHANNEL_ID    optional Discord channel id (17-20 digits). When set, alerts are posted
+#                                there as an embed through the bot's local HTTP API
+#                                (POST /api/discord/send-embed, header x-api-key); no mentions are
+#                                sent. If the bot call fails, the webhook is used as a fallback.
+#                                Invalid values are logged and ignored.
+#   PRODUCER_BOT_API_URL         bot API base, default http://127.0.0.1:3003. Only http://127.0.0.1 or
+#                                http://localhost (optional port) is accepted, so the key stays local.
+#   BOT_API_KEY                  key for the bot API. Read exactly like the webhook (environment, else
+#                                that single variable from ENV_FILE). Never logged or put in argv.
+#   PRODUCER_BOT_TIMEOUT         seconds for the bot call, default 20
 #   ENV_FILE                     e.g. the main site's .env
 #   PRODUCER_ALLOW_VERSION_REGRESSION  set to 1 for one deliberate downgrade (passed to the build)
 set -uo pipefail
@@ -41,6 +53,7 @@ STATE_DIR="${PRODUCER_STATE_DIR:-$(dirname "$LOG")}"
 STALE_HOURS="${STALE_HOURS:-30}"
 ALERT_REPEAT_HOURS="${ALERT_REPEAT_HOURS:-6}"
 MAX_LOG_BYTES=5242880
+BOT_TIMEOUT="${PRODUCER_BOT_TIMEOUT:-20}"
 
 log() { printf '%s %s\n' "$(date -Is 2>/dev/null || date)" "$*" >>"$LOG"; }
 
@@ -50,40 +63,108 @@ require_positive_int() {
 require_positive_int PRODUCER_KEEP_RELEASES "$KEEP_RELEASES"
 require_positive_int STALE_HOURS "$STALE_HOURS"
 require_positive_int ALERT_REPEAT_HOURS "$ALERT_REPEAT_HOURS"
+require_positive_int PRODUCER_BOT_TIMEOUT "$BOT_TIMEOUT"
 if [ -z "$OUT_DIR" ] || [ "$OUT_DIR" = "/" ]; then
   echo "cron-run: refusing empty or root CATALOG_OUT_DIR" >&2
   exit 2
 fi
 mkdir -p "$(dirname "$LOG")" "$STATE_DIR"
 
-# Read the webhook from the environment, or extract that single variable from ENV_FILE.
-load_webhook() {
-  [ -n "${DISCORD_SYSTEM_LOG_WEBHOOK:-}" ] && return 0
+# Reads one variable from the environment, or extracts exactly that variable from ENV_FILE (the
+# file is never sourced). Sets the variable named by $1 in this shell; returns 1 when not found.
+load_env_var() {
+  local name="$1" line
+  [ -n "${!name:-}" ] && return 0
   [ -n "${ENV_FILE:-}" ] && [ -r "$ENV_FILE" ] || return 1
-  local line
-  line="$(grep -E '^(export[[:space:]]+)?DISCORD_SYSTEM_LOG_WEBHOOK=' "$ENV_FILE" | tail -n 1)"
+  line="$(grep -E "^(export[[:space:]]+)?${name}=" "$ENV_FILE" | tail -n 1)"
   line="${line#export }"
-  line="${line#DISCORD_SYSTEM_LOG_WEBHOOK=}"
+  line="${line#"${name}"=}"
   line="${line%\"}"; line="${line#\"}"; line="${line%\'}"; line="${line#\'}"
   [ -n "$line" ] || return 1
-  DISCORD_SYSTEM_LOG_WEBHOOK="$line"
+  printf -v "$name" '%s' "$line"
 }
 
-# Posts a plain message. The URL goes to curl through its config on stdin, so it never appears in
-# the process list, and curl's own output is discarded so it can never reach the log.
+# Optional bot route: PRODUCER_ALERT_CHANNEL_ID (digits, 17-20) selects a Discord channel that the
+# bot posts into via its local HTTP API. Returns 0 only for a usable configuration.
+BOT_API_DEFAULT_URL="http://127.0.0.1:3003"
+bot_route_configured() {
+  [ -n "${PRODUCER_ALERT_CHANNEL_ID:-}" ] || return 1
+  case "$PRODUCER_ALERT_CHANNEL_ID" in
+    *[!0-9]*) log "PRODUCER_ALERT_CHANNEL_ID ignored: digits only expected"; return 1 ;;
+  esac
+  local n=${#PRODUCER_ALERT_CHANNEL_ID}
+  if [ "$n" -lt 17 ] || [ "$n" -gt 20 ]; then
+    log "PRODUCER_ALERT_CHANNEL_ID ignored: expected 17 to 20 digits"
+    return 1
+  fi
+  return 0
+}
+
+# Resolves the bot base URL; only plain-http loopback origins are accepted so the API key can
+# never be sent to another host.
+bot_base_url() {
+  local url="${PRODUCER_BOT_API_URL:-$BOT_API_DEFAULT_URL}"
+  url="${url%/}"
+  if printf '%s' "$url" | grep -Eq '^http://(127\.0\.0\.1|localhost)(:[0-9]{1,5})?$'; then
+    printf '%s' "$url"
+    return 0
+  fi
+  log "PRODUCER_BOT_API_URL refused: only http://127.0.0.1[:port] or http://localhost[:port] are allowed"
+  return 1
+}
+
+# Posts $1 (already JSON-escaped text) as an embed through the bot. The key and URL go to curl via
+# its config on stdin, so they never reach the process list; curl's output is only inspected for
+# the status and the success flag, never logged. Returns 0 only on HTTP 2xx with success:true.
+post_via_bot() {
+  local base json out code body
+  base="$(bot_base_url)" || return 1
+  if ! load_env_var BOT_API_KEY; then
+    log "bot alert skipped: BOT_API_KEY not available"
+    return 1
+  fi
+  case "$BOT_API_KEY" in
+    '' | *[!A-Za-z0-9._~+/=-]*) log "bot alert skipped: BOT_API_KEY has unsupported characters"; return 1 ;;
+  esac
+  json="{\"channelId\":\"${PRODUCER_ALERT_CHANNEL_ID}\",\"embed\":{\"description\":\"$1\"}}"
+  out="$(printf 'url = "%s/api/discord/send-embed"\nheader = "x-api-key: %s"\n' "$base" "$BOT_API_KEY" |
+    curl -s -m "$BOT_TIMEOUT" --noproxy '*' -K - -H 'Content-Type: application/json' --data-binary "$json" \
+      -w '\n%{http_code}' 2>/dev/null)"
+  code="${out##*$'\n'}"
+  body="${out%$'\n'*}"
+  case "$code" in
+    2??)
+      if printf '%s' "$body" | grep -Eq '"success"[[:space:]]*:[[:space:]]*true'; then return 0; fi
+      log "bot alert reported failure (HTTP $code), falling back to webhook"
+      return 1
+      ;;
+    *) log "bot alert failed (HTTP ${code:-none}), falling back to webhook"; return 1 ;;
+  esac
+}
+
+# Posts a plain message: through the bot when PRODUCER_ALERT_CHANNEL_ID is set, otherwise (or when
+# the bot fails) through the webhook. ALERT_PATH records what delivered it: bot, webhook or none.
+# The webhook URL goes to curl through its config on stdin, so it never appears in the process
+# list, and curl's own output is discarded so it can never reach the log.
+ALERT_PATH="none"
 post_alert() {
-  if ! load_webhook; then
+  local text json code
+  ALERT_PATH="none"
+  text="$(printf '%s' "$1" | tr -d '\000-\037' | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' | cut -c1-1500)"
+  if bot_route_configured && post_via_bot "$text"; then
+    ALERT_PATH="bot"
+    return 0
+  fi
+  if ! load_env_var DISCORD_SYSTEM_LOG_WEBHOOK; then
     log "alert not sent (no webhook configured): $1"
     return 1
   fi
-  local text json code
-  text="$(printf '%s' "$1" | tr -d '\000-\037' | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' | cut -c1-1500)"
   json="{\"content\":\"${text}\"}"
   code="$(printf 'url = "%s"\n' "$DISCORD_SYSTEM_LOG_WEBHOOK" |
     curl -s -m 20 -K - -H 'Content-Type: application/json' --data-binary "$json" \
       -o /dev/null -w '%{http_code}' 2>/dev/null)"
   case "$code" in
-    2??) return 0 ;;
+    2??) ALERT_PATH="webhook"; return 0 ;;
     *) log "alert delivery failed (HTTP ${code:-none})"; return 1 ;;
   esac
 }
@@ -175,8 +256,21 @@ cmd_check_age() {
   return 1
 }
 
+# Sends a test message through the normal alert path and reports which route delivered it. Fails
+# when nothing was delivered, or when the bot route was configured but the webhook had to be used.
+cmd_test_alert() {
+  post_alert "Testmeldung: Producer-Meldungen von $(hostname -s 2>/dev/null) laufen jetzt in diesem Kanal." || true
+  echo "alert path: $ALERT_PATH"
+  [ "$ALERT_PATH" != "none" ] || return 1
+  if bot_route_configured && [ "$ALERT_PATH" != "bot" ]; then
+    return 1
+  fi
+  return 0
+}
+
 case "${1:-run}" in
   run) cmd_run ;;
   check-age) cmd_check_age ;;
-  *) echo "usage: cron-run.sh run|check-age" >&2; exit 2 ;;
+  test-alert) cmd_test_alert ;;
+  *) echo "usage: cron-run.sh run|check-age|test-alert" >&2; exit 2 ;;
 esac
