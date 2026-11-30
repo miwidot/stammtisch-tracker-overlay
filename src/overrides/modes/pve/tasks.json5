@@ -142,4 +142,182 @@
       },
     ],
   },
+
+  // Killer Argument - completion reward
+  // Proof: https://escapefromtarkov.fandom.com/wiki/Killer_Argument?oldid=368558
+  // Temporary fix for https://github.com/the-hideout/tarkov-data-manager/pull/912
+  // Remove after the live API matches in this mode.
+  '674605df60a98cad1b0ec799': {
+    finishRewards: {
+      items: [
+        {
+          item: {
+            id: '569668774bdc2da2298b4568',
+            name: 'Euros',
+            shortName: 'EUR',
+          },
+          count: 1650,
+          attributes: {},
+        },
+        {
+          item: {
+            id: '657eb3773271d8578610fe28',
+            name: 'SIG MCX-SPEAR 6.8x51 assault rifle Default',
+            shortName: 'SPEAR 6.8 Default',
+          },
+          count: 1,
+          attributes: {},
+        },
+        {
+          item: {
+            id: '6529302b8c26af6326029fb7',
+            name: '6.8x51mm SIG FMJ',
+            shortName: 'FMJ',
+          },
+          count: 80, // Was: 51.
+          attributes: {},
+        },
+        {
+          item: {
+            id: '65293c38fc460e50a509cb25',
+            name: 'AR-10 7.62x51 Lancer L7AWM 20-round magazine',
+            shortName: 'L7AWM',
+          },
+          count: 3,
+          attributes: {},
+        },
+      ],
+      traderStanding: [],
+      offerUnlock: [],
+      skillLevelReward: [],
+      traderUnlock: [],
+      craftUnlock: [],
+      achievement: [],
+      customization: [],
+      traderDialogueUnlock: [],
+      locationUnlock: [],
+    },
+  },
+
+  // Arena Business [PVE ZONE] - completion reward
+  // Proof: https://escapefromtarkov.fandom.com/wiki/Arena_Business?oldid=368578
+  // Temporary fix for https://github.com/the-hideout/tarkov-data-manager/pull/912
+  // Remove after the live API matches in this mode.
+  '697878057aa1273126030fb0': {
+    finishRewards: {
+      items: [
+        {
+          item: {
+            id: '5d235b4d86f7742e017bc88a',
+            name: 'GP coin',
+            shortName: 'GP',
+          },
+          count: 250, // Was: 102.
+          attributes: {},
+        },
+        {
+          item: {
+            id: '6656560053eaaa7a23349c86',
+            name: 'Lega Medal',
+            shortName: 'Lega',
+          },
+          count: 1,
+          attributes: {},
+        },
+        {
+          item: {
+            id: '66572b3f6a723f7f005a066c',
+            name: 'Locked weapon crate (Rare)',
+            shortName: 'Weapons (Rare)',
+          },
+          count: 1,
+          attributes: {},
+        },
+        {
+          item: {
+            id: '66572b88ac60f009f270d1dc',
+            name: 'Locked supply crate (Rare)',
+            shortName: 'Supplies (Rare)',
+          },
+          count: 1,
+          attributes: {},
+        },
+        {
+          item: {
+            id: '66572bb3ac60f009f270d1df',
+            name: 'Locked valuables crate (Rare)',
+            shortName: 'Valuables (Rare)',
+          },
+          count: 2,
+          attributes: {},
+        },
+      ],
+      traderStanding: [],
+      offerUnlock: [],
+      skillLevelReward: [],
+      traderUnlock: [],
+      craftUnlock: [],
+      achievement: [],
+      customization: [],
+      traderDialogueUnlock: [],
+      locationUnlock: [],
+    },
+  },
+
+  // To Great Heights! - Part 4 [PVE ZONE] - completion reward
+  // Proof: https://escapefromtarkov.fandom.com/wiki/To_Great_Heights%21_-_Part_4?oldid=368584
+  // Temporary fix for https://github.com/the-hideout/tarkov-data-manager/pull/912
+  // Remove after the live API matches in this mode.
+  '683421515619c8e2a9031511': {
+    finishRewards: {
+      traderStanding: [
+        {
+          standing: 0.05,
+          trader: {
+            id: '6617beeaa9cfa777ca915b7c',
+            name: 'Ref',
+            normalizedName: 'ref',
+            imageLink: 'https://assets.tarkov.dev/6617beeaa9cfa777ca915b7c.webp',
+          },
+        },
+      ],
+      items: [
+        {
+          item: {
+            id: '5d235b4d86f7742e017bc88a',
+            name: 'GP coin',
+            shortName: 'GP',
+          },
+          count: 35,
+          attributes: {},
+        },
+        {
+          item: {
+            id: '5449016a4bdc2d6f028b456f',
+            name: 'Roubles',
+            shortName: 'RUB',
+          },
+          count: 2500000, // Was: 1000002.
+          attributes: {},
+        },
+        {
+          item: {
+            id: '66572b88ac60f009f270d1dc',
+            name: 'Locked supply crate (Rare)',
+            shortName: 'Supplies (Rare)',
+          },
+          count: 1,
+          attributes: {},
+        },
+      ],
+      offerUnlock: [],
+      skillLevelReward: [],
+      traderUnlock: [],
+      craftUnlock: [],
+      achievement: [],
+      customization: [],
+      traderDialogueUnlock: [],
+      locationUnlock: [],
+    },
+  },
 }

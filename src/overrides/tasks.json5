@@ -1233,6 +1233,10 @@
   //
   // 2026-08-10 - S1: now requires Prapor LL2 instead of player level
   '59675ea386f77414b32bded2': {
+    // Postman Pat - Part 1 - Kappa flag follows Collector's prerequisite graph.
+    // Proof: https://github.com/the-hideout/tarkov-data-manager/pull/913
+    // Remove after all three live API modes match.
+    kappaRequired: false, // Was: true.
     traderRequirements: [
       {
         id: 'overlay.59675ea386f77414b32bded2.54cb50c76803fa8b248b4571.level.>=.2',
@@ -3648,4 +3652,169 @@
   // The legacy Lightkeeper access-chain patches were retired after all eight
   // IDs disappeared from regular, pve and pvp-season upstream task data.
   // Proof: https://json.tarkov.dev/regular/tasks (also /pve/tasks, /pvp-season/tasks)
+
+  // Thirsty - Secrets - completion reward
+  // Proof: https://escapefromtarkov.fandom.com/wiki/Thirsty_-_Secrets?oldid=368377
+  // Temporary fix for https://github.com/the-hideout/tarkov-data-manager/pull/911
+  // Remove after all three live API modes match.
+  '665eeca92f7aedcc900b0437': {
+    finishRewards: {
+      items: [
+        {
+          item: {
+            id: '66507eabf5ddb0818b085b68',
+            name: '2A2-(b-TG) stimulant injector',
+            shortName: '2A2-(b-TG)',
+          },
+          count: 6, // Was: two six-injector entries.
+          attributes: {},
+        },
+        {
+          item: {
+            id: '619cbf7d23893217ec30b689',
+            name: 'Injector case',
+            shortName: 'Injectors',
+          },
+          count: 1,
+          attributes: {},
+        },
+      ],
+      traderStanding: [],
+      offerUnlock: [],
+      skillLevelReward: [],
+      traderUnlock: [],
+      craftUnlock: [],
+      achievement: [],
+      customization: [],
+      traderDialogueUnlock: [],
+      locationUnlock: [],
+    },
+  },
+
+  // Hobby Club - completion reward
+  // Proof: https://escapefromtarkov.fandom.com/wiki/Hobby_Club?oldid=368402
+  // Temporary fix for https://github.com/the-hideout/tarkov-data-manager/pull/912
+  // Remove after all three live API modes match.
+  '684009026ceedc792c09b2a7': {
+    finishRewards: {
+      items: [
+        {
+          item: {
+            id: '707265736574000000000000',
+            name: 'TheAKGuy AK-50 .50 BMG anti-materiel rifle Default',
+            shortName: 'AK-50 Default',
+          },
+          count: 1,
+          attributes: {},
+        },
+        {
+          item: {
+            id: '67d418d0ffb910d21f04720e',
+            name: 'M82A1 .50 BMG 10-round magazine',
+            shortName: 'M82',
+          },
+          count: 2,
+          attributes: {},
+        },
+        {
+          item: {
+            id: '67dc255ee3028a8b120efc48',
+            name: '.50 BMG M33',
+            shortName: 'M33',
+          },
+          count: 50, // Was: 18.
+          attributes: {},
+        },
+      ],
+      offerUnlock: [
+        {
+          id: '68417fd7a033847f3d249da8',
+          level: 4,
+          item: {
+            id: '67d41883f378a36c4706eeb7',
+            name: 'AK-50 .50 BMG muzzle brake',
+            shortName: 'AK-50 MB',
+          },
+          count: 1,
+          contains: [],
+          attributes: [],
+          trader: {
+            id: '5a7c2eca46aef81a7ca2145d',
+            name: 'Mechanic',
+            normalizedName: 'mechanic',
+            imageLink: 'https://assets.tarkov.dev/5a7c2eca46aef81a7ca2145d.webp',
+          },
+        },
+        {
+          id: '68417fe0b44477d8fdff72bb',
+          level: 4,
+          item: {
+            id: '67d417c023ec241bb70d4896',
+            name: 'AK-50 M-LOK handguard with gas tube',
+            shortName: 'AK-50',
+          },
+          count: 1,
+          contains: [],
+          attributes: [],
+          trader: {
+            id: '5a7c2eca46aef81a7ca2145d',
+            name: 'Mechanic',
+            normalizedName: 'mechanic',
+            imageLink: 'https://assets.tarkov.dev/5a7c2eca46aef81a7ca2145d.webp',
+          },
+        },
+        {
+          id: '68417fe69be3ee48d121038e',
+          level: 4,
+          item: {
+            id: '67d416e19bd76ef20f0e743b',
+            name: 'AK-50 dust cover',
+            shortName: 'AK-50 DC',
+          },
+          count: 1,
+          contains: [],
+          attributes: [],
+          trader: {
+            id: '5a7c2eca46aef81a7ca2145d',
+            name: 'Mechanic',
+            normalizedName: 'mechanic',
+            imageLink: 'https://assets.tarkov.dev/5a7c2eca46aef81a7ca2145d.webp',
+          },
+        },
+        {
+          id: '68417feb83deebef3064cfca',
+          level: 4,
+          item: {
+            id: '67d4178bffb910d21f04720a',
+            name: 'AK-50 .50 BMG 24 inch barrel',
+            shortName: 'AK-50 24"',
+          },
+          count: 1,
+          contains: [],
+          attributes: [],
+          trader: {
+            id: '5a7c2eca46aef81a7ca2145d',
+            name: 'Mechanic',
+            normalizedName: 'mechanic',
+            imageLink: 'https://assets.tarkov.dev/5a7c2eca46aef81a7ca2145d.webp',
+          },
+        },
+      ],
+      traderStanding: [],
+      skillLevelReward: [],
+      traderUnlock: [],
+      craftUnlock: [],
+      achievement: [],
+      customization: [],
+      traderDialogueUnlock: [],
+      locationUnlock: [],
+    },
+  },
+
+  // Postman Pat - Part 2 - Kappa flag follows Collector's prerequisite graph.
+  // Proof: https://github.com/the-hideout/tarkov-data-manager/pull/913
+  // Remove after all three live API modes match.
+  '596760e186f7741e11214d58': {
+    kappaRequired: false, // Was: true.
+  },
 }
