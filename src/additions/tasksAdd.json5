@@ -3350,7 +3350,7 @@
   },
 
   // To the Light - A Time to Gather Stones
-  // Proof: https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_A_Time_to_Gather_Stones
+  // Proof: https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_A_Time_to_Gather_Stones?oldid=368567
   placeholder_to_the_light_a_time_to_gather_stones: {
     id: 'placeholder_to_the_light_a_time_to_gather_stones',
     name: 'To the Light - A Time to Gather Stones',
@@ -3376,7 +3376,7 @@
     objectives: [
       {
         id: 'placeholder_to_the_light_a_time_to_gather_stones_obj01',
-        description: 'Hand over 3 found in raid PMC dogtags (Level 30 or higher)',
+        description: 'Hand over 2 found in raid PMC dogtags (Level 30 or higher)',
         type: 'giveItem',
         // Was: requirement fields missing. Both PMC factions use the same catalog pool as The Punisher - Part 6. https://www.tarkovhead.com/en/quest/regular/to-the-light-a-time-to-gather-stones
         items: [
@@ -3440,7 +3440,7 @@
         dogTagLevel: 30,
         optional: false,
         foundInRaid: true,
-        count: 3,
+        count: 2, // Was: 3.
       },
     ],
   },
