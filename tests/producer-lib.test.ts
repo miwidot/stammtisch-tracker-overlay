@@ -3,7 +3,6 @@ import {
   existsSync,
   lstatSync,
   mkdirSync,
-  mkdtempSync,
   readFileSync,
   readdirSync,
   readlinkSync,
@@ -11,10 +10,10 @@ import {
   symlinkSync,
   writeFileSync,
 } from 'node:fs';
-import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
+import { itPosix, makeTempDir } from './producer-test-support.js';
 import {
   CATALOG_MANIFEST_FILE,
   DEFAULT_PRODUCER_APP_URL,
@@ -43,7 +42,7 @@ const COMMIT = 'c'.repeat(40);
 // The OS reclaims these temp directories; tests never delete files they created.
 let root: string;
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), 'producer-lib-'));
+  root = makeTempDir('producer-lib-');
 });
 
 describe('tracker.lock.json', () => {
@@ -226,7 +225,7 @@ describe('publishRelease', () => {
   const ID1 = '20261121T130000Z-aaaaaaaa';
   const ID2 = '20261121T140000Z-bbbbbbbb';
 
-  it('moves staging into releases/ and points current at it with a relative link', () => {
+  itPosix('moves staging into releases/ and points current at it with a relative link', () => {
     const staging = stage(join(root, '.staging-1'));
     const target = publishRelease(root, staging, ID1);
     expect(existsSync(staging)).toBe(false);
@@ -237,7 +236,7 @@ describe('publishRelease', () => {
     expect(currentRelease(root)).toBe(ID1);
   });
 
-  it('flips current to the newer release and keeps the older one intact', () => {
+  itPosix('flips current to the newer release and keeps the older one intact', () => {
     publishRelease(root, stage(join(root, '.staging-1')), ID1);
     publishRelease(root, stage(join(root, '.staging-2')), ID2);
     expect(currentRelease(root)).toBe(ID2);
@@ -253,7 +252,7 @@ describe('publishRelease', () => {
     expect(existsSync(join(root, 'releases', ID1))).toBe(false);
   });
 
-  it('refuses a release id that already exists and leaves it untouched', () => {
+  itPosix('refuses a release id that already exists and leaves it untouched', () => {
     publishRelease(root, stage(join(root, '.staging-1')), ID1);
     const again = stage(join(root, '.staging-2'));
     expect(() => publishRelease(root, again, ID1)).toThrow(/already exists/);
@@ -278,7 +277,7 @@ describe('pruneReleases', () => {
     mkdirSync(join(root, 'releases', 'not-a-release'));
   }
 
-  it('keeps the newest N and never touches foreign directories', () => {
+  itPosix('keeps the newest N and never touches foreign directories', () => {
     seed();
     publishRelease(root, stage(join(root, '.s')), '20261126T120000Z-00000006');
     const removed = pruneReleases(root, 3);
@@ -288,7 +287,7 @@ describe('pruneReleases', () => {
     );
   });
 
-  it('never removes the release current points at, even when it is old', () => {
+  itPosix('never removes the release current points at, even when it is old', () => {
     seed();
     publishRelease(root, stage(join(root, '.s')), '20260101T000000Z-0000000a');
     pruneReleases(root, 1);
@@ -296,8 +295,12 @@ describe('pruneReleases', () => {
     expect(existsSync(join(root, 'releases', '20260101T000000Z-0000000a'))).toBe(true);
   });
 
-  it('is a no-op without a releases directory and rejects bad keep values', () => {
+  // Needs a root the guard accepts, which it only does for POSIX paths.
+  itPosix('is a no-op without a releases directory', () => {
     expect(pruneReleases(root, 2)).toEqual([]);
+  });
+
+  it('rejects bad keep values', () => {
     for (const keep of [0, -1, 1.5, Number.NaN]) expect(() => pruneReleases(root, keep)).toThrow();
   });
 });
@@ -352,13 +355,13 @@ describe('version regression guard', () => {
     }
   );
 
-  it('refuses a lower version than the live release with both versions in the message', () => {
+  itPosix('refuses a lower version than the live release with both versions in the message', () => {
     liveRelease('1.184');
     expect(() => assertNoVersionRegression(root, '1.67')).toThrow(VersionRegressionError);
     expect(() => assertNoVersionRegression(root, '1.67')).toThrow(/1\.184 to 1\.67/);
   });
 
-  it('allows equal and higher versions', () => {
+  itPosix('allows equal and higher versions', () => {
     liveRelease('1.184');
     expect(() => assertNoVersionRegression(root, '1.184')).not.toThrow();
     expect(() => assertNoVersionRegression(root, '1.185')).not.toThrow();
@@ -369,15 +372,15 @@ describe('version regression guard', () => {
     expect(() => assertNoVersionRegression(root, '1.1')).not.toThrow();
   });
 
-  it.each([[undefined], [null], [''], [184], ['dev']])(
-    'does not block when the live manifest version is %j',
-    (version) => {
+  // currentRelease reads the `current` symlink, so a live release can only be staged on POSIX.
+  for (const version of [undefined, null, '', 184, 'dev']) {
+    itPosix(`does not block when the live manifest version is ${JSON.stringify(version)}`, () => {
       liveRelease(version);
       expect(() => assertNoVersionRegression(root, '1.1')).not.toThrow();
-    }
-  );
+    });
+  }
 
-  it('does not block when the live manifest is corrupt', () => {
+  itPosix('does not block when the live manifest is corrupt', () => {
     liveRelease('1.184');
     writeFileSync(
       join(root, 'releases', '20261121T130000Z-aaaaaaaa', 'producer-manifest.json'),

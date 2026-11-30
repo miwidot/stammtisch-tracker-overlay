@@ -1,13 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from './test-support.js';
-import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  readdirSync,
-  writeFileSync,
-} from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
@@ -18,6 +10,7 @@ import {
   currentRelease,
   keyToFileName,
 } from '../scripts/producer/lib.js';
+import { describePosix, itPosix, makeTempDir } from './producer-test-support.js';
 import type { Runner } from '../scripts/producer/process.js';
 
 const OVERLAY_SHA = 'a'.repeat(64);
@@ -45,7 +38,7 @@ let seenEnv: NodeJS.ProcessEnv | undefined;
 let seenArgs: string[] | undefined;
 
 beforeEach(() => {
-  work = mkdtempSync(join(tmpdir(), 'build-catalogs-'));
+  work = makeTempDir('build-catalogs-');
   out = join(work, 'out');
   serverClosed = 0;
   seenEnv = undefined;
@@ -107,7 +100,7 @@ function leftovers(): string[] {
   return existsSync(out) ? readdirSync(out).filter((name) => name !== 'releases') : [];
 }
 
-describe('runPipeline success', () => {
+describePosix('runPipeline success', () => {
   it('publishes a verified release with an honest manifest and flips current', async () => {
     const { releaseDir, manifest } = await runPipeline(options(), makeDeps(writeCatalog));
     expect(currentRelease(out)).toBe(manifest.releaseId);
@@ -176,7 +169,7 @@ function overlayPair(version: string, sha: string) {
   };
 }
 
-describe('runPipeline version regression guard', () => {
+describePosix('runPipeline version regression guard', () => {
   const LATER = () => new Date(NOW.getTime() + 3_600_000);
   function depsFor(version: string, sha: string, calls: string[]): PipelineDeps {
     const deps = makeDeps((target) => writeCatalog(target, sha));
@@ -312,7 +305,7 @@ describe('runPipeline never leaves partial output', () => {
     await expectNothingPublished(deps, /expected pinned/);
   });
 
-  it('keeps the previous release live when a later run fails', async () => {
+  itPosix('keeps the previous release live when a later run fails', async () => {
     const first = await runPipeline(options(), makeDeps(writeCatalog));
     await expect(
       runPipeline(
@@ -327,7 +320,7 @@ describe('runPipeline never leaves partial output', () => {
     expect(leftovers()).toEqual(['current']);
   });
 
-  it('releases the run lock after a failure so the next run can start', async () => {
+  itPosix('releases the run lock after a failure so the next run can start', async () => {
     await expect(
       runPipeline(
         options(),

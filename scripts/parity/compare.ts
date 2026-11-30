@@ -56,7 +56,7 @@ function isObject(value: unknown): value is { [key: string]: Json } {
 }
 
 /** Collects `data.<key>` arrays of id-bearing objects and `data.strings` key sets. */
-export function idSets(body: Json): Map<string, Set<string>> {
+function idSets(body: Json): Map<string, Set<string>> {
   const sets = new Map<string, Set<string>>();
   const data = isObject(body) ? body.data : undefined;
   if (!isObject(data)) return sets;
@@ -134,7 +134,7 @@ export function compareEndpoint(
 }
 
 /** Resolves `@tt:` references through a strings table; unknown references stay as they are. */
-export function resolveName(ref: unknown, strings: Record<string, string>): unknown {
+function resolveName(ref: unknown, strings: Record<string, string>): unknown {
   return typeof ref === 'string' && Object.hasOwn(strings, ref) ? strings[ref] : ref;
 }
 
