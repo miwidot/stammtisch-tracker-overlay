@@ -10,7 +10,11 @@ import {
   type TaskData,
   type TaskOverride,
 } from '../src/lib/index.js';
-import { applyTaskOverride, getTaskOverrideForMode } from '../examples/apply-overlay.js';
+import {
+  applyTaskOverride,
+  getTaskAdditionsForMode,
+  getTaskOverrideForMode,
+} from '../examples/apply-overlay.js';
 
 const TASK_IDS = {
   oldGlory: '639135b04ed9512be67647d7',
@@ -237,6 +241,51 @@ describe('task correction data', () => {
 });
 
 describe('mode-specific task correction consumption', () => {
+  it('uses The Other Side for Getting Acquainted in PvP while preserving the PvE addition', () => {
+    const overlay = loadJsonFile<Parameters<typeof getTaskAdditionsForMode>[0]>(
+      join(paths.distDir, 'overlay.json')
+    );
+    const gettingAcquaintedId = '625d700cc48e6c62a440fab5';
+    const knockKnockId = '625d7005a4eb80027c4f2e09';
+    const otherSideId = 'placeholder_to_the_light_the_other_side';
+    const tasksFor = (mode: (typeof SUPPORTED_GAME_MODES)[number]) =>
+      getTaskAdditionsForMode(overlay, mode) as TaskData[];
+
+    const pveTask = tasksFor('pve').find((task) => task.id === gettingAcquaintedId)!;
+    expect(pveTask.taskRequirements).toEqual([
+      { task: { id: knockKnockId, name: 'Knock-Knock' }, status: ['complete'] },
+    ]);
+
+    for (const mode of ['regular', 'pvp-season'] as const) {
+      const tasks = tasksFor(mode);
+      const gettingAcquainted = tasks.find((task) => task.id === gettingAcquaintedId)!;
+      const otherSide = tasks.find((task) => task.id === otherSideId)!;
+      expect(otherSide.wikiLink).toBe(
+        'https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_The_Other_Side'
+      );
+      expect(gettingAcquainted).toEqual({
+        ...pveTask,
+        taskRequirements: [
+          { task: { id: otherSide.id, name: otherSide.name }, status: ['complete'] },
+        ],
+      });
+
+      const requirement = deriveTaskUnlockDefinition(gettingAcquainted);
+      for (const [status, expected] of [
+        ['active', 'blocked'],
+        ['complete', 'available'],
+      ] as const) {
+        expect(
+          evaluateTaskUnlock(gettingAcquainted, requirement, {
+            taskStatuses: { [otherSide.id]: status, [knockKnockId]: 'complete' },
+            traderUnlocked: { '5a7c2eca46aef81a7ca2145d': true },
+            mapAccess: { '5704e4dad2720bb55b8b4567': true },
+          }).status
+        ).toBe(expected);
+      }
+    }
+  });
+
   it('retires Lightkeeper patches whose IDs disappeared from every upstream mode', () => {
     // Verified against /{regular,pve,pvp-season}/tasks: none of these IDs
     // remains upstream. The shared and mode patches must not retain dead edits.

@@ -634,21 +634,21 @@
   // The wiki pages linked per entry are current (no {{Historical content}}).
   // Remove these once tarkov.dev serves the IDs again (check-overrides flags it).
   //
-  // Getting Acquainted keeps upstream's only start edge (Knock-Knock,
-  // 625d7005a4eb80027c4f2e09) even though that task is retired; it is re-added
-  // below as a disabled anchor. The wiki reads Getting Acquainted as following
-  // "To the Light - The Other Side", but that quest has no known ID and the wiki
-  // `previous` field is not proof of an unlock edge (AGENTS.md), so the recorded
-  // edge is kept and consumers resolve it as unknown rather than available.
+  // The EFT 1.3.5.1 SPT BE template requires completing The Other Side
+  // (6a88255e8636c03a2d09ba37), matching in-game Regular and Seasonal PvP chains.
+  // Use the published overlay ID for The Other Side so existing completion
+  // and objective marks still apply. PvE has a separate addition for its
+  // previously recorded Knock-Knock requirement, pending current PvE evidence.
   //
   // Upstream names all three Make Amends hand-ins (6391d90f..., 6391d912...,
   // 6391d914...) just "Make Amends" and they share objective IDs; the
   // "(after <task>)" suffix is an overlay label so each ID keeps a unique name.
   // The other ten "To the Light - ..." quests (Trust but Verify through The Other
-  // Side) have no known task or objective IDs; they are added below as
+  // Side) use placeholder IDs for tracking; they are added below as
   // placeholders (see the placeholder block at the end of this file).
 
   // To the Light - Getting Acquainted
+  // Proof: https://github.com/SP-Tushonka/server-csharp/blob/2ed6fc3a592f9029d5ebbdcee3a949c62b5e1ba9/Libraries/SPTushonka.Server.Assets/SPT_Data/database/templates/quests.json
   // Proof: https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Getting_Acquainted
   '625d700cc48e6c62a440fab5': {
     id: '625d700cc48e6c62a440fab5',
@@ -669,10 +669,11 @@
     factionName: 'Any',
     experience: 32000,
     taskRequirements: [
+      // Was: Knock-Knock (625d7005a4eb80027c4f2e09). See the PvE addition for that mode.
       {
         task: {
-          id: '625d7005a4eb80027c4f2e09',
-          name: 'Knock-Knock',
+          id: 'placeholder_to_the_light_the_other_side',
+          name: 'To the Light - The Other Side',
         },
         status: ['complete'],
       },

@@ -1,4 +1,160 @@
 {
+  // To the Light - Getting Acquainted (PvE)
+  // An older in-game PvE template requires Knock-Knock. Keep the existing
+  // prerequisite here until a current PvE template confirms a replacement.
+  // Keep the remaining fields aligned with the shared task addition.
+  // Proof: https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Getting_Acquainted
+  '625d700cc48e6c62a440fab5': {
+    id: '625d700cc48e6c62a440fab5',
+    name: 'To the Light - Getting Acquainted',
+    normalizedName: 'getting-acquainted',
+    wikiLink: 'https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Getting_Acquainted',
+    trader: {
+      id: '5a7c2eca46aef81a7ca2145d',
+      name: 'Mechanic',
+    },
+    map: {
+      id: '5704e4dad2720bb55b8b4567',
+      name: 'Lighthouse',
+    },
+    minPlayerLevel: 0,
+    kappaRequired: false,
+    lightkeeperRequired: false,
+    factionName: 'Any',
+    experience: 32000,
+    taskRequirements: [
+      {
+        task: {
+          id: '625d7005a4eb80027c4f2e09',
+          name: 'Knock-Knock',
+        },
+        status: ['complete'],
+      },
+    ],
+    traderRequirements: [],
+    objectives: [
+      {
+        id: '6391e2f9e705511c8a4a1b85',
+        description: 'Obtain the V3 Flash drive on Lighthouse',
+        type: 'findQuestItem',
+        maps: [
+          {
+            id: '5704e4dad2720bb55b8b4567',
+            name: 'Lighthouse',
+          },
+        ],
+        questItem: {
+          id: '6331bb0d1aa9f42b804997a6',
+          name: 'Secure Flash drive V3',
+          shortName: 'V3 Flash',
+        },
+        possibleLocations: [
+          {
+            map: {
+              id: '5704e4dad2720bb55b8b4567',
+              name: 'Lighthouse',
+            },
+            positions: [
+              {
+                x: -122.0297,
+                y: 37.5548,
+                z: 94.43048,
+              },
+              {
+                x: -116.7881,
+                y: 40.7411,
+                z: 88.89661,
+              },
+              {
+                x: -64.5793,
+                y: 27.5448,
+                z: 112.52942,
+              },
+            ],
+          },
+        ],
+        optional: false,
+        count: 1,
+      },
+      {
+        id: '6391e31bfa894f0a866afdec',
+        description: 'Reflash the Radio transmitter',
+        type: 'findItem',
+        items: [
+          {
+            id: '62e910aaf957f2915e0a5e36',
+            name: 'Digital secure DSP radio transmitter',
+            shortName: 'DSPT',
+          },
+        ],
+        optional: false,
+        foundInRaid: false,
+        count: 1,
+      },
+      {
+        id: '6391e329c115f907b14700b1',
+        description: 'Hand over the flash drive',
+        type: 'giveQuestItem',
+        questItem: {
+          id: '6331bb0d1aa9f42b804997a6',
+          name: 'Secure Flash drive V3',
+          shortName: 'V3 Flash',
+        },
+        optional: false,
+        count: 1,
+      },
+      {
+        id: '63ab727b1287ef0b827d0c95',
+        description: 'Visit the Lighthouse building',
+        type: 'visit',
+        maps: [
+          {
+            id: '5704e4dad2720bb55b8b4567',
+            name: 'Lighthouse',
+          },
+        ],
+        zones: [
+          {
+            map: {
+              id: '5704e4dad2720bb55b8b4567',
+              name: 'Lighthouse',
+            },
+            position: {
+              x: 442.23,
+              y: 24.11,
+              z: 460.69,
+            },
+            outline: [
+              {
+                x: 429.81,
+                y: 18.26,
+                z: 447.88,
+              },
+              {
+                x: 429.81,
+                y: 18.26,
+                z: 473.5,
+              },
+              {
+                x: 454.66,
+                y: 18.26,
+                z: 473.5,
+              },
+              {
+                x: 454.66,
+                y: 18.26,
+                z: 447.88,
+              },
+            ],
+            top: 29.97,
+            bottom: 18.26,
+          },
+        ],
+        optional: false,
+      },
+    ],
+  },
+
   // PvE player report and game templates document this follow-up branch.
   // Keep the canonical game IDs for EFT log imports and acceptance tracking.
   // Cut Down to the Root (Jaeger)
