@@ -97,6 +97,8 @@ export interface ProducerManifest {
   tracker: { repo: string; commit: string };
   source: { tarkovDev: string };
   catalog: { objects: number; files: number; bytes: number };
+  /** Present only when the release carries the Season 2 preview (see season-preview.ts). */
+  seasonPreview?: { key: string; file: string; sha256: string; bytes: number };
   files: Record<string, string>;
 }
 
@@ -257,6 +259,7 @@ export function buildManifest(input: {
   tracker: TrackerLock;
   tarkovDev: string;
   staging: StagingSummary;
+  seasonPreview?: { key: string; file: string; sha256: string; bytes: number };
 }): ProducerManifest {
   return {
     schemaVersion: 1,
@@ -275,6 +278,7 @@ export function buildManifest(input: {
       files: input.staging.files,
       bytes: input.staging.bytes,
     },
+    ...(input.seasonPreview ? { seasonPreview: input.seasonPreview } : {}),
     files: input.staging.fileHashes,
   };
 }

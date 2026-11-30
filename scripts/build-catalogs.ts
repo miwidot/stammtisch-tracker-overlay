@@ -38,6 +38,13 @@ import {
   type TrackerLock,
 } from './producer/lib.js';
 import { runCommand, type Runner } from './producer/process.js';
+import {
+  readSeasonPreviewSource,
+  stageSeasonPreview,
+  validateSeasonPreview,
+  verifyStagedSeasonPreview,
+  type SeasonPreviewEntry,
+} from './producer/season-preview.js';
 import { ensureTracker, producerCommand } from './producer/tracker.js';
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -80,6 +87,8 @@ export interface PipelineDeps {
   buildOverlay: () => Promise<{ overlay: Buffer; neutral: Buffer }>;
   ensureTracker: typeof ensureTracker;
   serve: (files: Record<string, Buffer>, run: Runner) => Promise<LocalHttps>;
+  /** Bytes of src/previews/untar-control.json, or null when absent. Omitted: no preview. */
+  readSeasonPreview?: () => Buffer | null;
 }
 
 export function producerEnv(
@@ -111,6 +120,15 @@ export async function runPipeline(
     );
     // Before any expensive work and long before `current` can flip.
     if (!options.allowVersionRegression) assertNoVersionRegression(outRoot, overlay.version);
+    // Validated up front, long before `current` can flip: a missing preview is logged and left
+    // out (the tracker then answers 503 for the planner only), an invalid one stops the run.
+    const previewBytes = deps.readSeasonPreview?.() ?? null;
+    let preview: SeasonPreviewEntry | undefined;
+    if (previewBytes === null) {
+      console.error('[build-catalogs] no season preview in this checkout; release has none');
+    } else {
+      preview = validateSeasonPreview(previewBytes, rootDir);
+    }
     const trackerDir = await deps.ensureTracker(
       options.lock,
       options.toolsDir,
@@ -136,6 +154,10 @@ export async function runPipeline(
         APP_URL: options.appUrl ?? DEFAULT_PRODUCER_APP_URL,
       }),
     });
+    if (preview && previewBytes) {
+      stageSeasonPreview(staging, previewBytes);
+      verifyStagedSeasonPreview(staging, preview);
+    }
     const summary = verifyStaging(staging, overlay.sha256);
     const manifest = buildManifest({
       now: now(),
@@ -145,6 +167,7 @@ export async function runPipeline(
       tracker: options.lock,
       tarkovDev: TARKOV_DEV,
       staging: summary,
+      seasonPreview: preview,
     });
     writeManifest(staging, manifest);
     const releaseDir = publishRelease(outRoot, staging, releaseId);
@@ -207,7 +230,13 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
       appUrl: resolveProducerAppUrl(process.env.PRODUCER_APP_URL),
       allowVersionRegression: process.env.PRODUCER_ALLOW_VERSION_REGRESSION === '1',
     },
-    { run: runCommand, buildOverlay, ensureTracker, serve: serveFilesOverHttps }
+    {
+      run: runCommand,
+      buildOverlay,
+      ensureTracker,
+      serve: serveFilesOverHttps,
+      readSeasonPreview: () => readSeasonPreviewSource(rootDir),
+    }
   );
   console.error(
     `[build-catalogs] ${MANIFEST_FILE} written; set TARKOV_DATA_DIR=${resolve(outDir, 'current')}`

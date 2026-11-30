@@ -48,8 +48,9 @@ Kein Dependabot-Versions-Update im privaten Fork.
 | Datei                                                                                                       | Zweck                                                                                                              |
 | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | `FORK.md`                                                                                                   | dieses Dokument                                                                                                    |
-| `scripts/build-catalogs.ts`                                                                                 | Erzeuger: Overlay bauen, Tracker-Produzent laufen lassen, Kataloge atomar veröffentlichen                          |
+| `scripts/build-catalogs.ts`                                                                                 | Erzeuger: Overlay bauen, Tracker-Produzent laufen lassen, Kataloge und Season-2-Vorschau atomar veröffentlichen    |
 | `scripts/producer/lib.ts`, `tracker.ts`, `https-server.ts`, `process.ts`, `tracker.lock.json`               | Bausteine dazu und der Pin auf den Tracker-Commit                                                                  |
+| `scripts/producer/season-preview.ts`, `tests/season-preview-producer.test.ts`                               | Season-2-Vorschau (`src/previews/untar-control.json`) als Teil des Katalog-Releases (Abschnitt unten)              |
 | `scripts/producer/cron-run.sh`, `scripts/producer/prune-tools.ts`                                           | Cron-Wrapper mit Discord-Alarm (Webhook oder Kanal über die Bot-API); optionales Aufräumen alter Tracker-Checkouts |
 | `scripts/parity.ts`, `scripts/parity/{catalogs,compare,normalize}.ts`                                       | Paritätsprüfung gegen tarkovtracker.org                                                                            |
 | `tests/producer-lib.test.ts`, `producer-cron.test.ts`, `build-catalogs.test.ts`, `parity-normalize.test.ts` | Tests dazu                                                                                                         |
@@ -112,6 +113,16 @@ Der Produzent bekommt nur eine Allowlist an Umgebungsvariablen: keine Cloudflare
 **Repo-URL überschreiben:** Auf stammdev gehört der Deploy-Key des Tracker-Forks zum SSH-Alias `github-tracker`; dort `TRACKER_REPO=git@github-tracker:miwidot/stammtisch-tracker.git` setzen (oder `--tracker-repo`). Die SHA bleibt in der Lock-Datei.
 
 **Identität gegenüber `json.tarkov.dev`:** Der Produzent läuft mit bereinigter Umgebung. `build-catalogs.ts` übergibt deshalb `APP_URL` aus **`PRODUCER_APP_URL`** (öffentlicher https-Ursprung, ohne Zugangsdaten, kein lokaler Host, nie `tarkovtracker.org`; ein ungültiger Wert bricht den Lauf ab). Daraus bildet der Tracker seinen User-Agent. Ohne Variable gilt `https://tarkov-stammtisch.de`. Auf stammdev: `PRODUCER_APP_URL=https://trackerdev.tarkov-stammtisch.de`.
+
+### Season-2-Vorschau im Release (`src/previews/untar-control.json`)
+
+Der Tracker-Planer für Season 2 (UNTAR Control) liest seine Daten aus dem Katalog-Release, nicht mehr aus einer Token-gesicherten GitHub-Adresse (App-FORK.md 3.18). Der Produzent legt dafür die Datei `src/previews/untar-control.json` als **`season-preview-untar-control`** (Schlüssel = Dateiname, ohne Punkt) in das Release-Verzeichnis:
+
+- **Geprüft vor allem anderen:** `src/schemas/season-preview.schema.json` (Ajv) plus die Regeln, die auch der Tracker anlegt (Übersetzungstabelle deckungsgleich mit den Perk-Texten, eindeutige Ids, Jahreszeit-Daten noch unbekannt, mindestens ein Perk und ein Nachteil, höchstens 256 KiB). Eine **ungültige** Datei bricht den Lauf ab, bevor Tracker-Checkout und Produzent laufen und lange vor dem Umhängen von `current`; das vorige Release bleibt aktiv.
+- **Fehlt** die Datei im Checkout, steht eine Logzeile, das Release entsteht ohne Vorschau (der Tracker antwortet für den Planer dann 503, alles andere bleibt).
+- **Im Release:** nach dem Produzentenlauf ins Staging geschrieben, nochmals gegen Größe und SHA-256 geprüft, im `files`-Block von `producer-manifest.json` aufgeführt und zusätzlich als `seasonPreview` (`key`, `file`, `sha256`, `bytes`; das Feld fehlt, wenn es keine Vorschau gibt). Es wandert mit dem Verzeichnis `releases/<id>` atomar mit `current` und verschwindet mit dem Aufräumen alter Releases.
+- **Alte App-Versionen** lesen nur Schlüssel, die ihr Katalog-Manifest nennt; die zusätzliche Datei beeinflusst sie nicht (`verifyStaging` kennt sie als gewöhnliche Datei, nur Dateien mit führendem Punkt gelten als Rest).
+- **Reihenfolge beim Einspielen** (App-RUNBOOK 7d): zuerst dieser Stand im Overlay-Repo, ein Produzentenlauf, danach der neue App-Stand. Der Pin `tracker.lock.json` muss nur bewegt werden, wenn die Allow-List der App für das Neutral-Overlay neue Felder braucht; die Vorschau berührt den Pin nicht, weil sie nicht durch den Tracker-Produzenten läuft.
 
 ### Cron (`scripts/producer/cron-run.sh`)
 
