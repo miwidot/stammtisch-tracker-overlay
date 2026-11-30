@@ -4,8 +4,8 @@ import { join, resolve } from 'node:path';
 import type { TrackerLock } from './lib.js';
 import type { Runner } from './process.js';
 
-export const PRECOMPUTE_ENTRY = 'scripts/precompute/run.ts';
-export const PRECOMPUTE_TSCONFIG = 'scripts/precompute/tsconfig.json';
+const PRECOMPUTE_ENTRY = 'scripts/precompute/run.ts';
+const PRECOMPUTE_TSCONFIG = 'scripts/precompute/tsconfig.json';
 const READY_MARKER = '.producer-ready';
 
 function git(cwd: string, args: string[]): string {

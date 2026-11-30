@@ -156,7 +156,7 @@ export function readOverlayIdentities(
   return { overlay: overlay.$meta, neutral: neutral.$meta };
 }
 
-export function sha256(data: Buffer | string): string {
+function sha256(data: Buffer | string): string {
   return createHash('sha256').update(data).digest('hex');
 }
 

@@ -20,7 +20,7 @@ import { gunzipSync } from 'node:zlib';
  *   (prices, offer counts, restock amounts and trader restock times). Everything else in `items`
  *   and `traders` is still compared.
  */
-export const VOLATILE_CLASSES = {
+const VOLATILE_CLASSES = {
   build: ['dataOverlay.generated', 'dataOverlay.sha256', 'dataOverlay.sourceUrl'],
   runtime: ['dataOverlay.fetchedAt', 'dataOverlay.cacheAgeMs', 'storedAt'],
   market: [
@@ -55,7 +55,7 @@ export const SYNTHESISED_META_PATHS = [
  * trader offers in a different order between two runs. These are compared as sorted lists, and
  * every use is reported as class `ordering`.
  */
-export const ORDER_INSENSITIVE_PATHS: readonly string[] = ['data.items[].buyFromTrader[]'];
+const ORDER_INSENSITIVE_PATHS: readonly string[] = ['data.items[].buyFromTrader[]'];
 
 export function volatileClass(path: string): string {
   if (ORDER_INSENSITIVE_PATHS.includes(path)) return 'ordering';

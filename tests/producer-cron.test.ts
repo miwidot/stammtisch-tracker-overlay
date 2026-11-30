@@ -3,17 +3,16 @@ import {
   chmodSync,
   existsSync,
   mkdirSync,
-  mkdtempSync,
   readFileSync,
   symlinkSync,
   utimesSync,
   writeFileSync,
 } from 'node:fs';
-import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
+import { describePosix, itPosix, makeTempDir } from './producer-test-support.js';
 import { pruneReleases } from '../scripts/producer/lib.js';
 import { pruneToolsDir } from '../scripts/producer/prune-tools.js';
 
@@ -25,7 +24,7 @@ const COMMIT = 'abcdef012345' + '6'.repeat(28);
 let work: string;
 let bin: string;
 beforeEach(() => {
-  work = mkdtempSync(join(tmpdir(), 'producer-cron-'));
+  work = makeTempDir('producer-cron-');
   bin = join(work, 'bin');
   mkdirSync(bin);
   // Fake npm: records the call, exits with FAKE_NPM_EXIT.
@@ -69,7 +68,7 @@ function writeManifest(createdAt: string): void {
   symlinkSync(join(dir), join(work, 'out', 'current'));
 }
 
-describe('cron-run.sh run: tags and version guard', () => {
+describePosix('cron-run.sh run: tags and version guard', () => {
   it('fetches tags from origin before the build, and only then', () => {
     const result = run('run');
     expect(result.status).toBe(0);
@@ -110,7 +109,7 @@ describe('cron-run.sh run: tags and version guard', () => {
   );
 });
 
-describe('cron-run.sh run', () => {
+describePosix('cron-run.sh run', () => {
   it('passes --out and --keep to build:catalogs and stays silent on success', () => {
     const result = run('run', { PRODUCER_KEEP_RELEASES: '3' });
     expect(result.status).toBe(0);
@@ -182,7 +181,7 @@ describe('cron-run.sh run', () => {
   });
 });
 
-describe('cron-run.sh check-age', () => {
+describePosix('cron-run.sh check-age', () => {
   it('is silent for a fresh release', () => {
     writeManifest(new Date().toISOString());
     expect(run('check-age').status).toBe(0);
@@ -218,7 +217,7 @@ describe('pruneReleases deletion guard', () => {
     }
   });
 
-  it('does not follow or remove a symlink that is named like a release', () => {
+  itPosix('does not follow or remove a symlink that is named like a release', () => {
     const outside = join(work, 'outside');
     mkdirSync(outside);
     writeFileSync(join(outside, 'keep.txt'), 'x');
@@ -256,7 +255,7 @@ describe('pruneToolsDir', () => {
     expect(existsSync(join(work, 'tools', 'tracker-111111111111'))).toBe(true);
   });
 
-  it('never touches foreign names, unmarked directories, files or symlinks', () => {
+  itPosix('never touches foreign names, unmarked directories, files or symlinks', () => {
     checkout('tracker-abcdef012345', 1);
     checkout('tracker-aaaaaaaaaaaa', 100, false); // no ready marker
     checkout('not-a-checkout', 100);
@@ -291,7 +290,7 @@ describe('pruneToolsDir', () => {
   });
 });
 
-describe('cron-run.sh alerts through the bot API', () => {
+describePosix('cron-run.sh alerts through the bot API', () => {
   const CHANNEL = '1495813681823354940';
   const KEY = 'bot-key-0123456789abcdef-SECRET';
   const SEND_PATH = '/api/discord/send-embed';

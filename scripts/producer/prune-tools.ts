@@ -65,7 +65,7 @@ export function pruneToolsDir(
   return { removed, kept: [...kept].filter((name) => candidates.some((c) => c.name === name)) };
 }
 
-export async function main(argv = process.argv.slice(2)): Promise<void> {
+async function main(argv = process.argv.slice(2)): Promise<void> {
   const { values } = parseArgs({
     args: argv,
     options: {
