@@ -102,47 +102,6 @@ describe('task correction data', () => {
     expect((Math.min(...zs) + Math.max(...zs)) / 2).toBeCloseTo(65.069031);
   });
 
-  // Remove these cases along with their temporary reward overrides once upstream matches.
-  it.each(SUPPORTED_GAME_MODES)('preserves every completion-reward category in %s', (mode) => {
-    const quests = {
-      regular: ['674605df60a98cad1b0ec799'],
-      pve: ['674605df60a98cad1b0ec799', '697878057aa1273126030fb0', '683421515619c8e2a9031511'],
-      'pvp-season': [],
-    };
-    const finishRewards = {
-      traderStanding: [],
-      items: [],
-      offerUnlock: [],
-      skillLevelReward: [],
-      traderUnlock: [],
-      craftUnlock: [],
-      achievement: [],
-      customization: [],
-      traderDialogueUnlock: [],
-      locationUnlock: [],
-    };
-    const overlay = {
-      tasks: overrides,
-      modes: {
-        [mode]: {
-          tasks: loadJson5File<Record<string, TaskOverride>>(
-            join(paths.srcDir, 'overrides', 'modes', mode, 'tasks.json5')
-          ),
-        },
-      },
-    };
-
-    for (const id of ['665eeca92f7aedcc900b0437', '684009026ceedc792c09b2a7', ...quests[mode]]) {
-      const task = { id, name: 'Task', minPlayerLevel: 0, objectives: [], finishRewards };
-      const patch = getTaskOverrideForMode(id, overlay as never, mode);
-      const result = applyTaskOverride(task, patch) as TaskData | null;
-      expect(result?.finishRewards?.items?.length, id).toBeGreaterThan(0);
-      expect(Object.keys(result?.finishRewards ?? {}).sort(), id).toEqual(
-        Object.keys(finishRewards).sort()
-      );
-    }
-  });
-
   it('disables obsolete tasks while retaining the duplicate comparison suppression', () => {
     for (const { id, label } of DISABLED_DUPLICATES) {
       expect(overrides[id], label).toMatchObject({ disabled: true });
