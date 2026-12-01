@@ -320,4 +320,33 @@
       locationUnlock: [],
     },
   },
+
+  // Revision - Lighthouse - PvE has one objective per vehicle group.
+  // SPT 5.0 names each group, and the live PvE API already serves all three
+  // valid zones for each objective.
+  // Proof: https://escapefromtarkov.fandom.com/wiki/Revision_-_Lighthouse#Objectives
+  '6179b4d1bca27a099552e04e': {
+    objectives: {
+      '61952308aa0f643f9a0ae20f': {
+        description: 'Locate and mark any of the BRDM cars with an MS2000 Marker on Lighthouse', // Was: "Locate and mark the first BRDM with an MS2000 Marker on Lighthouse"
+      },
+      '61952325aa0f643f9a0ae212': {
+        description: 'Locate and mark any of the Stryker vehicles with an MS2000 Marker on Lighthouse', // Was: "Locate and mark the first Stryker with an MS2000 Marker on Lighthouse"
+      },
+    },
+  },
+
+  // Trophies - PvE dogtags require PMC level 20+, with no found-in-raid flag.
+  // The live PvE objective fields and SPT 5.0 agree on both hand-ins.
+  // Proof: https://escapefromtarkov.fandom.com/wiki/Trophies#Objectives
+  '60e71ccb5688f6424c7bfec4': {
+    objectives: {
+      '60e8174d0367e10a450f7818': {
+        description: 'Hand over the item: Dogtag BEAR (Level 20 or higher)', // Was: "Hand over the found in raid item: Dogtag BEAR (Prestige 1 or higher)"
+      },
+      '60e81795479eef59b01b0bdf': {
+        description: 'Hand over the item: Dogtag USEC (Level 20 or higher)', // Was: "Hand over the found in raid item: Dogtag USEC (Prestige 1 or higher)"
+      },
+    },
+  },
 }
