@@ -475,6 +475,26 @@
             "traderDialogueUnlock": [],
             "locationUnlock": []
           }
+        },
+        "6179b4d1bca27a099552e04e": {
+          "objectives": {
+            "61952308aa0f643f9a0ae20f": {
+              "description": "Locate and mark any of the BRDM cars with an MS2000 Marker on Lighthouse"
+            },
+            "61952325aa0f643f9a0ae212": {
+              "description": "Locate and mark any of the Stryker vehicles with an MS2000 Marker on Lighthouse"
+            }
+          }
+        },
+        "60e71ccb5688f6424c7bfec4": {
+          "objectives": {
+            "60e8174d0367e10a450f7818": {
+              "description": "Hand over the item: Dogtag BEAR (Level 20 or higher)"
+            },
+            "60e81795479eef59b01b0bdf": {
+              "description": "Hand over the item: Dogtag USEC (Level 20 or higher)"
+            }
+          }
         }
       },
       "tasksAdd": {
@@ -22801,8 +22821,8 @@
     }
   },
   "$meta": {
-    "version": "1.201",
-    "generated": "2026-11-30T23:04:01.852Z",
-    "sha256": "726ec8d8401f7bfc3a4ff881b54f15f0f0f072f4578d2185af2490abd3d5452c"
+    "version": "1.202",
+    "generated": "2026-12-01T00:32:05.349Z",
+    "sha256": "378dac9e29b668ad0fee87c1962f48c2e544ea2af637d6d068a33e82a931795d"
   }
 }
