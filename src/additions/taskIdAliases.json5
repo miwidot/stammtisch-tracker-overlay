@@ -3,8 +3,60 @@
   // Keep mappings permanently once activated; never infer identity from objective order.
   schemaVersion: 1,
   modes: {
-    regular: { tasks: {}, objectives: {} },
+    regular: {
+      tasks: {
+        placeholder_honest_review: '6a764077161e4b45b101566e',
+      },
+      objectives: {
+        placeholder_honest_review_obj01: {
+          id: '6a7640eeb85e5647f3dac115',
+          taskId: '6a764077161e4b45b101566e',
+        },
+        placeholder_honest_review_obj02: {
+          id: '6a76410f25ea8c8932a05eed',
+          taskId: '6a764077161e4b45b101566e',
+        },
+        placeholder_honest_review_obj03: {
+          id: '6a764120b9eb5ecab9aec9de',
+          taskId: '6a764077161e4b45b101566e',
+        },
+        placeholder_honest_review_obj04: {
+          id: '6a859783f08a23e0f6b74c8d',
+          taskId: '6a764077161e4b45b101566e',
+        },
+        placeholder_honest_review_obj05: {
+          id: '6ab4e58f00619535bdfb9623',
+          taskId: '6a764077161e4b45b101566e',
+        },
+      },
+    },
     pve: { tasks: {}, objectives: {} },
-    'pvp-season': { tasks: {}, objectives: {} },
+    'pvp-season': {
+      tasks: {
+        placeholder_honest_review: '6a764077161e4b45b101566e',
+      },
+      objectives: {
+        placeholder_honest_review_obj01: {
+          id: '6a7640eeb85e5647f3dac115',
+          taskId: '6a764077161e4b45b101566e',
+        },
+        placeholder_honest_review_obj02: {
+          id: '6a76410f25ea8c8932a05eed',
+          taskId: '6a764077161e4b45b101566e',
+        },
+        placeholder_honest_review_obj03: {
+          id: '6a764120b9eb5ecab9aec9de',
+          taskId: '6a764077161e4b45b101566e',
+        },
+        placeholder_honest_review_obj04: {
+          id: '6a859783f08a23e0f6b74c8d',
+          taskId: '6a764077161e4b45b101566e',
+        },
+        placeholder_honest_review_obj05: {
+          id: '6ab4e58f00619535bdfb9623',
+          taskId: '6a764077161e4b45b101566e',
+        },
+      },
+    },
   },
 }

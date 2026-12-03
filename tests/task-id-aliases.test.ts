@@ -1,11 +1,12 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from './test-support.js';
 import { initializeValidators, validateFile } from '../scripts/validate.js';
 import { assertTaskIdAliases } from '../src/lib/task-id-aliases.js';
-import { loadJsonFile } from '../src/lib/file-loader.js';
-import type { TaskIdAliases } from '../src/lib/types.js';
+import { getProjectPaths, loadJson5File, loadJsonFile } from '../src/lib/file-loader.js';
+import { selectTaskAdditions } from '../src/lib/tarkov-api-shared.cjs';
+import { SUPPORTED_GAME_MODES, type TaskAddition, type TaskIdAliases } from '../src/lib/types.js';
 
 const fixture = () =>
   loadJsonFile<TaskIdAliases>(join(import.meta.dirname, 'fixtures/task-id-aliases.json'));
@@ -27,6 +28,46 @@ describe('task identity contract', () => {
     expect(validate(aliases).valid).toBe(true);
     expect(aliases.modes.pve).toEqual({ tasks: {}, objectives: {} });
     expect(Object.keys(aliases.modes['pvp-season'].tasks)).toHaveLength(2);
+  });
+
+  it('publishes Honest Review identities and all saved objective keys in their verified modes', () => {
+    const { srcDir } = getProjectPaths();
+    const additionsDir = join(srcDir, 'additions');
+    const shared = loadJson5File<Record<string, TaskAddition>>(
+      join(additionsDir, 'tasksAdd.json5')
+    );
+    const aliases = loadJson5File<TaskIdAliases>(join(additionsDir, 'taskIdAliases.json5'));
+    const verified = fixture().modes.regular;
+    const legacyId = 'placeholder_honest_review';
+    const canonicalId = verified.tasks[legacyId]!;
+    const followUpId = 'placeholder_i_m_something_of_a_btr_myself';
+
+    for (const mode of SUPPORTED_GAME_MODES) {
+      const modeFile = join(additionsDir, 'modes', mode, 'tasksAdd.json5');
+      const modeAdditions = existsSync(modeFile)
+        ? loadJson5File<Record<string, TaskAddition>>(modeFile)
+        : undefined;
+      const tasks = selectTaskAdditions(shared, modeAdditions);
+      const isPve = mode === 'pve';
+      const questId = isPve ? legacyId : canonicalId;
+      const otherId = isPve ? canonicalId : legacyId;
+      const objectiveIds = isPve
+        ? Object.keys(verified.objectives)
+        : Object.values(verified.objectives).map((target) => target.id);
+
+      expect(aliases.modes[mode].tasks[legacyId]).toBe(isPve ? undefined : canonicalId);
+      expect(aliases.modes[mode].objectives).toEqual(isPve ? {} : verified.objectives);
+      expect(tasks.has(otherId)).toBe(false);
+      expect(
+        tasks
+          .get(questId)
+          ?.objectives?.map((objective) => objective.id)
+          .sort()
+      ).toEqual(objectiveIds.sort());
+      expect(tasks.get(followUpId)?.taskRequirements).toEqual([
+        { task: { id: questId, name: 'Honest Review' }, status: ['complete'] },
+      ]);
+    }
   });
 
   it.each([null, {}, { schemaVersion: 2, modes: {} }])(

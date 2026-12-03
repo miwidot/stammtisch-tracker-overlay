@@ -160,4 +160,146 @@
       ],
     },
   },
+
+  // Honest Review
+  // Proof: https://escapefromtarkov.fandom.com/wiki/Honest_Review
+  // Preserve PvE progress under the existing IDs until PvE identity is verified.
+  placeholder_honest_review: {
+    id: 'placeholder_honest_review',
+    name: 'Honest Review',
+    normalizedName: 'honest-review',
+    wikiLink: 'https://escapefromtarkov.fandom.com/wiki/Honest_Review',
+    trader: {
+      id: '656f0f98d80a697f855d34b1',
+      name: 'BTR Driver',
+    },
+    map: {
+      id: '5704e4dad2720bb55b8b4567',
+      name: 'Lighthouse',
+    },
+    experience: 15000,
+    kappaRequired: false,
+    factionName: 'Any',
+    availableDelaySecondsMin: 15, // Was: unset (capture: availableAfter 15, dispersion 0)
+    availableDelaySecondsMax: 15, // Was: unset
+    objectives: [
+      {
+        id: 'placeholder_honest_review_obj01',
+        description: 'Scout the intersection at the village on Lighthouse',
+        type: 'visit',
+        maps: [
+          {
+            id: '5704e4dad2720bb55b8b4567',
+            name: 'Lighthouse',
+          },
+        ],
+        optional: false,
+      },
+      {
+        id: 'placeholder_honest_review_obj02',
+        description: 'Scout the UN checkpoint at the main road on Lighthouse',
+        type: 'visit',
+        maps: [
+          {
+            id: '5704e4dad2720bb55b8b4567',
+            name: 'Lighthouse',
+          },
+        ],
+        optional: false,
+      },
+      {
+        id: 'placeholder_honest_review_obj03',
+        description: 'Scout the parking between the two main buildings at the water treatment plant on Lighthouse',
+        type: 'visit',
+        maps: [
+          {
+            id: '5704e4dad2720bb55b8b4567',
+            name: 'Lighthouse',
+          },
+        ],
+        optional: false,
+      },
+      {
+        // Added from the captures (6ab4e58f00619535bdfb9623); the wiki lags.
+        // Shown after the three scouting objectives; any raid outcome counts.
+        id: 'placeholder_honest_review_obj05',
+        description: 'Return to the Hideout',
+        type: 'extract',
+        exitStatus: ['Survived', 'Runner', 'Killed', 'MissingInAction', 'Left'],
+        optional: false,
+        count: 1,
+      },
+      {
+        id: 'placeholder_honest_review_obj04',
+        description: 'Share your feedback with the BTR Driver',
+        // Was: untyped objective. A client quest capture identifies this as a GlobalVariableValue. https://github.com/tarkovtracker-org/tarkov-data-overlay/issues/507
+        type: 'globalVariable',
+        optional: false,
+      },
+    ],
+  },
+
+  // I'm Something of a BTR Myself
+  // Proof: https://escapefromtarkov.fandom.com/wiki/I'm_Something_of_a_BTR_Myself
+  placeholder_i_m_something_of_a_btr_myself: {
+    id: 'placeholder_i_m_something_of_a_btr_myself',
+    name: "I'm Something of a BTR Myself",
+    normalizedName: 'i-m-something-of-a-btr-myself',
+    wikiLink: "https://escapefromtarkov.fandom.com/wiki/I'm_Something_of_a_BTR_Myself",
+    trader: {
+      id: '656f0f98d80a697f855d34b1',
+      name: 'BTR Driver',
+    },
+    map: {
+      id: '5704e4dad2720bb55b8b4567',
+      name: 'Lighthouse',
+    },
+    experience: 30000,
+    kappaRequired: false,
+    factionName: 'Any',
+    taskRequirements: [
+      {
+        task: {
+          id: 'placeholder_honest_review',
+          name: 'Honest Review',
+        },
+        status: ['complete'],
+      },
+    ],
+    objectives: [
+      {
+        id: 'placeholder_i_m_something_of_a_btr_myself_obj01',
+        description: 'Eliminate 15 Scavs with any 7.62x54R caliber weapon on Lighthouse',
+        type: 'shoot',
+        // Was: requirement fields missing. Same unrestricted 7.62x54R weapon class as Stimulating Demand in the three upstream task feeds. https://raidsignal.com/tasks/im-something-of-a-btr-myself
+        usingWeapon: [
+          { id: '6410733d5dd49d77bd07847e', name: 'Tokarev AVT-40 7.62x54R automatic rifle' },
+          { id: '643ea5b23db6f9f57107d9fd', name: 'Tokarev SVT-40 7.62x54R rifle' },
+          { id: '64637076203536ad5600c990', name: 'Kalashnikov PKM 7.62x54R machine gun' },
+          { id: '64ca3d3954fc657e230529cc', name: 'Kalashnikov PKP 7.62x54R infantry machine gun' },
+          { id: '5c46fbd72e2216398b5a8c9c', name: 'SVDS 7.62x54R sniper rifle' },
+          { id: '5bfd297f0db834001a669119', name: 'Mosin 7.62x54R bolt-action rifle (Infantry)' },
+          { id: '5ae08f0a5acfc408fb1398a1', name: 'Mosin 7.62x54R bolt-action rifle (Sniper)' },
+          { id: '55801eed4bdc2d89578b4588', name: 'SV-98 7.62x54R bolt-action sniper rifle' },
+          { id: '61f7c9e189e6fb1a5e3ea78d', name: 'MP-18 7.62x54R single-shot rifle' },
+        ],
+        maps: [
+          {
+            id: '5704e4dad2720bb55b8b4567',
+            name: 'Lighthouse',
+          },
+        ],
+        shotType: 'kill',
+        optional: false,
+        count: 15,
+      },
+      {
+        id: 'placeholder_i_m_something_of_a_btr_myself_obj02',
+        description: 'Report back to the BTR Driver',
+        // Was: untyped objective. Report to the BTR Driver. https://raidsignal.com/tasks/im-something-of-a-btr-myself
+        type: 'dialogue',
+        optional: false,
+      },
+    ],
+  },
 }

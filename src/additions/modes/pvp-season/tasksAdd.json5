@@ -1970,4 +1970,83 @@
       },
     ],
   },
+
+  // Honest Review
+  // Proof: https://escapefromtarkov.fandom.com/wiki/Honest_Review
+  // Task and objective IDs verified in regular and Seasonal PvP captures (#507).
+  // The Escape Ground Zero tutorial is a story quest. Keep the 15-second delay.
+  '6a764077161e4b45b101566e': {
+    id: '6a764077161e4b45b101566e',
+    name: 'Honest Review',
+    normalizedName: 'honest-review',
+    wikiLink: 'https://escapefromtarkov.fandom.com/wiki/Honest_Review',
+    trader: {
+      id: '656f0f98d80a697f855d34b1',
+      name: 'BTR Driver',
+    },
+    map: {
+      id: '5704e4dad2720bb55b8b4567',
+      name: 'Lighthouse',
+    },
+    experience: 15000,
+    kappaRequired: false,
+    factionName: 'Any',
+    availableDelaySecondsMin: 15, // Was: unset (capture: availableAfter 15, dispersion 0)
+    availableDelaySecondsMax: 15, // Was: unset
+    objectives: [
+      {
+        id: '6a7640eeb85e5647f3dac115',
+        description: 'Scout the intersection at the village on Lighthouse',
+        type: 'visit',
+        maps: [
+          {
+            id: '5704e4dad2720bb55b8b4567',
+            name: 'Lighthouse',
+          },
+        ],
+        optional: false,
+      },
+      {
+        id: '6a76410f25ea8c8932a05eed',
+        description: 'Scout the UN checkpoint at the main road on Lighthouse',
+        type: 'visit',
+        maps: [
+          {
+            id: '5704e4dad2720bb55b8b4567',
+            name: 'Lighthouse',
+          },
+        ],
+        optional: false,
+      },
+      {
+        id: '6a764120b9eb5ecab9aec9de',
+        description: 'Scout the parking between the two main buildings at the water treatment plant on Lighthouse',
+        type: 'visit',
+        maps: [
+          {
+            id: '5704e4dad2720bb55b8b4567',
+            name: 'Lighthouse',
+          },
+        ],
+        optional: false,
+      },
+      {
+        // Added from the captures (6ab4e58f00619535bdfb9623); the wiki lags.
+        // Shown after the three scouting objectives; any raid outcome counts.
+        id: '6ab4e58f00619535bdfb9623',
+        description: 'Return to the Hideout',
+        type: 'extract',
+        exitStatus: ['Survived', 'Runner', 'Killed', 'MissingInAction', 'Left'],
+        optional: false,
+        count: 1,
+      },
+      {
+        id: '6a859783f08a23e0f6b74c8d',
+        description: 'Share your feedback with the BTR Driver',
+        // Was: untyped objective. A client quest capture identifies this as a GlobalVariableValue. https://github.com/tarkovtracker-org/tarkov-data-overlay/issues/507
+        type: 'globalVariable',
+        optional: false,
+      },
+    ],
+  },
 }
