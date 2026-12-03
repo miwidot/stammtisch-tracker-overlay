@@ -556,4 +556,48 @@ describe('buildCoverage', () => {
       log.mockRestore();
     }
   });
+
+  it('keeps untitled automatic helpers out of missing quest results', () => {
+    const automaticQuest = (id: string, extra: Record<string, unknown> = {}) =>
+      normalizeReferenceQuest(
+        rawQuest({
+          _id: id,
+          name: `${id} name`,
+          instantComplete: true,
+          notDisplayedQuest: false,
+          localization: { en: { [`${id} name`]: '' } },
+          rewards: { Started: [], Success: [], Fail: [] },
+          ...extra,
+        })
+      )!;
+    const untitled = automaticQuest('1'.repeat(24));
+    const untranslated = automaticQuest('2'.repeat(24), { localization: undefined });
+    const translatedId = '3'.repeat(24);
+    const translated = automaticQuest(translatedId, {
+      localization: {
+        en: { [`${translatedId} name`]: '' },
+        ru: { [`${translatedId} name`]: 'Quest' },
+      },
+    });
+    const rewarded = automaticQuest('4'.repeat(24), {
+      rewards: { Started: [{ type: 'Item' }], Success: [], Fail: [] },
+    });
+    const manual = automaticQuest('5'.repeat(24), { instantComplete: false });
+
+    const report = buildCoverage(
+      [untitled, untranslated, translated, rewarded, manual],
+      [],
+      {},
+      new Map(),
+      new Set()
+    );
+    expect(report.quests.map((quest) => quest.coverage)).toEqual([
+      'hidden',
+      'missing',
+      'missing',
+      'missing',
+      'missing',
+    ]);
+    expect(report.rows.map((row) => row.taskId)).not.toContain(untitled.id);
+  });
 });

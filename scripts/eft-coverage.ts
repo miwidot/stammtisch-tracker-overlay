@@ -15,7 +15,7 @@
  *                  report prints the placeholder -> real id mapping and the
  *                  objective mapping matched by text (issue #507 ledger)
  *     story        referenced by storyChapters (checked by eft:story)
- *     hidden       `notDisplayedQuest` helper quest with no overlay entry
+ *     hidden       hidden or untitled automatic helper with no overlay entry
  *     missing      visible quest that no source represents (add it)
  *
  *   Fields compared for upstream / addition / placeholder quests:
@@ -237,6 +237,32 @@ function ownReader<T>(table: Record<string, T>, key: unknown): T | undefined {
   return typeof key === 'string' && Object.hasOwn(table, key) ? table[key] : undefined;
 }
 
+/** Some internal automatic records leave notDisplayedQuest false. */
+function isUntitledAutomaticHelper(
+  quest: RawRecord,
+  titleKeys: string[],
+  locale: RawRecord
+): boolean {
+  if (quest.instantComplete !== true || !isRecord(quest.rewards)) return false;
+  if (
+    !Array.isArray(quest.rewards.Success) ||
+    !Object.values(quest.rewards).every((bucket) => Array.isArray(bucket) && bucket.length === 0)
+  ) {
+    return false;
+  }
+  const rawTitle = asString(quest.name)?.trim();
+  if (rawTitle && !titleKeys.includes(rawTitle)) return false;
+
+  // Require an explicitly blank localized title. Missing translations alone
+  // cannot distinguish an internal helper from an incomplete reference.
+  const localization = isRecord(quest.localization) ? Object.values(quest.localization) : [];
+  const titles = [locale, ...localization]
+    .filter(isRecord)
+    .flatMap((strings) => titleKeys.map((key) => strings[key]))
+    .filter((value) => typeof value === 'string');
+  return titles.length > 0 && titles.every((title) => title.trim() === '');
+}
+
 /** Normalize one raw quest template into the fields this check compares. */
 export function normalizeReferenceQuest(
   quest: RawRecord,
@@ -247,13 +273,14 @@ export function normalizeReferenceQuest(
   if (!rawId || !id) return null;
   const text = questText(quest, locale);
   const conditions = isRecord(quest.conditions) ? quest.conditions : {};
+  const titleKeys = [`${id} name`, `${rawId} name`];
 
   const ref: RefQuest = {
     id,
-    name: text(`${id} name`) ?? text(`${rawId} name`),
+    name: text(titleKeys[0]) ?? text(titleKeys[1]),
     traderId: refId(quest.traderId),
     mapId: questMapId(asString(quest.location)),
-    hidden: quest.notDisplayedQuest === true,
+    hidden: quest.notDisplayedQuest === true || isUntitledAutomaticHelper(quest, titleKeys, locale),
     prerequisites: [],
     loyalty: [],
     globalVariables: [],
