@@ -339,7 +339,7 @@ describe('mode-specific task correction consumption', () => {
         ],
       };
       const override = getTaskOverrideForMode(TASK_IDS.collector, overlay as never, mode);
-      expect(override).not.toHaveProperty('minPlayerLevel');
+      expect(override?.minPlayerLevel).toBeUndefined();
       const effective = applyTaskOverride(upstream, override) as TaskData | null;
       expect(effective?.minPlayerLevel).toBe(upstream.minPlayerLevel);
       expect(effective?.traderRequirements).toEqual(upstream.traderRequirements);

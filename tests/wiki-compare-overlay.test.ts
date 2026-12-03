@@ -202,10 +202,7 @@ describe('shared compare helpers', () => {
 });
 
 describe('loadTaskRequirementOverrides (mode-aware)', () => {
-  // A shared-file value and a mode-file value for the same task used to collapse
-  // into one task-id map, so whichever file was read last won for every mode.
-  // Collector is the live case: base has Chemical - Part 3 (complete), PvE has
-  // Chemical - Part 4 (complete-or-failed).
+  // Collector uses the API prerequisite in regular and a mode-specific override in PvE.
   const COLLECTOR = '5c51aac186f77432ea65c552';
   const chemicalEdge = (
     reqs: ReturnType<typeof loadTaskRequirementOverrides>,
@@ -222,8 +219,7 @@ describe('loadTaskRequirementOverrides (mode-aware)', () => {
 
     const regular = chemicalEdge(overrides, 'regular');
     const pve = chemicalEdge(overrides, 'pve');
-    expect(regular?.task?.name).toBe('Chemical - Part 3');
-    expect(regular?.status).toEqual(['complete']);
+    expect(regular).toBeUndefined();
     expect(pve?.task?.name).toBe('Chemical - Part 4');
     expect(pve?.status).toEqual(['complete', 'failed']);
   });
@@ -237,7 +233,7 @@ describe('loadTaskRequirementOverrides (mode-aware)', () => {
   it('scopes a single mode to that mode only', () => {
     const regularOnly = loadTaskRequirementOverrides('regular');
     expect([...regularOnly.keys()]).toEqual(['regular']);
-    expect(chemicalEdge(regularOnly, 'regular')?.task?.name).toBe('Chemical - Part 3');
+    expect(regularOnly.get('regular')?.has(COLLECTOR)).toBe(false);
   });
 });
 
@@ -247,14 +243,22 @@ describe('buildNextTaskMap', () => {
     // divergent prerequisite must not be applied across modes: that would report
     // Collector as unlocked by Chemical - Part 4 in regular as well.
     const overrides = loadTaskRequirementOverrides('both');
+    const PART3 = '597a0e5786f77426d66c0636';
+    const PART4 = '597a0f5686f774273b74f676';
+    const taskRequirements = [
+      { task: { id: PART3, name: 'Chemical - Part 3' }, status: ['complete'] },
+    ];
     const tasks = [
-      { id: '5c51aac186f77432ea65c552', name: 'Collector', gameModes: ['regular'] },
-      { id: '5c51aac186f77432ea65c552', name: 'Collector', gameModes: ['pve'] },
+      {
+        id: '5c51aac186f77432ea65c552',
+        name: 'Collector',
+        gameModes: ['regular'],
+        taskRequirements,
+      },
+      { id: '5c51aac186f77432ea65c552', name: 'Collector', gameModes: ['pve'], taskRequirements },
     ] as unknown as Parameters<typeof buildNextTaskMap>[0];
 
     const next = buildNextTaskMap(tasks, overrides);
-    const PART3 = '597a0e5786f77426d66c0636';
-    const PART4 = '597a0f5686f774273b74f676';
 
     expect(next.get(nextTaskKey('regular', PART3))).toEqual(['Collector']);
     expect(next.get(nextTaskKey('pve', PART4))).toEqual(['Collector']);

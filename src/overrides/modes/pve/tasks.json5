@@ -117,17 +117,14 @@
   //
   // The 1.1-pve capture's Quest start condition targets Chemical - Part 4
   // (597a0f5686f774273b74f676) and accepts status [4, 5] = complete or failed.
-  // A 1.1 regular capture instead targets Chemical - Part 3 accepting
-  // complete only, and the wiki Requirements section agrees with regular - so
-  // Chemical - Part 3 is the shared value in src/overrides/tasks.json5 and this
-  // PvE-only entry restores the PvE edge. The other three edges are identical in
-  // both captures and stay shared.
+  // tarkov.dev supplies Chemical - Part 3 (complete only) in all modes.
+  // The other three prerequisites match the captures for both PvE and regular.
   '5c51aac186f77432ea65c552': {
     taskRequirements: [
       {
         task: { id: '597a0f5686f774273b74f676', name: 'Chemical - Part 4' },
         status: ['complete', 'failed'],
-      }, // Was (shared/API): Chemical - Part 3, complete only
+      }, // Was (API): Chemical - Part 3, complete only
       {
         task: { id: '5c0bde0986f77479cf22c2f8', name: 'Shooter Born in Heaven' },
         status: ['complete'],
