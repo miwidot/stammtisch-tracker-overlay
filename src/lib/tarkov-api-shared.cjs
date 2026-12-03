@@ -233,6 +233,12 @@ function mergeObjectivePatches(shared, modeSpecific) {
 const LAYERED_TASK_FIELDS = [
   { field: 'objectives', isValid: isRecord, kind: 'objects', combine: mergeObjectivePatches },
   {
+    field: 'finishRewards',
+    isValid: isRecord,
+    kind: 'objects',
+    combine: (shared, mode) => ({ ...shared, ...mode }),
+  },
+  {
     field: 'objectivesAdd',
     isValid: Array.isArray,
     kind: 'arrays',

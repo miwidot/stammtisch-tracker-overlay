@@ -194,14 +194,28 @@ that a CDN response is authentic.
 
 ### Basic Merge (Top-Level Fields)
 
-For simple field corrections, use shallow merge:
+Apply simple corrections at the top level and merge `finishRewards` by category.
+An omitted reward category inherits its previous value. A supplied array replaces
+that category, and an empty array clears it. Apply the same rule when combining
+shared and mode-specific corrections.
 
 ```typescript
 function applyOverlay(baseTask: Task, overlay: Overlay): Task {
   const taskOverride = overlay.tasks?.[baseTask.id];
   if (!taskOverride) return baseTask;
 
-  return { ...baseTask, ...taskOverride };
+  const {
+    finishRewards,
+    objectives: _objectives,
+    objectivesAdd: _objectivesAdd,
+    objectivesRemove: _objectivesRemove,
+    ...fields
+  } = taskOverride;
+  const result = { ...baseTask, ...fields };
+  if (finishRewards !== undefined) {
+    result.finishRewards = { ...baseTask.finishRewards, ...finishRewards };
+  }
+  return result;
 }
 ```
 
@@ -210,19 +224,19 @@ function applyOverlay(baseTask: Task, overlay: Overlay): Task {
 Some tasks are marked as `disabled: true` when they've been removed from standard gameplay (event-only quests, removed content, etc.). Filter them out:
 
 ```typescript
-function applyOverlay(baseTask: Task, overlay: Overlay): Task | null {
+function applyActiveTask(baseTask: Task, overlay: Overlay): Task | null {
   const taskOverride = overlay.tasks?.[baseTask.id];
   if (!taskOverride) return baseTask;
 
   // Filter out disabled tasks
   if (taskOverride.disabled === true) return null;
 
-  return { ...baseTask, ...taskOverride };
+  return applyOverlay(baseTask, overlay);
 }
 
 // Usage with filtering
 const activeTasks = tasks
-  .map((task) => applyOverlay(task, overlay))
+  .map((task) => applyActiveTask(task, overlay))
   .filter((task): task is Task => task !== null);
 ```
 
@@ -236,13 +250,7 @@ function applyTaskOverlay(baseTask: Task, overlay: Overlay): Task | null {
   if (!taskOverride) return baseTask;
   if (taskOverride.disabled === true) return null;
 
-  const result = { ...baseTask };
-
-  // Apply top-level fields
-  for (const [key, value] of Object.entries(taskOverride)) {
-    if (key === 'objectives' || key === 'objectivesAdd' || key === 'objectivesRemove') continue; // Handle separately
-    (result as any)[key] = value;
-  }
+  const result = applyOverlay(baseTask, overlay);
 
   // Apply objective patches (ID-keyed object)
   if (taskOverride.objectives && typeof taskOverride.objectives === 'object') {
@@ -351,11 +359,10 @@ function applyTraderRequirements(
 
 ### Migration / compatibility
 
-The new fields (`id`, `requirementType`, `compareMethod`) are additive: existing
-consumers that only read `trader` + `value` keep working, and a wholesale
-`{ ...baseTask, ...override }` replace-array merge is still correct for the
-current data. To benefit from the discriminated schema, migrate the
-`traderRequirements` merge to patch-by-id as shown above. Requirements that were
+The new fields (`id`, `requirementType`, `compareMethod`) are additive. Existing
+consumers that only read `trader` + `value` keep working with a full replacement
+of the `traderRequirements` array. To use the discriminated schema, patch the
+`traderRequirements` entries by ID as shown above. Requirements that were
 mislabeled as Loyalty Level but are actually reputation gates were removed from
 the overlay (upstream already serves the correct discriminated entries), so a
 consumer that switches on `requirementType` will not see them regress.
@@ -1101,6 +1108,7 @@ interface TaskOverride {
   objectives?: Record<string, ObjectiveOverride>;
   objectivesAdd?: ObjectiveAdd[];
   objectivesRemove?: string[]; // upstream objective IDs to drop
+  finishRewards?: Task['finishRewards'];
   // ... other fields
 }
 

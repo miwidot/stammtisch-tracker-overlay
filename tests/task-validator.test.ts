@@ -1009,7 +1009,7 @@ describe('validateTaskOverride', () => {
     });
   });
 
-  describe.each(['startRewards', 'finishRewards'] as const)('%s replacement semantics', (field) => {
+  describe.each(['startRewards', 'finishRewards'] as const)('%s merge semantics', (field) => {
     const item = { item: { id: 'item', name: 'Item' }, count: 1 };
     const second = { item: { id: 'second', name: 'Second' }, count: 2 };
     function check(patch: TaskOverride[typeof field], source: TaskData[typeof field]) {
@@ -1038,15 +1038,21 @@ describe('validateTaskOverride', () => {
         expect.objectContaining({ field, status: 'different' })
       );
     });
-    it('retains omission of a nonempty sibling collection', () => {
+    it('checks omitted sibling categories using the reward block’s merge rule', () => {
       const result = check(
         { items: [item] },
         { items: [item], traderUnlock: [{ id: 'trader', name: 'Trader' }] }
       );
-      expect(result.details).toContainEqual(expect.objectContaining({ field, status: 'needed' }));
-      expect(result.comparison).toContainEqual(
-        expect.objectContaining({ field: `${field}.traderUnlock`, status: 'different' })
-      );
+      const sibling = expect.objectContaining({ field: `${field}.traderUnlock` });
+      if (field === 'startRewards') {
+        expect(result.details).toContainEqual(expect.objectContaining({ field, status: 'needed' }));
+        expect(result.comparison).toContainEqual(
+          expect.objectContaining({ field: `${field}.traderUnlock`, status: 'different' })
+        );
+      } else {
+        expect(result.details).toContainEqual(expect.objectContaining({ field, status: 'fixed' }));
+        expect(result.comparison).not.toContainEqual(sibling);
+      }
     });
     it('allows reordering and extra upstream reference metadata', () => {
       const result = check(

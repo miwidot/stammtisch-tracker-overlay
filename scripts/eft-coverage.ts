@@ -333,7 +333,8 @@ function mergeTraderRequirements(
 
 /**
  * Apply a task override the way INTEGRATION.md documents it: top-level fields
- * replace, objectives patch by id, objectivesRemove drops upstream objectives,
+ * replace, finishRewards merge by category, objectives patch by id,
+ * objectivesRemove drops upstream objectives,
  * objectivesAdd appends, and traderRequirements patch by id (an empty array
  * clears).
  */
@@ -344,6 +345,7 @@ export function applyTaskOverride(task: TaskData, override: TaskOverride | undef
     objectivesAdd,
     objectivesRemove,
     traderRequirements,
+    finishRewards,
     ...fields
   } = override;
   const removed = new Set(objectivesRemove ?? []);
@@ -360,6 +362,9 @@ export function applyTaskOverride(task: TaskData, override: TaskOverride | undef
       task.traderRequirements,
       traderRequirements
     );
+  }
+  if (finishRewards !== undefined) {
+    merged.finishRewards = { ...task.finishRewards, ...finishRewards };
   }
   return merged;
 }
@@ -751,19 +756,8 @@ function compareObjectives(ref: RefQuest, target: Target, push: Push): void {
 interface RewardContext {
   rewards: TaskRewards;
   upstream: TaskRewards;
-  replaced: boolean;
+  itemsOverridden: boolean;
   baseOf: (id: string | undefined) => string | undefined;
-}
-
-/** Note for a reward field that a whole-object finishRewards override drops. */
-function droppedRewardNote(
-  rc: RewardContext,
-  key: keyof TaskRewards,
-  upstreamHas = ((rc.upstream[key] as unknown[] | undefined) ?? []).length > 0
-): string | undefined {
-  return rc.replaced && rc.rewards[key] === undefined && upstreamHas
-    ? `the finishRewards override omits ${key}, so the documented top-level merge drops upstream's value`
-    : undefined;
 }
 
 /** Sum reward item counts by base item template. */
@@ -772,20 +766,6 @@ function itemCounts(rc: RewardContext, rewards: TaskRewards): Map<string, number
   for (const reward of rewards.items ?? [])
     sumInto(out, rc.baseOf(reward?.item?.id), reward?.count);
   return out;
-}
-
-/** Why an overridden item reward differs: upstream already matched, or the override dropped it. */
-function itemRewardNote(
-  rc: RewardContext,
-  upstream: Map<string, number>,
-  tpl: string,
-  expected: number | undefined
-): string | undefined {
-  if (!rc.replaced) return undefined;
-  if (upstream.has(tpl) && upstream.get(tpl) === expected) {
-    return `tarkov.dev serves ${expected}, matching the reference; the override changes it`;
-  }
-  return droppedRewardNote(rc, 'items', upstream.has(tpl));
 }
 
 function compareItemRewards(ref: RefQuest, rc: RewardContext, push: Push): void {
@@ -799,8 +779,10 @@ function compareItemRewards(ref: RefQuest, rc: RewardContext, push: Push): void 
       expected,
       items.get(tpl),
       'warning',
-      'finishRewards',
-      itemRewardNote(rc, upstream, tpl, expected)
+      'finishRewards.items',
+      rc.itemsOverridden && expected !== undefined && upstream.get(tpl) === expected
+        ? `tarkov.dev serves ${expected}, matching the reference; the override changes it`
+        : undefined
     );
   }
 }
@@ -822,8 +804,7 @@ function compareStandingRewards(ref: RefQuest, rc: RewardContext, push: Push): v
       expected,
       standing.get(trader),
       'warning',
-      'finishRewards',
-      droppedRewardNote(rc, 'traderStanding')
+      'finishRewards.traderStanding'
     );
   }
 }
@@ -840,8 +821,7 @@ function compareOfferRewards(ref: RefQuest, rc: RewardContext, push: Push): void
       label(ref.rewards.offerUnlocks.has(tpl)),
       label(offers.has(tpl)),
       'warning',
-      'finishRewards',
-      droppedRewardNote(rc, 'offerUnlock')
+      'finishRewards.offerUnlock'
     );
   }
 }
@@ -851,7 +831,7 @@ function compareRewards(ref: RefQuest, target: Target, ctx: Context, push: Push)
   const rc: RewardContext = {
     rewards: (target.task.finishRewards ?? {}) as TaskRewards,
     upstream: (target.upstream?.finishRewards ?? {}) as TaskRewards,
-    replaced: target.overridden.has('finishRewards'),
+    itemsOverridden: target.overridden.has('finishRewards.items'),
     baseOf: (id) => (id === undefined ? undefined : (ctx.presetBase.get(id) ?? id)),
   };
   compareItemRewards(ref, rc, push);
@@ -919,6 +899,7 @@ function upstreamTarget(api: TaskData, override: TaskOverride | undefined): Targ
     overridden: new Set([
       ...Object.keys(override ?? {}),
       ...Object.keys(override?.objectives ?? {}).map((id) => `objectives.${id}`),
+      ...Object.keys(override?.finishRewards ?? {}).map((key) => `finishRewards.${key}`),
     ]),
   };
 }
