@@ -3335,46 +3335,6 @@
         }
       }
     },
-    "5c51aac186f77432ea65c552": {
-      "taskRequirements": [
-        {
-          "task": {
-            "id": "597a0e5786f77426d66c0636",
-            "name": "@tt:overlay:/tasks/5c51aac186f77432ea65c552/taskRequirements/0/task/name"
-          },
-          "status": [
-            "complete"
-          ]
-        },
-        {
-          "task": {
-            "id": "5c0bde0986f77479cf22c2f8",
-            "name": "@tt:overlay:/tasks/5c51aac186f77432ea65c552/taskRequirements/1/task/name"
-          },
-          "status": [
-            "complete"
-          ]
-        },
-        {
-          "task": {
-            "id": "5bc480a686f7741af0342e29",
-            "name": "@tt:overlay:/tasks/5c51aac186f77432ea65c552/taskRequirements/2/task/name"
-          },
-          "status": [
-            "complete"
-          ]
-        },
-        {
-          "task": {
-            "id": "5ae4497b86f7744cf402ed00",
-            "name": "@tt:overlay:/tasks/5c51aac186f77432ea65c552/taskRequirements/3/task/name"
-          },
-          "status": [
-            "complete"
-          ]
-        }
-      ]
-    },
     "6193850f60b34236ee0483de": {
       "traderRequirements": [
         {
@@ -3925,7 +3885,6 @@
       ]
     },
     "59675ea386f77414b32bded2": {
-      "kappaRequired": false,
       "traderRequirements": [
         {
           "id": "overlay.59675ea386f77414b32bded2.54cb50c76803fa8b248b4571.level.>=.2",
@@ -6173,9 +6132,6 @@
           ]
         }
       }
-    },
-    "596760e186f7741e11214d58": {
-      "kappaRequired": false
     }
   },
   "craftsAdd": {
@@ -20783,10 +20739,6 @@
       "@tt:overlay:/tasks/64f5deac39e45b527a7c4232/objectives/64f5deac39e45b527a7c4235/maps/5704e554d2720bac5b8b456e/name": "Shoreline",
       "@tt:overlay:/tasks/64f5deac39e45b527a7c4232/objectives/64f5deac39e45b527a7c4235/maps/65b8d6f5cdde2479cb2a3125/name": "Ground Zero 21+",
       "@tt:overlay:/tasks/64f5deac39e45b527a7c4232/objectives/64f5deac39e45b527a7c4235/maps/653e6760052c01c1c805532f/name": "Ground Zero",
-      "@tt:overlay:/tasks/5c51aac186f77432ea65c552/taskRequirements/0/task/name": "Chemical - Part 3",
-      "@tt:overlay:/tasks/5c51aac186f77432ea65c552/taskRequirements/1/task/name": "Shooter Born in Heaven",
-      "@tt:overlay:/tasks/5c51aac186f77432ea65c552/taskRequirements/2/task/name": "The Tarkov Shooter - Part 4",
-      "@tt:overlay:/tasks/5c51aac186f77432ea65c552/taskRequirements/3/task/name": "Sew it Good - Part 2",
       "@tt:overlay:/tasks/6193850f60b34236ee0483de/traderRequirements/overlay.6193850f60b34236ee0483de.58330581ace78e27b8b10cee.level.>=.3/trader/name": "Skier",
       "@tt:overlay:/tasks/6663148ca9290f9e0806cca1/wikiLink": "https://escapefromtarkov.fandom.com/wiki/Immunity_(quest)",
       "@tt:overlay:/tasks/658027799634223183395339/traderRequirements/overlay.658027799634223183395339.58330581ace78e27b8b10cee.level.>=.1/trader/name": "Skier",
@@ -27428,13 +27380,13 @@
     ]
   },
   "$source": {
-    "version": "1.203",
-    "generated": "2026-12-01T00:40:33.432Z",
-    "sha256": "dbefc767e9b0eb7a0e1986c137ffd4474d645b1613e870059ca5d91538b0f3f4"
+    "version": "1.204",
+    "generated": "2026-12-03T19:05:14.785Z",
+    "sha256": "b7aa862432839964a2fd3dfab0a859d53d9d5d424ddab2a1b5392792a38d94b5"
   },
   "$meta": {
-    "version": "1.203",
-    "generated": "2026-12-01T00:40:33.432Z",
-    "sha256": "d751f6135debbee6677c761c3fdd60d45fb050ef87633b01cc8fce9f1699f77a"
+    "version": "1.204",
+    "generated": "2026-12-03T19:05:14.785Z",
+    "sha256": "ca78bf4035550d9c9a363117c24398564009a01199df18f68325e8ade74e1453"
   }
 }

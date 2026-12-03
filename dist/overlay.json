@@ -3335,46 +3335,6 @@
         }
       }
     },
-    "5c51aac186f77432ea65c552": {
-      "taskRequirements": [
-        {
-          "task": {
-            "id": "597a0e5786f77426d66c0636",
-            "name": "Chemical - Part 3"
-          },
-          "status": [
-            "complete"
-          ]
-        },
-        {
-          "task": {
-            "id": "5c0bde0986f77479cf22c2f8",
-            "name": "Shooter Born in Heaven"
-          },
-          "status": [
-            "complete"
-          ]
-        },
-        {
-          "task": {
-            "id": "5bc480a686f7741af0342e29",
-            "name": "The Tarkov Shooter - Part 4"
-          },
-          "status": [
-            "complete"
-          ]
-        },
-        {
-          "task": {
-            "id": "5ae4497b86f7744cf402ed00",
-            "name": "Sew it Good - Part 2"
-          },
-          "status": [
-            "complete"
-          ]
-        }
-      ]
-    },
     "6193850f60b34236ee0483de": {
       "traderRequirements": [
         {
@@ -3925,7 +3885,6 @@
       ]
     },
     "59675ea386f77414b32bded2": {
-      "kappaRequired": false,
       "traderRequirements": [
         {
           "id": "overlay.59675ea386f77414b32bded2.54cb50c76803fa8b248b4571.level.>=.2",
@@ -6173,9 +6132,6 @@
           ]
         }
       }
-    },
-    "596760e186f7741e11214d58": {
-      "kappaRequired": false
     }
   },
   "craftsAdd": {
@@ -22459,8 +22415,8 @@
     }
   },
   "$meta": {
-    "version": "1.203",
-    "generated": "2026-12-01T00:40:33.432Z",
-    "sha256": "dbefc767e9b0eb7a0e1986c137ffd4474d645b1613e870059ca5d91538b0f3f4"
+    "version": "1.204",
+    "generated": "2026-12-03T19:05:14.785Z",
+    "sha256": "b7aa862432839964a2fd3dfab0a859d53d9d5d424ddab2a1b5392792a38d94b5"
   }
 }
