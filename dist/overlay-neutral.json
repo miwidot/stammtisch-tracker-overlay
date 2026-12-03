@@ -136,6 +136,85 @@
         "675c15fbf7da9792a4059871": {
           "taskRequirements": []
         }
+      },
+      "tasksAdd": {
+        "6a764077161e4b45b101566e": {
+          "id": "6a764077161e4b45b101566e",
+          "name": "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/name",
+          "normalizedName": "honest-review",
+          "wikiLink": "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/wikiLink",
+          "trader": {
+            "id": "656f0f98d80a697f855d34b1",
+            "name": "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/trader/name"
+          },
+          "map": {
+            "id": "5704e4dad2720bb55b8b4567",
+            "name": "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/map/name"
+          },
+          "experience": 15000,
+          "kappaRequired": false,
+          "factionName": "Any",
+          "availableDelaySecondsMin": 15,
+          "availableDelaySecondsMax": 15,
+          "objectives": [
+            {
+              "id": "6a7640eeb85e5647f3dac115",
+              "description": "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/objectives/6a7640eeb85e5647f3dac115/description",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/objectives/6a7640eeb85e5647f3dac115/maps/5704e4dad2720bb55b8b4567/name"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "6a76410f25ea8c8932a05eed",
+              "description": "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/objectives/6a76410f25ea8c8932a05eed/description",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/objectives/6a76410f25ea8c8932a05eed/maps/5704e4dad2720bb55b8b4567/name"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "6a764120b9eb5ecab9aec9de",
+              "description": "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/objectives/6a764120b9eb5ecab9aec9de/description",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/objectives/6a764120b9eb5ecab9aec9de/maps/5704e4dad2720bb55b8b4567/name"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "6ab4e58f00619535bdfb9623",
+              "description": "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/objectives/6ab4e58f00619535bdfb9623/description",
+              "type": "extract",
+              "exitStatus": [
+                "Survived",
+                "Runner",
+                "Killed",
+                "MissingInAction",
+                "Left"
+              ],
+              "optional": false,
+              "count": 1
+            },
+            {
+              "id": "6a859783f08a23e0f6b74c8d",
+              "description": "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/objectives/6a859783f08a23e0f6b74c8d/description",
+              "type": "globalVariable",
+              "optional": false
+            }
+          ]
+        }
       }
     },
     "pve": {
@@ -450,6 +529,171 @@
               }
             ]
           }
+        },
+        "placeholder_honest_review": {
+          "id": "placeholder_honest_review",
+          "name": "@tt:overlay:/modes/pve/tasks/placeholder_honest_review/name",
+          "normalizedName": "honest-review",
+          "wikiLink": "@tt:overlay:/modes/pve/tasks/placeholder_honest_review/wikiLink",
+          "trader": {
+            "id": "656f0f98d80a697f855d34b1",
+            "name": "@tt:overlay:/modes/pve/tasks/placeholder_honest_review/trader/name"
+          },
+          "map": {
+            "id": "5704e4dad2720bb55b8b4567",
+            "name": "@tt:overlay:/modes/pve/tasks/placeholder_honest_review/map/name"
+          },
+          "experience": 15000,
+          "kappaRequired": false,
+          "factionName": "Any",
+          "availableDelaySecondsMin": 15,
+          "availableDelaySecondsMax": 15,
+          "objectives": [
+            {
+              "id": "placeholder_honest_review_obj01",
+              "description": "@tt:overlay:/modes/pve/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj01/description",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "@tt:overlay:/modes/pve/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj01/maps/5704e4dad2720bb55b8b4567/name"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "placeholder_honest_review_obj02",
+              "description": "@tt:overlay:/modes/pve/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj02/description",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "@tt:overlay:/modes/pve/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj02/maps/5704e4dad2720bb55b8b4567/name"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "placeholder_honest_review_obj03",
+              "description": "@tt:overlay:/modes/pve/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj03/description",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "@tt:overlay:/modes/pve/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj03/maps/5704e4dad2720bb55b8b4567/name"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "placeholder_honest_review_obj05",
+              "description": "@tt:overlay:/modes/pve/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj05/description",
+              "type": "extract",
+              "exitStatus": [
+                "Survived",
+                "Runner",
+                "Killed",
+                "MissingInAction",
+                "Left"
+              ],
+              "optional": false,
+              "count": 1
+            },
+            {
+              "id": "placeholder_honest_review_obj04",
+              "description": "@tt:overlay:/modes/pve/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj04/description",
+              "type": "globalVariable",
+              "optional": false
+            }
+          ]
+        },
+        "placeholder_i_m_something_of_a_btr_myself": {
+          "id": "placeholder_i_m_something_of_a_btr_myself",
+          "name": "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/name",
+          "normalizedName": "i-m-something-of-a-btr-myself",
+          "wikiLink": "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/wikiLink",
+          "trader": {
+            "id": "656f0f98d80a697f855d34b1",
+            "name": "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/trader/name"
+          },
+          "map": {
+            "id": "5704e4dad2720bb55b8b4567",
+            "name": "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/map/name"
+          },
+          "experience": 30000,
+          "kappaRequired": false,
+          "factionName": "Any",
+          "taskRequirements": [
+            {
+              "task": {
+                "id": "placeholder_honest_review",
+                "name": "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/taskRequirements/0/task/name"
+              },
+              "status": [
+                "complete"
+              ]
+            }
+          ],
+          "objectives": [
+            {
+              "id": "placeholder_i_m_something_of_a_btr_myself_obj01",
+              "description": "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/objectives/placeholder_i_m_something_of_a_btr_myself_obj01/description",
+              "type": "shoot",
+              "usingWeapon": [
+                {
+                  "id": "6410733d5dd49d77bd07847e",
+                  "name": "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/objectives/placeholder_i_m_something_of_a_btr_myself_obj01/usingWeapon/6410733d5dd49d77bd07847e/name"
+                },
+                {
+                  "id": "643ea5b23db6f9f57107d9fd",
+                  "name": "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/objectives/placeholder_i_m_something_of_a_btr_myself_obj01/usingWeapon/643ea5b23db6f9f57107d9fd/name"
+                },
+                {
+                  "id": "64637076203536ad5600c990",
+                  "name": "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/objectives/placeholder_i_m_something_of_a_btr_myself_obj01/usingWeapon/64637076203536ad5600c990/name"
+                },
+                {
+                  "id": "64ca3d3954fc657e230529cc",
+                  "name": "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/objectives/placeholder_i_m_something_of_a_btr_myself_obj01/usingWeapon/64ca3d3954fc657e230529cc/name"
+                },
+                {
+                  "id": "5c46fbd72e2216398b5a8c9c",
+                  "name": "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/objectives/placeholder_i_m_something_of_a_btr_myself_obj01/usingWeapon/5c46fbd72e2216398b5a8c9c/name"
+                },
+                {
+                  "id": "5bfd297f0db834001a669119",
+                  "name": "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/objectives/placeholder_i_m_something_of_a_btr_myself_obj01/usingWeapon/5bfd297f0db834001a669119/name"
+                },
+                {
+                  "id": "5ae08f0a5acfc408fb1398a1",
+                  "name": "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/objectives/placeholder_i_m_something_of_a_btr_myself_obj01/usingWeapon/5ae08f0a5acfc408fb1398a1/name"
+                },
+                {
+                  "id": "55801eed4bdc2d89578b4588",
+                  "name": "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/objectives/placeholder_i_m_something_of_a_btr_myself_obj01/usingWeapon/55801eed4bdc2d89578b4588/name"
+                },
+                {
+                  "id": "61f7c9e189e6fb1a5e3ea78d",
+                  "name": "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/objectives/placeholder_i_m_something_of_a_btr_myself_obj01/usingWeapon/61f7c9e189e6fb1a5e3ea78d/name"
+                }
+              ],
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/objectives/placeholder_i_m_something_of_a_btr_myself_obj01/maps/5704e4dad2720bb55b8b4567/name"
+                }
+              ],
+              "shotType": "kill",
+              "optional": false,
+              "count": 15
+            },
+            {
+              "id": "placeholder_i_m_something_of_a_btr_myself_obj02",
+              "description": "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/objectives/placeholder_i_m_something_of_a_btr_myself_obj02/description",
+              "type": "dialogue",
+              "optional": false
+            }
+          ]
         }
       }
     },
@@ -2971,6 +3215,83 @@
               },
               "optional": false,
               "count": 1
+            }
+          ]
+        },
+        "6a764077161e4b45b101566e": {
+          "id": "6a764077161e4b45b101566e",
+          "name": "@tt:overlay:/modes/pvp-season/tasks/6a764077161e4b45b101566e/name",
+          "normalizedName": "honest-review",
+          "wikiLink": "@tt:overlay:/modes/pvp-season/tasks/6a764077161e4b45b101566e/wikiLink",
+          "trader": {
+            "id": "656f0f98d80a697f855d34b1",
+            "name": "@tt:overlay:/modes/pvp-season/tasks/6a764077161e4b45b101566e/trader/name"
+          },
+          "map": {
+            "id": "5704e4dad2720bb55b8b4567",
+            "name": "@tt:overlay:/modes/pvp-season/tasks/6a764077161e4b45b101566e/map/name"
+          },
+          "experience": 15000,
+          "kappaRequired": false,
+          "factionName": "Any",
+          "availableDelaySecondsMin": 15,
+          "availableDelaySecondsMax": 15,
+          "objectives": [
+            {
+              "id": "6a7640eeb85e5647f3dac115",
+              "description": "@tt:overlay:/modes/pvp-season/tasks/6a764077161e4b45b101566e/objectives/6a7640eeb85e5647f3dac115/description",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "@tt:overlay:/modes/pvp-season/tasks/6a764077161e4b45b101566e/objectives/6a7640eeb85e5647f3dac115/maps/5704e4dad2720bb55b8b4567/name"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "6a76410f25ea8c8932a05eed",
+              "description": "@tt:overlay:/modes/pvp-season/tasks/6a764077161e4b45b101566e/objectives/6a76410f25ea8c8932a05eed/description",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "@tt:overlay:/modes/pvp-season/tasks/6a764077161e4b45b101566e/objectives/6a76410f25ea8c8932a05eed/maps/5704e4dad2720bb55b8b4567/name"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "6a764120b9eb5ecab9aec9de",
+              "description": "@tt:overlay:/modes/pvp-season/tasks/6a764077161e4b45b101566e/objectives/6a764120b9eb5ecab9aec9de/description",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "@tt:overlay:/modes/pvp-season/tasks/6a764077161e4b45b101566e/objectives/6a764120b9eb5ecab9aec9de/maps/5704e4dad2720bb55b8b4567/name"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "6ab4e58f00619535bdfb9623",
+              "description": "@tt:overlay:/modes/pvp-season/tasks/6a764077161e4b45b101566e/objectives/6ab4e58f00619535bdfb9623/description",
+              "type": "extract",
+              "exitStatus": [
+                "Survived",
+                "Runner",
+                "Killed",
+                "MissingInAction",
+                "Left"
+              ],
+              "optional": false,
+              "count": 1
+            },
+            {
+              "id": "6a859783f08a23e0f6b74c8d",
+              "description": "@tt:overlay:/modes/pvp-season/tasks/6a764077161e4b45b101566e/objectives/6a859783f08a23e0f6b74c8d/description",
+              "type": "globalVariable",
+              "optional": false
             }
           ]
         }
@@ -14701,16 +15022,62 @@
     "schemaVersion": 1,
     "modes": {
       "regular": {
-        "tasks": {},
-        "objectives": {}
+        "tasks": {
+          "placeholder_honest_review": "6a764077161e4b45b101566e"
+        },
+        "objectives": {
+          "placeholder_honest_review_obj01": {
+            "id": "6a7640eeb85e5647f3dac115",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj02": {
+            "id": "6a76410f25ea8c8932a05eed",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj03": {
+            "id": "6a764120b9eb5ecab9aec9de",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj04": {
+            "id": "6a859783f08a23e0f6b74c8d",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj05": {
+            "id": "6ab4e58f00619535bdfb9623",
+            "taskId": "6a764077161e4b45b101566e"
+          }
+        }
       },
       "pve": {
         "tasks": {},
         "objectives": {}
       },
       "pvp-season": {
-        "tasks": {},
-        "objectives": {}
+        "tasks": {
+          "placeholder_honest_review": "6a764077161e4b45b101566e"
+        },
+        "objectives": {
+          "placeholder_honest_review_obj01": {
+            "id": "6a7640eeb85e5647f3dac115",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj02": {
+            "id": "6a76410f25ea8c8932a05eed",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj03": {
+            "id": "6a764120b9eb5ecab9aec9de",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj04": {
+            "id": "6a859783f08a23e0f6b74c8d",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj05": {
+            "id": "6ab4e58f00619535bdfb9623",
+            "taskId": "6a764077161e4b45b101566e"
+          }
+        }
       }
     }
   },
@@ -17752,83 +18119,6 @@
         ]
       }
     },
-    "placeholder_honest_review": {
-      "id": "placeholder_honest_review",
-      "name": "@tt:overlay:/tasks/placeholder_honest_review/name",
-      "normalizedName": "honest-review",
-      "wikiLink": "@tt:overlay:/tasks/placeholder_honest_review/wikiLink",
-      "trader": {
-        "id": "656f0f98d80a697f855d34b1",
-        "name": "@tt:overlay:/tasks/placeholder_honest_review/trader/name"
-      },
-      "map": {
-        "id": "5704e4dad2720bb55b8b4567",
-        "name": "@tt:overlay:/tasks/placeholder_honest_review/map/name"
-      },
-      "experience": 15000,
-      "kappaRequired": false,
-      "factionName": "Any",
-      "availableDelaySecondsMin": 15,
-      "availableDelaySecondsMax": 15,
-      "objectives": [
-        {
-          "id": "placeholder_honest_review_obj01",
-          "description": "@tt:overlay:/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj01/description",
-          "type": "visit",
-          "maps": [
-            {
-              "id": "5704e4dad2720bb55b8b4567",
-              "name": "@tt:overlay:/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj01/maps/5704e4dad2720bb55b8b4567/name"
-            }
-          ],
-          "optional": false
-        },
-        {
-          "id": "placeholder_honest_review_obj02",
-          "description": "@tt:overlay:/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj02/description",
-          "type": "visit",
-          "maps": [
-            {
-              "id": "5704e4dad2720bb55b8b4567",
-              "name": "@tt:overlay:/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj02/maps/5704e4dad2720bb55b8b4567/name"
-            }
-          ],
-          "optional": false
-        },
-        {
-          "id": "placeholder_honest_review_obj03",
-          "description": "@tt:overlay:/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj03/description",
-          "type": "visit",
-          "maps": [
-            {
-              "id": "5704e4dad2720bb55b8b4567",
-              "name": "@tt:overlay:/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj03/maps/5704e4dad2720bb55b8b4567/name"
-            }
-          ],
-          "optional": false
-        },
-        {
-          "id": "placeholder_honest_review_obj05",
-          "description": "@tt:overlay:/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj05/description",
-          "type": "extract",
-          "exitStatus": [
-            "Survived",
-            "Runner",
-            "Killed",
-            "MissingInAction",
-            "Left"
-          ],
-          "optional": false,
-          "count": 1
-        },
-        {
-          "id": "placeholder_honest_review_obj04",
-          "description": "@tt:overlay:/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj04/description",
-          "type": "globalVariable",
-          "optional": false
-        }
-      ]
-    },
     "placeholder_i_m_something_of_a_btr_myself": {
       "id": "placeholder_i_m_something_of_a_btr_myself",
       "name": "@tt:overlay:/tasks/placeholder_i_m_something_of_a_btr_myself/name",
@@ -17848,7 +18138,7 @@
       "taskRequirements": [
         {
           "task": {
-            "id": "placeholder_honest_review",
+            "id": "6a764077161e4b45b101566e",
             "name": "@tt:overlay:/tasks/placeholder_i_m_something_of_a_btr_myself/taskRequirements/0/task/name"
           },
           "status": [
@@ -20183,6 +20473,18 @@
       "@tt:overlay:/modes/regular/prestige/68d3ddb4fc101237e601d774/storyRequirements/2/name": "Obtain the \"Ticket\"",
       "@tt:overlay:/modes/regular/prestige/68d3e6f46a7ba36646713fa6/storyRequirements/0/name": "The Ticket",
       "@tt:overlay:/modes/regular/tasks/67d03be712fb5f8fd2096332/objectives/67d03be712fb5f8fd2096334/description": "Eliminate PMC operatives inside The Labyrinth",
+      "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/name": "Honest Review",
+      "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/wikiLink": "https://escapefromtarkov.fandom.com/wiki/Honest_Review",
+      "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/trader/name": "BTR Driver",
+      "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/map/name": "Lighthouse",
+      "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/objectives/6a7640eeb85e5647f3dac115/description": "Scout the intersection at the village on Lighthouse",
+      "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/objectives/6a7640eeb85e5647f3dac115/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
+      "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/objectives/6a76410f25ea8c8932a05eed/description": "Scout the UN checkpoint at the main road on Lighthouse",
+      "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/objectives/6a76410f25ea8c8932a05eed/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
+      "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/objectives/6a764120b9eb5ecab9aec9de/description": "Scout the parking between the two main buildings at the water treatment plant on Lighthouse",
+      "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/objectives/6a764120b9eb5ecab9aec9de/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
+      "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/objectives/6ab4e58f00619535bdfb9623/description": "Return to the Hideout",
+      "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/objectives/6a859783f08a23e0f6b74c8d/description": "Share your feedback with the BTR Driver",
       "@tt:overlay:/modes/pve/tasks/666314b2a9290f9e0806cca3/taskRequirements/0/task/name": "Hell on Earth - Part 1",
       "@tt:overlay:/modes/pve/tasks/5bc480a686f7741af0342e29/taskRequirements/0/task/name": "The Tarkov Shooter - Part 3",
       "@tt:overlay:/modes/pve/tasks/597a0e5786f77426d66c0636/taskRequirements/0/task/name": "Chemical - Part 2",
@@ -20229,6 +20531,35 @@
       "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/objectives/6a885ad91006f9d30a0ed61d/targetNames/0": "any PMC operatives",
       "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/finishRewards/items/0/item/name": "Substation marked key",
       "@tt:overlay:/modes/pve/tasks/6a885ad91006f9d30a0ed61b/finishRewards/items/0/item/shortName": "Substation",
+      "@tt:overlay:/modes/pve/tasks/placeholder_honest_review/name": "Honest Review",
+      "@tt:overlay:/modes/pve/tasks/placeholder_honest_review/wikiLink": "https://escapefromtarkov.fandom.com/wiki/Honest_Review",
+      "@tt:overlay:/modes/pve/tasks/placeholder_honest_review/trader/name": "BTR Driver",
+      "@tt:overlay:/modes/pve/tasks/placeholder_honest_review/map/name": "Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj01/description": "Scout the intersection at the village on Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj01/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj02/description": "Scout the UN checkpoint at the main road on Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj02/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj03/description": "Scout the parking between the two main buildings at the water treatment plant on Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj03/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj05/description": "Return to the Hideout",
+      "@tt:overlay:/modes/pve/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj04/description": "Share your feedback with the BTR Driver",
+      "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/name": "I'm Something of a BTR Myself",
+      "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/wikiLink": "https://escapefromtarkov.fandom.com/wiki/I'm_Something_of_a_BTR_Myself",
+      "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/trader/name": "BTR Driver",
+      "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/map/name": "Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/taskRequirements/0/task/name": "Honest Review",
+      "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/objectives/placeholder_i_m_something_of_a_btr_myself_obj01/description": "Eliminate 15 Scavs with any 7.62x54R caliber weapon on Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/objectives/placeholder_i_m_something_of_a_btr_myself_obj01/usingWeapon/6410733d5dd49d77bd07847e/name": "Tokarev AVT-40 7.62x54R automatic rifle",
+      "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/objectives/placeholder_i_m_something_of_a_btr_myself_obj01/usingWeapon/643ea5b23db6f9f57107d9fd/name": "Tokarev SVT-40 7.62x54R rifle",
+      "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/objectives/placeholder_i_m_something_of_a_btr_myself_obj01/usingWeapon/64637076203536ad5600c990/name": "Kalashnikov PKM 7.62x54R machine gun",
+      "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/objectives/placeholder_i_m_something_of_a_btr_myself_obj01/usingWeapon/64ca3d3954fc657e230529cc/name": "Kalashnikov PKP 7.62x54R infantry machine gun",
+      "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/objectives/placeholder_i_m_something_of_a_btr_myself_obj01/usingWeapon/5c46fbd72e2216398b5a8c9c/name": "SVDS 7.62x54R sniper rifle",
+      "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/objectives/placeholder_i_m_something_of_a_btr_myself_obj01/usingWeapon/5bfd297f0db834001a669119/name": "Mosin 7.62x54R bolt-action rifle (Infantry)",
+      "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/objectives/placeholder_i_m_something_of_a_btr_myself_obj01/usingWeapon/5ae08f0a5acfc408fb1398a1/name": "Mosin 7.62x54R bolt-action rifle (Sniper)",
+      "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/objectives/placeholder_i_m_something_of_a_btr_myself_obj01/usingWeapon/55801eed4bdc2d89578b4588/name": "SV-98 7.62x54R bolt-action sniper rifle",
+      "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/objectives/placeholder_i_m_something_of_a_btr_myself_obj01/usingWeapon/61f7c9e189e6fb1a5e3ea78d/name": "MP-18 7.62x54R single-shot rifle",
+      "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/objectives/placeholder_i_m_something_of_a_btr_myself_obj01/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
+      "@tt:overlay:/modes/pve/tasks/placeholder_i_m_something_of_a_btr_myself/objectives/placeholder_i_m_something_of_a_btr_myself_obj02/description": "Report back to the BTR Driver",
       "@tt:overlay:/modes/pvp-season/tasks/5ae4495086f77443c122bc40/finishRewards/items/0/item/name": "Roubles",
       "@tt:overlay:/modes/pvp-season/tasks/5ae4495086f77443c122bc40/finishRewards/items/0/item/shortName": "RUB",
       "@tt:overlay:/modes/pvp-season/tasks/5ae4495086f77443c122bc40/finishRewards/items/1/item/name": "Hazard 4 Takedown sling backpack (MultiCam)",
@@ -20706,6 +21037,18 @@
       "@tt:overlay:/modes/pvp-season/tasks/placeholder_what_s_in_the_bag/objectives/placeholder_what_s_in_the_bag_obj02/description": "Hand over the found item",
       "@tt:overlay:/modes/pvp-season/tasks/placeholder_what_s_in_the_bag/objectives/placeholder_what_s_in_the_bag_obj02/questItem/name": "Briefcase with documents",
       "@tt:overlay:/modes/pvp-season/tasks/placeholder_what_s_in_the_bag/objectives/placeholder_what_s_in_the_bag_obj02/questItem/shortName": "Briefcase",
+      "@tt:overlay:/modes/pvp-season/tasks/6a764077161e4b45b101566e/name": "Honest Review",
+      "@tt:overlay:/modes/pvp-season/tasks/6a764077161e4b45b101566e/wikiLink": "https://escapefromtarkov.fandom.com/wiki/Honest_Review",
+      "@tt:overlay:/modes/pvp-season/tasks/6a764077161e4b45b101566e/trader/name": "BTR Driver",
+      "@tt:overlay:/modes/pvp-season/tasks/6a764077161e4b45b101566e/map/name": "Lighthouse",
+      "@tt:overlay:/modes/pvp-season/tasks/6a764077161e4b45b101566e/objectives/6a7640eeb85e5647f3dac115/description": "Scout the intersection at the village on Lighthouse",
+      "@tt:overlay:/modes/pvp-season/tasks/6a764077161e4b45b101566e/objectives/6a7640eeb85e5647f3dac115/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
+      "@tt:overlay:/modes/pvp-season/tasks/6a764077161e4b45b101566e/objectives/6a76410f25ea8c8932a05eed/description": "Scout the UN checkpoint at the main road on Lighthouse",
+      "@tt:overlay:/modes/pvp-season/tasks/6a764077161e4b45b101566e/objectives/6a76410f25ea8c8932a05eed/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
+      "@tt:overlay:/modes/pvp-season/tasks/6a764077161e4b45b101566e/objectives/6a764120b9eb5ecab9aec9de/description": "Scout the parking between the two main buildings at the water treatment plant on Lighthouse",
+      "@tt:overlay:/modes/pvp-season/tasks/6a764077161e4b45b101566e/objectives/6a764120b9eb5ecab9aec9de/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
+      "@tt:overlay:/modes/pvp-season/tasks/6a764077161e4b45b101566e/objectives/6ab4e58f00619535bdfb9623/description": "Return to the Hideout",
+      "@tt:overlay:/modes/pvp-season/tasks/6a764077161e4b45b101566e/objectives/6a859783f08a23e0f6b74c8d/description": "Share your feedback with the BTR Driver",
       "@tt:overlay:/tasks/59ca1a6286f774509a270942/traderRequirements/overlay.59ca1a6286f774509a270942.54cb50c76803fa8b248b4571.level.>=.3/trader/name": "Prapor",
       "@tt:overlay:/tasks/69ce1cfb298a6529b30d712b/otherRequirements/overlay.69ce1cfb298a6529b30d712b.boreas.hard-drives/storyChapter/name": "Boreas",
       "@tt:overlay:/tasks/69ce1cfb298a6529b30d712b/otherRequirements/overlay.69ce1cfb298a6529b30d712b.boreas.hard-drives/objective/name": "Ask Mechanic for help decoding the hard drives from the icebreaker",
@@ -21935,18 +22278,6 @@
       "@tt:overlay:/tasks/6aba40a15ef26da1360746b8/finishRewards/items/2/item/shortName": "AA-12",
       "@tt:overlay:/tasks/6aba40a15ef26da1360746b8/finishRewards/items/3/item/name": "12/70 SuperFormance HP slug ammo pack (25 pcs)",
       "@tt:overlay:/tasks/6aba40a15ef26da1360746b8/finishRewards/items/3/item/shortName": "SFormance",
-      "@tt:overlay:/tasks/placeholder_honest_review/name": "Honest Review",
-      "@tt:overlay:/tasks/placeholder_honest_review/wikiLink": "https://escapefromtarkov.fandom.com/wiki/Honest_Review",
-      "@tt:overlay:/tasks/placeholder_honest_review/trader/name": "BTR Driver",
-      "@tt:overlay:/tasks/placeholder_honest_review/map/name": "Lighthouse",
-      "@tt:overlay:/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj01/description": "Scout the intersection at the village on Lighthouse",
-      "@tt:overlay:/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj01/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
-      "@tt:overlay:/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj02/description": "Scout the UN checkpoint at the main road on Lighthouse",
-      "@tt:overlay:/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj02/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
-      "@tt:overlay:/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj03/description": "Scout the parking between the two main buildings at the water treatment plant on Lighthouse",
-      "@tt:overlay:/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj03/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
-      "@tt:overlay:/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj05/description": "Return to the Hideout",
-      "@tt:overlay:/tasks/placeholder_honest_review/objectives/placeholder_honest_review_obj04/description": "Share your feedback with the BTR Driver",
       "@tt:overlay:/tasks/placeholder_i_m_something_of_a_btr_myself/name": "I'm Something of a BTR Myself",
       "@tt:overlay:/tasks/placeholder_i_m_something_of_a_btr_myself/wikiLink": "https://escapefromtarkov.fandom.com/wiki/I'm_Something_of_a_BTR_Myself",
       "@tt:overlay:/tasks/placeholder_i_m_something_of_a_btr_myself/trader/name": "BTR Driver",
@@ -27380,13 +27711,13 @@
     ]
   },
   "$source": {
-    "version": "1.206",
-    "generated": "2026-12-03T19:44:14.791Z",
-    "sha256": "e5fec82ec0bc1c42ff5e518d6c8728547fb66a6881c8c3c2802c629065473a55"
+    "version": "1.207",
+    "generated": "2026-12-03T20:11:21.567Z",
+    "sha256": "46ede646dfc91da6b113563f3bbc4e98b0c4fb2d31ba99577ca6c85315d4a6fd"
   },
   "$meta": {
-    "version": "1.206",
-    "generated": "2026-12-03T19:44:14.791Z",
-    "sha256": "709ebe59af51c5fda44ac70c1af9f4ae93cc4b13f8e82a79a2c0141f2772a3c9"
+    "version": "1.207",
+    "generated": "2026-12-03T20:11:21.567Z",
+    "sha256": "02cc1f3a05b092150b15b428d2c1efe2aedc57fe5c7dac336ea9bf0d0c720bc9"
   }
 }

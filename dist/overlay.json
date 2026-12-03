@@ -136,6 +136,85 @@
         "675c15fbf7da9792a4059871": {
           "taskRequirements": []
         }
+      },
+      "tasksAdd": {
+        "6a764077161e4b45b101566e": {
+          "id": "6a764077161e4b45b101566e",
+          "name": "Honest Review",
+          "normalizedName": "honest-review",
+          "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Honest_Review",
+          "trader": {
+            "id": "656f0f98d80a697f855d34b1",
+            "name": "BTR Driver"
+          },
+          "map": {
+            "id": "5704e4dad2720bb55b8b4567",
+            "name": "Lighthouse"
+          },
+          "experience": 15000,
+          "kappaRequired": false,
+          "factionName": "Any",
+          "availableDelaySecondsMin": 15,
+          "availableDelaySecondsMax": 15,
+          "objectives": [
+            {
+              "id": "6a7640eeb85e5647f3dac115",
+              "description": "Scout the intersection at the village on Lighthouse",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "Lighthouse"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "6a76410f25ea8c8932a05eed",
+              "description": "Scout the UN checkpoint at the main road on Lighthouse",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "Lighthouse"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "6a764120b9eb5ecab9aec9de",
+              "description": "Scout the parking between the two main buildings at the water treatment plant on Lighthouse",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "Lighthouse"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "6ab4e58f00619535bdfb9623",
+              "description": "Return to the Hideout",
+              "type": "extract",
+              "exitStatus": [
+                "Survived",
+                "Runner",
+                "Killed",
+                "MissingInAction",
+                "Left"
+              ],
+              "optional": false,
+              "count": 1
+            },
+            {
+              "id": "6a859783f08a23e0f6b74c8d",
+              "description": "Share your feedback with the BTR Driver",
+              "type": "globalVariable",
+              "optional": false
+            }
+          ]
+        }
       }
     },
     "pve": {
@@ -450,6 +529,171 @@
               }
             ]
           }
+        },
+        "placeholder_honest_review": {
+          "id": "placeholder_honest_review",
+          "name": "Honest Review",
+          "normalizedName": "honest-review",
+          "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Honest_Review",
+          "trader": {
+            "id": "656f0f98d80a697f855d34b1",
+            "name": "BTR Driver"
+          },
+          "map": {
+            "id": "5704e4dad2720bb55b8b4567",
+            "name": "Lighthouse"
+          },
+          "experience": 15000,
+          "kappaRequired": false,
+          "factionName": "Any",
+          "availableDelaySecondsMin": 15,
+          "availableDelaySecondsMax": 15,
+          "objectives": [
+            {
+              "id": "placeholder_honest_review_obj01",
+              "description": "Scout the intersection at the village on Lighthouse",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "Lighthouse"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "placeholder_honest_review_obj02",
+              "description": "Scout the UN checkpoint at the main road on Lighthouse",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "Lighthouse"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "placeholder_honest_review_obj03",
+              "description": "Scout the parking between the two main buildings at the water treatment plant on Lighthouse",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "Lighthouse"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "placeholder_honest_review_obj05",
+              "description": "Return to the Hideout",
+              "type": "extract",
+              "exitStatus": [
+                "Survived",
+                "Runner",
+                "Killed",
+                "MissingInAction",
+                "Left"
+              ],
+              "optional": false,
+              "count": 1
+            },
+            {
+              "id": "placeholder_honest_review_obj04",
+              "description": "Share your feedback with the BTR Driver",
+              "type": "globalVariable",
+              "optional": false
+            }
+          ]
+        },
+        "placeholder_i_m_something_of_a_btr_myself": {
+          "id": "placeholder_i_m_something_of_a_btr_myself",
+          "name": "I'm Something of a BTR Myself",
+          "normalizedName": "i-m-something-of-a-btr-myself",
+          "wikiLink": "https://escapefromtarkov.fandom.com/wiki/I'm_Something_of_a_BTR_Myself",
+          "trader": {
+            "id": "656f0f98d80a697f855d34b1",
+            "name": "BTR Driver"
+          },
+          "map": {
+            "id": "5704e4dad2720bb55b8b4567",
+            "name": "Lighthouse"
+          },
+          "experience": 30000,
+          "kappaRequired": false,
+          "factionName": "Any",
+          "taskRequirements": [
+            {
+              "task": {
+                "id": "placeholder_honest_review",
+                "name": "Honest Review"
+              },
+              "status": [
+                "complete"
+              ]
+            }
+          ],
+          "objectives": [
+            {
+              "id": "placeholder_i_m_something_of_a_btr_myself_obj01",
+              "description": "Eliminate 15 Scavs with any 7.62x54R caliber weapon on Lighthouse",
+              "type": "shoot",
+              "usingWeapon": [
+                {
+                  "id": "6410733d5dd49d77bd07847e",
+                  "name": "Tokarev AVT-40 7.62x54R automatic rifle"
+                },
+                {
+                  "id": "643ea5b23db6f9f57107d9fd",
+                  "name": "Tokarev SVT-40 7.62x54R rifle"
+                },
+                {
+                  "id": "64637076203536ad5600c990",
+                  "name": "Kalashnikov PKM 7.62x54R machine gun"
+                },
+                {
+                  "id": "64ca3d3954fc657e230529cc",
+                  "name": "Kalashnikov PKP 7.62x54R infantry machine gun"
+                },
+                {
+                  "id": "5c46fbd72e2216398b5a8c9c",
+                  "name": "SVDS 7.62x54R sniper rifle"
+                },
+                {
+                  "id": "5bfd297f0db834001a669119",
+                  "name": "Mosin 7.62x54R bolt-action rifle (Infantry)"
+                },
+                {
+                  "id": "5ae08f0a5acfc408fb1398a1",
+                  "name": "Mosin 7.62x54R bolt-action rifle (Sniper)"
+                },
+                {
+                  "id": "55801eed4bdc2d89578b4588",
+                  "name": "SV-98 7.62x54R bolt-action sniper rifle"
+                },
+                {
+                  "id": "61f7c9e189e6fb1a5e3ea78d",
+                  "name": "MP-18 7.62x54R single-shot rifle"
+                }
+              ],
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "Lighthouse"
+                }
+              ],
+              "shotType": "kill",
+              "optional": false,
+              "count": 15
+            },
+            {
+              "id": "placeholder_i_m_something_of_a_btr_myself_obj02",
+              "description": "Report back to the BTR Driver",
+              "type": "dialogue",
+              "optional": false
+            }
+          ]
         }
       }
     },
@@ -2971,6 +3215,83 @@
               },
               "optional": false,
               "count": 1
+            }
+          ]
+        },
+        "6a764077161e4b45b101566e": {
+          "id": "6a764077161e4b45b101566e",
+          "name": "Honest Review",
+          "normalizedName": "honest-review",
+          "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Honest_Review",
+          "trader": {
+            "id": "656f0f98d80a697f855d34b1",
+            "name": "BTR Driver"
+          },
+          "map": {
+            "id": "5704e4dad2720bb55b8b4567",
+            "name": "Lighthouse"
+          },
+          "experience": 15000,
+          "kappaRequired": false,
+          "factionName": "Any",
+          "availableDelaySecondsMin": 15,
+          "availableDelaySecondsMax": 15,
+          "objectives": [
+            {
+              "id": "6a7640eeb85e5647f3dac115",
+              "description": "Scout the intersection at the village on Lighthouse",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "Lighthouse"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "6a76410f25ea8c8932a05eed",
+              "description": "Scout the UN checkpoint at the main road on Lighthouse",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "Lighthouse"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "6a764120b9eb5ecab9aec9de",
+              "description": "Scout the parking between the two main buildings at the water treatment plant on Lighthouse",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "Lighthouse"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "6ab4e58f00619535bdfb9623",
+              "description": "Return to the Hideout",
+              "type": "extract",
+              "exitStatus": [
+                "Survived",
+                "Runner",
+                "Killed",
+                "MissingInAction",
+                "Left"
+              ],
+              "optional": false,
+              "count": 1
+            },
+            {
+              "id": "6a859783f08a23e0f6b74c8d",
+              "description": "Share your feedback with the BTR Driver",
+              "type": "globalVariable",
+              "optional": false
             }
           ]
         }
@@ -14701,16 +15022,62 @@
     "schemaVersion": 1,
     "modes": {
       "regular": {
-        "tasks": {},
-        "objectives": {}
+        "tasks": {
+          "placeholder_honest_review": "6a764077161e4b45b101566e"
+        },
+        "objectives": {
+          "placeholder_honest_review_obj01": {
+            "id": "6a7640eeb85e5647f3dac115",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj02": {
+            "id": "6a76410f25ea8c8932a05eed",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj03": {
+            "id": "6a764120b9eb5ecab9aec9de",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj04": {
+            "id": "6a859783f08a23e0f6b74c8d",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj05": {
+            "id": "6ab4e58f00619535bdfb9623",
+            "taskId": "6a764077161e4b45b101566e"
+          }
+        }
       },
       "pve": {
         "tasks": {},
         "objectives": {}
       },
       "pvp-season": {
-        "tasks": {},
-        "objectives": {}
+        "tasks": {
+          "placeholder_honest_review": "6a764077161e4b45b101566e"
+        },
+        "objectives": {
+          "placeholder_honest_review_obj01": {
+            "id": "6a7640eeb85e5647f3dac115",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj02": {
+            "id": "6a76410f25ea8c8932a05eed",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj03": {
+            "id": "6a764120b9eb5ecab9aec9de",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj04": {
+            "id": "6a859783f08a23e0f6b74c8d",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj05": {
+            "id": "6ab4e58f00619535bdfb9623",
+            "taskId": "6a764077161e4b45b101566e"
+          }
+        }
       }
     }
   },
@@ -17752,83 +18119,6 @@
         ]
       }
     },
-    "placeholder_honest_review": {
-      "id": "placeholder_honest_review",
-      "name": "Honest Review",
-      "normalizedName": "honest-review",
-      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Honest_Review",
-      "trader": {
-        "id": "656f0f98d80a697f855d34b1",
-        "name": "BTR Driver"
-      },
-      "map": {
-        "id": "5704e4dad2720bb55b8b4567",
-        "name": "Lighthouse"
-      },
-      "experience": 15000,
-      "kappaRequired": false,
-      "factionName": "Any",
-      "availableDelaySecondsMin": 15,
-      "availableDelaySecondsMax": 15,
-      "objectives": [
-        {
-          "id": "placeholder_honest_review_obj01",
-          "description": "Scout the intersection at the village on Lighthouse",
-          "type": "visit",
-          "maps": [
-            {
-              "id": "5704e4dad2720bb55b8b4567",
-              "name": "Lighthouse"
-            }
-          ],
-          "optional": false
-        },
-        {
-          "id": "placeholder_honest_review_obj02",
-          "description": "Scout the UN checkpoint at the main road on Lighthouse",
-          "type": "visit",
-          "maps": [
-            {
-              "id": "5704e4dad2720bb55b8b4567",
-              "name": "Lighthouse"
-            }
-          ],
-          "optional": false
-        },
-        {
-          "id": "placeholder_honest_review_obj03",
-          "description": "Scout the parking between the two main buildings at the water treatment plant on Lighthouse",
-          "type": "visit",
-          "maps": [
-            {
-              "id": "5704e4dad2720bb55b8b4567",
-              "name": "Lighthouse"
-            }
-          ],
-          "optional": false
-        },
-        {
-          "id": "placeholder_honest_review_obj05",
-          "description": "Return to the Hideout",
-          "type": "extract",
-          "exitStatus": [
-            "Survived",
-            "Runner",
-            "Killed",
-            "MissingInAction",
-            "Left"
-          ],
-          "optional": false,
-          "count": 1
-        },
-        {
-          "id": "placeholder_honest_review_obj04",
-          "description": "Share your feedback with the BTR Driver",
-          "type": "globalVariable",
-          "optional": false
-        }
-      ]
-    },
     "placeholder_i_m_something_of_a_btr_myself": {
       "id": "placeholder_i_m_something_of_a_btr_myself",
       "name": "I'm Something of a BTR Myself",
@@ -17848,7 +18138,7 @@
       "taskRequirements": [
         {
           "task": {
-            "id": "placeholder_honest_review",
+            "id": "6a764077161e4b45b101566e",
             "name": "Honest Review"
           },
           "status": [
@@ -22415,8 +22705,8 @@
     }
   },
   "$meta": {
-    "version": "1.206",
-    "generated": "2026-12-03T19:44:14.791Z",
-    "sha256": "e5fec82ec0bc1c42ff5e518d6c8728547fb66a6881c8c3c2802c629065473a55"
+    "version": "1.207",
+    "generated": "2026-12-03T20:11:21.567Z",
+    "sha256": "46ede646dfc91da6b113563f3bbc4e98b0c4fb2d31ba99577ca6c85315d4a6fd"
   }
 }
