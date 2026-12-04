@@ -58,6 +58,59 @@ function loadSuppressions(): Record<string, Record<string, unknown>> {
 describe('task correction data', () => {
   const overrides = loadTaskOverrides();
 
+  it('uses current upstream PvE prerequisites for four tasks whose overrides are obsolete', () => {
+    for (const id of [
+      '5c51aac186f77432ea65c552', // Collector
+      '597a0e5786f77426d66c0636', // Chemical - Part 3
+      '5bc480a686f7741af0342e29', // The Tarkov Shooter - Part 4
+      '666314b2a9290f9e0806cca3', // Hell on Earth - Part 2
+    ]) {
+      expect(effectiveOverrides('pve')[id]?.taskRequirements).toBeUndefined();
+    }
+  });
+
+  it('applies the verified 15-second quest unlock delays only in PvE', () => {
+    const pve = effectiveOverrides('pve');
+    const regular = effectiveOverrides('regular');
+    const seasonal = effectiveOverrides('pvp-season');
+    for (const id of [
+      '673f2cd5d3346c2167020484', // Shipping Delay - Part 2
+      '673f4e956f1b89c7bc0f56ef', // Hot Wheels
+      '673f629c5b555b53460cf827', // Building Foundations
+      '6740a02a69a58fceba0ff399', // Natural Exchange
+      '6744a728352b4da8e003eda9', // Battery Change
+      '6744aca8d3346c216702c583', // Discombobulate
+      '6745fcded0fbbc74ca0f721d', // Swift Retribution
+      '6745fdddd3346c216702e0bf', // Simple Side Job
+    ]) {
+      expect(pve[id]).toMatchObject({ availableDelaySecondsMin: 15, availableDelaySecondsMax: 15 });
+      expect(regular[id]?.availableDelaySecondsMin).toBeUndefined();
+      expect(seasonal[id]?.availableDelaySecondsMin).toBeUndefined();
+    }
+  });
+
+  it('uses the existing Escape Ground Zero story objective for A Familiar Face in PvE', () => {
+    const id = '6a763df2161e4b45b1015663';
+    expect(effectiveOverrides('pve')[id]?.otherRequirements).toMatchObject([
+      {
+        type: 'storyObjective',
+        storyChapter: { id: 'tour' },
+        objective: { id: '6895bc04162304804bdc056e' },
+      },
+    ]);
+    expect(effectiveOverrides('pve')[id]?.taskRequirements).toBeUndefined();
+    expect(effectiveOverrides('regular')[id]?.otherRequirements).toBeUndefined();
+    expect(effectiveOverrides('pvp-season')[id]?.otherRequirements).toBeUndefined();
+  });
+
+  it('removes the Battery Change gate for Protect the Sky only in PvE', () => {
+    const id = '6744ab1def61d56e020b5c56';
+    expect(effectiveOverrides('pve')[id]?.taskRequirements).toEqual([]);
+    for (const mode of ['regular', 'pvp-season'] as const) {
+      expect(effectiveOverrides(mode)[id]?.taskRequirements).toBeUndefined();
+    }
+  });
+
   it.each(SUPPORTED_GAME_MODES)('places the Ice Cream Cones visit zone at ZB-014 in %s', (mode) => {
     const id = '59675d6c86f7740a842fc482';
     const woods = { id: '5704e3c2d2720bac5b8b4567', name: 'Woods' };
