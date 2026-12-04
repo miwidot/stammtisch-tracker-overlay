@@ -1,5 +1,6 @@
 import { describe, expect, it } from './test-support.js';
 import { join } from 'path';
+import { effectiveOverrides } from '../scripts/eft-audit.js';
 import {
   getProjectPaths,
   loadJson5File,
@@ -574,5 +575,40 @@ describe('availability corrections scoped by capture evidence', () => {
     for (const mode of SUPPORTED_GAME_MODES.filter((mode) => mode !== 'pve')) {
       expect(requirementsIn(id, mode), `${mode} must keep upstream's edge`).toBeUndefined();
     }
+  });
+
+  it('uses the captured PvE offer unlocks and preserves the other reward categories', () => {
+    const pve = effectiveOverrides('pve');
+    const expectedOffers = {
+      '5a27b75b86f7742e97191958': [], // Fishing Gear
+      '639135bbc115f907b14700a6': [], // Audiophile
+      '59c50a9e86f7745fef66f4ff': ['5beed0f50db834001c062b12', '55d482194bdc2d1d4e8b456b'],
+      '6179b5eabca27a099552e052': [
+        '60098ad7c2240c0fe85c570a',
+        '655746010177119f4a097ff7',
+        '69413241b1ce1e5fbb09ed0a',
+      ],
+    };
+    for (const [id, offers] of Object.entries(expectedOffers)) {
+      expect(pve[id]?.finishRewards?.offerUnlock?.map((offer) => offer.item.id)).toEqual(offers);
+      expect(effectiveOverrides('regular')[id]?.finishRewards?.offerUnlock).toBeUndefined();
+      expect(effectiveOverrides('pvp-season')[id]?.finishRewards?.offerUnlock).toBeUndefined();
+    }
+    expect(pve['6179b5eabca27a099552e052']?.finishRewards?.items).toMatchObject([
+      { item: { id: '5696686a4bdc2da3298b456a' }, count: 2750 },
+      { item: { id: '60098ad7c2240c0fe85c570a' }, count: 4 },
+      { item: { id: '69413241b1ce1e5fbb09ed0a' }, count: 1 },
+    ]);
+    expect(pve['59c50a9e86f7745fef66f4ff']?.finishRewards?.items).toBeUndefined();
+  });
+
+  it('removes the absent Ded Moroz objectives from Small Business - Part 1 only in PvE', () => {
+    const id = '6663148ed7f171c4c20226c1';
+    expect(effectiveOverrides('pve')[id]?.objectivesRemove).toEqual([
+      '666729738d4b7a9182ad4a89',
+      '66672a1a928cfea6db3ff6cb',
+    ]);
+    expect(effectiveOverrides('regular')[id]?.objectivesRemove).toBeUndefined();
+    expect(effectiveOverrides('pvp-season')[id]?.objectivesRemove).toBeUndefined();
   });
 });
