@@ -767,6 +767,10 @@
                   "name": "@tt:overlay:/modes/pve/tasks/6a76457a80a94c0cbf0b07ae/objectives/6a76457a80a94c0cbf0b07b4/usingWeapon/643ea5b23db6f9f57107d9fd/name"
                 },
                 {
+                  "id": "657857faeff4c850222dff1b",
+                  "name": "@tt:overlay:/modes/pve/tasks/6a76457a80a94c0cbf0b07ae/objectives/6a76457a80a94c0cbf0b07b4/usingWeapon/657857faeff4c850222dff1b/name"
+                },
+                {
                   "id": "64637076203536ad5600c990",
                   "name": "@tt:overlay:/modes/pve/tasks/6a76457a80a94c0cbf0b07ae/objectives/6a76457a80a94c0cbf0b07b4/usingWeapon/64637076203536ad5600c990/name"
                 },
@@ -8887,6 +8891,11 @@
       "shortName": "@tt:overlay:/items/6a6692d4beccfa243d0bb575/shortName",
       "description": "@tt:overlay:/items/6a6692d4beccfa243d0bb575/description"
     },
+    "657857faeff4c850222dff1b": {
+      "id": "657857faeff4c850222dff1b",
+      "name": "@tt:overlay:/items/657857faeff4c850222dff1b/name",
+      "shortName": "@tt:overlay:/items/657857faeff4c850222dff1b/shortName"
+    },
     "5b9b9020e7ef6f5716480215": {
       "id": "5b9b9020e7ef6f5716480215",
       "name": "@tt:overlay:/items/5b9b9020e7ef6f5716480215/name",
@@ -12229,12 +12238,6 @@
           ]
         },
         {
-          "id": "68c427c12529fc8fe8d2ded6",
-          "type": "main",
-          "description": "@tt:overlay:/storyChapters/tour/objectives/68c427c12529fc8fe8d2ded6/description",
-          "sourceQuestId": "6895bf915bcf5c38e90b83d8"
-        },
-        {
           "id": "68c42742aba9a345346af424",
           "type": "main",
           "description": "@tt:overlay:/storyChapters/tour/objectives/68c42742aba9a345346af424/description",
@@ -12266,6 +12269,12 @@
           "description": "@tt:overlay:/storyChapters/tour/objectives/69bd84e421fa07eadaa652b5/description",
           "sourceQuestId": "6895bf915bcf5c38e90b83d8",
           "parentObjectiveId": "69bd84d0e08ef0a8d3a85950"
+        },
+        {
+          "id": "68c427c12529fc8fe8d2ded6",
+          "type": "main",
+          "description": "@tt:overlay:/storyChapters/tour/objectives/68c427c12529fc8fe8d2ded6/description",
+          "sourceQuestId": "6895bf915bcf5c38e90b83d8"
         },
         {
           "id": "68c6a5ed545269faf1c4b157",
@@ -12518,15 +12527,27 @@
           "sourceQuestId": "68dfa85efdedf14d640a6ee0"
         },
         {
-          "id": "68b83ecbe7204965a7265865",
+          "id": "68f3e4d558b556716299f8de",
           "type": "main",
-          "description": "@tt:overlay:/storyChapters/falling-skies/objectives/68b83ecbe7204965a7265865/description",
-          "sourceQuestId": "678f6bd1e8d46e40ff021605"
+          "description": "@tt:overlay:/storyChapters/falling-skies/objectives/68f3e4d558b556716299f8de/description",
+          "sourceQuestId": "68f3de9e6ca382c0d101a5ea"
+        },
+        {
+          "id": "68f3e55328d1ce80fa65af1e",
+          "type": "main",
+          "description": "@tt:overlay:/storyChapters/falling-skies/objectives/68f3e55328d1ce80fa65af1e/description",
+          "sourceQuestId": "68f3de9e6ca382c0d101a5ea"
         },
         {
           "id": "68c01c6c954650cf2b48bbea",
           "type": "main",
           "description": "@tt:overlay:/storyChapters/falling-skies/objectives/68c01c6c954650cf2b48bbea/description",
+          "sourceQuestId": "678f6bd1e8d46e40ff021605"
+        },
+        {
+          "id": "68b83ecbe7204965a7265865",
+          "type": "main",
+          "description": "@tt:overlay:/storyChapters/falling-skies/objectives/68b83ecbe7204965a7265865/description",
           "sourceQuestId": "678f6bd1e8d46e40ff021605"
         },
         {
@@ -12558,18 +12579,6 @@
           "type": "main",
           "description": "@tt:overlay:/storyChapters/falling-skies/objectives/678fa1b62f3482f90842ff2f/description",
           "sourceQuestId": "678fa1463977eb69290a3a06"
-        },
-        {
-          "id": "68f3e4d558b556716299f8de",
-          "type": "main",
-          "description": "@tt:overlay:/storyChapters/falling-skies/objectives/68f3e4d558b556716299f8de/description",
-          "sourceQuestId": "68f3de9e6ca382c0d101a5ea"
-        },
-        {
-          "id": "68f3e55328d1ce80fa65af1e",
-          "type": "main",
-          "description": "@tt:overlay:/storyChapters/falling-skies/objectives/68f3e55328d1ce80fa65af1e/description",
-          "sourceQuestId": "68f3de9e6ca382c0d101a5ea"
         },
         {
           "id": "68c022c7b06f776945b14276",
@@ -13509,12 +13518,6 @@
           "parentObjectiveId": "68bc344f639c10be50558d6a"
         },
         {
-          "id": "68e2f412da3da7800550bcca",
-          "type": "main",
-          "description": "@tt:overlay:/storyChapters/they-are-already-here/objectives/68e2f412da3da7800550bcca/description",
-          "sourceQuestId": "68588eca1d2ea426e9085c29"
-        },
-        {
           "id": "68e2f41bf02c52291042a3aa",
           "type": "main",
           "description": "@tt:overlay:/storyChapters/they-are-already-here/objectives/68e2f41bf02c52291042a3aa/description",
@@ -13524,6 +13527,12 @@
           "id": "68e2f43f658e1944967717d6",
           "type": "main",
           "description": "@tt:overlay:/storyChapters/they-are-already-here/objectives/68e2f43f658e1944967717d6/description",
+          "sourceQuestId": "68588eca1d2ea426e9085c29"
+        },
+        {
+          "id": "68e2f412da3da7800550bcca",
+          "type": "main",
+          "description": "@tt:overlay:/storyChapters/they-are-already-here/objectives/68e2f412da3da7800550bcca/description",
           "sourceQuestId": "68588eca1d2ea426e9085c29"
         },
         {
@@ -13588,6 +13597,12 @@
           "sourceQuestId": "68588ed5c7a9b3b530005ec8"
         },
         {
+          "id": "68e3cfb56d2dff9ad6b618a4",
+          "type": "main",
+          "description": "@tt:overlay:/storyChapters/they-are-already-here/objectives/68e3cfb56d2dff9ad6b618a4/description",
+          "sourceQuestId": "68588ed5c7a9b3b530005ec8"
+        },
+        {
           "id": "68bc6cda0fd9f69c1c860815",
           "type": "optional",
           "description": "@tt:overlay:/storyChapters/they-are-already-here/objectives/68bc6cda0fd9f69c1c860815/description",
@@ -13598,12 +13613,6 @@
           "id": "68bc6cee5d6a14b608a68e4e",
           "type": "main",
           "description": "@tt:overlay:/storyChapters/they-are-already-here/objectives/68bc6cee5d6a14b608a68e4e/description",
-          "sourceQuestId": "68588ed5c7a9b3b530005ec8"
-        },
-        {
-          "id": "68e3cfb56d2dff9ad6b618a4",
-          "type": "main",
-          "description": "@tt:overlay:/storyChapters/they-are-already-here/objectives/68e3cfb56d2dff9ad6b618a4/description",
           "sourceQuestId": "68588ed5c7a9b3b530005ec8"
         },
         {
@@ -14573,6 +14582,14 @@
           "parentObjectiveId": "68f7eadf2379685b4546303d"
         },
         {
+          "id": "68f7ed640efeca1d4e693371",
+          "type": "optional",
+          "description": "@tt:overlay:/storyChapters/the-ticket/objectives/68f7ed640efeca1d4e693371/description",
+          "sourceQuestId": "67bdf8c066ca1d79a202463a",
+          "endingId": "68a6e8f1a7455e5e23099ad8",
+          "parentObjectiveId": "68f7eadf2379685b4546303d"
+        },
+        {
           "id": "68f7ed9e8ad566b5c5419f46",
           "type": "optional",
           "description": "@tt:overlay:/storyChapters/the-ticket/objectives/68f7ed9e8ad566b5c5419f46/description",
@@ -14602,14 +14619,6 @@
           "description": "@tt:overlay:/storyChapters/the-ticket/objectives/68f7ee1009c8143e31f2feaa/description",
           "sourceQuestId": "67bdf8c066ca1d79a202463a",
           "endingId": "68a6e8f1a7455e5e23099ad8"
-        },
-        {
-          "id": "68f7ed640efeca1d4e693371",
-          "type": "optional",
-          "description": "@tt:overlay:/storyChapters/the-ticket/objectives/68f7ed640efeca1d4e693371/description",
-          "sourceQuestId": "67bdf8c066ca1d79a202463a",
-          "endingId": "68a6e8f1a7455e5e23099ad8",
-          "parentObjectiveId": "68f7eadf2379685b4546303d"
         },
         {
           "id": "68f7eeb4fc3c24f0eb31ab8f",
@@ -20882,6 +20891,7 @@
       "@tt:overlay:/modes/pve/tasks/6a76457a80a94c0cbf0b07ae/objectives/6a76457a80a94c0cbf0b07b4/description": "Eliminate 15 Scavs with any 7.62x54R caliber weapon on Lighthouse",
       "@tt:overlay:/modes/pve/tasks/6a76457a80a94c0cbf0b07ae/objectives/6a76457a80a94c0cbf0b07b4/usingWeapon/6410733d5dd49d77bd07847e/name": "Tokarev AVT-40 7.62x54R automatic rifle",
       "@tt:overlay:/modes/pve/tasks/6a76457a80a94c0cbf0b07ae/objectives/6a76457a80a94c0cbf0b07b4/usingWeapon/643ea5b23db6f9f57107d9fd/name": "Tokarev SVT-40 7.62x54R rifle",
+      "@tt:overlay:/modes/pve/tasks/6a76457a80a94c0cbf0b07ae/objectives/6a76457a80a94c0cbf0b07b4/usingWeapon/657857faeff4c850222dff1b/name": "Kalashnikov PKTM 7.62x54R Modernized Tank Machine Gun",
       "@tt:overlay:/modes/pve/tasks/6a76457a80a94c0cbf0b07ae/objectives/6a76457a80a94c0cbf0b07b4/usingWeapon/64637076203536ad5600c990/name": "Kalashnikov PKM 7.62x54R machine gun",
       "@tt:overlay:/modes/pve/tasks/6a76457a80a94c0cbf0b07ae/objectives/6a76457a80a94c0cbf0b07b4/usingWeapon/64ca3d3954fc657e230529cc/name": "Kalashnikov PKP 7.62x54R infantry machine gun",
       "@tt:overlay:/modes/pve/tasks/6a76457a80a94c0cbf0b07ae/objectives/6a76457a80a94c0cbf0b07b4/usingWeapon/5c46fbd72e2216398b5a8c9c/name": "SVDS 7.62x54R sniper rifle",
@@ -21701,6 +21711,8 @@
       "@tt:overlay:/items/6a6692d4beccfa243d0bb575/name": "Data from Black Division laptop",
       "@tt:overlay:/items/6a6692d4beccfa243d0bb575/shortName": "BD data",
       "@tt:overlay:/items/6a6692d4beccfa243d0bb575/description": "This storage device contains all the data successfully decrypted and extracted from the Black Division rugged laptop by following Mechanic's instructions.",
+      "@tt:overlay:/items/657857faeff4c850222dff1b/name": "Kalashnikov PKTM 7.62x54R Modernized Tank Machine Gun",
+      "@tt:overlay:/items/657857faeff4c850222dff1b/shortName": "PKTM",
       "@tt:overlay:/items/5b9b9020e7ef6f5716480215/name": "Dogtag USEC",
       "@tt:overlay:/items/5b9b9020e7ef6f5716480215/shortName": "USEC",
       "@tt:overlay:/storyChapters/tour/name": "Tour",
@@ -21742,7 +21754,6 @@
       "@tt:overlay:/storyChapters/tour/objectives/6895daa6f935f3dbe1de0a9d/unlocks/54cb50c76803fa8b248b4571/note": "Unlocked after completing the Factory stage.",
       "@tt:overlay:/storyChapters/tour/objectives/6895daa6f935f3dbe1de0a9d/unlocks/5704e3c2d2720bac5b8b4567/name": "Woods",
       "@tt:overlay:/storyChapters/tour/objectives/6895daa6f935f3dbe1de0a9d/unlocks/5704e3c2d2720bac5b8b4567/note": "Unlocked after completing the Factory stage.",
-      "@tt:overlay:/storyChapters/tour/objectives/68c427c12529fc8fe8d2ded6/description": "Talk to Skier",
       "@tt:overlay:/storyChapters/tour/objectives/68c42742aba9a345346af424/description": "Eliminate any 3 targets on Woods",
       "@tt:overlay:/storyChapters/tour/objectives/69bd84d0e08ef0a8d3a85950/description": "Survive and extract from Woods or visit Woods 3 times",
       "@tt:overlay:/storyChapters/tour/objectives/69bd84d0e08ef0a8d3a85950/unlocks/5935c25fb3acc3127c3d8cd9/name": "Peacekeeper",
@@ -21750,6 +21761,7 @@
       "@tt:overlay:/storyChapters/tour/objectives/69bd84d0e08ef0a8d3a85950/unlocks/5704e554d2720bac5b8b456e/name": "Shoreline",
       "@tt:overlay:/storyChapters/tour/objectives/69bd84d0e08ef0a8d3a85950/unlocks/5704e554d2720bac5b8b456e/note": "Unlocked after completing the Woods stage, including the target eliminations.",
       "@tt:overlay:/storyChapters/tour/objectives/69bd84e421fa07eadaa652b5/description": "Visit Woods 3 times",
+      "@tt:overlay:/storyChapters/tour/objectives/68c427c12529fc8fe8d2ded6/description": "Talk to Skier",
       "@tt:overlay:/storyChapters/tour/objectives/68c6a5ed545269faf1c4b157/description": "Locate the entrance to the port Terminal",
       "@tt:overlay:/storyChapters/tour/objectives/68dd032d41e6616f5303a146/description": "Find a way to contact the soldiers at the Terminal",
       "@tt:overlay:/storyChapters/tour/objectives/68de73eb5084448b61a168df/description": "Use the intercom to contact the port garrison",
@@ -21799,15 +21811,15 @@
       "@tt:overlay:/storyChapters/falling-skies/description": "Investigate the crashed aircraft operation and decide what to do with the armored case.",
       "@tt:overlay:/storyChapters/falling-skies/notes": "Keeping the armored case results in -0.3 Prapor reputation and changes The Ticket routes.",
       "@tt:overlay:/storyChapters/falling-skies/objectives/68dfa85efdedf14d640a6ee2/description": "Locate the fallen plane",
-      "@tt:overlay:/storyChapters/falling-skies/objectives/68b83ecbe7204965a7265865/description": "Learn details about the SUV from Therapist",
+      "@tt:overlay:/storyChapters/falling-skies/objectives/68f3e4d558b556716299f8de/description": "Reach Loyalty Level 2 with Prapor",
+      "@tt:overlay:/storyChapters/falling-skies/objectives/68f3e55328d1ce80fa65af1e/description": "Ask Prapor about the fallen plane",
       "@tt:overlay:/storyChapters/falling-skies/objectives/68c01c6c954650cf2b48bbea/description": "Ask the traders about the fallen plane",
+      "@tt:overlay:/storyChapters/falling-skies/objectives/68b83ecbe7204965a7265865/description": "Learn details about the SUV from Therapist",
       "@tt:overlay:/storyChapters/falling-skies/objectives/678f6eae2ed26c2110cb9909/description": "Retrieve the flash drive from one of the G-Wagon SUVs",
       "@tt:overlay:/storyChapters/falling-skies/objectives/678f6edd6b76b693d0f62654/description": "Locate the right G-Wagon SUV",
       "@tt:overlay:/storyChapters/falling-skies/objectives/678f6ec00199b227bbf61473/description": "Hand over the flash drive to Prapor",
       "@tt:overlay:/storyChapters/falling-skies/objectives/68b5758c09b1506a5cd4e3a3/description": "Collect the required amount in USD",
       "@tt:overlay:/storyChapters/falling-skies/objectives/678fa1b62f3482f90842ff2f/description": "Hand over the cash to Therapist",
-      "@tt:overlay:/storyChapters/falling-skies/objectives/68f3e4d558b556716299f8de/description": "Reach Loyalty Level 2 with Prapor",
-      "@tt:overlay:/storyChapters/falling-skies/objectives/68f3e55328d1ce80fa65af1e/description": "Ask Prapor about the fallen plane",
       "@tt:overlay:/storyChapters/falling-skies/objectives/68c022c7b06f776945b14276/description": "Wait for information from Therapist",
       "@tt:overlay:/storyChapters/falling-skies/objectives/68b6e156f2290057a11add08/description": "Gather information from Therapist",
       "@tt:overlay:/storyChapters/falling-skies/objectives/68bdb2dca55fc9decb4551a2/description": "Wait for information from Prapor",
@@ -21957,9 +21969,9 @@
       "@tt:overlay:/storyChapters/they-are-already-here/objectives/68e2f12bed4961f3b619381d/description": "Learn more about the cultists' victim from the torture room",
       "@tt:overlay:/storyChapters/they-are-already-here/objectives/68bc344f639c10be50558d6a/description": "Locate the cult victim's apartment",
       "@tt:overlay:/storyChapters/they-are-already-here/objectives/68bc4228fb3735a6fc5897dc/description": "Obtain the key to the apartment",
-      "@tt:overlay:/storyChapters/they-are-already-here/objectives/68e2f412da3da7800550bcca/description": "Obtain and read the book that the cultists planted with Igor",
       "@tt:overlay:/storyChapters/they-are-already-here/objectives/68e2f41bf02c52291042a3aa/description": "Investigate the victim's apartment",
       "@tt:overlay:/storyChapters/they-are-already-here/objectives/68e2f43f658e1944967717d6/description": "Obtain the victim's first audio tape",
+      "@tt:overlay:/storyChapters/they-are-already-here/objectives/68e2f412da3da7800550bcca/description": "Obtain and read the book that the cultists planted with Igor",
       "@tt:overlay:/storyChapters/they-are-already-here/objectives/68bc47ec6de448aac12c22e9/description": "Ask Mechanic about the Eye of the World",
       "@tt:overlay:/storyChapters/they-are-already-here/objectives/68fe53f12b2bbb7f94334484/description": "Gain access to Mechanic",
       "@tt:overlay:/storyChapters/they-are-already-here/objectives/68589307a77e480f775134e1/description": "Locate and neutralize Cultist Priest",
@@ -21970,9 +21982,9 @@
       "@tt:overlay:/storyChapters/they-are-already-here/objectives/68bc683e2e2cb4ecf0c534e8/description": "Locate the place marked with the Eye of the World on Woods",
       "@tt:overlay:/storyChapters/they-are-already-here/objectives/68e3bbd3c0923a97a98a163c/description": "Investigate the cultists' house marked with the Eye of the World",
       "@tt:overlay:/storyChapters/they-are-already-here/objectives/68bc6bb66bdc2ed0e15d1762/description": "Locate the place marked with the Eye of the World on Lighthouse",
+      "@tt:overlay:/storyChapters/they-are-already-here/objectives/68e3cfb56d2dff9ad6b618a4/description": "Investigate the ransacked cultist room in the chalet",
       "@tt:overlay:/storyChapters/they-are-already-here/objectives/68bc6cda0fd9f69c1c860815/description": "Locate the victim's belongings",
       "@tt:overlay:/storyChapters/they-are-already-here/objectives/68bc6cee5d6a14b608a68e4e/description": "Learn more about the victim",
-      "@tt:overlay:/storyChapters/they-are-already-here/objectives/68e3cfb56d2dff9ad6b618a4/description": "Investigate the ransacked cultist room in the chalet",
       "@tt:overlay:/storyChapters/they-are-already-here/objectives/68bc6e5e79239e9ac6b14897/description": "Locate and obtain the key mentioned in the victim's note",
       "@tt:overlay:/storyChapters/they-are-already-here/objectives/68bc6fe3131e42073d622dc1/description": "Learn more about Station 14-4 KORD from Mechanic",
       "@tt:overlay:/storyChapters/they-are-already-here/objectives/690413d50750895a590a3bbf/description": "Restore Arshavin's keycard",
@@ -22127,11 +22139,11 @@
       "@tt:overlay:/storyChapters/the-ticket/objectives/68f7ebabf77d9bba8fd60fae/description": "Locate the exit leading to the Terminal loading zone",
       "@tt:overlay:/storyChapters/the-ticket/objectives/68f7ec206cb96fcd5e730c2a/description": "Obtain the keycard to unlock the service passage",
       "@tt:overlay:/storyChapters/the-ticket/objectives/68f7ebcab907501e487e44eb/description": "Unlock the service passage inside the seaport building",
+      "@tt:overlay:/storyChapters/the-ticket/objectives/68f7ed640efeca1d4e693371/description": "Access the Terminal loading zone",
       "@tt:overlay:/storyChapters/the-ticket/objectives/68f7ed9e8ad566b5c5419f46/description": "Figure out how to reach the evacuation zone on the pier",
       "@tt:overlay:/storyChapters/the-ticket/objectives/68f7ef835b65e040bc7a1317/description": "Obtain the key to the gate blocking the road to the pier",
       "@tt:overlay:/storyChapters/the-ticket/objectives/68f7edbd3a999dffc6a47b09/description": "Locate the way into the fuel depot",
       "@tt:overlay:/storyChapters/the-ticket/objectives/68f7ee1009c8143e31f2feaa/description": "Access the fuel depot",
-      "@tt:overlay:/storyChapters/the-ticket/objectives/68f7ed640efeca1d4e693371/description": "Access the Terminal loading zone",
       "@tt:overlay:/storyChapters/the-ticket/objectives/68f7eeb4fc3c24f0eb31ab8f/description": "Locate the pumping station inside the fuel depot",
       "@tt:overlay:/storyChapters/the-ticket/objectives/68f7ef09497ab3db747c4832/description": "Drain the water in the pumping station",
       "@tt:overlay:/storyChapters/the-ticket/objectives/68f7ef9e854da39746cb452b/description": "Locate the exit leading to the pier",
@@ -28070,13 +28082,13 @@
     ]
   },
   "$source": {
-    "version": "1.211",
-    "generated": "2026-12-04T11:54:37.770Z",
-    "sha256": "320c94288792194e3e348253cfd5d65085706d6de161950a1530a9edc96b4217"
+    "version": "1.212",
+    "generated": "2026-12-04T12:08:59.264Z",
+    "sha256": "f43f4e83bb0f04caca5891af7363ba84bff53aea4fe9e641812b61a8c05ca20b"
   },
   "$meta": {
-    "version": "1.211",
-    "generated": "2026-12-04T11:54:37.770Z",
-    "sha256": "8b5e85d080dc28f296ef9b64ccbf49903ac3e2604a670c7408beeb3b83350144"
+    "version": "1.212",
+    "generated": "2026-12-04T12:08:59.264Z",
+    "sha256": "42ce2b6b92294e7606031cf917407167a42faae23d52ca31e5416133b66b04f8"
   }
 }

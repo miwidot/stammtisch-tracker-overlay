@@ -767,6 +767,10 @@
                   "name": "Tokarev SVT-40 7.62x54R rifle"
                 },
                 {
+                  "id": "657857faeff4c850222dff1b",
+                  "name": "Kalashnikov PKTM 7.62x54R Modernized Tank Machine Gun"
+                },
+                {
                   "id": "64637076203536ad5600c990",
                   "name": "Kalashnikov PKM 7.62x54R machine gun"
                 },
@@ -8887,6 +8891,11 @@
       "shortName": "BD data",
       "description": "This storage device contains all the data successfully decrypted and extracted from the Black Division rugged laptop by following Mechanic's instructions."
     },
+    "657857faeff4c850222dff1b": {
+      "id": "657857faeff4c850222dff1b",
+      "name": "Kalashnikov PKTM 7.62x54R Modernized Tank Machine Gun",
+      "shortName": "PKTM"
+    },
     "5b9b9020e7ef6f5716480215": {
       "id": "5b9b9020e7ef6f5716480215",
       "name": "Dogtag USEC",
@@ -12229,12 +12238,6 @@
           ]
         },
         {
-          "id": "68c427c12529fc8fe8d2ded6",
-          "type": "main",
-          "description": "Talk to Skier",
-          "sourceQuestId": "6895bf915bcf5c38e90b83d8"
-        },
-        {
           "id": "68c42742aba9a345346af424",
           "type": "main",
           "description": "Eliminate any 3 targets on Woods",
@@ -12266,6 +12269,12 @@
           "description": "Visit Woods 3 times",
           "sourceQuestId": "6895bf915bcf5c38e90b83d8",
           "parentObjectiveId": "69bd84d0e08ef0a8d3a85950"
+        },
+        {
+          "id": "68c427c12529fc8fe8d2ded6",
+          "type": "main",
+          "description": "Talk to Skier",
+          "sourceQuestId": "6895bf915bcf5c38e90b83d8"
         },
         {
           "id": "68c6a5ed545269faf1c4b157",
@@ -12518,15 +12527,27 @@
           "sourceQuestId": "68dfa85efdedf14d640a6ee0"
         },
         {
-          "id": "68b83ecbe7204965a7265865",
+          "id": "68f3e4d558b556716299f8de",
           "type": "main",
-          "description": "Learn details about the SUV from Therapist",
-          "sourceQuestId": "678f6bd1e8d46e40ff021605"
+          "description": "Reach Loyalty Level 2 with Prapor",
+          "sourceQuestId": "68f3de9e6ca382c0d101a5ea"
+        },
+        {
+          "id": "68f3e55328d1ce80fa65af1e",
+          "type": "main",
+          "description": "Ask Prapor about the fallen plane",
+          "sourceQuestId": "68f3de9e6ca382c0d101a5ea"
         },
         {
           "id": "68c01c6c954650cf2b48bbea",
           "type": "main",
           "description": "Ask the traders about the fallen plane",
+          "sourceQuestId": "678f6bd1e8d46e40ff021605"
+        },
+        {
+          "id": "68b83ecbe7204965a7265865",
+          "type": "main",
+          "description": "Learn details about the SUV from Therapist",
           "sourceQuestId": "678f6bd1e8d46e40ff021605"
         },
         {
@@ -12558,18 +12579,6 @@
           "type": "main",
           "description": "Hand over the cash to Therapist",
           "sourceQuestId": "678fa1463977eb69290a3a06"
-        },
-        {
-          "id": "68f3e4d558b556716299f8de",
-          "type": "main",
-          "description": "Reach Loyalty Level 2 with Prapor",
-          "sourceQuestId": "68f3de9e6ca382c0d101a5ea"
-        },
-        {
-          "id": "68f3e55328d1ce80fa65af1e",
-          "type": "main",
-          "description": "Ask Prapor about the fallen plane",
-          "sourceQuestId": "68f3de9e6ca382c0d101a5ea"
         },
         {
           "id": "68c022c7b06f776945b14276",
@@ -13509,12 +13518,6 @@
           "parentObjectiveId": "68bc344f639c10be50558d6a"
         },
         {
-          "id": "68e2f412da3da7800550bcca",
-          "type": "main",
-          "description": "Obtain and read the book that the cultists planted with Igor",
-          "sourceQuestId": "68588eca1d2ea426e9085c29"
-        },
-        {
           "id": "68e2f41bf02c52291042a3aa",
           "type": "main",
           "description": "Investigate the victim's apartment",
@@ -13524,6 +13527,12 @@
           "id": "68e2f43f658e1944967717d6",
           "type": "main",
           "description": "Obtain the victim's first audio tape",
+          "sourceQuestId": "68588eca1d2ea426e9085c29"
+        },
+        {
+          "id": "68e2f412da3da7800550bcca",
+          "type": "main",
+          "description": "Obtain and read the book that the cultists planted with Igor",
           "sourceQuestId": "68588eca1d2ea426e9085c29"
         },
         {
@@ -13588,6 +13597,12 @@
           "sourceQuestId": "68588ed5c7a9b3b530005ec8"
         },
         {
+          "id": "68e3cfb56d2dff9ad6b618a4",
+          "type": "main",
+          "description": "Investigate the ransacked cultist room in the chalet",
+          "sourceQuestId": "68588ed5c7a9b3b530005ec8"
+        },
+        {
           "id": "68bc6cda0fd9f69c1c860815",
           "type": "optional",
           "description": "Locate the victim's belongings",
@@ -13598,12 +13613,6 @@
           "id": "68bc6cee5d6a14b608a68e4e",
           "type": "main",
           "description": "Learn more about the victim",
-          "sourceQuestId": "68588ed5c7a9b3b530005ec8"
-        },
-        {
-          "id": "68e3cfb56d2dff9ad6b618a4",
-          "type": "main",
-          "description": "Investigate the ransacked cultist room in the chalet",
           "sourceQuestId": "68588ed5c7a9b3b530005ec8"
         },
         {
@@ -14573,6 +14582,14 @@
           "parentObjectiveId": "68f7eadf2379685b4546303d"
         },
         {
+          "id": "68f7ed640efeca1d4e693371",
+          "type": "optional",
+          "description": "Access the Terminal loading zone",
+          "sourceQuestId": "67bdf8c066ca1d79a202463a",
+          "endingId": "68a6e8f1a7455e5e23099ad8",
+          "parentObjectiveId": "68f7eadf2379685b4546303d"
+        },
+        {
           "id": "68f7ed9e8ad566b5c5419f46",
           "type": "optional",
           "description": "Figure out how to reach the evacuation zone on the pier",
@@ -14602,14 +14619,6 @@
           "description": "Access the fuel depot",
           "sourceQuestId": "67bdf8c066ca1d79a202463a",
           "endingId": "68a6e8f1a7455e5e23099ad8"
-        },
-        {
-          "id": "68f7ed640efeca1d4e693371",
-          "type": "optional",
-          "description": "Access the Terminal loading zone",
-          "sourceQuestId": "67bdf8c066ca1d79a202463a",
-          "endingId": "68a6e8f1a7455e5e23099ad8",
-          "parentObjectiveId": "68f7eadf2379685b4546303d"
         },
         {
           "id": "68f7eeb4fc3c24f0eb31ab8f",
@@ -23021,8 +23030,8 @@
     }
   },
   "$meta": {
-    "version": "1.211",
-    "generated": "2026-12-04T11:54:37.770Z",
-    "sha256": "320c94288792194e3e348253cfd5d65085706d6de161950a1530a9edc96b4217"
+    "version": "1.212",
+    "generated": "2026-12-04T12:08:59.264Z",
+    "sha256": "f43f4e83bb0f04caca5891af7363ba84bff53aea4fe9e641812b61a8c05ca20b"
   }
 }
