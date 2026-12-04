@@ -42,7 +42,7 @@ async function fetchOverlay() {
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
   if (!response.ok) throw new Error(`Overlay request failed: ${response.status}`);
-  const overlay = await readResponseJson(response, 'overlay', MAX_RESPONSE_BYTES);
+  const overlay = await readResponseJson(response, OVERLAY_URL, MAX_RESPONSE_BYTES, 'overlay');
   if (!verifyOverlaySha256(overlay)) throw new Error('Overlay digest verification failed');
   return overlay;
 }
@@ -991,7 +991,7 @@ async function fetchOverlay(): Promise<Overlay> {
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
   if (!response.ok) throw new Error(`Overlay request failed: ${response.status}`);
-  const overlay = await readResponseJson(response, 'overlay', MAX_RESPONSE_BYTES);
+  const overlay = await readResponseJson(response, OVERLAY_URL, MAX_RESPONSE_BYTES, 'overlay');
   if (!verifyOverlaySha256(overlay)) throw new Error('Overlay digest verification failed');
   return overlay as Overlay;
 }

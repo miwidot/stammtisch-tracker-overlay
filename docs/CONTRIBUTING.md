@@ -30,12 +30,19 @@ Additions live in `src/additions/` and should include the full object.
 
 ## Project Data Layout
 
-- `src/overrides/`: Corrections to existing tarkov.dev entities (tasks, items, traders, hideout).
-- `src/additions/`: New entities and missing fields (`tasksAdd`, `editions`, `itemsAdd`, `storyChapters`, `seasonalPerks`, `craftsAdd`, `traderTaskGroups`, `extractRequirements`, `extractCues`).
-- `src/schemas/`: JSON Schemas used by `npm run validate`.
-- `dist/overlay.json`: Generated output from `npm run build`. Only the release workflow commits it (after each merge to `main`); pull requests must leave it unchanged.
-  Overrides are keyed by tarkov.dev IDs; additions are keyed by local IDs and
-  appear under their source filenames in the output (`tasksAdd`, `editions`, `itemsAdd`, `storyChapters`, `seasonalPerks`, `craftsAdd`, `traderTaskGroups`, `extractRequirements`, `extractCues`).
+| Location                      | Contents                                                                                                                                                                                                                                               |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/overrides/`              | ID-keyed corrections in `tasks.json5`, `items.json5`, `traders.json5`, `hideout.json5`, and `maps.json5`.                                                                                                                                              |
+| `src/overrides/locales/`      | Locale patches in `en.json5` and `de.json5`.                                                                                                                                                                                                           |
+| `src/overrides/modes/<mode>/` | Per-mode `tasks.json5` for `regular`, `pve`, and `pvp-season`; `regular/prestige.json5` supplements Prestige data.                                                                                                                                     |
+| `src/additions/`              | `tasksAdd`, `editions`, `itemsAdd`, `storyChapters`, `seasonalPerks`, `craftsAdd`, `traderTaskGroups`, `progressionCounters`, `taskIdAliases`, `extractRequirements`, and `extractCues` JSON5 sections. Published sections use their source filenames. |
+| `src/additions/modes/<mode>/` | Per-mode `tasksAdd.json5` for `regular`, `pve`, and `pvp-season`.                                                                                                                                                                                      |
+| `src/previews/`               | Provisional data such as `untar-control.json`, validated against `season-preview.schema.json`.                                                                                                                                                         |
+| `src/divergences/`            | `tasks.json5` records verified differences across modes for the comparison tools.                                                                                                                                                                      |
+| `src/suppressions/`           | `tasks.json5` and `wiki-incorrect.json5` configure wiki comparison exceptions.                                                                                                                                                                         |
+| `src/schemas/`                | Source and distribution JSON Schemas. Each source file needs a matching registration in `SCHEMA_CONFIGS`.                                                                                                                                              |
+| `src/lib/`                    | Build, schema, and comparison code.                                                                                                                                                                                                                    |
+| `dist/`                       | The release workflow commits the complete `overlay.json` and language-neutral `overlay-neutral.json` after merge. Leave both artifacts unchanged in pull requests.                                                                                     |
 
 ---
 
@@ -102,11 +109,15 @@ Edit the appropriate file in `src/overrides/`:
 ### 1. Pick the Right File
 
 - New tasks not in the API → `src/additions/tasksAdd.json5` (schema `task-additions.schema.json`)
+- Tasks verified for one mode → `src/additions/modes/<mode>/tasksAdd.json5` (schema `task-additions.schema.json`)
 - New editions → `src/additions/editions.json5` (schema `edition.schema.json`)
 - New story chapters → `src/additions/storyChapters.json5` (schema `story-chapter.schema.json`)
 - New items → `src/additions/itemsAdd.json5` (schema `item-additions.schema.json`)
 - Raw seasonal (`pvp-season`) perk effects missing upstream → `src/additions/seasonalPerks.json5` (schema `seasonal-perk.schema.json`)
 - New hideout crafts missing from the API → `src/additions/craftsAdd.json5` (schema `craft-additions.schema.json`)
+- Trader quest groupings → `src/additions/traderTaskGroups.json5` (schema `trader-task-group.schema.json`)
+- Quest progression counters → `src/additions/progressionCounters.json5` (schema `progression-counter.schema.json`)
+- Aliases from retired quest IDs to canonical IDs → `src/additions/taskIdAliases.json5` (schema `task-id-aliases.schema.json`)
 - Extract requirement rules → regenerate `src/additions/extractRequirements.json5` with `npm run eft:extracts` (schema `extract-requirements.schema.json`); never hand-edit it
 - Extract scene cues the game data does not describe (signal flares, green smoke, keys) → `src/additions/extractCues.json5` (schema `extract-cues.schema.json`), each with a public `reference`
 
