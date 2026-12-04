@@ -291,10 +291,14 @@
         id: '6a76457a80a94c0cbf0b07b4',
         description: 'Eliminate 15 Scavs with any 7.62x54R caliber weapon on Lighthouse',
         type: 'shoot',
-        // Was: requirement fields missing. Same unrestricted 7.62x54R weapon class as Stimulating Demand in the three upstream task feeds. https://raidsignal.com/tasks/im-something-of-a-btr-myself
+        // PvE 1.3.5.1 Kills condition explicitly lists these ten templates. The PKTM display name is supplied by itemsAdd.
         usingWeapon: [
           { id: '6410733d5dd49d77bd07847e', name: 'Tokarev AVT-40 7.62x54R automatic rifle' },
           { id: '643ea5b23db6f9f57107d9fd', name: 'Tokarev SVT-40 7.62x54R rifle' },
+          {
+            id: '657857faeff4c850222dff1b',
+            name: 'Kalashnikov PKTM 7.62x54R Modernized Tank Machine Gun',
+          },
           { id: '64637076203536ad5600c990', name: 'Kalashnikov PKM 7.62x54R machine gun' },
           { id: '64ca3d3954fc657e230529cc', name: 'Kalashnikov PKP 7.62x54R infantry machine gun' },
           { id: '5c46fbd72e2216398b5a8c9c', name: 'SVDS 7.62x54R sniper rifle' },

@@ -1,7 +1,7 @@
 {
   // Items referenced by overlay additions that tarkov.dev does not serve yet.
   //
-  // Every id here is a real BSG item template that `craftsAdd` / `seasonalPerks`
+  // Every id here is a real BSG item template that `craftsAdd`, `seasonalPerks`, or `tasksAdd`
   // reference but that is absent from json.tarkov.dev in ALL served modes
   // (regular, pve, pvp-season), so an id-only reference would render as a raw
   // 24-hex string in consuming UIs. These entries carry the English
@@ -156,6 +156,13 @@
     name: 'Data from Black Division laptop',
     shortName: 'BD data',
     description: "This storage device contains all the data successfully decrypted and extracted from the Black Division rugged laptop by following Mechanic's instructions.",
+  },
+
+  // PKTM [PvE BTR quest weapon choice]. Source: EFT 1.3.5.1 item template and English locale.
+  '657857faeff4c850222dff1b': {
+    id: '657857faeff4c850222dff1b',
+    name: 'Kalashnikov PKTM 7.62x54R Modernized Tank Machine Gun',
+    shortName: 'PKTM',
   },
 
   // Dogtag USEC  [perk itemFilter]
