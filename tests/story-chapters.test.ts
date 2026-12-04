@@ -32,6 +32,21 @@ describe('story chapters (EFT-sourced)', () => {
 
   it('places corroborated investigations before their follow-up searches', () => {
     for (const [chapterId, earlier, later] of [
+      ['tour', '68c42742aba9a345346af424', '68c427c12529fc8fe8d2ded6'],
+      ['tour', '69bd84d0e08ef0a8d3a85950', '68c427c12529fc8fe8d2ded6'],
+      ['they-are-already-here', '68e2f43f658e1944967717d6', '68e2f412da3da7800550bcca'],
+      ['they-are-already-here', '68e3cfb56d2dff9ad6b618a4', '68bc6cda0fd9f69c1c860815'],
+      ['they-are-already-here', '68e3cfb56d2dff9ad6b618a4', '68bc6cee5d6a14b608a68e4e'],
+      ['the-ticket', '68f7ebabf77d9bba8fd60fae', '68f7ed640efeca1d4e693371'],
+      ['the-ticket', '68f7ed640efeca1d4e693371', '68f7ed9e8ad566b5c5419f46'],
+      ['the-ticket', '68f7ed640efeca1d4e693371', '68f7ef835b65e040bc7a1317'],
+      ['the-ticket', '68f7ed640efeca1d4e693371', '68f7edbd3a999dffc6a47b09'],
+      ['falling-skies', '68f3e4d558b556716299f8de', '68f3e55328d1ce80fa65af1e'],
+      ['falling-skies', '68f3e55328d1ce80fa65af1e', '68c01c6c954650cf2b48bbea'],
+      ['falling-skies', '68c01c6c954650cf2b48bbea', '68b83ecbe7204965a7265865'],
+      ['falling-skies', '68c01c6c954650cf2b48bbea', '678f6eae2ed26c2110cb9909'],
+      ['falling-skies', '68c01c6c954650cf2b48bbea', '678f6edd6b76b693d0f62654'],
+      ['falling-skies', '68c01c6c954650cf2b48bbea', '678f6ec00199b227bbf61473'],
       ['accidental-witness', '68f10c6d450cc4e461d7d95b', '68f0ff6bb0c5f1c1e59ee772'],
       ['accidental-witness', '6907e6e7dfe4440eca8e7c4b', '68f11ad800eefa59290cede0'],
       ['accidental-witness', '6907e6e7dfe4440eca8e7c4b', '68f11af4fdaaf4ef0473e514'],

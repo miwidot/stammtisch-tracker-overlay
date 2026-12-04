@@ -1257,6 +1257,7 @@ function warnUnresolvedCuratedObjectives(
   const known = new Set(objectives.map((objective) => objective.id));
   const curated = new Set<string>([
     ...(meta.objectiveOrder ?? []),
+    ...Object.entries<string>(meta.objectiveOrderBefore ?? {}).flat(),
     ...Object.keys(meta.objectiveUnlocks ?? {}),
     ...Object.keys(meta.objectiveOptionalCorrections ?? {}),
     ...Object.keys(meta.objectiveCompletionPolicies ?? {}),
@@ -1267,6 +1268,25 @@ function warnUnresolvedCuratedObjectives(
       `warning: ${chapterId} curated objective IDs unresolved in reference: ${missing.join(', ')}`
     );
   }
+}
+
+function orderChapterObjectives(
+  objectives: ExpandedObjective[],
+  meta: JsonRecord
+): ExpandedObjective[] {
+  const narrativeOrder: string[] = meta.objectiveOrder ?? [];
+  const rankById = new Map(narrativeOrder.map((id, index) => [id, index]));
+  const rank = (id: string): number => rankById.get(id) ?? narrativeOrder.length;
+  const orderedObjectives = objectives.slice().sort((a, b) => rank(a.id) - rank(b.id));
+  // Move only the explicitly curated objectives within the generated order.
+  for (const [id, before] of Object.entries<string>(meta.objectiveOrderBefore ?? {})) {
+    const source = orderedObjectives.findIndex((objective) => objective.id === id);
+    const target = orderedObjectives.findIndex((objective) => objective.id === before);
+    if (source < 0 || target < 0 || source === target) continue;
+    const [objective] = orderedObjectives.splice(source, 1);
+    orderedObjectives.splice(source < target ? target - 1 : target, 0, objective);
+  }
+  return orderedObjectives;
 }
 
 function main(): void {
@@ -1299,10 +1319,7 @@ function main(): void {
     let matched = 0;
     let optionalCount = 0;
     warnUnresolvedCuratedObjectives(chapterId, meta, expansion.objectives);
-    const narrativeOrder: string[] = meta.objectiveOrder ?? [];
-    const rankById = new Map(narrativeOrder.map((id, index) => [id, index]));
-    const rank = (id: string): number => rankById.get(id) ?? narrativeOrder.length;
-    const orderedObjectives = expansion.objectives.slice().sort((a, b) => rank(a.id) - rank(b.id));
+    const orderedObjectives = orderChapterObjectives(expansion.objectives, meta);
     const objectives = orderedObjectives.map((objective) => {
       const description = correctedObjectiveText(meta, objective, 'description');
       const wikiMatchText = correctedObjectiveText(meta, objective, 'wikiMatchText');
