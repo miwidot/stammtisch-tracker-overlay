@@ -290,6 +290,119 @@
         "67a0970744893b9f3f0d9b68": {
           "taskRequirements": []
         },
+        "5a27b75b86f7742e97191958": {
+          "finishRewards": {
+            "offerUnlock": []
+          }
+        },
+        "639135bbc115f907b14700a6": {
+          "finishRewards": {
+            "offerUnlock": []
+          }
+        },
+        "59c50a9e86f7745fef66f4ff": {
+          "finishRewards": {
+            "offerUnlock": [
+              {
+                "id": "6a7088c8714275ea3170bfa7",
+                "item": {
+                  "id": "5beed0f50db834001c062b12",
+                  "name": "@tt:overlay:/modes/pve/tasks/59c50a9e86f7745fef66f4ff/finishRewards/offerUnlock/6a7088c8714275ea3170bfa7/item/name"
+                },
+                "trader": {
+                  "id": "54cb50c76803fa8b248b4571",
+                  "name": "@tt:overlay:/modes/pve/tasks/59c50a9e86f7745fef66f4ff/finishRewards/offerUnlock/6a7088c8714275ea3170bfa7/trader/name"
+                },
+                "level": 2
+              },
+              {
+                "id": "6a7088d1da595f3b29c335d1",
+                "item": {
+                  "id": "55d482194bdc2d1d4e8b456b",
+                  "name": "@tt:overlay:/modes/pve/tasks/59c50a9e86f7745fef66f4ff/finishRewards/offerUnlock/6a7088d1da595f3b29c335d1/item/name"
+                },
+                "trader": {
+                  "id": "54cb50c76803fa8b248b4571",
+                  "name": "@tt:overlay:/modes/pve/tasks/59c50a9e86f7745fef66f4ff/finishRewards/offerUnlock/6a7088d1da595f3b29c335d1/trader/name"
+                },
+                "level": 2
+              }
+            ]
+          }
+        },
+        "6179b5eabca27a099552e052": {
+          "finishRewards": {
+            "items": [
+              {
+                "item": {
+                  "id": "5696686a4bdc2da3298b456a",
+                  "name": "@tt:overlay:/modes/pve/tasks/6179b5eabca27a099552e052/finishRewards/items/0/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/6179b5eabca27a099552e052/finishRewards/items/0/item/shortName"
+                },
+                "count": 2750
+              },
+              {
+                "item": {
+                  "id": "60098ad7c2240c0fe85c570a",
+                  "name": "@tt:overlay:/modes/pve/tasks/6179b5eabca27a099552e052/finishRewards/items/1/item/name",
+                  "shortName": "@tt:overlay:/modes/pve/tasks/6179b5eabca27a099552e052/finishRewards/items/1/item/shortName"
+                },
+                "count": 4
+              },
+              {
+                "item": {
+                  "id": "69413241b1ce1e5fbb09ed0a",
+                  "name": "@tt:overlay:/modes/pve/tasks/6179b5eabca27a099552e052/finishRewards/items/2/item/name"
+                },
+                "count": 1
+              }
+            ],
+            "offerUnlock": [
+              {
+                "id": "62a703ea4de19a4c3422ea67",
+                "item": {
+                  "id": "60098ad7c2240c0fe85c570a",
+                  "name": "@tt:overlay:/modes/pve/tasks/6179b5eabca27a099552e052/finishRewards/offerUnlock/62a703ea4de19a4c3422ea67/item/name"
+                },
+                "trader": {
+                  "id": "5935c25fb3acc3127c3d8cd9",
+                  "name": "@tt:overlay:/modes/pve/tasks/6179b5eabca27a099552e052/finishRewards/offerUnlock/62a703ea4de19a4c3422ea67/trader/name"
+                },
+                "level": 4
+              },
+              {
+                "id": "6a7f3a941fd298df7caca9b7",
+                "item": {
+                  "id": "655746010177119f4a097ff7",
+                  "name": "@tt:overlay:/modes/pve/tasks/6179b5eabca27a099552e052/finishRewards/offerUnlock/6a7f3a941fd298df7caca9b7/item/name"
+                },
+                "trader": {
+                  "id": "5935c25fb3acc3127c3d8cd9",
+                  "name": "@tt:overlay:/modes/pve/tasks/6179b5eabca27a099552e052/finishRewards/offerUnlock/6a7f3a941fd298df7caca9b7/trader/name"
+                },
+                "level": 4
+              },
+              {
+                "id": "6a7f3ab93ef7a57a99ee974e",
+                "item": {
+                  "id": "69413241b1ce1e5fbb09ed0a",
+                  "name": "@tt:overlay:/modes/pve/tasks/6179b5eabca27a099552e052/finishRewards/offerUnlock/6a7f3ab93ef7a57a99ee974e/item/name"
+                },
+                "trader": {
+                  "id": "5935c25fb3acc3127c3d8cd9",
+                  "name": "@tt:overlay:/modes/pve/tasks/6179b5eabca27a099552e052/finishRewards/offerUnlock/6a7f3ab93ef7a57a99ee974e/trader/name"
+                },
+                "level": 4
+              }
+            ]
+          }
+        },
+        "6663148ed7f171c4c20226c1": {
+          "objectivesRemove": [
+            "666729738d4b7a9182ad4a89",
+            "66672a1a928cfea6db3ff6cb"
+          ]
+        },
         "66631493312343839d032d22": {
           "objectives": {
             "666733e565831d5bafa18bbb": {
@@ -20490,6 +20603,21 @@
       "@tt:overlay:/modes/pve/tasks/597a0e5786f77426d66c0636/taskRequirements/0/task/name": "Chemical - Part 2",
       "@tt:overlay:/modes/pve/tasks/673f629c5b555b53460cf827/taskRequirements/0/task/name": "A Helping Hand",
       "@tt:overlay:/modes/pve/tasks/6745fae369a58fceba10343d/taskRequirements/0/task/name": "A Helping Hand",
+      "@tt:overlay:/modes/pve/tasks/59c50a9e86f7745fef66f4ff/finishRewards/offerUnlock/6a7088c8714275ea3170bfa7/item/name": "RPK-16 5.45x39 light machine gun",
+      "@tt:overlay:/modes/pve/tasks/59c50a9e86f7745fef66f4ff/finishRewards/offerUnlock/6a7088c8714275ea3170bfa7/trader/name": "Prapor",
+      "@tt:overlay:/modes/pve/tasks/59c50a9e86f7745fef66f4ff/finishRewards/offerUnlock/6a7088d1da595f3b29c335d1/item/name": "AK-74 5.45x39 6L31 60-round magazine",
+      "@tt:overlay:/modes/pve/tasks/59c50a9e86f7745fef66f4ff/finishRewards/offerUnlock/6a7088d1da595f3b29c335d1/trader/name": "Prapor",
+      "@tt:overlay:/modes/pve/tasks/6179b5eabca27a099552e052/finishRewards/items/0/item/name": "Dollars",
+      "@tt:overlay:/modes/pve/tasks/6179b5eabca27a099552e052/finishRewards/items/0/item/shortName": "USD",
+      "@tt:overlay:/modes/pve/tasks/6179b5eabca27a099552e052/finishRewards/items/1/item/name": "AFAK tactical individual first aid kit",
+      "@tt:overlay:/modes/pve/tasks/6179b5eabca27a099552e052/finishRewards/items/1/item/shortName": "AFAK",
+      "@tt:overlay:/modes/pve/tasks/6179b5eabca27a099552e052/finishRewards/items/2/item/name": "CENS ProFlex DX5 tactical earplug",
+      "@tt:overlay:/modes/pve/tasks/6179b5eabca27a099552e052/finishRewards/offerUnlock/62a703ea4de19a4c3422ea67/item/name": "AFAK tactical individual first aid kit",
+      "@tt:overlay:/modes/pve/tasks/6179b5eabca27a099552e052/finishRewards/offerUnlock/62a703ea4de19a4c3422ea67/trader/name": "Peacekeeper",
+      "@tt:overlay:/modes/pve/tasks/6179b5eabca27a099552e052/finishRewards/offerUnlock/6a7f3a941fd298df7caca9b7/item/name": "SAPI level III+ ballistic plate",
+      "@tt:overlay:/modes/pve/tasks/6179b5eabca27a099552e052/finishRewards/offerUnlock/6a7f3a941fd298df7caca9b7/trader/name": "Peacekeeper",
+      "@tt:overlay:/modes/pve/tasks/6179b5eabca27a099552e052/finishRewards/offerUnlock/6a7f3ab93ef7a57a99ee974e/item/name": "CENS ProFlex DX5 tactical earplug",
+      "@tt:overlay:/modes/pve/tasks/6179b5eabca27a099552e052/finishRewards/offerUnlock/6a7f3ab93ef7a57a99ee974e/trader/name": "Peacekeeper",
       "@tt:overlay:/modes/pve/tasks/66631493312343839d032d22/objectives/666733e565831d5bafa18bbb/description": "Stash a Cultist knife at the sawmill marked circle on Woods",
       "@tt:overlay:/modes/pve/tasks/66631493312343839d032d22/objectives/666733e7430c8972d6a5f438/description": "Stash a Cultist knife at the river village marked circle on Woods",
       "@tt:overlay:/modes/pve/tasks/5c51aac186f77432ea65c552/taskRequirements/0/task/name": "Chemical - Part 4",
@@ -27711,13 +27839,13 @@
     ]
   },
   "$source": {
-    "version": "1.207",
-    "generated": "2026-12-03T20:11:21.567Z",
-    "sha256": "46ede646dfc91da6b113563f3bbc4e98b0c4fb2d31ba99577ca6c85315d4a6fd"
+    "version": "1.208",
+    "generated": "2026-12-04T10:38:24.312Z",
+    "sha256": "bf86e0384a9b07afadea27cc80475d6175423c2edb4d17df3fbffb312c9013d5"
   },
   "$meta": {
-    "version": "1.207",
-    "generated": "2026-12-03T20:11:21.567Z",
-    "sha256": "02cc1f3a05b092150b15b428d2c1efe2aedc57fe5c7dac336ea9bf0d0c720bc9"
+    "version": "1.208",
+    "generated": "2026-12-04T10:38:24.312Z",
+    "sha256": "e1f10d28d3866a91a66b80d821a289b0fba6ab3e20181bca91b3cb4d6581b519"
   }
 }
