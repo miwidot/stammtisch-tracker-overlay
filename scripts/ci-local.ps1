@@ -106,7 +106,7 @@ try {
     Step $job 'Lint Markdown' { npm run lint:markdown }
     Step $job 'Check formatting' { npm run format:check }
     Step $job 'Typecheck' { npm run typecheck }
-    Step $job 'Check shared data JavaScript' { node --check src/lib/tarkov-api-shared.cjs }
+    Step $job 'Check tracked JavaScript syntax' { npm run lint:javascript }
     Step $job 'Validate source files' { npm run validate }
     if ($Branch) {
       Step $job 'Build overlay' { npm run build }

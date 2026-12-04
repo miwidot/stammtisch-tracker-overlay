@@ -1,0 +1,4 @@
+{
+  // Also loaded as a CommonJS entry by standalone overlay tooling.
+  "supportEntry": ["src/lib/tarkov-api-shared.cjs"]
+}
