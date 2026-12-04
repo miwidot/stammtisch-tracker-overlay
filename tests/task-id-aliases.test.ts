@@ -40,7 +40,19 @@ describe('task identity contract', () => {
     const verified = fixture().modes.regular;
     const legacyId = 'placeholder_honest_review';
     const canonicalId = verified.tasks[legacyId]!;
-    const followUpId = 'placeholder_i_m_something_of_a_btr_myself';
+    const legacyBtr = 'placeholder_i_m_something_of_a_btr_myself';
+    const legacyFare = 'placeholder_pay_the_fare';
+    const canonicalBtr = '6a76457a80a94c0cbf0b07ae';
+    const canonicalFare = '6a8b8266f47489e5720a63b7';
+    const btrObjective = '6a76457a80a94c0cbf0b07b4';
+    const fareObjectives = [
+      '6a8b85fd472a1ffa20ebc8ad',
+      '6a8b86196df2936915f4992e',
+      '6a8b86294804952e81f08998',
+      '6a8b8645c56d6577d750b694',
+      '6a8b868a95645f8bdf3cb6dc',
+      '6a8b86a07a27f565f8332f4d',
+    ];
 
     for (const mode of SUPPORTED_GAME_MODES) {
       const modeFile = join(additionsDir, 'modes', mode, 'tasksAdd.json5');
@@ -49,24 +61,51 @@ describe('task identity contract', () => {
         : undefined;
       const tasks = selectTaskAdditions(shared, modeAdditions);
       const isPve = mode === 'pve';
-      const questId = isPve ? legacyId : canonicalId;
-      const otherId = isPve ? canonicalId : legacyId;
-      const objectiveIds = isPve
-        ? Object.keys(verified.objectives)
-        : Object.values(verified.objectives).map((target) => target.id);
-
-      expect(aliases.modes[mode].tasks[legacyId]).toBe(isPve ? undefined : canonicalId);
-      expect(aliases.modes[mode].objectives).toEqual(isPve ? {} : verified.objectives);
-      expect(tasks.has(otherId)).toBe(false);
+      const ledger = aliases.modes[mode];
+      expect(ledger.tasks[legacyId]).toBe(canonicalId);
+      expect(tasks.has(legacyId)).toBe(false);
+      expect(
+        Object.fromEntries(
+          Object.entries(ledger.objectives).filter(([, alias]) => alias.taskId === canonicalId)
+        )
+      ).toEqual(verified.objectives);
       expect(
         tasks
-          .get(questId)
+          .get(canonicalId)
           ?.objectives?.map((objective) => objective.id)
           .sort()
-      ).toEqual(objectiveIds.sort());
+      ).toEqual(
+        Object.values(verified.objectives)
+          .map(({ id }) => id)
+          .sort()
+      );
+
+      const followUpId = isPve ? canonicalBtr : legacyBtr;
       expect(tasks.get(followUpId)?.taskRequirements).toEqual([
-        { task: { id: questId, name: 'Honest Review' }, status: ['complete'] },
+        { task: { id: canonicalId, name: 'Honest Review' }, status: ['complete'] },
       ]);
+      expect(ledger.tasks[legacyBtr]).toBe(isPve ? canonicalBtr : undefined);
+      expect(ledger.tasks[legacyFare]).toBe(isPve ? canonicalFare : undefined);
+      expect(tasks.has(legacyBtr)).toBe(!isPve);
+      expect(tasks.has(legacyFare)).toBe(!isPve);
+      expect(tasks.has(canonicalBtr)).toBe(isPve);
+      expect(tasks.has(canonicalFare)).toBe(isPve);
+
+      if (isPve) {
+        expect(tasks.get(canonicalBtr)?.objectives?.map(({ id }) => id)).toEqual([btrObjective]);
+        expect(ledger.objectives[legacyBtr + '_obj01']).toEqual({
+          id: btrObjective,
+          taskId: canonicalBtr,
+        });
+        expect(ledger.objectives[legacyBtr + '_obj02']).toBeUndefined();
+        expect(tasks.get(canonicalFare)?.objectives?.map(({ id }) => id)).toEqual(fareObjectives);
+        for (const [index, id] of fareObjectives.entries()) {
+          expect(ledger.objectives[legacyFare + '_obj0' + (index + 1)]).toEqual({
+            id,
+            taskId: canonicalFare,
+          });
+        }
+      }
     }
   });
 

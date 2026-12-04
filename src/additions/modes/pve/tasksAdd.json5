@@ -163,9 +163,9 @@
 
   // Honest Review
   // Proof: https://escapefromtarkov.fandom.com/wiki/Honest_Review
-  // Preserve PvE progress under the existing IDs until PvE identity is verified.
-  placeholder_honest_review: {
-    id: 'placeholder_honest_review',
+  // PvE client verifies the quest ID and all five objective IDs.
+  '6a764077161e4b45b101566e': {
+    id: '6a764077161e4b45b101566e',
     name: 'Honest Review',
     normalizedName: 'honest-review',
     wikiLink: 'https://escapefromtarkov.fandom.com/wiki/Honest_Review',
@@ -182,9 +182,18 @@
     factionName: 'Any',
     availableDelaySecondsMin: 15, // Was: unset (capture: availableAfter 15, dispersion 0)
     availableDelaySecondsMax: 15, // Was: unset
+    otherRequirements: [
+      // Was: no Tour story gate.
+      {
+        id: 'overlay.6a764077161e4b45b101566e.tour.escape-ground-zero',
+        type: 'storyObjective',
+        storyChapter: { id: 'tour', name: 'Tour' },
+        objective: { id: '6895bc04162304804bdc056e', name: 'Escape Ground Zero' },
+      },
+    ],
     objectives: [
       {
-        id: 'placeholder_honest_review_obj01',
+        id: '6a7640eeb85e5647f3dac115',
         description: 'Scout the intersection at the village on Lighthouse',
         type: 'visit',
         maps: [
@@ -196,7 +205,7 @@
         optional: false,
       },
       {
-        id: 'placeholder_honest_review_obj02',
+        id: '6a76410f25ea8c8932a05eed',
         description: 'Scout the UN checkpoint at the main road on Lighthouse',
         type: 'visit',
         maps: [
@@ -208,7 +217,7 @@
         optional: false,
       },
       {
-        id: 'placeholder_honest_review_obj03',
+        id: '6a764120b9eb5ecab9aec9de',
         description: 'Scout the parking between the two main buildings at the water treatment plant on Lighthouse',
         type: 'visit',
         maps: [
@@ -222,7 +231,7 @@
       {
         // Added from the captures (6ab4e58f00619535bdfb9623); the wiki lags.
         // Shown after the three scouting objectives; any raid outcome counts.
-        id: 'placeholder_honest_review_obj05',
+        id: '6ab4e58f00619535bdfb9623',
         description: 'Return to the Hideout',
         type: 'extract',
         exitStatus: ['Survived', 'Runner', 'Killed', 'MissingInAction', 'Left'],
@@ -230,7 +239,7 @@
         count: 1,
       },
       {
-        id: 'placeholder_honest_review_obj04',
+        id: '6a859783f08a23e0f6b74c8d',
         description: 'Share your feedback with the BTR Driver',
         // Was: untyped objective. A client quest capture identifies this as a GlobalVariableValue. https://github.com/tarkovtracker-org/tarkov-data-overlay/issues/507
         type: 'globalVariable',
@@ -241,8 +250,9 @@
 
   // I'm Something of a BTR Myself
   // Proof: https://escapefromtarkov.fandom.com/wiki/I'm_Something_of_a_BTR_Myself
-  placeholder_i_m_something_of_a_btr_myself: {
-    id: 'placeholder_i_m_something_of_a_btr_myself',
+  // PvE has one kill objective. The former report-back objective has no verified ID.
+  '6a76457a80a94c0cbf0b07ae': {
+    id: '6a76457a80a94c0cbf0b07ae',
     name: "I'm Something of a BTR Myself",
     normalizedName: 'i-m-something-of-a-btr-myself',
     wikiLink: "https://escapefromtarkov.fandom.com/wiki/I'm_Something_of_a_BTR_Myself",
@@ -260,15 +270,25 @@
     taskRequirements: [
       {
         task: {
-          id: 'placeholder_honest_review',
+          id: '6a764077161e4b45b101566e',
           name: 'Honest Review',
         },
         status: ['complete'],
       },
     ],
+    finishRewards: {
+      items: [
+        { item: { id: '5c05300686f7746dce784e5d', name: 'VPX Flash Storage Module' }, count: 2 },
+        {
+          item: { id: '5c05308086f7746b2101e90b', name: 'Virtex programmable processor' },
+          count: 2,
+        },
+        { item: { id: '62a0a16d0b9d3c46de5b6e97', name: 'Military flash drive' }, count: 2 },
+      ],
+    },
     objectives: [
       {
-        id: 'placeholder_i_m_something_of_a_btr_myself_obj01',
+        id: '6a76457a80a94c0cbf0b07b4',
         description: 'Eliminate 15 Scavs with any 7.62x54R caliber weapon on Lighthouse',
         type: 'shoot',
         // Was: requirement fields missing. Same unrestricted 7.62x54R weapon class as Stimulating Demand in the three upstream task feeds. https://raidsignal.com/tasks/im-something-of-a-btr-myself
@@ -293,12 +313,154 @@
         optional: false,
         count: 15,
       },
+    ],
+  },
+
+  // Hide the shared placeholder in PvE once the verified canonical task is available.
+  placeholder_i_m_something_of_a_btr_myself: {
+    id: 'placeholder_i_m_something_of_a_btr_myself',
+    name: "I'm Something of a BTR Myself",
+    wikiLink: "https://escapefromtarkov.fandom.com/wiki/I'm_Something_of_a_BTR_Myself",
+    trader: { id: '656f0f98d80a697f855d34b1', name: 'BTR Driver' },
+    objectives: [],
+    disabled: true,
+  },
+
+  // Hide the shared placeholder in PvE once the verified canonical task is available.
+  placeholder_pay_the_fare: {
+    id: 'placeholder_pay_the_fare',
+    name: 'Pay the Fare!',
+    wikiLink: 'https://escapefromtarkov.fandom.com/wiki/Pay_the_Fare!',
+    trader: { id: '5ac3b934156ae10c4430e83c', name: 'Ragman' },
+    objectives: [],
+    disabled: true,
+  },
+
+  // Pay the Fare!
+  // Proof: https://escapefromtarkov.fandom.com/wiki/Pay_the_Fare!
+  '6a8b8266f47489e5720a63b7': {
+    id: '6a8b8266f47489e5720a63b7',
+    name: 'Pay the Fare!',
+    normalizedName: 'pay-the-fare',
+    wikiLink: 'https://escapefromtarkov.fandom.com/wiki/Pay_the_Fare!',
+    trader: {
+      id: '5ac3b934156ae10c4430e83c',
+      name: 'Ragman',
+    },
+    map: null,
+    experience: 30000,
+    kappaRequired: false,
+    factionName: 'Any',
+    otherRequirements: [
       {
-        id: 'placeholder_i_m_something_of_a_btr_myself_obj02',
-        description: 'Report back to the BTR Driver',
-        // Was: untyped objective. Report to the BTR Driver. https://raidsignal.com/tasks/im-something-of-a-btr-myself
+        id: 'overlay.6a8b8266f47489e5720a63b7.mechanic-dialogue',
         type: 'dialogue',
+        traders: [
+          {
+            id: '5a7c2eca46aef81a7ca2145d',
+            name: 'Mechanic',
+          },
+        ],
+      },
+    ],
+    finishRewards: {
+      items: [
+        {
+          item: { id: '6a8c4c7999baf8bd5802f7fe', name: 'Sudak-Tudak marine repair kit' },
+          count: 10,
+        },
+      ],
+    },
+    objectives: [
+      {
+        id: '6a8b85fd472a1ffa20ebc8ad',
+        description: 'Find the item in raid: Pipe grip wrench',
+        type: 'findItem',
+        items: [
+          {
+            id: '619cbfccbedcde2f5b3f7bdd',
+            name: 'Pipe grip wrench',
+            shortName: 'PGW',
+          },
+        ],
         optional: false,
+        foundInRaid: true,
+        count: 1,
+      },
+      {
+        id: '6a8b86196df2936915f4992e',
+        description: 'Hand over the item',
+        type: 'giveItem',
+        items: [
+          {
+            id: '619cbfccbedcde2f5b3f7bdd',
+            name: 'Pipe grip wrench',
+            shortName: 'PGW',
+          },
+        ],
+        optional: false,
+        count: 1,
+        foundInRaid: true,
+      },
+      {
+        id: '6a8b86294804952e81f08998',
+        description: 'Find the item in raid: Ratchet wrench',
+        type: 'findItem',
+        items: [
+          {
+            id: '60391afc25aff57af81f7085',
+            name: 'Ratchet wrench',
+            shortName: 'Ratchet',
+          },
+        ],
+        optional: false,
+        foundInRaid: true,
+        count: 1,
+      },
+      {
+        id: '6a8b8645c56d6577d750b694',
+        description: 'Hand over the item',
+        type: 'giveItem',
+        items: [
+          {
+            id: '60391afc25aff57af81f7085',
+            name: 'Ratchet wrench',
+            shortName: 'Ratchet',
+          },
+        ],
+        optional: false,
+        count: 1,
+        foundInRaid: true,
+      },
+      {
+        id: '6a8b868a95645f8bdf3cb6dc',
+        description: 'Find the item in raid: Electric drill',
+        type: 'findItem',
+        items: [
+          {
+            id: '59e35de086f7741778269d84',
+            name: 'Electric drill',
+            shortName: 'Drill',
+          },
+        ],
+        optional: false,
+        foundInRaid: true,
+        count: 1,
+      },
+      {
+        id: '6a8b86a07a27f565f8332f4d',
+        description: 'Hand over the item',
+        type: 'giveItem',
+        items: [
+          {
+            id: '59e35de086f7741778269d84',
+            name: 'Electric drill',
+            shortName: 'Drill',
+          },
+        ],
+        optional: false,
+        count: 1,
+        foundInRaid: true,
       },
     ],
   },
