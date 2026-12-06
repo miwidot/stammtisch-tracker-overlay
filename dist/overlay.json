@@ -12053,8 +12053,8 @@
           "id": "6895bc04162304804bdc056e",
           "type": "main",
           "description": "Escape Ground Zero",
-          "completionPolicy": "tutorial",
           "sourceQuestId": "6895bbb0e7dac53c7c08797b",
+          "completionPolicy": "tutorial",
           "unlocks": [
             {
               "type": "trader",
@@ -13963,8 +13963,7 @@
       "referenceCoverage": {
         "referencedSubquests": 5,
         "resolvedSubquests": 5,
-        "missingObjectiveTexts": 2,
-        "partial": true
+        "partial": false
       },
       "autoStart": false,
       "chapterRequirements": [],
@@ -14100,7 +14099,6 @@
       "referenceCoverage": {
         "referencedSubquests": 88,
         "resolvedSubquests": 35,
-        "missingObjectiveTexts": 2,
         "partial": true
       },
       "autoStart": false,
@@ -14736,7 +14734,6 @@
       "referenceCoverage": {
         "referencedSubquests": 38,
         "resolvedSubquests": 22,
-        "missingObjectiveTexts": 2,
         "partial": true
       },
       "autoStart": false,
@@ -23030,8 +23027,8 @@
     }
   },
   "$meta": {
-    "version": "1.213",
-    "generated": "2026-12-04T12:33:23.973Z",
-    "sha256": "511c6cd09b3c797d5c915b9d8857c43fe4f599c9cf6ec7552b0a9209819a984c"
+    "version": "1.214",
+    "generated": "2026-12-06T17:49:53.678Z",
+    "sha256": "068601b0a15c9f7a50621be71670f16d2de53e02903c629b63a5d23908be6372"
   }
 }
