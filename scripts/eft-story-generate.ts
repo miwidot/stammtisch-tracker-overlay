@@ -360,6 +360,13 @@ export function expandChapterObjectives(
     if (!subQuest) continue;
     resolved.push(subId);
 
+    // Non-displayed internal sub-quests (e.g. instantComplete XP-award gates
+    // like The Labyrinth's 68ffdaf2853a782081039a16) never render objectives
+    // or locale text to the player. Skip expanding their conditions so they do
+    // not inflate missingObjectiveTexts and falsely flag complete chapters as
+    // partial.
+    if (subQuest.notDisplayedQuest === true) continue;
+
     const localized: Record<string, string> = subQuest?.localization?.en ?? {};
     for (const objective of subQuest?.conditions?.AvailableForFinish ?? []) {
       const objectiveId = objective?.id;

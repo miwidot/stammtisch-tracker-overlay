@@ -184,6 +184,10 @@ describe('story chapters (EFT-sourced)', () => {
     // The Ticket's coverage is partial today (35 of 88 sub-quests); asserting it
     // keeps the fact machine-checked rather than prose.
     expect(chapters['the-ticket'].referenceCoverage?.partial).toBe(true);
+    // The Labyrinth's 5 sub-quests are all resolved; its hidden XP gate must
+    // not count as missing objective text.
+    expect(chapters['the-labyrinth'].referenceCoverage?.partial).toBe(false);
+    expect(chapters['the-labyrinth'].referenceCoverage?.missingObjectiveTexts).toBeUndefined();
   });
 
   it('keeps the schema ending enums in sync with STORY_ENDINGS', () => {

@@ -1571,6 +1571,59 @@ describe('expandChapterObjectives', () => {
       ['67bdf8c066ca1d79a202463a', 'aaaaaaaaaaaaaaaaaaaaaaaa'],
     ]);
   });
+
+  it('ignores unlocalized conditions on notDisplayedQuest internal sub-quests', () => {
+    const withHiddenGate = [
+      {
+        _id: '68e3a35002661eb2d30ce387',
+        conditions: {
+          AvailableForFinish: [
+            { conditionType: 'Quest', target: 'aaaaaaaaaaaaaaaaaaaaaaaa' },
+            { conditionType: 'Quest', target: 'bbbbbbbbbbbbbbbbbbbbbbbb' },
+          ],
+        },
+      },
+      {
+        _id: 'aaaaaaaaaaaaaaaaaaaaaaaa',
+        notDisplayedQuest: false,
+        conditions: {
+          AvailableForFinish: [{ id: 'o1' }, { id: 'o2' }],
+        },
+        localization: {
+          en: {
+            o1: 'Visible objective',
+            o2: '[] unresolved marker',
+          },
+        },
+      },
+      {
+        _id: 'bbbbbbbbbbbbbbbbbbbbbbbb',
+        notDisplayedQuest: true,
+        conditions: {
+          AvailableForFinish: [
+            { id: 'internal1', conditionType: 'Quest', target: 'aaaaaaaaaaaaaaaaaaaaaaaa' },
+            { id: 'internal2', conditionType: 'Quest', target: 'aaaaaaaaaaaaaaaaaaaaaaaa' },
+          ],
+        },
+        localization: { en: {} },
+      },
+    ];
+    const expansion = expandChapterObjectives(
+      '68e3a35002661eb2d30ce387',
+      indexQuests(withHiddenGate as never)
+    );
+    expect(expansion.referencedSubquests).toEqual([
+      'aaaaaaaaaaaaaaaaaaaaaaaa',
+      'bbbbbbbbbbbbbbbbbbbbbbbb',
+    ]);
+    expect(expansion.resolvedSubquests).toEqual([
+      'aaaaaaaaaaaaaaaaaaaaaaaa',
+      'bbbbbbbbbbbbbbbbbbbbbbbb',
+    ]);
+    expect(expansion.objectives.map((o) => o.id)).toEqual(['o1']);
+    // Only the normal displayed sub-quest's unresolved objective counts.
+    expect(expansion.missingObjectiveTexts).toBe(1);
+  });
 });
 
 describe('exclusiveCounterparts', () => {
