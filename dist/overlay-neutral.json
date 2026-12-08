@@ -8900,6 +8900,11 @@
       "id": "5b9b9020e7ef6f5716480215",
       "name": "@tt:overlay:/items/5b9b9020e7ef6f5716480215/name",
       "shortName": "@tt:overlay:/items/5b9b9020e7ef6f5716480215/shortName"
+    },
+    "6ab60a4d5c0779ba1e0aabad": {
+      "id": "6ab60a4d5c0779ba1e0aabad",
+      "name": "@tt:overlay:/items/6ab60a4d5c0779ba1e0aabad/name",
+      "shortName": "@tt:overlay:/items/6ab60a4d5c0779ba1e0aabad/shortName"
     }
   },
   "progressionCounters": {
@@ -21712,6 +21717,8 @@
       "@tt:overlay:/items/657857faeff4c850222dff1b/shortName": "PKTM",
       "@tt:overlay:/items/5b9b9020e7ef6f5716480215/name": "Dogtag USEC",
       "@tt:overlay:/items/5b9b9020e7ef6f5716480215/shortName": "USEC",
+      "@tt:overlay:/items/6ab60a4d5c0779ba1e0aabad/name": "Dogtag USEC",
+      "@tt:overlay:/items/6ab60a4d5c0779ba1e0aabad/shortName": "USEC",
       "@tt:overlay:/storyChapters/tour/name": "Tour",
       "@tt:overlay:/storyChapters/tour/wikiLink": "https://escapefromtarkov.fandom.com/wiki/Tour",
       "@tt:overlay:/storyChapters/tour/description": "Starting quest - automatically unlocked at the beginning of the storyline",
@@ -28079,13 +28086,13 @@
     ]
   },
   "$source": {
-    "version": "1.214",
-    "generated": "2026-12-06T17:49:53.678Z",
-    "sha256": "068601b0a15c9f7a50621be71670f16d2de53e02903c629b63a5d23908be6372"
+    "version": "1.215",
+    "generated": "2026-12-08T01:48:52.089Z",
+    "sha256": "69045b7d6d0e069e50249ab037c70e8eab401dd3cac7e58ff88eb48657506db2"
   },
   "$meta": {
-    "version": "1.214",
-    "generated": "2026-12-06T17:49:53.678Z",
-    "sha256": "706acb50ce5bdaacdefd37aa0690f293789b5b5236d18f0240745101ac8e2981"
+    "version": "1.215",
+    "generated": "2026-12-08T01:48:52.089Z",
+    "sha256": "90f74b1c3dd89ff415ace353b44c8f0a0477286e743ae36e5b383db2af196413"
   }
 }
