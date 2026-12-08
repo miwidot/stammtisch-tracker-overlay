@@ -171,4 +171,13 @@
     name: 'Dogtag USEC',
     shortName: 'USEC',
   },
+
+  // Dogtag USEC (PvE Prestige 4) [perk itemFilter]
+  // Proof: client item template item_barter_dogtags_usec_prestige_04_pve and matching
+  // prefab; the English entry is blank. Adjacent PvE prestige tiers use Dogtag USEC / USEC.
+  '6ab60a4d5c0779ba1e0aabad': {
+    id: '6ab60a4d5c0779ba1e0aabad',
+    name: 'Dogtag USEC',
+    shortName: 'USEC',
+  },
 }

@@ -559,10 +559,16 @@ it('detects item additions adopted through quest items and translation-only name
     })
   );
   try {
-    expect(await checkEntityData(sourceDir)).toEqual({
+    const inventoryIds: Partial<Record<'regular' | 'pve' | 'pvp-season', ReadonlySet<string>>> = {};
+    expect(await checkEntityData(sourceDir, inventoryIds)).toEqual({
       actionable: 0,
       staleProblems: 2,
       upstreamProblems: 0,
+    });
+    expect(inventoryIds).toEqual({
+      regular: new Set(['existing']),
+      pve: new Set(['existing']),
+      'pvp-season': new Set(['existing']),
     });
     expect(output.mock.calls.flat().join('\n')).toContain('ID exists upstream');
   } finally {

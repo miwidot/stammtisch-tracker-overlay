@@ -47,7 +47,11 @@ import {
   type OverlayComparisonDetail,
 } from '../src/lib/overlay-comparison.cjs';
 import { checkAdditionContracts } from './check-addition-contracts.js';
-import { mergeTaskOverride, validObjectiveCollection } from '../src/lib/tarkov-api-shared.cjs';
+import {
+  comparisonRecords,
+  mergeTaskOverride,
+  validObjectiveCollection,
+} from '../src/lib/tarkov-api-shared.cjs';
 import { objectiveRemovalConflicts } from '../src/lib/task-validator.js';
 import {
   aggregateEntityRetirement,
@@ -76,7 +80,7 @@ import {
   fetchTasksWithRequirementCounts,
   fetchLocaleBundle,
   fetchRawEntities,
-  fetchItemValidationData,
+  fetchItemValidationSnapshot,
   fetchMapValidationData,
   validateMapOverrides,
   validateModeMapOverrides,
@@ -1403,7 +1407,10 @@ export async function checkMapData(
   return { actionable, staleProblems, upstreamProblems: 0 };
 }
 
-export async function checkEntityData(sourceDir = srcDir): Promise<GateCounts> {
+export async function checkEntityData(
+  sourceDir = srcDir,
+  itemIdsByMode?: Partial<Record<GameMode, ReadonlySet<string>>>
+): Promise<GateCounts> {
   let actionable = 0;
   let staleProblems = 0;
   const loadEntitySource = (spec: EntityCheckSpec) => {
@@ -1434,7 +1441,13 @@ export async function checkEntityData(sourceDir = srcDir): Promise<GateCounts> {
     if (!pending) {
       pending =
         spec.endpoint === 'items'
-          ? fetchItemValidationData(mode)
+          ? fetchItemValidationSnapshot(mode).then(({ items, data }) => {
+              if (itemIdsByMode) {
+                const records = comparisonRecords(data.items, `${mode}/items`);
+                itemIdsByMode[mode] = new Set(records.map(({ id }) => id as string));
+              }
+              return items;
+            })
           : fetchRawEntities(mode, spec.endpoint, spec.collectionKey);
       entityCache.set(key, pending);
     }
@@ -2054,10 +2067,11 @@ async function main(): Promise<void> {
     actionable += checkModeDivergences(overrides, apiTasksByMode, modeOverridesByMode);
 
     const contractCounts = await checkAdditionContracts(srcDir, apiTasksByMode);
-    const entityCounts = await checkEntityData();
+    const itemIdsByMode: Partial<Record<GameMode, ReadonlySet<string>>> = {};
+    const entityCounts = await checkEntityData(srcDir, itemIdsByMode);
     const mapCounts = await checkMapData();
     const supplementCounts = {
-      ...(await checkSupplements(srcDir, undefined, sourceTaskDataByMode)),
+      ...(await checkSupplements(srcDir, undefined, sourceTaskDataByMode, itemIdsByMode)),
       upstreamProblems: 0,
     };
     const storyCounts = checkStoryData(apiTasksByMode, additions);

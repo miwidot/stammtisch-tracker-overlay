@@ -927,11 +927,6 @@ export function findTaskById(tasks: TaskData[], taskId: string): TaskData | unde
   return tasks.find((t) => t.id === taskId);
 }
 
-/** Fetch all upstream item identities and English fields used by adoption checks. */
-export async function fetchItemValidationData(mode: GameMode): Promise<Map<string, JsonRecord>> {
-  return (await fetchItemValidationSnapshot(mode)).items;
-}
-
 /** The index and raw catalog share the same upstream exchange and source revision. */
 export async function fetchItemValidationSnapshot(mode: GameMode): Promise<{
   items: Map<string, JsonRecord>;

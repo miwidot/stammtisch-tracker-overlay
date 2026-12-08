@@ -485,10 +485,10 @@ non-empty `exclusiveToPerks` cannot be selected together; use upstream exclusion
 when presenting a picker. Raw effects can disagree with upstream display text;
 preserve both rather than deriving multipliers from descriptions.
 
-Effect references (`skillIds`, `itemFilter`, trader ids, etc.) are tarkov.dev ids;
-resolve their display names through upstream data/locale. One `itemFilter`
-references an item upstream does not serve yet; resolve against `itemsAdd` as a
-fallback (see [Resolving Added Items](#resolving-added-items)).
+Effect references (`skillIds`, `itemFilter`, trader IDs, etc.) are tarkov.dev IDs.
+Use upstream data and locale dictionaries for display names. Look up filter
+items in the active mode’s item catalog, then fall back to `itemsAdd`. Both
+upstream omissions are USEC dogtags with entries in `itemsAdd`.
 
 ---
 
@@ -509,7 +509,7 @@ interface Craft {
     attributes?: { tool?: boolean };
   }>;
   productItem: { item: string; count: number; attributes?: Record<string, unknown> };
-  requiredQuestItems?: string[];
+  requiredQuestItems?: { item: string; count?: number; consumed?: boolean }[];
   gameEditions?: string[];
   // Present (as null) on quest-gated crafts whose unlocking task id is unknown;
   // omitted on crafts with no task unlock, matching tarkov.dev.
@@ -561,7 +561,9 @@ interface ItemAddition {
 }
 ```
 
-Resolve item ids upstream first, then fall back to `itemsAdd`:
+Resolve item IDs upstream first, then fall back to `itemsAdd`. For craft inputs
+and outputs, also look up IDs in the same mode’s `tasks.data.questItems` catalog
+and resolve their labels through `tasks_<locale>`:
 
 ```typescript
 // The guide does not define an upstream `Item` type, so the map value uses an
@@ -570,9 +572,10 @@ Resolve item ids upstream first, then fall back to `itemsAdd`:
 function resolveItem(
   id: string,
   apiItemsById: Map<string, { id: string; name: string; [key: string]: unknown }>,
-  overlay: Overlay
+  overlay: Overlay,
+  questItemsById?: ReadonlyMap<string, { id: string; name: string }>
 ) {
-  return apiItemsById.get(id) ?? overlay.itemsAdd?.[id];
+  return apiItemsById.get(id) ?? questItemsById?.get(id) ?? overlay.itemsAdd?.[id];
 }
 ```
 
@@ -587,13 +590,10 @@ Notes and caveats:
   override that shadows good upstream data.
 - These entries are deleted as upstream catches up; `npm run check-overrides`
   flags any that tarkov.dev now serves (`NOW IN API - remove the addition`).
-- **Item-resolution caveat:** 7 of these crafts reference patch 1.1.0.0 items
-  that tarkov.dev does not serve yet in any mode (all 7 products, plus some
-  inputs — the Black Division chain, Moreman's tapes, the topographic intel
-  maps). Resolving those ids against tarkov.dev alone yields nothing, so a naive
-  lookup renders a raw 24-hex id. **Resolve item ids against `itemsAdd` as a
-  fallback** (see [Resolving Added Items](#resolving-added-items)) — it carries
-  the English name/shortName/description for exactly these ids.
+- Some supplemental crafts reference quest items, including Moreman’s phone
+  and the two Sliderkey drives. Their records and names are already available
+  through `tasks` and its locale dictionaries. Other supplemental craft items
+  that are absent from both upstream catalogs use `itemsAdd`.
 
 ---
 
