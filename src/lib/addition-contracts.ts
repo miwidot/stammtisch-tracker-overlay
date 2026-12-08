@@ -27,7 +27,7 @@ export interface AdditionContractContext {
   partial?: boolean;
 }
 
-export interface AdditionContractDiagnostic {
+interface AdditionContractDiagnostic {
   id: string;
   field: string;
   status: 'invalid' | 'unverified';

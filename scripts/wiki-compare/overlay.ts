@@ -13,7 +13,7 @@ import { loadDivergenceRegistry, divergentFieldKeys } from '../../src/lib/index.
 import { ExtendedTaskData } from './types.js';
 
 /** Which override files apply when comparing a given game mode. */
-export type SuppressionScope = GameMode | 'both';
+type SuppressionScope = GameMode | 'both';
 
 /**
  * Game modes the wiki comparison covers.
@@ -89,14 +89,14 @@ const TASKS_SUPPRESSIONS_FILE = path.resolve('src', 'suppressions', 'tasks.json5
 // Suppressions file for discrepancies where wiki is wrong and API is correct
 const WIKI_INCORRECT_FILE = path.resolve('src', 'suppressions', 'wiki-incorrect.json5');
 
-export type SuppressedFieldsResult = {
+type SuppressedFieldsResult = {
   suppressed: Set<string>;
   overlayCount: number;
   wikiIncorrectCount: number;
   wikiIncorrectKeys: Set<string>; // Track wiki-incorrect separately to check for stale entries
 };
 
-export type ObjectiveSuppressionValue = true | { fields?: Record<string, boolean> };
+type ObjectiveSuppressionValue = true | { fields?: Record<string, boolean> };
 
 export type TaskSuppressionEntry = {
   objectives?: Record<string, ObjectiveSuppressionValue>;
@@ -323,7 +323,7 @@ export function loadSuppressedFields(scope: SuppressionScope = 'both'): Suppress
  * whichever file was read last win for *every* mode, so under the default
  * `both` scope the PvE prerequisite silently became regular's too.
  */
-export type TaskRequirementOverridesByMode = Map<GameMode, Map<string, TaskRequirement[]>>;
+type TaskRequirementOverridesByMode = Map<GameMode, Map<string, TaskRequirement[]>>;
 
 /**
  * Load `taskRequirements` overrides, resolved separately for each in-scope mode.
