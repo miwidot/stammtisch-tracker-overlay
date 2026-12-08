@@ -304,6 +304,12 @@ overlay would not.
 
 Recent history favors Conventional Commit prefixes like `feat:`, `chore:`, and `refactor:`; build commits use `chore: build overlay [skip ci]`. PRs should include proof links for data changes and the commands you ran (at least `npm run validate`), plus the checked commit, worktree state, checks, and any missing review evidence. Never commit `dist/overlay.json` in a PR: the release workflow is its only writer and commits it after each merge, and CI rejects PRs that change it.
 
+When squash-merging, set the title and body explicitly so GitHub does not copy
+commit messages from the PR branch. A branch synced with `main` can include a
+generated overlay commit whose `[skip ci]` directive would skip the post-merge CI
+and release. Check the final squash message for
+[GitHub Actions skip directives](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs).
+
 ### PR review bots
 
 Automatic Codex reviews are intended to be off, but the checked-in repository
