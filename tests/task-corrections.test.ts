@@ -69,7 +69,7 @@ describe('task correction data', () => {
     }
   });
 
-  it('applies the verified 15-second quest unlock delays only in PvE', () => {
+  it('applies the verified 15-second quest unlock delays in the captured modes', () => {
     const pve = effectiveOverrides('pve');
     const regular = effectiveOverrides('regular');
     const seasonal = effectiveOverrides('pvp-season');
@@ -84,12 +84,19 @@ describe('task correction data', () => {
       '6745fdddd3346c216702e0bf', // Simple Side Job
     ]) {
       expect(pve[id]).toMatchObject({ availableDelaySecondsMin: 15, availableDelaySecondsMax: 15 });
-      expect(regular[id]?.availableDelaySecondsMin).toBeUndefined();
+      if (id === '673f2cd5d3346c2167020484' || id === '673f4e956f1b89c7bc0f56ef') {
+        expect(regular[id]).toMatchObject({
+          availableDelaySecondsMin: 15,
+          availableDelaySecondsMax: 15,
+        });
+      } else {
+        expect(regular[id]?.availableDelaySecondsMin).toBeUndefined();
+      }
       expect(seasonal[id]?.availableDelaySecondsMin).toBeUndefined();
     }
   });
 
-  it('uses the existing Escape Ground Zero story objective for A Familiar Face in PvE', () => {
+  it('uses the existing Escape Ground Zero story objective for A Familiar Face in both captured modes', () => {
     const id = '6a763df2161e4b45b1015663';
     expect(effectiveOverrides('pve')[id]?.otherRequirements).toMatchObject([
       {
@@ -99,8 +106,62 @@ describe('task correction data', () => {
       },
     ]);
     expect(effectiveOverrides('pve')[id]?.taskRequirements).toBeUndefined();
-    expect(effectiveOverrides('regular')[id]?.otherRequirements).toBeUndefined();
+    expect(effectiveOverrides('regular')[id]?.otherRequirements).toEqual(
+      effectiveOverrides('pve')[id]?.otherRequirements
+    );
     expect(effectiveOverrides('pvp-season')[id]?.otherRequirements).toBeUndefined();
+  });
+
+  it.each([
+    ['597a0e5786f77426d66c0636', ['597a0b2986f77426d66c0633']],
+    ['666314b2a9290f9e0806cca3', ['666314b0acf8442f8b0531a1']],
+    ['66058ccbc7f3584787181478', ['66058cbd9f59e625462acc8e', '697877e0c639962b2e0cf24f']],
+  ] as const)('requires the completed regular predecessors for %s', (id, predecessors) => {
+    expect(effectiveOverrides('regular')[id]?.taskRequirements).toMatchObject(
+      predecessors.map((key) => ({ task: { id: key }, status: ['complete'] }))
+    );
+    expect(effectiveOverrides('pvp-season')[id]?.taskRequirements).toBeUndefined();
+  });
+
+  it('restores both regular Trophies hand-ins and the PMC counter', () => {
+    const task = effectiveOverrides('regular')['60e71ccb5688f6424c7bfec4'];
+    for (const id of ['60e8174d0367e10a450f7818', '60e81795479eef59b01b0bdf']) {
+      expect(task?.objectives?.[id]).toMatchObject({ dogTagLevel: 20 });
+      expect(task?.objectives?.[id]?.items).toHaveLength(
+        id === '60e8174d0367e10a450f7818' ? 29 : 28
+      );
+    }
+    expect(task?.objectivesAdd).toMatchObject([
+      {
+        id: '6ab4f1aeeb4a3127eba52703',
+        type: 'shoot',
+        count: 12,
+        optional: false,
+        targetNames: ['any PMC operatives'],
+      },
+    ]);
+  });
+
+  it('keeps one regular marker per vehicle group with three zones each', () => {
+    const task = effectiveOverrides('regular')['6179b4d1bca27a099552e04e'];
+    expect(task?.objectivesRemove).toEqual([
+      '6195231dd07bdc6de57b40a5',
+      '6195232a1e972a652931edb6',
+    ]);
+    for (const id of ['61952308aa0f643f9a0ae20f', '61952325aa0f643f9a0ae212']) {
+      expect(task?.objectives?.[id]?.zones).toHaveLength(3);
+    }
+  });
+
+  it('distinguishes wins from the optional Arena loss counter', () => {
+    const regular = effectiveOverrides('regular');
+    expect(regular['66058cc72cee99303f1ba069']?.objectives).toMatchObject({
+      '662bb23200ae352a6d5a415d': { count: 3 },
+      '665493a649bd17856482ba77': { count: 4, description: 'Failure Condition: Lose 4 matches' },
+    });
+    expect(
+      regular['69789418b2187365e70bb947']?.objectives?.['6978a28fe2bee676ada49c79']?.count
+    ).toBe(2);
   });
 
   it('removes the Battery Change gate for Protect the Sky only in PvE', () => {
@@ -637,7 +698,7 @@ describe('availability corrections scoped by capture evidence', () => {
     }
   });
 
-  it('uses the captured PvE offer unlocks and preserves the other reward categories', () => {
+  it('uses the captured offer unlocks and preserves the other reward categories', () => {
     const pve = effectiveOverrides('pve');
     const expectedOffers = {
       '5a27b75b86f7742e97191958': [], // Fishing Gear
@@ -651,7 +712,9 @@ describe('availability corrections scoped by capture evidence', () => {
     };
     for (const [id, offers] of Object.entries(expectedOffers)) {
       expect(pve[id]?.finishRewards?.offerUnlock?.map((offer) => offer.item.id)).toEqual(offers);
-      expect(effectiveOverrides('regular')[id]?.finishRewards?.offerUnlock).toBeUndefined();
+      expect(
+        effectiveOverrides('regular')[id]?.finishRewards?.offerUnlock?.map((offer) => offer.item.id)
+      ).toEqual(id === '6179b5eabca27a099552e052' ? undefined : offers);
       expect(effectiveOverrides('pvp-season')[id]?.finishRewards?.offerUnlock).toBeUndefined();
     }
     expect(pve['6179b5eabca27a099552e052']?.finishRewards?.items).toMatchObject([

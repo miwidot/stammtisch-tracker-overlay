@@ -4,6 +4,8 @@
 
   // New Beginning (Prestige 5)
   // Proof: https://escapefromtarkov.fandom.com/wiki/New_Beginning_(Prestige_5)
+  // Regular 1.3.5.1.48982 prestige gate targets 68d3eabc22a258476b064851.
+  // Migrate the task and its objective keys together with consumer support for saved progress aliases.
   new_beginning_prestige_5: {
     id: 'new_beginning_prestige_5',
     name: 'New Beginning',
@@ -300,6 +302,8 @@
   },
   // New Beginning (Prestige 6)
   // Proof: https://escapefromtarkov.fandom.com/wiki/New_Beginning_(Prestige_6)
+  // Regular 1.3.5.1.48982 prestige gate targets 68d3eb2b2712147eab000f21.
+  // Migrate the task and its objective keys together with consumer support for saved progress aliases.
   new_beginning_prestige_6: {
     id: 'new_beginning_prestige_6',
     name: 'New Beginning',

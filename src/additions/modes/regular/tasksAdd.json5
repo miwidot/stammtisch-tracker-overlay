@@ -21,6 +21,15 @@
     factionName: 'Any',
     availableDelaySecondsMin: 15, // Was: unset (capture: availableAfter 15, dispersion 0)
     availableDelaySecondsMax: 15, // Was: unset
+    // Was: missing completed Tour tutorial gate. Proof: EFT 1.3.5.1.48982 regular Quest 6895bbb0e7dac53c7c08797b, https://escapefromtarkov.fandom.com/wiki/Tour
+    otherRequirements: [
+      {
+        id: 'overlay.6a764077161e4b45b101566e.tour.escape-ground-zero',
+        type: 'storyObjective',
+        storyChapter: { id: 'tour', name: 'Tour' },
+        objective: { id: '6895bc04162304804bdc056e', name: 'Escape Ground Zero' },
+      },
+    ],
     objectives: [
       {
         id: '6a7640eeb85e5647f3dac115',
