@@ -135,6 +135,878 @@
         },
         "675c15fbf7da9792a4059871": {
           "taskRequirements": []
+        },
+        "6a763df2161e4b45b1015663": {
+          "otherRequirements": [
+            {
+              "id": "overlay.6a763df2161e4b45b1015663.tour.escape-ground-zero",
+              "type": "storyObjective",
+              "storyChapter": {
+                "id": "tour",
+                "name": "@tt:overlay:/modes/regular/tasks/6a763df2161e4b45b1015663/otherRequirements/overlay.6a763df2161e4b45b1015663.tour.escape-ground-zero/storyChapter/name"
+              },
+              "objective": {
+                "id": "6895bc04162304804bdc056e",
+                "name": "@tt:overlay:/modes/regular/tasks/6a763df2161e4b45b1015663/otherRequirements/overlay.6a763df2161e4b45b1015663.tour.escape-ground-zero/objective/name"
+              }
+            }
+          ]
+        },
+        "597a0e5786f77426d66c0636": {
+          "taskRequirements": [
+            {
+              "task": {
+                "id": "597a0b2986f77426d66c0633",
+                "name": "@tt:overlay:/modes/regular/tasks/597a0e5786f77426d66c0636/taskRequirements/0/task/name"
+              },
+              "status": [
+                "complete"
+              ]
+            }
+          ]
+        },
+        "666314b2a9290f9e0806cca3": {
+          "taskRequirements": [
+            {
+              "task": {
+                "id": "666314b0acf8442f8b0531a1",
+                "name": "@tt:overlay:/modes/regular/tasks/666314b2a9290f9e0806cca3/taskRequirements/0/task/name"
+              },
+              "status": [
+                "complete"
+              ]
+            }
+          ]
+        },
+        "66058ccbc7f3584787181478": {
+          "taskRequirements": [
+            {
+              "task": {
+                "id": "66058cbd9f59e625462acc8e",
+                "name": "@tt:overlay:/modes/regular/tasks/66058ccbc7f3584787181478/taskRequirements/0/task/name"
+              },
+              "status": [
+                "complete"
+              ]
+            },
+            {
+              "task": {
+                "id": "697877e0c639962b2e0cf24f",
+                "name": "@tt:overlay:/modes/regular/tasks/66058ccbc7f3584787181478/taskRequirements/1/task/name"
+              },
+              "status": [
+                "complete"
+              ]
+            }
+          ],
+          "finishRewards": {
+            "items": [
+              {
+                "item": {
+                  "id": "5449016a4bdc2d6f028b456f",
+                  "name": "@tt:overlay:/modes/regular/tasks/66058ccbc7f3584787181478/finishRewards/items/0/item/name"
+                },
+                "count": 50000
+              },
+              {
+                "item": {
+                  "id": "657194c0289dc422160e08d1",
+                  "name": "@tt:overlay:/modes/regular/tasks/66058ccbc7f3584787181478/finishRewards/items/1/item/name"
+                },
+                "count": 1
+              },
+              {
+                "item": {
+                  "id": "5c0d1e9386f77440120288b7",
+                  "name": "@tt:overlay:/modes/regular/tasks/66058ccbc7f3584787181478/finishRewards/items/2/item/name"
+                },
+                "count": 1
+              },
+              {
+                "item": {
+                  "id": "5c05413a0db834001c390617",
+                  "name": "@tt:overlay:/modes/regular/tasks/66058ccbc7f3584787181478/finishRewards/items/3/item/name"
+                },
+                "count": 3
+              },
+              {
+                "item": {
+                  "id": "657024f9bfc87b3a3409323b",
+                  "name": "@tt:overlay:/modes/regular/tasks/66058ccbc7f3584787181478/finishRewards/items/4/item/name"
+                },
+                "count": 3
+              },
+              {
+                "item": {
+                  "id": "664a5480bfcc521bad3192ca",
+                  "name": "@tt:overlay:/modes/regular/tasks/66058ccbc7f3584787181478/finishRewards/items/5/item/name"
+                },
+                "count": 1
+              }
+            ]
+          }
+        },
+        "673f2cd5d3346c2167020484": {
+          "availableDelaySecondsMin": 15,
+          "availableDelaySecondsMax": 15
+        },
+        "673f4e956f1b89c7bc0f56ef": {
+          "availableDelaySecondsMin": 15,
+          "availableDelaySecondsMax": 15
+        },
+        "60e71ccb5688f6424c7bfec4": {
+          "objectives": {
+            "60e8174d0367e10a450f7818": {
+              "description": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/description",
+              "dogTagLevel": 20,
+              "items": [
+                {
+                  "id": "675dc9d37ae1a8792107ca96",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/675dc9d37ae1a8792107ca96/name"
+                },
+                {
+                  "id": "675dcb0545b1a2d108011b2b",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/675dcb0545b1a2d108011b2b/name"
+                },
+                {
+                  "id": "684180bc51bf8645f7067bc8",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/684180bc51bf8645f7067bc8/name"
+                },
+                {
+                  "id": "684181208d035f60230f63f9",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/684181208d035f60230f63f9/name"
+                },
+                {
+                  "id": "68f0f60a121d878a2303eedb",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/68f0f60a121d878a2303eedb/name"
+                },
+                {
+                  "id": "68f0f63c645c14a02104142a",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/68f0f63c645c14a02104142a/name"
+                },
+                {
+                  "id": "68fb41120760c7891606613c",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/68fb41120760c7891606613c/name"
+                },
+                {
+                  "id": "6662e9aca7e0b43baa3d5f74",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6662e9aca7e0b43baa3d5f74/name"
+                },
+                {
+                  "id": "68fb412b0760c7891606613e",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/68fb412b0760c7891606613e/name"
+                },
+                {
+                  "id": "6662e9cda7e0b43baa3d5f76",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6662e9cda7e0b43baa3d5f76/name"
+                },
+                {
+                  "id": "59f32bb586f774757e1e8442",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/59f32bb586f774757e1e8442/name"
+                },
+                {
+                  "id": "6a3549435288a3fe6e085224",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6a3549435288a3fe6e085224/name"
+                },
+                {
+                  "id": "68f15e26f1aa7e100a0ca208",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/68f15e26f1aa7e100a0ca208/name"
+                },
+                {
+                  "id": "68f15cf222c8979ee308f495",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/68f15cf222c8979ee308f495/name"
+                },
+                {
+                  "id": "68df9908972cf1e1ec07256a",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/68df9908972cf1e1ec07256a/name"
+                },
+                {
+                  "id": "68df991142e96f583d042b8a",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/68df991142e96f583d042b8a/name"
+                },
+                {
+                  "id": "68df991dbeba86572e097ceb",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/68df991dbeba86572e097ceb/name"
+                },
+                {
+                  "id": "68df9927a38a5e37d80df6c9",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/68df9927a38a5e37d80df6c9/name"
+                },
+                {
+                  "id": "68f153aa7da590b6df0515da",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/68f153aa7da590b6df0515da/name"
+                },
+                {
+                  "id": "6aa2d537cfc9b36b300da067",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6aa2d537cfc9b36b300da067/name"
+                },
+                {
+                  "id": "6aa2d55e0b4e81daf20cd212",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6aa2d55e0b4e81daf20cd212/name"
+                },
+                {
+                  "id": "6aa2d585cfc9b36b300da06a",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6aa2d585cfc9b36b300da06a/name"
+                },
+                {
+                  "id": "6aa2d5af0b4e81daf20cd215",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6aa2d5af0b4e81daf20cd215/name"
+                },
+                {
+                  "id": "6aa2d5d3667ebebca605d8f6",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6aa2d5d3667ebebca605d8f6/name"
+                },
+                {
+                  "id": "6aa2d5ee11d6c6361804dd57",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6aa2d5ee11d6c6361804dd57/name"
+                },
+                {
+                  "id": "6a354abe73339990030ca469",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6a354abe73339990030ca469/name"
+                },
+                {
+                  "id": "6a354aa56632508bd10476dc",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6a354aa56632508bd10476dc/name"
+                },
+                {
+                  "id": "6a354a9a9cd7a91b45027a89",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6a354a9a9cd7a91b45027a89/name"
+                },
+                {
+                  "id": "6a354a30652075cf460944c6",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6a354a30652075cf460944c6/name"
+                }
+              ]
+            },
+            "60e81795479eef59b01b0bdf": {
+              "description": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/description",
+              "dogTagLevel": 20,
+              "items": [
+                {
+                  "id": "6764207f2fa5e32733055c4a",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6764207f2fa5e32733055c4a/name"
+                },
+                {
+                  "id": "6764202ae307804338014c1a",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6764202ae307804338014c1a/name"
+                },
+                {
+                  "id": "68418091b5b0c9e4c60f0e7a",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/68418091b5b0c9e4c60f0e7a/name"
+                },
+                {
+                  "id": "684180ee9b6d80d840042e8a",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/684180ee9b6d80d840042e8a/name"
+                },
+                {
+                  "id": "68f0f64f183146ea530330aa",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/68f0f64f183146ea530330aa/name"
+                },
+                {
+                  "id": "68f0f662859ebec8d501b76a",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/68f0f662859ebec8d501b76a/name"
+                },
+                {
+                  "id": "68fb4143a854bc7ae80fad3e",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/68fb4143a854bc7ae80fad3e/name"
+                },
+                {
+                  "id": "6662e9f37fa79a6d83730fa0",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6662e9f37fa79a6d83730fa0/name"
+                },
+                {
+                  "id": "68fb4157b280c103230e3b3c",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/68fb4157b280c103230e3b3c/name"
+                },
+                {
+                  "id": "6662ea05f6259762c56f3189",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6662ea05f6259762c56f3189/name"
+                },
+                {
+                  "id": "59f32c3b86f77472a31742f0",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/59f32c3b86f77472a31742f0/name"
+                },
+                {
+                  "id": "6a3548e72a963bcdd8098649",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6a3548e72a963bcdd8098649/name"
+                },
+                {
+                  "id": "68f15e53103c5d9d4f022c78",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/68f15e53103c5d9d4f022c78/name"
+                },
+                {
+                  "id": "68f15dbab2b53abd200b9378",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/68f15dbab2b53abd200b9378/name"
+                },
+                {
+                  "id": "68df99975d4e135b130392ca",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/68df99975d4e135b130392ca/name"
+                },
+                {
+                  "id": "68df99a614ca2428b2017cd8",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/68df99a614ca2428b2017cd8/name"
+                },
+                {
+                  "id": "68df99b2f716906506098308",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/68df99b2f716906506098308/name"
+                },
+                {
+                  "id": "68df99c05d4e135b130392cc",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/68df99c05d4e135b130392cc/name"
+                },
+                {
+                  "id": "5b9b9020e7ef6f5716480215",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/5b9b9020e7ef6f5716480215/name"
+                },
+                {
+                  "id": "6ab2d6031c7d617b290dd2b0",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6ab2d6031c7d617b290dd2b0/name"
+                },
+                {
+                  "id": "6ab2d68819b981e6870f35d3",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6ab2d68819b981e6870f35d3/name"
+                },
+                {
+                  "id": "6ab60a252bc101093f05029f",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6ab60a252bc101093f05029f/name"
+                },
+                {
+                  "id": "6ab60a4d5c0779ba1e0aabad",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6ab60a4d5c0779ba1e0aabad/name"
+                },
+                {
+                  "id": "6ab60a57615ae75bdd0e39ce",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6ab60a57615ae75bdd0e39ce/name"
+                },
+                {
+                  "id": "6ab60a62d60e0dec3e04ff2c",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6ab60a62d60e0dec3e04ff2c/name"
+                },
+                {
+                  "id": "6a354a7e6632508bd10476d8",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6a354a7e6632508bd10476d8/name"
+                },
+                {
+                  "id": "6a354a6f8d465a55c70065c8",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6a354a6f8d465a55c70065c8/name"
+                },
+                {
+                  "id": "6a354a077e4ccdbe95005266",
+                  "name": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6a354a077e4ccdbe95005266/name"
+                }
+              ]
+            }
+          },
+          "objectivesAdd": [
+            {
+              "id": "6ab4f1aeeb4a3127eba52703",
+              "type": "shoot",
+              "description": "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectivesAdd/6ab4f1aeeb4a3127eba52703/description",
+              "count": 12,
+              "optional": false,
+              "shotType": "kill",
+              "targetNames": [
+                "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectivesAdd/6ab4f1aeeb4a3127eba52703/targetNames/0"
+              ]
+            }
+          ]
+        },
+        "6179b4d1bca27a099552e04e": {
+          "objectives": {
+            "61952308aa0f643f9a0ae20f": {
+              "description": "@tt:overlay:/modes/regular/tasks/6179b4d1bca27a099552e04e/objectives/61952308aa0f643f9a0ae20f/description",
+              "zones": [
+                {
+                  "map": {
+                    "id": "5704e4dad2720bb55b8b4567",
+                    "name": "@tt:overlay:/modes/regular/tasks/6179b4d1bca27a099552e04e/objectives/61952308aa0f643f9a0ae20f/zones/0/map/name"
+                  },
+                  "position": {
+                    "x": 13.14,
+                    "y": 2.79,
+                    "z": -503.23
+                  },
+                  "outline": [
+                    {
+                      "x": 12.01,
+                      "y": 1.29,
+                      "z": -506.4
+                    },
+                    {
+                      "x": 11.28,
+                      "y": 1.29,
+                      "z": -500.44
+                    },
+                    {
+                      "x": 14.26,
+                      "y": 1.29,
+                      "z": -500.07
+                    },
+                    {
+                      "x": 14.99,
+                      "y": 1.29,
+                      "z": -506.03
+                    }
+                  ],
+                  "top": 4.29,
+                  "bottom": 1.29
+                },
+                {
+                  "map": {
+                    "id": "5704e4dad2720bb55b8b4567",
+                    "name": "@tt:overlay:/modes/regular/tasks/6179b4d1bca27a099552e04e/objectives/61952308aa0f643f9a0ae20f/zones/1/map/name"
+                  },
+                  "position": {
+                    "x": 8.42,
+                    "y": 7.42,
+                    "z": 173.83
+                  },
+                  "outline": [
+                    {
+                      "x": 7.56,
+                      "y": 5.92,
+                      "z": 170.68
+                    },
+                    {
+                      "x": 6.58,
+                      "y": 5.92,
+                      "z": 176.52
+                    },
+                    {
+                      "x": 9.29,
+                      "y": 5.92,
+                      "z": 176.98
+                    },
+                    {
+                      "x": 10.27,
+                      "y": 5.92,
+                      "z": 171.14
+                    }
+                  ],
+                  "top": 8.92,
+                  "bottom": 5.92
+                },
+                {
+                  "map": {
+                    "id": "5704e4dad2720bb55b8b4567",
+                    "name": "@tt:overlay:/modes/regular/tasks/6179b4d1bca27a099552e04e/objectives/61952308aa0f643f9a0ae20f/zones/2/map/name"
+                  },
+                  "position": {
+                    "x": -65.14,
+                    "y": 3.36,
+                    "z": -691.74
+                  },
+                  "outline": [
+                    {
+                      "x": -62.3,
+                      "y": 1.86,
+                      "z": -693.53
+                    },
+                    {
+                      "x": -68.27,
+                      "y": 1.86,
+                      "z": -692.94
+                    },
+                    {
+                      "x": -67.98,
+                      "y": 1.86,
+                      "z": -689.95
+                    },
+                    {
+                      "x": -62.01,
+                      "y": 1.86,
+                      "z": -690.54
+                    }
+                  ],
+                  "top": 4.86,
+                  "bottom": 1.86
+                }
+              ]
+            },
+            "61952325aa0f643f9a0ae212": {
+              "description": "@tt:overlay:/modes/regular/tasks/6179b4d1bca27a099552e04e/objectives/61952325aa0f643f9a0ae212/description",
+              "zones": [
+                {
+                  "map": {
+                    "id": "5704e4dad2720bb55b8b4567",
+                    "name": "@tt:overlay:/modes/regular/tasks/6179b4d1bca27a099552e04e/objectives/61952325aa0f643f9a0ae212/zones/0/map/name"
+                  },
+                  "position": {
+                    "x": 66.05,
+                    "y": 2.76,
+                    "z": 516.78
+                  },
+                  "outline": [
+                    {
+                      "x": 68.75,
+                      "y": 1.26,
+                      "z": 513.78
+                    },
+                    {
+                      "x": 62.1,
+                      "y": 1.26,
+                      "z": 515.98
+                    },
+                    {
+                      "x": 63.36,
+                      "y": 1.26,
+                      "z": 519.78
+                    },
+                    {
+                      "x": 70,
+                      "y": 1.26,
+                      "z": 517.58
+                    }
+                  ],
+                  "top": 4.26,
+                  "bottom": 1.26
+                },
+                {
+                  "map": {
+                    "id": "5704e4dad2720bb55b8b4567",
+                    "name": "@tt:overlay:/modes/regular/tasks/6179b4d1bca27a099552e04e/objectives/61952325aa0f643f9a0ae212/zones/1/map/name"
+                  },
+                  "position": {
+                    "x": -41.03,
+                    "y": 10.19,
+                    "z": 16.5
+                  },
+                  "outline": [
+                    {
+                      "x": -42.18,
+                      "y": 8.69,
+                      "z": 12.64
+                    },
+                    {
+                      "x": -43.77,
+                      "y": 8.69,
+                      "z": 19.46
+                    },
+                    {
+                      "x": -39.87,
+                      "y": 8.69,
+                      "z": 20.36
+                    },
+                    {
+                      "x": -38.29,
+                      "y": 8.69,
+                      "z": 13.54
+                    }
+                  ],
+                  "top": 11.69,
+                  "bottom": 8.69
+                },
+                {
+                  "map": {
+                    "id": "5704e4dad2720bb55b8b4567",
+                    "name": "@tt:overlay:/modes/regular/tasks/6179b4d1bca27a099552e04e/objectives/61952325aa0f643f9a0ae212/zones/2/map/name"
+                  },
+                  "position": {
+                    "x": 187.4,
+                    "y": 1.28,
+                    "z": -709.75
+                  },
+                  "outline": [
+                    {
+                      "x": 191.14,
+                      "y": -0.62,
+                      "z": -712.42
+                    },
+                    {
+                      "x": 191.14,
+                      "y": -0.62,
+                      "z": -707.08
+                    },
+                    {
+                      "x": 183.67,
+                      "y": -0.62,
+                      "z": -707.08
+                    },
+                    {
+                      "x": 183.67,
+                      "y": -0.62,
+                      "z": -712.42
+                    }
+                  ],
+                  "top": 3.19,
+                  "bottom": -0.62
+                }
+              ]
+            }
+          },
+          "objectivesRemove": [
+            "6195231dd07bdc6de57b40a5",
+            "6195232a1e972a652931edb6"
+          ]
+        },
+        "5f04886a3937dc337a6b8238": {
+          "objectivesRemove": [
+            "5f04983ffbed7a08077b4367"
+          ]
+        },
+        "5a68663e86f774501078f78a": {
+          "objectivesRemove": [
+            "5a68764c86f77474c4269f3c"
+          ]
+        },
+        "6a45208043b8d7604d00b8d5": {
+          "objectives": {
+            "6a45208043b8d7604d00b8d9": {
+              "description": "@tt:overlay:/modes/regular/tasks/6a45208043b8d7604d00b8d5/objectives/6a45208043b8d7604d00b8d9/description"
+            },
+            "6a45208043b8d7604d00b8d7": {
+              "description": "@tt:overlay:/modes/regular/tasks/6a45208043b8d7604d00b8d5/objectives/6a45208043b8d7604d00b8d7/description"
+            }
+          }
+        },
+        "66058cc72cee99303f1ba069": {
+          "objectives": {
+            "662bb23200ae352a6d5a415d": {
+              "count": 3
+            },
+            "665493a649bd17856482ba77": {
+              "description": "@tt:overlay:/modes/regular/tasks/66058cc72cee99303f1ba069/objectives/665493a649bd17856482ba77/description",
+              "count": 4
+            }
+          },
+          "finishRewards": {
+            "items": [
+              {
+                "item": {
+                  "id": "5449016a4bdc2d6f028b456f",
+                  "name": "@tt:overlay:/modes/regular/tasks/66058cc72cee99303f1ba069/finishRewards/items/0/item/name"
+                },
+                "count": 2500000
+              },
+              {
+                "item": {
+                  "id": "5d235b4d86f7742e017bc88a",
+                  "name": "@tt:overlay:/modes/regular/tasks/66058cc72cee99303f1ba069/finishRewards/items/1/item/name"
+                },
+                "count": 35
+              },
+              {
+                "item": {
+                  "id": "66572b88ac60f009f270d1dc",
+                  "name": "@tt:overlay:/modes/regular/tasks/66058cc72cee99303f1ba069/finishRewards/items/2/item/name"
+                },
+                "count": 1
+              }
+            ]
+          }
+        },
+        "69789418b2187365e70bb947": {
+          "objectives": {
+            "6978a28fe2bee676ada49c79": {
+              "count": 2
+            }
+          }
+        },
+        "697895b6c639962b2e0cf268": {
+          "finishRewards": {
+            "traderStanding": [
+              {
+                "trader": {
+                  "id": "6617beeaa9cfa777ca915b7c",
+                  "name": "@tt:overlay:/modes/regular/tasks/697895b6c639962b2e0cf268/finishRewards/traderStanding/0/trader/name"
+                },
+                "standing": 0.05
+              }
+            ]
+          }
+        },
+        "5c0d4c12d09282029f539173": {
+          "finishRewards": {
+            "items": [
+              {
+                "item": {
+                  "id": "5e035eb586f774756048ec12",
+                  "name": "@tt:overlay:/modes/regular/tasks/5c0d4c12d09282029f539173/finishRewards/items/0/item/name"
+                },
+                "count": 1
+              },
+              {
+                "item": {
+                  "id": "5696686a4bdc2da3298b456a",
+                  "name": "@tt:overlay:/modes/regular/tasks/5c0d4c12d09282029f539173/finishRewards/items/1/item/name"
+                },
+                "count": 2750
+              },
+              {
+                "item": {
+                  "id": "619bdf9cc9546643a67df6f8",
+                  "name": "@tt:overlay:/modes/regular/tasks/5c0d4c12d09282029f539173/finishRewards/items/2/item/name"
+                },
+                "count": 1
+              }
+            ]
+          }
+        },
+        "5a27b75b86f7742e97191958": {
+          "finishRewards": {
+            "offerUnlock": []
+          }
+        },
+        "639135bbc115f907b14700a6": {
+          "finishRewards": {
+            "offerUnlock": []
+          }
+        },
+        "59c50a9e86f7745fef66f4ff": {
+          "finishRewards": {
+            "offerUnlock": [
+              {
+                "id": "6a7088c8714275ea3170bfa7",
+                "item": {
+                  "id": "5beed0f50db834001c062b12",
+                  "name": "@tt:overlay:/modes/regular/tasks/59c50a9e86f7745fef66f4ff/finishRewards/offerUnlock/6a7088c8714275ea3170bfa7/item/name"
+                },
+                "trader": {
+                  "id": "54cb50c76803fa8b248b4571",
+                  "name": "@tt:overlay:/modes/regular/tasks/59c50a9e86f7745fef66f4ff/finishRewards/offerUnlock/6a7088c8714275ea3170bfa7/trader/name"
+                },
+                "level": 2
+              },
+              {
+                "id": "6a7088d1da595f3b29c335d1",
+                "item": {
+                  "id": "55d482194bdc2d1d4e8b456b",
+                  "name": "@tt:overlay:/modes/regular/tasks/59c50a9e86f7745fef66f4ff/finishRewards/offerUnlock/6a7088d1da595f3b29c335d1/item/name"
+                },
+                "trader": {
+                  "id": "54cb50c76803fa8b248b4571",
+                  "name": "@tt:overlay:/modes/regular/tasks/59c50a9e86f7745fef66f4ff/finishRewards/offerUnlock/6a7088d1da595f3b29c335d1/trader/name"
+                },
+                "level": 2
+              }
+            ]
+          }
+        },
+        "5c1141f386f77430ff393792": {
+          "finishRewards": {
+            "offerUnlock": [
+              {
+                "id": "6a6ff2f79a05315d0d5a5e64",
+                "item": {
+                  "id": "65573fa5655447403702a816",
+                  "name": "@tt:overlay:/modes/regular/tasks/5c1141f386f77430ff393792/finishRewards/offerUnlock/6a6ff2f79a05315d0d5a5e64/item/name"
+                },
+                "trader": {
+                  "id": "5ac3b934156ae10c4430e83c",
+                  "name": "@tt:overlay:/modes/regular/tasks/5c1141f386f77430ff393792/finishRewards/offerUnlock/6a6ff2f79a05315d0d5a5e64/trader/name"
+                },
+                "level": 4
+              },
+              {
+                "id": "6aa2ea12f2311c6a5d538c2b",
+                "item": {
+                  "id": "6a8338846a6ba231700536db",
+                  "name": "@tt:overlay:/modes/regular/tasks/5c1141f386f77430ff393792/finishRewards/offerUnlock/6aa2ea12f2311c6a5d538c2b/item/name"
+                },
+                "trader": {
+                  "id": "5ac3b934156ae10c4430e83c",
+                  "name": "@tt:overlay:/modes/regular/tasks/5c1141f386f77430ff393792/finishRewards/offerUnlock/6aa2ea12f2311c6a5d538c2b/trader/name"
+                },
+                "level": 4
+              }
+            ]
+          }
+        },
+        "6942b44f891369fc790e385a": {
+          "finishRewards": {
+            "offerUnlock": [
+              {
+                "id": "6a66aa37c8a5244801c08894",
+                "item": {
+                  "id": "67600929bd0a0549d70993f6",
+                  "name": "@tt:overlay:/modes/regular/tasks/6942b44f891369fc790e385a/finishRewards/offerUnlock/6a66aa37c8a5244801c08894/item/name"
+                },
+                "trader": {
+                  "id": "5a7c2eca46aef81a7ca2145d",
+                  "name": "@tt:overlay:/modes/regular/tasks/6942b44f891369fc790e385a/finishRewards/offerUnlock/6a66aa37c8a5244801c08894/trader/name"
+                },
+                "level": 2
+              },
+              {
+                "id": "6aa2b47741a22e211d0331b2",
+                "item": {
+                  "id": "6a8433f15917e01c560716fc",
+                  "name": "@tt:overlay:/modes/regular/tasks/6942b44f891369fc790e385a/finishRewards/offerUnlock/6aa2b47741a22e211d0331b2/item/name"
+                },
+                "trader": {
+                  "id": "5a7c2eca46aef81a7ca2145d",
+                  "name": "@tt:overlay:/modes/regular/tasks/6942b44f891369fc790e385a/finishRewards/offerUnlock/6aa2b47741a22e211d0331b2/trader/name"
+                },
+                "level": 4
+              },
+              {
+                "id": "6aa2b48ae849afedd942d78b",
+                "item": {
+                  "id": "6a8433fa2309518e9e03a2ae",
+                  "name": "@tt:overlay:/modes/regular/tasks/6942b44f891369fc790e385a/finishRewards/offerUnlock/6aa2b48ae849afedd942d78b/item/name"
+                },
+                "trader": {
+                  "id": "5a7c2eca46aef81a7ca2145d",
+                  "name": "@tt:overlay:/modes/regular/tasks/6942b44f891369fc790e385a/finishRewards/offerUnlock/6aa2b48ae849afedd942d78b/trader/name"
+                },
+                "level": 4
+              }
+            ]
+          }
+        },
+        "63a9b229813bba58a50c9ee5": {
+          "finishRewards": {
+            "offerUnlock": [
+              {
+                "id": "63a9f767ad5cc12f22162055",
+                "item": {
+                  "id": "6357c98711fb55120211f7e1",
+                  "name": "@tt:overlay:/modes/regular/tasks/63a9b229813bba58a50c9ee5/finishRewards/offerUnlock/63a9f767ad5cc12f22162055/item/name"
+                },
+                "trader": {
+                  "id": "5935c25fb3acc3127c3d8cd9",
+                  "name": "@tt:overlay:/modes/regular/tasks/63a9b229813bba58a50c9ee5/finishRewards/offerUnlock/63a9f767ad5cc12f22162055/trader/name"
+                },
+                "level": 3
+              },
+              {
+                "id": "63a9f76dda7999196148ba82",
+                "item": {
+                  "id": "5ede475b549eed7c6d5c18fb",
+                  "name": "@tt:overlay:/modes/regular/tasks/63a9b229813bba58a50c9ee5/finishRewards/offerUnlock/63a9f76dda7999196148ba82/item/name"
+                },
+                "trader": {
+                  "id": "5935c25fb3acc3127c3d8cd9",
+                  "name": "@tt:overlay:/modes/regular/tasks/63a9b229813bba58a50c9ee5/finishRewards/offerUnlock/63a9f76dda7999196148ba82/trader/name"
+                },
+                "level": 3
+              },
+              {
+                "id": "6a70721d0da5e5d60a894e35",
+                "item": {
+                  "id": "5e00c1ad86f774747333222c",
+                  "name": "@tt:overlay:/modes/regular/tasks/63a9b229813bba58a50c9ee5/finishRewards/offerUnlock/6a70721d0da5e5d60a894e35/item/name"
+                },
+                "trader": {
+                  "id": "5935c25fb3acc3127c3d8cd9",
+                  "name": "@tt:overlay:/modes/regular/tasks/63a9b229813bba58a50c9ee5/finishRewards/offerUnlock/6a70721d0da5e5d60a894e35/trader/name"
+                },
+                "level": 4
+              },
+              {
+                "id": "6aa2ec4357153f1706780830",
+                "item": {
+                  "id": "6a834d1f992762b7bf08ffd2",
+                  "name": "@tt:overlay:/modes/regular/tasks/63a9b229813bba58a50c9ee5/finishRewards/offerUnlock/6aa2ec4357153f1706780830/item/name"
+                },
+                "trader": {
+                  "id": "5935c25fb3acc3127c3d8cd9",
+                  "name": "@tt:overlay:/modes/regular/tasks/63a9b229813bba58a50c9ee5/finishRewards/offerUnlock/6aa2ec4357153f1706780830/trader/name"
+                },
+                "level": 4
+              }
+            ]
+          }
         }
       },
       "tasksAdd": {
@@ -156,6 +1028,20 @@
           "factionName": "Any",
           "availableDelaySecondsMin": 15,
           "availableDelaySecondsMax": 15,
+          "otherRequirements": [
+            {
+              "id": "overlay.6a764077161e4b45b101566e.tour.escape-ground-zero",
+              "type": "storyObjective",
+              "storyChapter": {
+                "id": "tour",
+                "name": "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/otherRequirements/overlay.6a764077161e4b45b101566e.tour.escape-ground-zero/storyChapter/name"
+              },
+              "objective": {
+                "id": "6895bc04162304804bdc056e",
+                "name": "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/otherRequirements/overlay.6a764077161e4b45b101566e.tour.escape-ground-zero/objective/name"
+              }
+            }
+          ],
           "objectives": [
             {
               "id": "6a7640eeb85e5647f3dac115",
@@ -20692,10 +21578,125 @@
       "@tt:overlay:/modes/regular/prestige/68d3ddb4fc101237e601d774/storyRequirements/2/name": "Obtain the \"Ticket\"",
       "@tt:overlay:/modes/regular/prestige/68d3e6f46a7ba36646713fa6/storyRequirements/0/name": "The Ticket",
       "@tt:overlay:/modes/regular/tasks/67d03be712fb5f8fd2096332/objectives/67d03be712fb5f8fd2096334/description": "Eliminate PMC operatives inside The Labyrinth",
+      "@tt:overlay:/modes/regular/tasks/6a763df2161e4b45b1015663/otherRequirements/overlay.6a763df2161e4b45b1015663.tour.escape-ground-zero/storyChapter/name": "Tour",
+      "@tt:overlay:/modes/regular/tasks/6a763df2161e4b45b1015663/otherRequirements/overlay.6a763df2161e4b45b1015663.tour.escape-ground-zero/objective/name": "Escape Ground Zero",
+      "@tt:overlay:/modes/regular/tasks/597a0e5786f77426d66c0636/taskRequirements/0/task/name": "Chemical - Part 2",
+      "@tt:overlay:/modes/regular/tasks/666314b2a9290f9e0806cca3/taskRequirements/0/task/name": "Hell on Earth - Part 1",
+      "@tt:overlay:/modes/regular/tasks/66058ccbc7f3584787181478/taskRequirements/0/task/name": "Create a Distraction - Part 1 [PVP ZONE]",
+      "@tt:overlay:/modes/regular/tasks/66058ccbc7f3584787181478/taskRequirements/1/task/name": "Arena Business [PVP ZONE]",
+      "@tt:overlay:/modes/regular/tasks/66058ccbc7f3584787181478/finishRewards/items/0/item/name": "Roubles",
+      "@tt:overlay:/modes/regular/tasks/66058ccbc7f3584787181478/finishRewards/items/1/item/name": "CQC Osprey MK4A plate carrier (Assault, MTP) Default",
+      "@tt:overlay:/modes/regular/tasks/66058ccbc7f3584787181478/finishRewards/items/2/item/name": "HK 416A5 5.56x45 assault rifle Default",
+      "@tt:overlay:/modes/regular/tasks/66058ccbc7f3584787181478/finishRewards/items/3/item/name": "AR-15 5.56x45 HK Steel Maritime STANAG 30-round magazine",
+      "@tt:overlay:/modes/regular/tasks/66058ccbc7f3584787181478/finishRewards/items/4/item/name": "5.56x45mm MK 318 Mod 0 (SOST) ammo pack (50 pcs)",
+      "@tt:overlay:/modes/regular/tasks/66058ccbc7f3584787181478/finishRewards/items/5/item/name": "Armband (ARENA)",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/description": "Hand over the item: Dogtag BEAR (Level 20 or higher)",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/675dc9d37ae1a8792107ca96/name": "Dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/675dcb0545b1a2d108011b2b/name": "Dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/684180bc51bf8645f7067bc8/name": "Dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/684181208d035f60230f63f9/name": "Dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/68f0f60a121d878a2303eedb/name": "Dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/68f0f63c645c14a02104142a/name": "Dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/68fb41120760c7891606613c/name": "Dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6662e9aca7e0b43baa3d5f74/name": "Dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/68fb412b0760c7891606613e/name": "Dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6662e9cda7e0b43baa3d5f76/name": "Dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/59f32bb586f774757e1e8442/name": "Dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6a3549435288a3fe6e085224/name": "Double dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/68f15e26f1aa7e100a0ca208/name": "Dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/68f15cf222c8979ee308f495/name": "Dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/68df9908972cf1e1ec07256a/name": "Dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/68df991142e96f583d042b8a/name": "Dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/68df991dbeba86572e097ceb/name": "Dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/68df9927a38a5e37d80df6c9/name": "Dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/68f153aa7da590b6df0515da/name": "Dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6aa2d537cfc9b36b300da067/name": "Dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6aa2d55e0b4e81daf20cd212/name": "Dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6aa2d585cfc9b36b300da06a/name": "Dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6aa2d5af0b4e81daf20cd215/name": "Dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6aa2d5d3667ebebca605d8f6/name": "Dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6aa2d5ee11d6c6361804dd57/name": "Dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6a354abe73339990030ca469/name": "Marked dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6a354aa56632508bd10476dc/name": "Marked dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6a354a9a9cd7a91b45027a89/name": "Marked dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e8174d0367e10a450f7818/items/6a354a30652075cf460944c6/name": "Marked dogtag BEAR",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/description": "Hand over the item: Dogtag USEC (Level 20 or higher)",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6764207f2fa5e32733055c4a/name": "Dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6764202ae307804338014c1a/name": "Dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/68418091b5b0c9e4c60f0e7a/name": "Dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/684180ee9b6d80d840042e8a/name": "Dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/68f0f64f183146ea530330aa/name": "Dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/68f0f662859ebec8d501b76a/name": "Dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/68fb4143a854bc7ae80fad3e/name": "Dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6662e9f37fa79a6d83730fa0/name": "Dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/68fb4157b280c103230e3b3c/name": "Dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6662ea05f6259762c56f3189/name": "Dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/59f32c3b86f77472a31742f0/name": "Dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6a3548e72a963bcdd8098649/name": "Double dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/68f15e53103c5d9d4f022c78/name": "Dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/68f15dbab2b53abd200b9378/name": "Dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/68df99975d4e135b130392ca/name": "Dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/68df99a614ca2428b2017cd8/name": "Dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/68df99b2f716906506098308/name": "Dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/68df99c05d4e135b130392cc/name": "Dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/5b9b9020e7ef6f5716480215/name": "Dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6ab2d6031c7d617b290dd2b0/name": "Dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6ab2d68819b981e6870f35d3/name": "Dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6ab60a252bc101093f05029f/name": "Dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6ab60a4d5c0779ba1e0aabad/name": "Dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6ab60a57615ae75bdd0e39ce/name": "Dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6ab60a62d60e0dec3e04ff2c/name": "Dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6a354a7e6632508bd10476d8/name": "Marked dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6a354a6f8d465a55c70065c8/name": "Marked dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectives/60e81795479eef59b01b0bdf/items/6a354a077e4ccdbe95005266/name": "Marked dogtag USEC",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectivesAdd/6ab4f1aeeb4a3127eba52703/description": "Eliminate PMC operatives",
+      "@tt:overlay:/modes/regular/tasks/60e71ccb5688f6424c7bfec4/objectivesAdd/6ab4f1aeeb4a3127eba52703/targetNames/0": "any PMC operatives",
+      "@tt:overlay:/modes/regular/tasks/6179b4d1bca27a099552e04e/objectives/61952308aa0f643f9a0ae20f/description": "Locate and mark any of the BRDM cars with an MS2000 Marker on Lighthouse",
+      "@tt:overlay:/modes/regular/tasks/6179b4d1bca27a099552e04e/objectives/61952308aa0f643f9a0ae20f/zones/0/map/name": "Lighthouse",
+      "@tt:overlay:/modes/regular/tasks/6179b4d1bca27a099552e04e/objectives/61952308aa0f643f9a0ae20f/zones/1/map/name": "Lighthouse",
+      "@tt:overlay:/modes/regular/tasks/6179b4d1bca27a099552e04e/objectives/61952308aa0f643f9a0ae20f/zones/2/map/name": "Lighthouse",
+      "@tt:overlay:/modes/regular/tasks/6179b4d1bca27a099552e04e/objectives/61952325aa0f643f9a0ae212/description": "Locate and mark any of the Stryker vehicles with an MS2000 Marker on Lighthouse",
+      "@tt:overlay:/modes/regular/tasks/6179b4d1bca27a099552e04e/objectives/61952325aa0f643f9a0ae212/zones/0/map/name": "Lighthouse",
+      "@tt:overlay:/modes/regular/tasks/6179b4d1bca27a099552e04e/objectives/61952325aa0f643f9a0ae212/zones/1/map/name": "Lighthouse",
+      "@tt:overlay:/modes/regular/tasks/6179b4d1bca27a099552e04e/objectives/61952325aa0f643f9a0ae212/zones/2/map/name": "Lighthouse",
+      "@tt:overlay:/modes/regular/tasks/6a45208043b8d7604d00b8d5/objectives/6a45208043b8d7604d00b8d9/description": "Launch a yellow signal flare at the train station on Lighthouse (In one raid)",
+      "@tt:overlay:/modes/regular/tasks/6a45208043b8d7604d00b8d5/objectives/6a45208043b8d7604d00b8d7/description": "Eliminate any target at the train station territory on Lighthouse (In one raid)",
+      "@tt:overlay:/modes/regular/tasks/66058cc72cee99303f1ba069/objectives/665493a649bd17856482ba77/description": "Failure Condition: Lose 4 matches",
+      "@tt:overlay:/modes/regular/tasks/66058cc72cee99303f1ba069/finishRewards/items/0/item/name": "Roubles",
+      "@tt:overlay:/modes/regular/tasks/66058cc72cee99303f1ba069/finishRewards/items/1/item/name": "GP coin",
+      "@tt:overlay:/modes/regular/tasks/66058cc72cee99303f1ba069/finishRewards/items/2/item/name": "Locked supply crate (Rare)",
+      "@tt:overlay:/modes/regular/tasks/697895b6c639962b2e0cf268/finishRewards/traderStanding/0/trader/name": "Ref",
+      "@tt:overlay:/modes/regular/tasks/5c0d4c12d09282029f539173/finishRewards/items/0/item/name": "Desert Tech MDR 7.62x51 assault rifle Default",
+      "@tt:overlay:/modes/regular/tasks/5c0d4c12d09282029f539173/finishRewards/items/1/item/name": "Dollars",
+      "@tt:overlay:/modes/regular/tasks/5c0d4c12d09282029f539173/finishRewards/items/2/item/name": "Armband (UNTAR)",
+      "@tt:overlay:/modes/regular/tasks/59c50a9e86f7745fef66f4ff/finishRewards/offerUnlock/6a7088c8714275ea3170bfa7/item/name": "RPK-16 5.45x39 light machine gun",
+      "@tt:overlay:/modes/regular/tasks/59c50a9e86f7745fef66f4ff/finishRewards/offerUnlock/6a7088c8714275ea3170bfa7/trader/name": "Prapor",
+      "@tt:overlay:/modes/regular/tasks/59c50a9e86f7745fef66f4ff/finishRewards/offerUnlock/6a7088d1da595f3b29c335d1/item/name": "AK-74 5.45x39 6L31 60-round magazine",
+      "@tt:overlay:/modes/regular/tasks/59c50a9e86f7745fef66f4ff/finishRewards/offerUnlock/6a7088d1da595f3b29c335d1/trader/name": "Prapor",
+      "@tt:overlay:/modes/regular/tasks/5c1141f386f77430ff393792/finishRewards/offerUnlock/6a6ff2f79a05315d0d5a5e64/item/name": "Granit Br4 ballistic plate",
+      "@tt:overlay:/modes/regular/tasks/5c1141f386f77430ff393792/finishRewards/offerUnlock/6a6ff2f79a05315d0d5a5e64/trader/name": "Ragman",
+      "@tt:overlay:/modes/regular/tasks/5c1141f386f77430ff393792/finishRewards/offerUnlock/6aa2ea12f2311c6a5d538c2b/item/name": "Diamond Age NovaSteel Flip Ballistic Mandible (Olive Drab)",
+      "@tt:overlay:/modes/regular/tasks/5c1141f386f77430ff393792/finishRewards/offerUnlock/6aa2ea12f2311c6a5d538c2b/trader/name": "Ragman",
+      "@tt:overlay:/modes/regular/tasks/6942b44f891369fc790e385a/finishRewards/offerUnlock/6a66aa37c8a5244801c08894/item/name": "Ballistic plate case",
+      "@tt:overlay:/modes/regular/tasks/6942b44f891369fc790e385a/finishRewards/offerUnlock/6a66aa37c8a5244801c08894/trader/name": "Mechanic",
+      "@tt:overlay:/modes/regular/tasks/6942b44f891369fc790e385a/finishRewards/offerUnlock/6aa2b47741a22e211d0331b2/item/name": "DevTac Ronin Reinforced Crown Plate",
+      "@tt:overlay:/modes/regular/tasks/6942b44f891369fc790e385a/finishRewards/offerUnlock/6aa2b47741a22e211d0331b2/trader/name": "Mechanic",
+      "@tt:overlay:/modes/regular/tasks/6942b44f891369fc790e385a/finishRewards/offerUnlock/6aa2b48ae849afedd942d78b/item/name": "DevTac Ronin Mandible",
+      "@tt:overlay:/modes/regular/tasks/6942b44f891369fc790e385a/finishRewards/offerUnlock/6aa2b48ae849afedd942d78b/trader/name": "Mechanic",
+      "@tt:overlay:/modes/regular/tasks/63a9b229813bba58a50c9ee5/finishRewards/offerUnlock/63a9f767ad5cc12f22162055/item/name": "M203 40mm underbarrel grenade launcher",
+      "@tt:overlay:/modes/regular/tasks/63a9b229813bba58a50c9ee5/finishRewards/offerUnlock/63a9f767ad5cc12f22162055/trader/name": "Peacekeeper",
+      "@tt:overlay:/modes/regular/tasks/63a9b229813bba58a50c9ee5/finishRewards/offerUnlock/63a9f76dda7999196148ba82/item/name": "40x46mm M386 (HE) grenade",
+      "@tt:overlay:/modes/regular/tasks/63a9b229813bba58a50c9ee5/finishRewards/offerUnlock/63a9f76dda7999196148ba82/trader/name": "Peacekeeper",
+      "@tt:overlay:/modes/regular/tasks/63a9b229813bba58a50c9ee5/finishRewards/offerUnlock/6a70721d0da5e5d60a894e35/item/name": "Team Wendy EXFIL Ballistic Helmet (Black)",
+      "@tt:overlay:/modes/regular/tasks/63a9b229813bba58a50c9ee5/finishRewards/offerUnlock/6a70721d0da5e5d60a894e35/trader/name": "Peacekeeper",
+      "@tt:overlay:/modes/regular/tasks/63a9b229813bba58a50c9ee5/finishRewards/offerUnlock/6aa2ec4357153f1706780830/item/name": "Team Wendy EXFIL Ballistic Mandible (Black)",
+      "@tt:overlay:/modes/regular/tasks/63a9b229813bba58a50c9ee5/finishRewards/offerUnlock/6aa2ec4357153f1706780830/trader/name": "Peacekeeper",
       "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/name": "Honest Review",
       "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/wikiLink": "https://escapefromtarkov.fandom.com/wiki/Honest_Review",
       "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/trader/name": "BTR Driver",
       "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/map/name": "Lighthouse",
+      "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/otherRequirements/overlay.6a764077161e4b45b101566e.tour.escape-ground-zero/storyChapter/name": "Tour",
+      "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/otherRequirements/overlay.6a764077161e4b45b101566e.tour.escape-ground-zero/objective/name": "Escape Ground Zero",
       "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/objectives/6a7640eeb85e5647f3dac115/description": "Scout the intersection at the village on Lighthouse",
       "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/objectives/6a7640eeb85e5647f3dac115/maps/5704e4dad2720bb55b8b4567/name": "Lighthouse",
       "@tt:overlay:/modes/regular/tasks/6a764077161e4b45b101566e/objectives/6a76410f25ea8c8932a05eed/description": "Scout the UN checkpoint at the main road on Lighthouse",
@@ -27961,13 +28962,13 @@
     ]
   },
   "$source": {
-    "version": "1.217",
-    "generated": "2026-12-11T21:59:08.502Z",
-    "sha256": "816a8ecab5f90c5a58a32c9bed5129a7bcf29ebcff7bc72c23a169295f7189bf"
+    "version": "1.218",
+    "generated": "2026-12-11T22:10:31.977Z",
+    "sha256": "a7e4fdb0af01daa4733c9b20f19cf32ba54120f118728d846731de9052d59286"
   },
   "$meta": {
-    "version": "1.217",
-    "generated": "2026-12-11T21:59:08.502Z",
-    "sha256": "480a61616282bbd07c787c15a6cfbaf4e2c732fdae7afa549169f71d03adc6c0"
+    "version": "1.218",
+    "generated": "2026-12-11T22:10:31.977Z",
+    "sha256": "ae6eef28b200389ede7c3c95ef4c56792440fc4e8d5d32d3264719441f118923"
   }
 }
