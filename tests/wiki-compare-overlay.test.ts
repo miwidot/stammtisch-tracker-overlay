@@ -85,9 +85,6 @@ describe('loadSuppressedFields', () => {
     expect(suppressed.has(REGULAR_ONLY_COUNT_KEY)).toBe(true);
   });
 
-  // Without these keys, `wiki:compare --all` would re-report every loyalty and
-  // faction gate the overlay already corrects (160 loyalty blocks and 20+
-  // faction entries) as a fresh wiki/API discrepancy.
   it('suppresses traderRequirements corrected by the overlay', () => {
     const { suppressed } = loadSuppressedFields();
     // Pyramid Scheme - Skier LL3 gate.
@@ -96,25 +93,23 @@ describe('loadSuppressedFields', () => {
     expect(suppressed.has('608974af4b05530f55550c21:traderRequirements')).toBe(true);
   });
 
-  it('suppresses factionName corrected by the overlay', () => {
-    const { suppressed } = loadSuppressedFields();
-    // Never Too Late To Learn - wiki says USEC-only, upstream serves Any.
-    expect(suppressed.has('67af4c17f4f1fb58a907f8f6:factionName')).toBe(true);
-  });
-
-  it('does not suppress a task-wide report for ID-keyed trader patches', () => {
+  it('suppresses corrected factions but keeps ID-keyed trader patches visible', () => {
     const original = fs.readFileSync;
     const spy = vi.spyOn(fs, 'readFileSync').mockImplementation(((
       file: unknown,
       ...args: unknown[]
     ) => {
       if (String(file).endsWith(base))
-        return JSON.stringify({ fixture: { traderRequirements: { requirementId: { value: 3 } } } });
+        return JSON.stringify({
+          fixture: { factionName: 'USEC', traderRequirements: { requirementId: { value: 3 } } },
+        });
       return (original as (...values: unknown[]) => unknown)(file, ...args);
     }) as typeof fs.readFileSync);
     syncBuiltinESMExports();
     try {
-      expect(loadSuppressedFields().suppressed.has('fixture:traderRequirements')).toBe(false);
+      const { suppressed } = loadSuppressedFields();
+      expect(suppressed.has('fixture:factionName')).toBe(true);
+      expect(suppressed.has('fixture:traderRequirements')).toBe(false);
       expect(spy).toHaveBeenCalledWith(expect.stringContaining(base), 'utf-8');
     } finally {
       spy.mockRestore();

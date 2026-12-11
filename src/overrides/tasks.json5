@@ -3,7 +3,6 @@
   // Proof: https://escapefromtarkov.fandom.com/wiki/Ironclad_Proof?oldid=357227
   // Requirements updated 2026-08-31; retain upstream's independent global variable.
   '59ca1a6286f774509a270942': {
-    factionName: 'USEC', // Was: Any
     traderRequirements: [
       // Was: []
       {
@@ -1461,7 +1460,6 @@
   // narrative order - the client's only start condition is the loyalty gate.
   // Proof: https://escapefromtarkov.fandom.com/wiki/Tigr_Safari
   '5a27b7a786f774579c3eb376': {
-    factionName: 'USEC', // Was: Any
     traderRequirements: [
       {
         id: 'overlay.5a27b7a786f774579c3eb376.5935c25fb3acc3127c3d8cd9.level.>=.1',
@@ -1476,8 +1474,6 @@
   //
   // 2026-08-10 - S1: now requires Peacekeeper LL2 instead of player level
   '5a27b7d686f77460d847e6a6': {
-    // Proof: https://escapefromtarkov.fandom.com/wiki/Scrap_Metal?oldid=357252
-    factionName: 'BEAR', // Was: Any (Requirements updated 2026-08-31; issue #308)
     traderRequirements: [
       {
         id: 'overlay.5a27b7d686f77460d847e6a6.5935c25fb3acc3127c3d8cd9.level.>=.2',
@@ -3380,77 +3376,6 @@
 
   // The Higher They Fly - the A Helping Hand edge is PvE-only; see
   // src/overrides/modes/pve/tasks.json5 (issue #356).
-
-  // ---------------------------------------------------------------------------
-  // FACTION-LOCKED QUESTS (issues #288, #291)
-  //
-  // Upstream models faction exclusivity with the task-level factionName field
-  // ("Any" | "BEAR" | "USEC"): faction variants of one quest are separate task
-  // IDs (Textile - Part 1/2, Drip-Out - Part 1/2, Our Own Land / Counteraction,
-  // Green Corridor / Road Closed, The Huntsman Path - Administrator), while
-  // single-faction quests carry a single ID. The overlay stays on that same
-  // field - a factionName override in this file - rather than a parallel
-  // faction split: the lock is identical in every game mode (regular, PvE,
-  // pvp-season), so nothing here belongs under modes/.
-  //
-  // The entries below correct quests tarkov.dev serves as factionName "Any"
-  // even though they are faction-locked in-game. Faction-locked quests that
-  // already have an entry elsewhere in this file carry their factionName there
-  // instead - duplicate keys are rejected by the duplicate-key test
-  // (tests/duplicate-keys.test.ts). Quests whose
-  // factionName upstream already serves correctly (Textile - Part 1/2,
-  // Drip-Out - Part 1/2, Our Own Land / Counteraction, Green Corridor /
-  // Road Closed) need no override. On 2026-10-19 upstream began serving the
-  // correct faction in regular, pve and pvp-season for The Huntsman Path -
-  // Administrator (both variants), Gunsmith - M4A1, Gunsmith - AKM, Oil Run,
-  // Shaking Up the Teller, Vitamins, Supplements, Debtor and House Arrest, so
-  // those patches were retired as stale. Each lock is proven by the wiki
-  // Requirements section ("This quest is only obtainable by BEAR/USEC PMCs")
-  // or, for The Huntsman Path - Administrator, the wiki's BEAR/USEC Exclusive
-  // objective lists.
-  // ---------------------------------------------------------------------------
-
-  // A Life Lesson - BEAR-only quest
-  // Proof: https://escapefromtarkov.fandom.com/wiki/A_Life_Lesson
-  // Wiki Requirements: "This quest is only obtainable by BEAR PMCs."
-  '67af4c1cc0e59d55e2010b97': {
-    factionName: 'BEAR', // Was: Any
-  },
-
-  // Profit Retention - BEAR-only quest
-  // Proof: https://escapefromtarkov.fandom.com/wiki/Profit_Retention
-  // Wiki Requirements: "This quest is only obtainable by BEAR PMCs."
-  '67af4c1a6c3ebfd8e6034916': {
-    factionName: 'BEAR', // Was: Any
-  },
-
-  // Safety Guarantee - BEAR-only quest
-  // Proof: https://escapefromtarkov.fandom.com/wiki/Safety_Guarantee
-  // Wiki Requirements: "This quest is only obtainable by BEAR PMCs."
-  '67af4c169d95ad16e004fd86': {
-    factionName: 'BEAR', // Was: Any
-  },
-
-  // Get a Foothold - USEC-only quest
-  // Proof: https://escapefromtarkov.fandom.com/wiki/Get_a_Foothold
-  // Wiki Requirements: "This quest is only obtainable by USEC PMCs."
-  '67af4c1991ee75c6d7060a16': {
-    factionName: 'USEC', // Was: Any
-  },
-
-  // Profitable Venture - USEC-only quest
-  // Proof: https://escapefromtarkov.fandom.com/wiki/Profitable_Venture
-  // Wiki Requirements: "This quest is only obtainable by USEC PMCs."
-  '67af4c1405c58dc6f7056667': {
-    factionName: 'USEC', // Was: Any
-  },
-
-  // Never Too Late To Learn - USEC-only quest
-  // Proof: https://escapefromtarkov.fandom.com/wiki/Never_Too_Late_To_Learn
-  // Wiki Requirements: "This quest is only obtainable by USEC PMCs."
-  '67af4c17f4f1fb58a907f8f6': {
-    factionName: 'USEC', // Was: Any
-  },
 
   // ---------------------------------------------------------------------------
   // 2026-09-10: trader-loyalty gates the wiki documents and tarkov.dev omits.

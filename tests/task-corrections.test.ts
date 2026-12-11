@@ -195,9 +195,16 @@ describe('task correction data', () => {
    * can be checked offline - no cycles, no self-references, consistent id/name
    * pairs - live in `tests/task-graph.test.ts`.
    */
-  it('keeps the faction lock on faction-restricted tasks', () => {
-    expect(overrides[TASK_IDS.tigrSafari]).toMatchObject({ factionName: 'USEC' });
-  });
+  it.each(SUPPORTED_GAME_MODES)(
+    'keeps upstream Tigr Safari faction and the LL1 correction in %s',
+    (mode) => {
+      const patch = effectiveOverrides(mode)[TASK_IDS.tigrSafari];
+      expect(patch?.factionName).toBeUndefined();
+      expect(patch?.traderRequirements).toMatchObject([
+        { trader: { id: '5935c25fb3acc3127c3d8cd9' }, value: 1 },
+      ]);
+    }
+  );
 
   it.each(SUPPORTED_GAME_MODES)('keeps upstream BEAR lock on Gunsmith - AKM in %s', (mode) => {
     const overlay = {
