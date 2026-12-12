@@ -205,12 +205,12 @@ describe('getValidationExitCode', () => {
 describe('normalizeWikiLink', () => {
   it('normalizes scheme, host, query, fragment, and trailing slashes', () => {
     const link = 'http://www.escapefromtarkov.fandom.com/wiki/New_Beginning/?oldid=1#History';
-    expect(normalizeWikiLink(link)).toBe('https://escapefromtarkov.fandom.com/wiki/new_beginning');
+    expect(normalizeWikiLink(link)).toBe('https://escapefromtarkov.fandom.com/wiki/new_Beginning');
   });
 
-  it('returns a trimmed lowercase fallback for malformed URLs', () => {
+  it('trims malformed URLs while preserving their path case', () => {
     expect(normalizeWikiLink('  escapefromtarkov.fandom.com/Wiki/Test/  ')).toBe(
-      'escapefromtarkov.fandom.com/wiki/test'
+      'escapefromtarkov.fandom.com/Wiki/Test'
     );
   });
 
@@ -232,7 +232,7 @@ describe('checkTaskAdditions', () => {
       createApiTask({
         id: 'api-1',
         name: 'Different Name',
-        wikiLink: 'https://escapefromtarkov.fandom.com/wiki/new_beginning/',
+        wikiLink: 'https://escapefromtarkov.fandom.com/wiki/new_Beginning/',
       }),
     ];
 
@@ -243,6 +243,17 @@ describe('checkTaskAdditions', () => {
     expect(result?.comparison).toEqual(
       expect.arrayContaining([expect.objectContaining({ field: 'wikiLink', status: 'different' })])
     );
+  });
+
+  it('does not adopt an addition by a wiki title whose later letters differ in case', () => {
+    const base = 'https://escapefromtarkov.fandom.com/wiki/';
+    const [result] = checkTaskAdditions(
+      { task: createTaskAddition({ name: 'Quest Item', wikiLink: base + 'Quest_Item' }) },
+      [createApiTask({ name: 'Different Quest', wikiLink: base + 'Quest_item' })]
+    );
+
+    expect(result).toMatchObject({ status: 'MISSING' });
+    expect(result?.adopted).not.toBe(true);
   });
 
   it('marks additions for review when only name matches are found', () => {
@@ -351,7 +362,7 @@ describe('checkTaskAdditions', () => {
 });
 
 describe('checkEditionTaskReferences', () => {
-  it('reports missing exclusive and excluded task references', () => {
+  it('reports exclusive and excluded task references absent from every mode', () => {
     const editions = {
       standard: {
         id: 'standard',
@@ -360,10 +371,11 @@ describe('checkEditionTaskReferences', () => {
         excludedTaskIds: ['task-present-2', 'task-missing-excluded'],
       },
     };
-    const apiTasks = [
-      createApiTask({ id: 'task-present', name: 'Task Present' }),
-      createApiTask({ id: 'task-present-2', name: 'Task Present 2' }),
-    ];
+    const apiTasks = {
+      regular: [createApiTask({ id: 'task-regular' })],
+      pve: [createApiTask({ id: 'task-present' })],
+      'pvp-season': [createApiTask({ id: 'task-present-2' })],
+    };
 
     const results = checkEditionTaskReferences(editions, apiTasks);
 
@@ -792,6 +804,24 @@ describe('task retirement across shared and mode layering', () => {
     expect(
       modeResult.details.find((detail) => detail.field === `objectivesRemove:${id}:conflict`)
     ).toMatchObject({ status: 'check' });
+  });
+
+  it('keeps a redundant mode correction fixed when the shared layer already conflicts', () => {
+    const id = 'a'.repeat(24);
+    const task = createApiTask({
+      id: 't',
+      experience: 2,
+      objectives: [{ id, description: 'X', count: 1 }],
+    });
+
+    const [result] = validateModeTaskOverrides(
+      { t: { experience: 2 } },
+      { t: { objectives: { [id]: { count: 2 } }, objectivesRemove: [id] } },
+      [task]
+    );
+
+    expect(result).toMatchObject({ status: 'FIXED', stillNeeded: false });
+    expect(result.details.map((detail) => detail.field)).toEqual(['experience']);
   });
 
   it('treats a mode removal already applied by the shared layer as redundant', () => {

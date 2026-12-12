@@ -26,6 +26,7 @@
  *   npm run eft:extracts -- --allow-stale        # accept an archived copy the worker could not refresh
  */
 
+import type { ExtractRule, ExtractEntry } from '../src/lib/types.js';
 import { createHash } from 'crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'fs';
 import { join, relative } from 'path';
@@ -59,26 +60,7 @@ const CATALOG_MODES = ['regular', 'pve', 'pvp-season'] as const;
 const OUTPUT = join('src', 'additions', 'extractRequirements.json5');
 
 type JsonRecord = Record<string, unknown>;
-export type ExtractRule = {
-  type: string;
-  item?: string;
-  count?: number;
-  countPve?: number;
-  vehicle?: boolean;
-  slot?: string;
-  percent?: number;
-  percentPve?: number;
-  min?: number;
-  max?: number;
-  minPve?: number;
-  maxPve?: number;
-};
-export type ExtractEntry = {
-  name: string;
-  rules?: ExtractRule[];
-  pvp?: ExtractRule[];
-  seasonal?: ExtractRule[];
-};
+export type { ExtractRule, ExtractEntry } from '../src/lib/types.js';
 export type ExtractRequirementsFile = {
   sources: Partial<Record<CaptureMode, { clientBuild: string; definitionsSha256: string }>>;
   maps: Record<string, Record<string, ExtractEntry>>;

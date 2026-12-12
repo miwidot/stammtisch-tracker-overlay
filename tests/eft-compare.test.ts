@@ -4,16 +4,13 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import {
   parseEftTasks,
-  compare,
-  crossCheckOverrides,
   findReferenceFile,
   firstNumber,
-  loadReferenceTasks,
   modeFromRequestUrl,
-  parseModeArgs,
   requireMatchingReferenceMode,
-  writeJsonOutput,
-} from '../scripts/eft-compare.js';
+} from '../scripts/lib/eft-reference.js';
+import { compare, crossCheckOverrides } from '../scripts/lib/eft-comparison.js';
+import { loadReferenceTasks, parseModeArgs, writeJsonOutput } from '../scripts/lib/eft-cli.js';
 import type { TaskData } from '../src/lib/index.js';
 
 describe('capture envelope and mode detection', () => {

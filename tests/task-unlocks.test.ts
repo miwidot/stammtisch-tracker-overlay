@@ -454,6 +454,47 @@ describe('task unlock model', () => {
     ).toBe('unknown');
   });
 
+  it('rejects unsupported player-level operators', () => {
+    const task = makeTask({ minPlayerLevel: 10 });
+    const definition = deriveTaskUnlockDefinition(task);
+    const malformedCondition = {
+      type: 'playerLevel',
+      compareMethod: '<',
+      value: 10,
+    } as unknown as TaskUnlockCondition;
+    const state = {
+      traderUnlocked: { [trader.id]: true },
+      mapAccess: { [map.id]: true },
+      playerLevel: 1,
+    };
+
+    const malformed = evaluateTaskUnlock(task, { ...definition, all: [malformedCondition] }, state);
+    expect(malformed.status).toBe('unknown');
+    expect(malformed.all[0]?.state).toBe('unknown');
+    expect(evaluateTaskUnlock(task, definition, { ...state, playerLevel: 10 }).status).toBe(
+      'available'
+    );
+  });
+
+  it('keeps blank prerequisite statuses visible to the evaluator', () => {
+    const task = makeTask({
+      taskRequirements: [{ task: prerequisite, status: ['complete', ''] }],
+    });
+    const state = {
+      traderUnlocked: { [trader.id]: true },
+      mapAccess: { [map.id]: true },
+      taskStatuses: { [prerequisite.id]: 4 },
+    };
+    const malformed = evaluateTaskUnlock(task, deriveTaskUnlockDefinition(task), state);
+    expect(malformed.status).toBe('unknown');
+    expect(malformed.taskRequirements[0]?.state).toBe('unknown');
+
+    const defaulted = makeTask({ taskRequirements: [{ task: prerequisite }] });
+    expect(evaluateTaskUnlock(defaulted, deriveTaskUnlockDefinition(defaulted), state).status).toBe(
+      'available'
+    );
+  });
+
   it('fails closed for malformed task-level numeric definitions', () => {
     const baseState = {
       playerLevel: 100,

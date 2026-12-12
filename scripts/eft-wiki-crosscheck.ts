@@ -17,7 +17,7 @@
  *   tsx scripts/eft-wiki-crosscheck.ts [eftDir] [--mode pve|regular] [--json out.json]
  *
  * eftDir defaults to ./data/reference. Reuses the wiki fetch/parse from wiki-compare and
- * the reference parser from eft-compare; both are pure imports here.
+ * the shared EFT reference parser.
  */
 
 import {
@@ -33,17 +33,15 @@ import {
   dim,
   colors,
   icons,
-  FETCH_TIMEOUT_MS,
-  MAX_RESPONSE_BYTES,
-  readResponseJson,
   type TaskData,
 } from '../src/lib/index.js';
-import { loadReferenceTasks, parseModeArgs, writeJsonOutput, type EftTask } from './eft-compare.js';
+import { loadReferenceTasks, parseModeArgs, writeJsonOutput } from './lib/eft-cli.js';
+import { numericDiscrepancies } from './lib/eft-comparison.js';
+import type { EftTask } from './lib/eft-reference.js';
+import { fetchWikitext } from './lib/wiki-api.js';
 import { parseWikiTask, buildMapAliasMap } from './wiki-compare.js';
 
-const WIKI_API = 'https://escapefromtarkov.fandom.com/api.php';
 const RATE_LIMIT_MS = 500;
-const WIKI_MAX_RESPONSE_BYTES = Math.min(MAX_RESPONSE_BYTES, 8 * 1024 * 1024);
 
 type Field = 'minPlayerLevel' | 'experience';
 
@@ -78,63 +76,26 @@ export function wikiTitleFor(task: TaskData): string {
   return task.name;
 }
 
-async function fetchWikitext(title: string): Promise<string | undefined> {
-  const params = new URLSearchParams({
-    action: 'parse',
-    page: title,
-    prop: 'wikitext',
-    format: 'json',
-  });
-  // Bound both connection and body reads so a hung or oversized response
-  // cannot stall the whole run.
-  const res = await fetch('https://escapefromtarkov.fandom.com/api.php', {
-    method: 'POST',
-    headers: { Accept: 'application/json' },
-    body: params,
-    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-  });
-  // A non-OK HTTP status is a fetch failure, not a "page has no wikitext";
-  // surface it so the caller can tell the two apart.
-  if (!res.ok) {
-    throw new Error(`wiki request for "${title}" failed: HTTP ${res.status}`);
-  }
-  const data = (await readResponseJson(res, WIKI_API, WIKI_MAX_RESPONSE_BYTES, 'wiki')) as {
-    parse?: { wikitext?: { '*': string } };
-    error?: unknown;
-  };
-  return data.parse?.wikitext?.['*'];
+interface NumericDiscrepancy {
+  task: TaskData;
+  field: Field;
+  api: number;
+  eft: number;
 }
 
-/** Build the discrepant (field, eft, api) rows the same way eft:compare does. */
 function buildDiscrepancies(
   eftTasks: Map<string, EftTask>,
   apiTasks: TaskData[]
-): Array<{ task: TaskData; field: Field; api: number; eft: number }> {
-  const out: Array<{ task: TaskData; field: Field; api: number; eft: number }> = [];
+): NumericDiscrepancy[] {
+  const rows: NumericDiscrepancy[] = [];
   for (const eft of eftTasks.values()) {
-    const api = findTaskById(apiTasks, eft.id);
-    if (!api) continue;
-    if (
-      eft.experience !== undefined &&
-      api.experience !== undefined &&
-      eft.experience !== api.experience
-    ) {
-      out.push({ task: api, field: 'experience', api: api.experience, eft: eft.experience });
-    }
-    if (
-      eft.minPlayerLevel !== undefined &&
-      api.minPlayerLevel !== undefined &&
-      eft.minPlayerLevel !== api.minPlayerLevel
-    ) {
-      out.push({
-        task: api,
-        field: 'minPlayerLevel',
-        api: api.minPlayerLevel,
-        eft: eft.minPlayerLevel,
-      });
+    const task = findTaskById(apiTasks, eft.id);
+    if (!task) continue;
+    for (const discrepancy of numericDiscrepancies(eft, task)) {
+      rows.push({ task, ...discrepancy });
     }
   }
-  return out;
+  return rows;
 }
 
 function agreement(
@@ -215,6 +176,59 @@ function printReport(rows: Row[]): void {
   console.log();
 }
 
+interface CachedWikiPage {
+  wikitext?: string;
+  failed: boolean;
+}
+
+async function fetchWikiPage(title: string): Promise<CachedWikiPage> {
+  printProgress(`Fetching wiki: ${title}...`);
+  try {
+    const result = await fetchWikitext(title);
+    return {
+      wikitext: result.kind === 'found' ? result.wikitext : undefined,
+      failed: result.kind === 'api-error',
+    };
+  } catch (error) {
+    printError(`  wiki fetch failed for ${title}`, error as Error);
+    return { failed: true };
+  } finally {
+    await sleep(RATE_LIMIT_MS);
+  }
+}
+
+export async function crossCheckWiki(discrepancies: NumericDiscrepancy[]): Promise<Row[]> {
+  const mapAliasMap = buildMapAliasMap([]);
+  const pages = new Map<string, CachedWikiPage>();
+  const rows: Row[] = [];
+
+  for (const { task, field, api, eft } of discrepancies) {
+    const title = wikiTitleFor(task);
+    let page = pages.get(task.id);
+    if (!page) {
+      page = await fetchWikiPage(title);
+      pages.set(task.id, page);
+    }
+
+    let wiki: number | undefined;
+    if (page.wikitext) {
+      const parsed = parseWikiTask(title, page.wikitext, mapAliasMap);
+      wiki = field === 'minPlayerLevel' ? parsed.minPlayerLevel : parsed.rewards.xp;
+    }
+    rows.push({
+      taskId: task.id,
+      taskName: task.name,
+      field,
+      api,
+      eft,
+      wiki,
+      wikiAgreesWith: classifyWiki(api, eft, wiki, page.failed),
+    });
+  }
+
+  return rows;
+}
+
 async function main(): Promise<void> {
   try {
     const opts = parseModeArgs(process.argv.slice(2));
@@ -233,51 +247,10 @@ async function main(): Promise<void> {
     const discrepancies = buildDiscrepancies(eftTasks, apiTasks);
     printSuccess(`Found ${discrepancies.length} numeric discrepancies to cross-check\n`);
 
-    // One wiki page per task (a task may have both fields discrepant); cache by id.
-    const mapAliasMap = buildMapAliasMap([]);
-    const wikitextCache = new Map<string, string | undefined>();
-    const fetchFailed = new Set<string>(); // task ids whose wiki request failed
-    const rows: Row[] = [];
-
-    for (const d of discrepancies) {
-      const title = wikiTitleFor(d.task);
-      if (!wikitextCache.has(d.task.id)) {
-        printProgress(`Fetching wiki: ${title}...`);
-        try {
-          wikitextCache.set(d.task.id, await fetchWikitext(title));
-        } catch (err) {
-          // A failed fetch is NOT "wiki has no value" - track it separately so
-          // the report/JSON don't conflate a timeout/HTTP error with a page
-          // that genuinely lacks the field. Keep going rather than aborting.
-          printError(`  wiki fetch failed for ${title}`, err as Error);
-          wikitextCache.set(d.task.id, undefined);
-          fetchFailed.add(d.task.id);
-        }
-        await sleep(RATE_LIMIT_MS);
-      }
-      const failed = fetchFailed.has(d.task.id);
-      const wikitext = wikitextCache.get(d.task.id);
-      let wiki: number | undefined;
-      if (wikitext) {
-        const parsed = parseWikiTask(title, wikitext, mapAliasMap);
-        wiki = d.field === 'minPlayerLevel' ? parsed.minPlayerLevel : parsed.rewards.xp;
-      }
-      rows.push({
-        taskId: d.task.id,
-        taskName: d.task.name,
-        field: d.field,
-        api: d.api,
-        eft: d.eft,
-        wiki,
-        wikiAgreesWith: classifyWiki(d.api, d.eft, wiki, failed),
-      });
-    }
-
+    const rows = await crossCheckWiki(discrepancies);
     printReport(rows);
 
-    if (opts.jsonOut) {
-      writeJsonOutput(opts.jsonOut, rows, 'cross-checked rows');
-    }
+    writeJsonOutput(opts.jsonOut, rows, 'cross-checked rows');
 
     process.exit(0);
   } catch (error) {

@@ -38,7 +38,7 @@ import {
   LOCK,
   pendingLockSidecar,
   promoteStoryReferenceLock,
-} from './eft-story-generate.js';
+} from './lib/story-lock.js';
 
 const HEADER =
   '  // Story chapters (Edge of Darkness storyline) - not present in the tarkov.dev API.\n' +
@@ -217,12 +217,12 @@ function publishStory(writeLock: WriteLock): void {
   // artifact and the lock untouched.
   const staged = inspectStagedReferenceLock(inputSha256);
   if (staged.status !== 'ready') {
-    const reason =
-      staged.status === 'none'
-        ? `no provenance binding has been staged at ${pendingLockSidecar(inputSha256)}`
-        : staged.status === 'mismatched'
-          ? 'the staged binding was generated for a different payload'
-          : 'the staged binding could not be read as a complete lock';
+    const reason = {
+      none: `no provenance binding has been staged at ${pendingLockSidecar(inputSha256)}`,
+      mismatched: 'the staged binding was generated for a different payload',
+      'non-shared': 'a new pin must use a shared story mode',
+      unusable: 'the staged binding could not be read as a complete lock',
+    }[staged.status];
     throw new PublicationRefused(
       `error: refusing to write ${dest}; ${reason}, so ${LOCK} could not be shown to ` +
         'describe this artifact. Run `npm run eft:story` so the generator stages a binding ' +

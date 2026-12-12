@@ -2,6 +2,8 @@
 
 Thank you for helping improve Tarkov data accuracy for the community!
 
+Use `npm run validate -- --offline` without network access. It checks schemas, invariants, trader requirement IDs and local story and placeholder references. Run `npm run validate` for full upstream locale ID checks before shipping.
+
 ## Types of Contributions
 
 ### Data Corrections

@@ -40,9 +40,9 @@ import { resolveReferenceWriteDirectory } from '../scripts/local-reference.js';
 import {
   findReferenceFile,
   modeFromSessionMode,
-  parseModeArgs,
   referenceAppVersion,
-} from '../scripts/eft-compare.js';
+} from '../scripts/lib/eft-reference.js';
+import { parseModeArgs } from '../scripts/lib/eft-cli.js';
 
 describe('eft-compare reference helpers', () => {
   it('reads remote-snapshot modes, client versions and positionals', () => {

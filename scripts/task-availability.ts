@@ -28,7 +28,6 @@ import {
   type OverlayOutput,
   type TaskData,
   type TaskAddition,
-  type TaskOverride,
   type TaskUnlockDefinition,
 } from '../src/lib/index.js';
 

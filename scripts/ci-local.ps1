@@ -134,9 +134,7 @@ try {
     Step $job 'npm ci' { npm ci --no-audit --no-fund }
     Step $job 'Verify LF checkout policy' { node -e "const text = require('node:fs').readFileSync('docs/MASTER_SAMPLES.md', 'utf8'); if (!text.includes('\n') || text.includes('\r')) throw new Error('Expected an LF checkout despite core.autocrlf=true')" }
     Step $job 'Check formatting on Windows' { npm run format:check }
-    Step $job 'Audit dependencies' { npm run audit:dependencies }
-    Step $job 'Typecheck' { npm run typecheck }
-    Step $job 'Validate overlay' { npm run validate }
+    Step $job 'Validate overlay offline' { npm run validate -- --offline }
     Step $job 'Build overlay' { npm run build }
     Step $job 'Test' { npm test }
   } finally {

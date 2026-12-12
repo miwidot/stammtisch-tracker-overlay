@@ -5,9 +5,9 @@ import { isDirectExecution } from '../src/lib/script-utils.js';
 import {
   translateComparisonValues,
   validateTranslationMap,
-} from '../src/lib/tarkov-api-shared.cjs';
+} from '../src/lib/comparison-records.js';
 import { fetchTarkovEnvelope } from '../src/lib/tarkov-api.js';
-import { comparisonTranslation } from '../src/lib/task-comparison.cjs';
+import { comparisonTranslation } from '../src/lib/task-comparison.js';
 import {
   SUPPORTED_GAME_MODES,
   type CraftAddition,

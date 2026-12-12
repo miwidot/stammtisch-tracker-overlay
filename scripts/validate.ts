@@ -8,11 +8,8 @@
 import Ajv from 'ajv';
 import { existsSync, readdirSync } from 'fs';
 import { join } from 'path';
-import { assertStoryObjectiveParents } from '../src/lib/story-objective-parents.js';
-import { assertTaskIdAliases } from '../src/lib/task-id-aliases.js';
-import type { TaskIdAliases } from '../src/lib/types.js';
 import {
-  assertDisjointCounterGroups,
+  sourceSection,
   isDirectExecution,
   getProjectPaths,
   loadJson5File,
@@ -24,9 +21,7 @@ import {
   SYNTHETIC_REQUIREMENT_ID_PREFIX,
   icons,
   type LocaleOverlay,
-  type ProgressionCounterRegistry,
   type SchemaValidationResult,
-  type StoryChapter,
 } from '../src/lib/index.js';
 
 const { srcDir, schemasDir } = getProjectPaths();
@@ -149,8 +144,7 @@ export function validateFile(
     // Skip empty plain objects - they're valid by convention.
     // Arrays/primitives/null should still be validated against schema.
     if (
-      displayPath.endsWith('.json5') &&
-      displayPath !== 'additions/taskIdAliases.json5' &&
+      sourceSection(displayPath)?.allowEmpty !== false &&
       isRecord(data) &&
       Object.keys(data).length === 0
     ) {
@@ -162,15 +156,7 @@ export function validateFile(
       ? undefined
       : validator.errors?.map((e) => `${e.instancePath}: ${e.message}`);
 
-    if (valid && displayPath === 'additions/storyChapters.json5') {
-      assertStoryObjectiveParents(data as Record<string, StoryChapter>);
-    }
-    if (valid && displayPath === 'additions/progressionCounters.json5') {
-      assertDisjointCounterGroups(data as ProgressionCounterRegistry);
-    }
-    if (valid && displayPath === 'additions/taskIdAliases.json5') {
-      assertTaskIdAliases(data as unknown as TaskIdAliases);
-    }
+    if (valid) sourceSection(displayPath)?.assert?.(data);
 
     return { file: displayPath, valid, errors };
   } catch (error) {
@@ -385,10 +371,16 @@ export async function buildLocaleEntityIdIndex(): Promise<LocaleEntityIdIndex> {
   return index;
 }
 
+// Other IDs may be provided exclusively by the upstream catalogs.
+function isLocalLocaleId(type: LocaleEntityType, id: string): boolean {
+  return type === 'storyChapters' || (type === 'tasks' && id.startsWith('placeholder_'));
+}
+
 export function validateLocaleEntityIds(
   filePath: string,
   displayPath: string,
-  index: LocaleEntityIdIndex
+  index: LocaleEntityIdIndex,
+  offline = false
 ): SchemaValidationResult {
   try {
     const data = loadJson5File<LocaleOverlay>(filePath);
@@ -399,6 +391,7 @@ export function validateLocaleEntityIds(
       const patches = data[type];
       if (!isRecord(patches)) continue;
       for (const id of Object.keys(patches)) {
+        if (offline && !isLocalLocaleId(type, id)) continue;
         if (!index[type].has(id)) {
           errors.push(`/${type}/${id}: locale override references unknown entity ID`);
         }
@@ -433,9 +426,11 @@ function* listSourceJson5Files(directory: string, prefix = ''): Generator<string
 /**
  * Validate all source files
  */
-export async function validateSourceFiles(): Promise<SchemaValidationResult[]> {
+export async function validateSourceFiles(offline = false): Promise<SchemaValidationResult[]> {
   const validators = initializeValidators();
-  const localeIdIndex = await buildLocaleEntityIdIndex();
+  const localeIdIndex = offline
+    ? buildLocalLocaleEntityIdIndex()
+    : await buildLocaleEntityIdIndex();
   // Keep the required-file check even when the recursive walk cannot discover it.
   const files = new Set([
     'suppressions/tasks.json5',
@@ -446,7 +441,7 @@ export async function validateSourceFiles(): Promise<SchemaValidationResult[]> {
     const filePath = join(srcDir, relativePath);
     const result = validateTaskSourceFile(filePath, relativePath, validators);
     return result.valid && relativePath.startsWith('overrides/locales/')
-      ? validateLocaleEntityIds(filePath, relativePath, localeIdIndex)
+      ? validateLocaleEntityIds(filePath, relativePath, localeIdIndex, offline)
       : result;
   });
 }
@@ -478,7 +473,9 @@ export function printResults(results: SchemaValidationResult[]): boolean {
 export async function main(): Promise<void> {
   console.log('Validating source files...\n');
 
-  const results = await validateSourceFiles();
+  const offline = process.argv.includes('--offline');
+  if (offline) console.log('Offline mode: remote locale entity ID checks skipped.');
+  const results = await validateSourceFiles(offline);
   const hasErrors = printResults(results);
 
   console.log('');

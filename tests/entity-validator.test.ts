@@ -306,6 +306,11 @@ describe('checkStoryChapterIntegrity', () => {
     expect(checkStoryChapterIntegrity(chapters, new Set(['q1', 'q2']))).toHaveLength(0);
   });
 
+  it('checks source quests without assuming a chapter catalog exists', () => {
+    const issues = checkStoryChapterIntegrity(chapters, new Set(['unrelated']), new Set());
+    expect(issues.map((issue) => issue.kind)).toEqual(['MISSING_SOURCE_QUEST']);
+  });
+
   it('reports unresolvable chapter and objective quest ids', () => {
     const issues = checkStoryChapterIntegrity(chapters, new Set(['unrelated']));
     const kinds = issues.map((i) => i.kind);
@@ -368,6 +373,20 @@ describe('checkTaskSuppressionStaleness', () => {
     const results = checkTaskSuppressionStaleness({ t1: { objectives: { dup1: true } } }, [task]);
 
     expect(results[0].stale).toBe(false);
+  });
+
+  it('keeps objectives found in any mode regardless of catalog order', () => {
+    const other = { ...task, objectives: [] };
+    for (const tasks of [
+      [task, other],
+      [other, task],
+    ]) {
+      const results = checkTaskSuppressionStaleness(
+        { t1: { objectives: { dup1: true, gone: true } } },
+        tasks
+      );
+      expect(results.map((row) => row.stale)).toEqual([false, true]);
+    }
   });
 
   it('flags a suppression whose objective is gone upstream', () => {

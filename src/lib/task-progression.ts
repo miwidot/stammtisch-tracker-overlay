@@ -8,12 +8,8 @@ import {
   type TaskUnlockEvaluationOptions,
   type TaskUnlockState,
 } from './task-unlocks.js';
-import {
-  SUPPORTED_GAME_MODES,
-  type GameMode,
-  type ProgressionCounterRegistry,
-  type TaskData,
-} from './types.js';
+import { SUPPORTED_GAME_MODES } from './types/modes.js';
+import { type GameMode, type ProgressionCounterRegistry, type TaskData } from './types.js';
 
 export interface TaskProgressionOptions extends TaskUnlockDerivationOptions {
   mode: GameMode;

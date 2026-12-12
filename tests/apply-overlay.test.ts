@@ -1,5 +1,5 @@
 import { describe, expect, it } from './test-support.js';
-import { mergeTaskOverride } from '../src/lib/tarkov-api-shared.cjs';
+import { mergeTaskOverride } from '../src/lib/task-overlay.js';
 import {
   applyTaskOverride,
   getTaskAdditionsForMode,

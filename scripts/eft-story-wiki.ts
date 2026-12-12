@@ -10,10 +10,8 @@
 
 import { mkdirSync, writeFileSync } from 'fs';
 import { join } from 'path';
-import { isDirectExecution, MAX_RESPONSE_BYTES, readResponseJson } from '../src/lib/index.js';
-
-const WIKI_API = 'https://escapefromtarkov.fandom.com/api.php';
-const WIKI_MAX_RESPONSE_BYTES = Math.min(MAX_RESPONSE_BYTES, 8 * 1024 * 1024);
+import { isDirectExecution } from '../src/lib/index.js';
+import { fetchWikitext } from './lib/wiki-api.js';
 
 /** chapterId -> wiki page title */
 const PAGES: Record<string, string> = {
@@ -36,41 +34,6 @@ const OPT_RE = /\(\s*'{2,}\s*optional\s*'{2,}\s*\)/gi;
 export interface WikiStoryObjective {
   text: string;
   optional: boolean;
-}
-
-export async function fetchWikitext(title: string): Promise<string> {
-  const params = new URLSearchParams({
-    action: 'parse',
-    page: title,
-    prop: 'wikitext',
-    format: 'json',
-  });
-  const response = await fetch(WIKI_API, {
-    method: 'POST',
-    headers: {
-      Accept: 'application/json',
-      'User-Agent': 'tarkov-data-overlay story extractor',
-    },
-    body: params,
-    // Match the original Python port's urlopen(req, timeout=30) so a hung
-    // wiki request fails loudly instead of blocking the pipeline forever.
-    signal: AbortSignal.timeout(30_000),
-  });
-  if (!response.ok) {
-    throw new Error(`${title}: HTTP ${response.status}`);
-  }
-  const data = (await readResponseJson(response, WIKI_API, WIKI_MAX_RESPONSE_BYTES, 'wiki')) as {
-    parse?: { wikitext?: { '*': string } };
-    error?: { info?: string };
-  };
-  if (data.error) {
-    throw new Error(`${title}: ${data.error.info}`);
-  }
-  const wikitext = data.parse?.wikitext?.['*'];
-  if (typeof wikitext !== 'string') {
-    throw new Error(`${title}: no wikitext in response`);
-  }
-  return wikitext;
 }
 
 /** Strip wiki markup to plain text, and report whether it's optional. */
@@ -272,7 +235,14 @@ async function main(): Promise<void> {
 
   for (const [chapterId, title] of Object.entries(PAGES)) {
     try {
-      const wikitext = await fetchWikitext(title);
+      const wiki = await fetchWikitext(title, {
+        userAgent: 'tarkov-data-overlay story extractor',
+        timeoutMs: 30_000,
+      });
+      if (wiki.kind !== 'found') {
+        throw new Error(`${title}: ${wiki.info ?? 'no wikitext in response'}`);
+      }
+      const { wikitext } = wiki;
       const objectives = parseObjectives(wikitext);
       if (objectives.length === 0) {
         throw new Error('no objectives parsed from Objectives section');

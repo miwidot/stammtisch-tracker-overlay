@@ -5,7 +5,7 @@ import { describe, expect, it } from './test-support.js';
 import { initializeValidators, validateFile } from '../scripts/validate.js';
 import { assertTaskIdAliases } from '../src/lib/task-id-aliases.js';
 import { getProjectPaths, loadJson5File, loadJsonFile } from '../src/lib/file-loader.js';
-import { selectTaskAdditions } from '../src/lib/tarkov-api-shared.cjs';
+import { selectTaskAdditions } from '../src/lib/task-overlay.js';
 import { SUPPORTED_GAME_MODES, type TaskAddition, type TaskIdAliases } from '../src/lib/types.js';
 
 const fixture = () =>

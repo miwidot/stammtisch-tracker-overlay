@@ -8,6 +8,7 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import JSON5 from 'json5';
+import { readFileText } from '../../src/lib/file-loader.js';
 import type { TaskRequirement, GameMode } from '../../src/lib/types.js';
 import { loadDivergenceRegistry, divergentFieldKeys } from '../../src/lib/index.js';
 import { ExtendedTaskData } from './types.js';
@@ -167,151 +168,138 @@ function* overlayFields(scope: SuppressionScope): Generator<[string, Record<stri
   }
 }
 
-/**
- * Load suppressed fields from both:
- * 1. Tasks overlay (API was wrong, we corrected it)
- * 2. Wiki-incorrect suppressions (API is correct, wiki is wrong)
- *
- * Returns a Set of "taskId:field" keys to exclude from results
- */
+const OBJECTIVE_ITEM_OVERRIDE_KEYS = [
+  'items',
+  'usingWeapon',
+  'usingWeaponMods',
+  'useAny',
+  'containsAll',
+  'markerItem',
+  'questItem',
+  'item',
+  'requiredKeys',
+];
+
+function collectObjectiveSuppressions(
+  taskId: string,
+  overrides: unknown,
+  suppressed: Set<string>
+): void {
+  if (!overrides || typeof overrides !== 'object') {
+    suppressed.add(`${taskId}:objectives.count`);
+    return;
+  }
+
+  for (const override of Object.values(overrides)) {
+    if (!override || typeof override !== 'object') continue;
+    for (const field of ['count', 'description', 'maps']) {
+      if (field in override) suppressed.add(`${taskId}:objectives.${field}`);
+    }
+    if (OBJECTIVE_ITEM_OVERRIDE_KEYS.some((key) => key in override)) {
+      suppressed.add(`${taskId}:objectives.items`);
+    }
+  }
+}
+
+function collectRequirementSuppressions(
+  taskId: string,
+  requirements: unknown,
+  suppressed: Set<string>
+): void {
+  // ID-keyed patches leave other gates untouched. Only full replacement
+  // answers a task-wide requirement discrepancy.
+  if (!Array.isArray(requirements)) return;
+  suppressed.add(`${taskId}:traderRequirements`);
+  if (
+    requirements.some(
+      (req) =>
+        req?.requirementType === 'reputation' && req.trader?.id === '579dc571d53a0658a154fbec'
+    )
+  ) {
+    suppressed.add(`${taskId}:scavKarma`);
+  }
+}
+
+function isRoubleReward(reward: unknown): boolean {
+  if (!reward || typeof reward !== 'object') return false;
+  const item = (reward as Record<string, unknown>).item as Record<string, unknown> | undefined;
+  return item?.name === 'Roubles' || item?.id === '5449016a4bdc2d6f028b456f';
+}
+
+function collectRewardSuppressions(taskId: string, value: unknown, suppressed: Set<string>): void {
+  if (!value || typeof value !== 'object') return;
+  const rewards = value as Record<string, unknown>;
+  if (Array.isArray(rewards.items) && rewards.items.some(isRoubleReward)) {
+    suppressed.add(`${taskId}:money`);
+  }
+  collectStandingSuppressions(taskId, rewards.traderStanding, suppressed);
+}
+
+function collectStandingSuppressions(
+  taskId: string,
+  standing: unknown,
+  suppressed: Set<string>
+): void {
+  if (!Array.isArray(standing)) return;
+  for (const entry of standing) {
+    if (!entry || typeof entry !== 'object') continue;
+    const trader = (entry as Record<string, unknown>).trader as Record<string, unknown> | undefined;
+    if (typeof trader?.name === 'string' && trader.name) {
+      suppressed.add(`${taskId}:reputation.${trader.name}`);
+    }
+  }
+}
+
+function collectTaskFieldSuppressions(
+  taskId: string,
+  fields: Record<string, unknown>,
+  suppressed: Set<string>
+): void {
+  for (const [field, value] of Object.entries(fields)) {
+    if (field === 'traderRequirements') {
+      collectRequirementSuppressions(taskId, value, suppressed);
+      continue;
+    }
+    if (field === 'objectives') collectObjectiveSuppressions(taskId, value, suppressed);
+    suppressed.add(`${taskId}:${field}`);
+    if (field === 'finishRewards') collectRewardSuppressions(taskId, value, suppressed);
+  }
+}
+
+function collectWikiIncorrectSuppressions(
+  suppressed: Set<string>
+): Pick<SuppressedFieldsResult, 'wikiIncorrectCount' | 'wikiIncorrectKeys'> {
+  const wikiIncorrectKeys = new Set<string>();
+  let wikiIncorrectCount = 0;
+  if (!fs.existsSync(WIKI_INCORRECT_FILE)) return { wikiIncorrectCount, wikiIncorrectKeys };
+
+  try {
+    const content = readFileText(WIKI_INCORRECT_FILE);
+    const suppressions = JSON5.parse(content) as Record<string, string[]>;
+    for (const [taskId, fields] of Object.entries(suppressions)) {
+      for (const field of fields) {
+        const key = `${taskId}:${field}`;
+        suppressed.add(key);
+        wikiIncorrectKeys.add(key);
+        wikiIncorrectCount++;
+      }
+    }
+  } catch (error) {
+    console.warn('Warning: Could not load wiki-incorrect file:', error);
+  }
+
+  return { wikiIncorrectCount, wikiIncorrectKeys };
+}
+
+/** Load overlay and wiki-incorrect suppressions as "taskId:field" keys. */
 export function loadSuppressedFields(scope: SuppressionScope = 'both'): SuppressedFieldsResult {
   const suppressed = new Set<string>();
-  const wikiIncorrectKeys = new Set<string>();
-  let overlayCount = 0;
-  let wikiIncorrectCount = 0;
-
-  // Load overlay files (corrections where API was wrong), base + in-scope modes.
   for (const [taskId, fields] of overlayFields(scope)) {
-    for (const field of Object.keys(fields)) {
-      const beforeSize = suppressed.size;
-
-      // Map overlay field names to discrepancy field names
-      if (field === 'objectives') {
-        const objectiveOverrides = (fields as Record<string, unknown>)[field];
-        if (objectiveOverrides && typeof objectiveOverrides === 'object') {
-          for (const objOverride of Object.values(objectiveOverrides as Record<string, unknown>)) {
-            if (!objOverride || typeof objOverride !== 'object') continue;
-            if ('count' in (objOverride as Record<string, unknown>)) {
-              suppressed.add(`${taskId}:objectives.count`);
-            }
-            if ('description' in (objOverride as Record<string, unknown>)) {
-              suppressed.add(`${taskId}:objectives.description`);
-            }
-            if ('maps' in (objOverride as Record<string, unknown>)) {
-              suppressed.add(`${taskId}:objectives.maps`);
-            }
-            const itemOverrideKeys = [
-              'items',
-              'usingWeapon',
-              'usingWeaponMods',
-              'useAny',
-              'containsAll',
-              'markerItem',
-              'questItem',
-              'item',
-              'requiredKeys',
-            ];
-            if (itemOverrideKeys.some((key) => key in (objOverride as Record<string, unknown>))) {
-              suppressed.add(`${taskId}:objectives.items`);
-            }
-          }
-        } else {
-          suppressed.add(`${taskId}:objectives.count`);
-        }
-      } else if (
-        field === 'experience' ||
-        field === 'minPlayerLevel' ||
-        field === 'taskRequirements' ||
-        field === 'traderRequirements' ||
-        field === 'factionName' ||
-        field === 'reputation' ||
-        field === 'money' ||
-        field === 'finishRewards' ||
-        field === 'map'
-      ) {
-        // Only an array replaces the full requirement set. ID-keyed patches
-        // leave other gates untouched and cannot suppress a task-wide report.
-        if (
-          field !== 'traderRequirements' ||
-          Array.isArray((fields as Record<string, unknown>)[field])
-        ) {
-          suppressed.add(`${taskId}:${field}`);
-        }
-
-        // A loyalty-only override does not answer a missing Fence karma gate.
-        if (field === 'traderRequirements') {
-          const requirements = (fields as Record<string, unknown>)[field];
-          if (
-            Array.isArray(requirements) &&
-            requirements.some(
-              (req) =>
-                req?.requirementType === 'reputation' &&
-                req.trader?.id === '579dc571d53a0658a154fbec'
-            )
-          )
-            suppressed.add(`${taskId}:scavKarma`);
-        }
-
-        if (field === 'finishRewards' && fields && typeof fields === 'object') {
-          const finishRewards = (fields as Record<string, unknown>)[field];
-          if (finishRewards && typeof finishRewards === 'object') {
-            const rewards = finishRewards as Record<string, unknown>;
-            const items = Array.isArray(rewards.items) ? rewards.items : [];
-            const hasRoubles = items.some((item) => {
-              if (!item || typeof item !== 'object') return false;
-              const rewardItem = item as Record<string, unknown>;
-              const itemInfo = rewardItem.item as Record<string, unknown> | undefined;
-              const itemName = typeof itemInfo?.name === 'string' ? itemInfo.name : '';
-              const itemId = typeof itemInfo?.id === 'string' ? itemInfo.id : '';
-              return itemName === 'Roubles' || itemId === '5449016a4bdc2d6f028b456f';
-            });
-            if (hasRoubles) {
-              suppressed.add(`${taskId}:money`);
-            }
-
-            const traderStanding = Array.isArray(rewards.traderStanding)
-              ? rewards.traderStanding
-              : [];
-            for (const entry of traderStanding) {
-              if (!entry || typeof entry !== 'object') continue;
-              const traderEntry = entry as Record<string, unknown>;
-              const trader = traderEntry.trader as Record<string, unknown> | undefined;
-              const traderName = typeof trader?.name === 'string' ? trader.name : '';
-              if (traderName) {
-                suppressed.add(`${taskId}:reputation.${traderName}`);
-              }
-            }
-          }
-        }
-      }
-
-      // Trader requirements use the full-replacement guard above.
-      if (field !== 'traderRequirements') suppressed.add(`${taskId}:${field}`);
-
-      overlayCount += suppressed.size - beforeSize;
-    }
+    collectTaskFieldSuppressions(taskId, fields, suppressed);
   }
-
-  // Load wiki-incorrect suppressions (where API is correct, wiki is wrong)
-  if (fs.existsSync(WIKI_INCORRECT_FILE)) {
-    try {
-      const content = fs.readFileSync(WIKI_INCORRECT_FILE, 'utf-8');
-      const suppressions = JSON5.parse(content) as Record<string, string[]>;
-
-      for (const [taskId, fields] of Object.entries(suppressions)) {
-        for (const field of fields) {
-          const key = `${taskId}:${field}`;
-          suppressed.add(key);
-          wikiIncorrectKeys.add(key);
-          wikiIncorrectCount++;
-        }
-      }
-    } catch (error) {
-      console.warn('Warning: Could not load wiki-incorrect file:', error);
-    }
-  }
-
-  return { suppressed, overlayCount, wikiIncorrectCount, wikiIncorrectKeys };
+  const overlayCount = suppressed.size;
+  const wikiIncorrect = collectWikiIncorrectSuppressions(suppressed);
+  return { suppressed, overlayCount, ...wikiIncorrect };
 }
 
 /**

@@ -4,15 +4,8 @@
  * Extracted from the former single-file scripts/wiki-compare.ts.
  */
 
-import {
-  FETCH_TIMEOUT_MS,
-  MAX_RESPONSE_BYTES,
-  bold,
-  colorize,
-  dim,
-  printHeader,
-  readResponseJson,
-} from '../../src/lib/index.js';
+import { bold, colorize, dim, printHeader } from '../../src/lib/index.js';
+import { fetchWikiJson, fetchWikitext } from '../lib/wiki-api.js';
 import {
   TARKOV_1_0_LAUNCH,
   TraderReputation,
@@ -46,52 +39,16 @@ export type WikiFetchResult = {
   };
 };
 
-const WIKI_MAX_RESPONSE_BYTES = Math.min(MAX_RESPONSE_BYTES, 8 * 1024 * 1024);
-const WIKI_API_URL = 'https://escapefromtarkov.fandom.com/api.php';
 const MAX_LINK_PATTERN_LENGTH = 256;
 export const MAX_LINK_PATTERN_COUNT = 4096;
 const MAX_LINK_MATCHER_NODES = 1_000_000;
 
-async function fetchWikiJson(params: URLSearchParams): Promise<unknown> {
-  const response = await fetch(WIKI_API_URL, {
-    method: 'POST',
-    headers: { Accept: 'application/json' },
-    body: params,
-    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-  });
-  if (!response.ok) {
-    throw new Error(`Wiki request failed: ${response.status} ${response.statusText}`);
-  }
-  return readResponseJson(response, WIKI_API_URL, WIKI_MAX_RESPONSE_BYTES, 'wiki');
-}
-
 export async function fetchWikiWikitext(pageTitle: string): Promise<WikiFetchResult> {
-  // Fetch wikitext
-  const parseParams = new URLSearchParams({
-    action: 'parse',
-    page: pageTitle,
-    prop: 'wikitext',
-    format: 'json',
-  });
-
-  const parseData = (await fetchWikiJson(parseParams)) as {
-    parse?: {
-      title?: string;
-      wikitext?: { '*': string };
-    };
-    error?: { info?: string };
-  };
-
-  if (parseData.error?.info) {
-    throw new Error(`Wiki error: ${parseData.error.info}`);
-  }
-
-  const wikitext = parseData.parse?.wikitext?.['*'];
-  if (!wikitext) {
+  const result = await fetchWikitext(pageTitle);
+  if (result.kind !== 'found' && result.info) throw new Error(`Wiki error: ${result.info}`);
+  if (result.kind !== 'found' || !result.wikitext)
     throw new Error('Wiki response missing wikitext');
-  }
-
-  const title = parseData.parse?.title ?? pageTitle;
+  const { title, wikitext } = result;
 
   // Fetch last revision info
   const revParams = new URLSearchParams({

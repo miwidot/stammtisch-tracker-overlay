@@ -1,5 +1,5 @@
-import { describe, it, expect } from './test-support.js';
-import { classifyWiki, wikiTitleFor } from '../scripts/eft-wiki-crosscheck.js';
+import { afterEach, describe, it, expect, vi } from './test-support.js';
+import { classifyWiki, crossCheckWiki, wikiTitleFor } from '../scripts/eft-wiki-crosscheck.js';
 
 describe('eft-wiki-crosscheck classifyWiki', () => {
   it('reports fetch-failed distinctly from no-wiki-value', () => {
@@ -47,5 +47,32 @@ describe('eft-wiki-crosscheck wikiTitleFor', () => {
     expect(
       wikiTitleFor({ id: 'task-1', name: 'Fallback task', wikiLink: '/wiki/Quest_Name' })
     ).toBe('Quest_Name');
+  });
+});
+
+describe('eft-wiki-crosscheck API outcomes', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('reports MediaWiki errors as fetch failures and missing pages as missing data', async () => {
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(Response.json({ error: { code: 'maxlag', info: 'Try again' } }))
+      .mockResolvedValueOnce(Response.json({ error: { code: 'missingtitle' } }));
+    vi.stubGlobal('fetch', fetchMock);
+    const unavailable = { id: 'one', name: 'Unavailable' };
+    const missing = { id: 'two', name: 'Missing' };
+
+    const rows = await crossCheckWiki([
+      { task: unavailable, field: 'experience', api: 1, eft: 2 },
+      { task: unavailable, field: 'minPlayerLevel', api: 1, eft: 2 },
+      { task: missing, field: 'experience', api: 1, eft: 2 },
+    ]);
+
+    expect(rows.map((row) => row.wikiAgreesWith)).toEqual([
+      'fetch-failed',
+      'fetch-failed',
+      'no-wiki-value',
+    ]);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });

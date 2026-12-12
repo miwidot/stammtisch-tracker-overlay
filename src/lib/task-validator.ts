@@ -17,11 +17,11 @@ import {
   comparisonTask,
   type ComparisonTaskData,
   type ComparisonValue,
-} from './task-comparison.cjs';
-import { compareOverlayFields, type OverlayComparisonDetail } from './overlay-comparison.cjs';
+} from './task-comparison.js';
+import { compareOverlayFields, type OverlayComparisonDetail } from './overlay-comparison.js';
 import { compareSubset, formatValue, type CompareOptions } from './value-compare.js';
 import { normalizeTaskStatus } from './task-unlocks.js';
-import { validObjectiveCollection } from './tarkov-api-shared.cjs';
+import { validObjectiveCollection } from './comparison-records.js';
 import { compareRequirementValues } from './requirement-comparison.js';
 
 /** Field validator function signature */

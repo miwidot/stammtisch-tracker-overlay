@@ -70,6 +70,19 @@ describe('addition contract CLI integration', () => {
     const result = await checkAdditionContracts(dir, snapshots, async () => context());
     expect(result.actionable).toBe(4);
   });
+  it('prints earlier mode diagnostics before a later context failure', async () => {
+    const dir = source({ 'overrides/tasks.json5': { task: { minPlayerLevel: 'invalid' } } });
+    const output = vi.spyOn(console, 'log').mockImplementation(() => {});
+    await expect(
+      checkAdditionContracts(dir, snapshots, async (mode) => {
+        if (mode === 'pve') throw new Error('PvE unavailable');
+        return context();
+      })
+    ).rejects.toThrow('PvE unavailable');
+    expect(output.mock.calls.flat().join('\n')).toContain(
+      'regular/sharedTasks/task.minPlayerLevel: INVALID'
+    );
+  });
   it('cannot pass when upstream context acquisition fails', async () => {
     const dir = source({});
     await expect(

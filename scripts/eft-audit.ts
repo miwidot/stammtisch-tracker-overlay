@@ -67,7 +67,8 @@ import {
   type TaskOverride,
 } from '../src/lib/index.js';
 import { normalizeTaskStatus } from '../src/lib/task-unlocks.js';
-import { loadReferenceTasks, parseModeArgs, writeJsonOutput, type EftTask } from './eft-compare.js';
+import { loadReferenceTasks, parseModeArgs, writeJsonOutput } from './lib/eft-cli.js';
+import type { EftTask } from './lib/eft-reference.js';
 
 type Verdict = 'GAP' | 'STALE' | 'CONFLICT' | 'UNRESOLVED' | 'OK';
 type Field = 'experience' | 'minPlayerLevel' | 'taskRequirements' | `objective[${string}].count`;

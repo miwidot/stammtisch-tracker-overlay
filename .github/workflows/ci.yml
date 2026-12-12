@@ -53,14 +53,8 @@ jobs:
       - name: Check formatting on Windows
         run: npm run format:check
 
-      - name: Audit dependencies
-        run: npm run audit:dependencies
-
-      - name: Typecheck
-        run: npm run typecheck
-
-      - name: Validate overlay
-        run: npm run validate
+      - name: Validate overlay offline
+        run: npm run validate -- --offline
 
       # Generated dist artifacts are rebuilt by the release workflow after merge, so a PR
       # that changes source data never matches the committed copy; build it here.

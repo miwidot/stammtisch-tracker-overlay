@@ -43,6 +43,18 @@ function stubLocaleFetch() {
 }
 
 describe('scripts/validate helpers', () => {
+  it('validates local sources offline without any HTTP requests', async () => {
+    const fetch = stubLocaleFetch();
+    try {
+      const results = await validateSourceFiles(true);
+      expect(fetch).not.toHaveBeenCalled();
+      expect(results.length).toBeGreaterThan(0);
+      expect(results.filter((result) => !result.valid)).toEqual([]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('initializes validators for configured schema patterns', () => {
     const validators = initializeValidators();
 
@@ -909,6 +921,32 @@ describe('scripts/validate helpers', () => {
       expect(result.valid).toBe(true);
     } finally {
       rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
+
+  it('keeps local story and placeholder checks offline while deferring upstream IDs', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'offline-locale-'));
+    try {
+      const file = join(dir, 'en.json5');
+      writeFileSync(
+        file,
+        JSON.stringify({
+          tasks: { placeholder_missing: {}, upstream: {} },
+          storyChapters: { missing: {} },
+        })
+      );
+      const result = validateLocaleEntityIds(
+        file,
+        'overrides/locales/en.json5',
+        buildLocalLocaleEntityIdIndex(),
+        true
+      );
+      expect(result.errors?.map((error) => error.split(':')[0]).sort()).toEqual([
+        '/storyChapters/missing',
+        '/tasks/placeholder_missing',
+      ]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
     }
   });
 

@@ -17,7 +17,7 @@
  *   and flagged for retirement once upstream ships them.
  */
 
-import { compareOverlayFields, type OverlayComparisonDetail } from './overlay-comparison.cjs';
+import { compareOverlayFields, type OverlayComparisonDetail } from './overlay-comparison.js';
 import type { TaskData } from './types.js';
 import { formatValue } from './value-compare.js';
 import { categorizeResults } from './task-validator.js';
@@ -391,10 +391,13 @@ export interface StoryChapterIssue {
  * @param chapters - parsed additions/storyChapters.json5
  * @param knownQuestIds - union of EFT reference quest IDs, API task IDs and
  *   overlay task additions. Omit to skip resolution checks.
+ * @param chapterQuestIds - chapter catalog. Pass an empty set when the chapter
+ *   capture is absent. Existing callers may supply one combined set instead.
  */
 export function checkStoryChapterIntegrity(
   chapters: Record<string, unknown>,
-  knownQuestIds?: Set<string>
+  knownQuestIds?: Set<string>,
+  chapterQuestIds = knownQuestIds
 ): StoryChapterIssue[] {
   const issues: StoryChapterIssue[] = [];
   const chapterKeys = new Set(Object.keys(chapters));
@@ -429,9 +432,9 @@ export function checkStoryChapterIntegrity(
 
     const chapterQuestId = chapter.chapterQuestId;
     if (
-      canResolveQuests &&
+      chapterQuestIds?.size &&
       typeof chapterQuestId === 'string' &&
-      !knownQuestIds!.has(chapterQuestId)
+      !chapterQuestIds.has(chapterQuestId)
     ) {
       issues.push({
         chapterId,
@@ -506,6 +509,16 @@ export interface SuppressionStaleness {
   message: string;
 }
 
+function indexObjectiveIds(apiTasks: TaskData[]) {
+  const byId = new Map<string, Set<string>>();
+  for (const task of apiTasks) {
+    const ids = byId.get(task.id) ?? new Set<string>();
+    for (const objective of task.objectives ?? []) ids.add(objective.id);
+    byId.set(task.id, ids);
+  }
+  return byId;
+}
+
 /**
  * Detect suppressions that no longer suppress anything.
  *
@@ -517,13 +530,13 @@ export function checkTaskSuppressionStaleness(
   suppressions: Record<string, unknown>,
   apiTasks: TaskData[]
 ): SuppressionStaleness[] {
-  const byId = new Map(apiTasks.map((task) => [task.id, task]));
+  const byId = indexObjectiveIds(apiTasks);
   const results: SuppressionStaleness[] = [];
 
   for (const [taskId, rawEntry] of Object.entries(suppressions)) {
-    const apiTask = byId.get(taskId);
+    const objectiveIds = byId.get(taskId);
 
-    if (!apiTask) {
+    if (!objectiveIds) {
       results.push({
         taskId,
         stale: true,
@@ -546,7 +559,7 @@ export function checkTaskSuppressionStaleness(
     }
 
     for (const objectiveId of Object.keys(objectives as Record<string, unknown>)) {
-      const exists = apiTask.objectives?.some((o) => o.id === objectiveId) ?? false;
+      const exists = objectiveIds.has(objectiveId);
       results.push({
         taskId,
         objectiveId,

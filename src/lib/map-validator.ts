@@ -4,7 +4,7 @@ import {
   type EntityValidationResult,
   type EntityValidationDetail,
 } from './entity-validator.js';
-import { compareOverlayFields, type OverlayComparisonDetail } from './overlay-comparison.cjs';
+import { compareOverlayFields, type OverlayComparisonDetail } from './overlay-comparison.js';
 import { formatValue, valuesEqual } from './value-compare.js';
 
 function record(value: unknown): value is Record<string, unknown> {

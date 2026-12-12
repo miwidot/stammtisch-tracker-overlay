@@ -74,11 +74,11 @@ import { normalizeTaskStatus } from '../src/lib/task-unlocks.js';
 import { effectiveOverrides } from './eft-audit.js';
 import {
   findReferenceFile,
-  parseModeArgs,
   readQuestArray,
   referenceAppVersion,
   requireMatchingReferenceMode,
-} from './eft-compare.js';
+} from './lib/eft-reference.js';
+import { parseModeArgs } from './lib/eft-cli.js';
 import { canonicalQuestId, loadSiblingLocale, questText } from './lib/quest-definitions.js';
 
 // ---------------------------------------------------------------------------
