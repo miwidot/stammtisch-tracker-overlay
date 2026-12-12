@@ -76,4 +76,23 @@ describe('traderTaskGroups', () => {
       expect(compared).toBeGreaterThan(200);
     }
   );
+
+  it.each(SUPPORTED_GAME_MODES)('groups active quests by game ID in %s', (mode) => {
+    const byId = groups[mode]!;
+    expect(byId).toMatchObject({
+      '63966fccac6f8f3c677b9d89': 0, // Snatch
+      '6744ab1def61d56e020b5c56': 0, // Protect the Sky
+      '6613f3007f6666d56807c929': 0, // Drip-Out - Part 1 (BEAR)
+      '66151401efb0539ae10875ae': 0, // Drip-Out - Part 1 (USEC)
+      '639136d68ba6894d155e77cf': 2, // Green Corridor
+      '65733403eefc2c312a759ddb': 2, // Corporate Perks
+      '6179b5b06e9dd54ac275e409': 3, // Our Own Land
+    });
+    // Both variants of The Price of Independence share a title.
+    for (const id of ['6744af0969a58fceba101fed', '6745cbee909d2013670a4a55']) {
+      expect(byId[id], id).toBe(mode === 'pvp-season' ? undefined : 0);
+    }
+    expect(byId['6761f28a022f60bb320f3e95']).toBe(mode === 'regular' ? 0 : undefined); // New Beginning
+    expect(byId['6a8b8266f47489e5720a63b7']).toBe(mode === 'pve' ? 0 : undefined); // Pay the Fare!
+  });
 });
