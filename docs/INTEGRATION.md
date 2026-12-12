@@ -855,9 +855,9 @@ const heading =
   `traderRequirements`, `otherRequirements` and `progressionCounters` for unlocks.
 - **Missing entry:** A task without an entry has an unknown group, not Essential.
   Show it ungrouped rather than guessing.
-- **Scope:** Values come from 1.1 PvE, PvP and Seasonal quest-list captures, which
-  agreed in every mode where a task appeared. Each mode block covers the tasks
-  tarkov.dev serves in that mode with a captured value. See the header of
+- **Scope:** Values come from client quest lists, including the 1.3.5.1 PvE
+  capture. A captured group can apply across modes that publish the same game
+  ID, including tasks added by the overlay. See the header of
   `src/additions/traderTaskGroups.json5`.
 
 ### Story Chapters

@@ -32,6 +32,29 @@ describe('traderTaskGroups', () => {
     for (const id of PEACEKEEPER_LL1) expect(groups[mode]?.[id]).toBe(1);
   });
 
+  it.each(SUPPORTED_GAME_MODES)('preserves the 1.3.5 trader sections in %s', (mode) => {
+    expect(groups[mode]).toMatchObject({
+      '6a7ae35b2dbf91eb050af95a': 3, // Invasive Therapy
+      '6a7aef2360157cb5e3029a5f': 3, // Stimulating Demand
+      '6a7b0df31ea00c9a980e2742': 3, // Sisyphus
+      '6a7af2e48fddc3979d0510b8': 3, // Akimbo
+      '6391372c8ba6894d155e77d7': 0, // Broadcast - Part 4
+      '64ee99639878a0569d6ec8c9': 0, // Broadcast - Part 5
+      '6a763df2161e4b45b1015663': 0, // A Familiar Face...
+      '6a763f35ce9a947b4d0918b6': 0, // Scope the Clearing
+      '6a764077161e4b45b101566e': 0, // Honest Review
+      '6a764462e432ba0a190a7fe9': 0, // Ease the Move
+    });
+    // Only PvE currently publishes these tasks under their game IDs.
+    for (const id of [
+      '6a76457a80a94c0cbf0b07ae', // I'm Something of a BTR Myself
+      '6a76466e752258ce02073d07', // Cut Down to the Root
+      '6a885ad91006f9d30a0ed61b', // Preserve a Valuable Piece
+    ]) {
+      expect(groups[mode]?.[id], id).toBe(mode === 'pve' ? 0 : undefined);
+    }
+  });
+
   it.each(SUPPORTED_GAME_MODES)(
     'places every grouped pool task in its pool loyalty level in %s',
     (mode) => {
