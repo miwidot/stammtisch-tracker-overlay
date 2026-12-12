@@ -23946,8 +23946,8 @@
     }
   },
   "$meta": {
-    "version": "1.220",
-    "generated": "2026-12-12T02:29:47.554Z",
-    "sha256": "bde4a571c24e94c2b8c9328ba2adb7f48ca0631428ee9b7e190cb9a75886b358"
+    "version": "1.221",
+    "generated": "2026-12-12T15:42:43.244Z",
+    "sha256": "79b15cba6bd7930f8a4902b8fc1594726cfdac85c142fef328ec3c0d8a28d0f9"
   }
 }
