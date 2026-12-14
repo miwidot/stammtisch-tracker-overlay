@@ -146,6 +146,9 @@ export interface StoryObjective {
   questItem?: StoryObjectiveItemRef;
   requiredKeys?: StoryObjectiveItemRef[][];
   zones?: StoryObjectiveZone[];
+  /** CompleteCondition visibility gates only. Never sufficient to infer quest availability. */
+  visibilityConditionIds?: string[];
+  /** Alternative locations for one objective. They do not represent separate completions. */
   possibleLocations?: StoryObjectiveLocation[];
 }
 

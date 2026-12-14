@@ -5,6 +5,16 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, it } from './test-support.js';
 import JSON5 from 'json5';
+import { digest } from '../scripts/lib/story-locations.js';
+
+function writeTourLocations(dir: string) {
+  // Tour has no fixed pickups in either fixture.
+  writeFileSync(join(dir, 'data/eft/story-locations.json'), '{}');
+  writeFileSync(
+    join(dir, 'scripts/story-locations.lock.json'),
+    JSON.stringify({ sha256: digest('{}') })
+  );
+}
 
 it.each([20000, 8000])('preserves Tour corrections and parents at USD count %i', (usdCount) => {
   const dir = mkdtempSync(join(tmpdir(), 'story-tour-details-'));
@@ -89,6 +99,7 @@ it.each([20000, 8000])('preserves Tour corrections and parents at USD count %i',
       join(dir, 'src/schemas/story-chapter.schema.json'),
       readFileSync(new URL('../src/schemas/story-chapter.schema.json', import.meta.url))
     );
+    writeTourLocations(dir);
     writeFileSync(
       join(dir, 'scripts/story-chapter-meta.json'),
       JSON.stringify({ tour: metadata.tour })
@@ -221,6 +232,7 @@ it('regenerates every Tour objective in narrative order with stage rewards and u
       join(dir, 'src/schemas/story-chapter.schema.json'),
       readFileSync(new URL('../src/schemas/story-chapter.schema.json', import.meta.url))
     );
+    writeTourLocations(dir);
     writeFileSync(
       join(dir, 'scripts/story-chapter-meta.json'),
       JSON.stringify({ tour: metadata.tour })

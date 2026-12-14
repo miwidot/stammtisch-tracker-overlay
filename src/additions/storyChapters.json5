@@ -564,6 +564,24 @@
               type: 'main',
               description: 'Retrieve the flash drive from one of the G-Wagon SUVs',
               sourceQuestId: '678f6bd1e8d46e40ff021605',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e554d2720bac5b8b456e',
+                          name: 'Shoreline',
+                      },
+                      positions: [
+                          {
+                              x: 336.641,
+                              y: -59.253796,
+                              z: 317.1171,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68c01c6c954650cf2b48bbea',
+              ],
           },
           {
               id: '678f6edd6b76b693d0f62654',
@@ -612,6 +630,21 @@
               type: 'main',
               description: 'Retrieve the plane\'s flight recorder',
               sourceQuestId: '678f9df57252f8f0ae02f2d6',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e3c2d2720bac5b8b4567',
+                          name: 'Woods',
+                      },
+                      positions: [
+                          {
+                              x: -254.771,
+                              y: 10.369,
+                              z: -32.96701,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '678fa01c06932e11d6741b80',
@@ -672,12 +705,42 @@
               type: 'main',
               description: 'Find the pilots\' transcript',
               sourceQuestId: '679cdd71af268e67ff086be8',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e554d2720bac5b8b456e',
+                          name: 'Shoreline',
+                      },
+                      positions: [
+                          {
+                              x: 407.13397,
+                              y: -53.342697,
+                              z: -37.722992,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '679cde2cf433587bbd608420',
               type: 'main',
               description: 'Find Elektronik\'s secure flash drive',
               sourceQuestId: '679cdd71af268e67ff086be8',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e554d2720bac5b8b456e',
+                          name: 'Shoreline',
+                      },
+                      positions: [
+                          {
+                              x: 409.05518,
+                              y: -52.593697,
+                              z: -39.7157,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '679cde277d312130eefb88e7',
@@ -702,6 +765,21 @@
               type: 'main',
               description: 'Retrieve the armored case',
               sourceQuestId: '679cdee4ce3a208fee0ad657',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e3c2d2720bac5b8b4567',
+                          name: 'Woods',
+                      },
+                      positions: [
+                          {
+                              x: -248.90295,
+                              y: 12.005,
+                              z: -23.860992,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '679cdee4ce3a208fee0ad65b',
@@ -715,6 +793,21 @@
               description: 'Find any additional clues',
               sourceQuestId: '679cdee4ce3a208fee0ad657',
               parentObjectiveId: '679cdee4ce3a208fee0ad65a',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e3c2d2720bac5b8b4567',
+                          name: 'Woods',
+                      },
+                      positions: [
+                          {
+                              x: -247.89246,
+                              y: 12.0086,
+                              z: -23.612396,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '690177dcaaed5ef80cdcd1ef',
@@ -765,6 +858,60 @@
               type: 'main',
               description: 'Locate the traces of the BEAR special squad',
               sourceQuestId: '68d6894a05ab6c954c01f65e',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '56f40101d2720b2a4d8b45d6',
+                          name: 'Customs',
+                      },
+                      positions: [
+                          {
+                              x: 500.3034,
+                              y: 15.617701,
+                              z: 90.53766,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '5704e3c2d2720bac5b8b4567',
+                          name: 'Woods',
+                      },
+                      positions: [
+                          {
+                              x: 195.07996,
+                              y: 11.189,
+                              z: -603.867,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '5704e4dad2720bb55b8b4567',
+                          name: 'Lighthouse',
+                      },
+                      positions: [
+                          {
+                              x: -61.2256,
+                              y: 39.3823,
+                              z: 450.4611,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '5704e5fad2720bc05b8b4567',
+                          name: 'Reserve',
+                      },
+                      positions: [
+                          {
+                              x: -63.763,
+                              y: 2.7927,
+                              z: 9.183014,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68cad2c2abcd16d97906a2d2',
@@ -772,6 +919,60 @@
               description: 'Locate and obtain the Bogatyr squad patch',
               sourceQuestId: '68caba2ae86db94cdc051418',
               parentObjectiveId: '690e753e2abdafe866160a6a',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '56f40101d2720b2a4d8b45d6',
+                          name: 'Customs',
+                      },
+                      positions: [
+                          {
+                              x: 500.3034,
+                              y: 15.617701,
+                              z: 90.53766,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '5704e3c2d2720bac5b8b4567',
+                          name: 'Woods',
+                      },
+                      positions: [
+                          {
+                              x: 195.07996,
+                              y: 11.189,
+                              z: -603.867,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '5704e4dad2720bb55b8b4567',
+                          name: 'Lighthouse',
+                      },
+                      positions: [
+                          {
+                              x: -61.2256,
+                              y: 39.3823,
+                              z: 450.4611,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '5704e5fad2720bc05b8b4567',
+                          name: 'Reserve',
+                      },
+                      positions: [
+                          {
+                              x: -63.763,
+                              y: 2.7927,
+                              z: 9.183014,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68cad2d7ab591bad52125950',
@@ -779,6 +980,21 @@
               description: 'Locate and obtain a dogtag of one of the Bogatyrs',
               sourceQuestId: '68caba2ae86db94cdc051418',
               parentObjectiveId: '690e753e2abdafe866160a6a',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e3c2d2720bac5b8b4567',
+                          name: 'Woods',
+                      },
+                      positions: [
+                          {
+                              x: -440.4347,
+                              y: 16.5146,
+                              z: -36.341705,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68cad2ddd5ccb3a7be444363',
@@ -786,6 +1002,21 @@
               description: 'Locate and obtain a personal item of one of the Bogatyrs',
               sourceQuestId: '68caba2ae86db94cdc051418',
               parentObjectiveId: '690e753e2abdafe866160a6a',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e3c2d2720bac5b8b4567',
+                          name: 'Woods',
+                      },
+                      positions: [
+                          {
+                              x: 29.26892,
+                              y: 33.6259,
+                              z: -343.5484,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68cad2e086e6f96ff175b95d',
@@ -793,6 +1024,21 @@
               description: 'Locate and obtain a keepsake of one of the Bogatyrs',
               sourceQuestId: '68caba2ae86db94cdc051418',
               parentObjectiveId: '690e753e2abdafe866160a6a',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dbc024597771384a510d',
+                          name: 'Interchange',
+                      },
+                      positions: [
+                          {
+                              x: 69.34095,
+                              y: 27.114,
+                              z: -297.7966,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68cad2e142b4aa16844f4544',
@@ -800,6 +1046,21 @@
               description: 'Locate and obtain the squad commander\'s recorder',
               sourceQuestId: '68caba2ae86db94cdc051418',
               parentObjectiveId: '690e753e2abdafe866160a6a',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dbc024597771384a510d',
+                          name: 'Interchange',
+                      },
+                      positions: [
+                          {
+                              x: 62.36171,
+                              y: 27.9891,
+                              z: -303.0113,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '690e753e2abdafe866160a6a',
@@ -824,30 +1085,108 @@
               type: 'main',
               description: 'Figure out what happened to the Bogatyr squad',
               sourceQuestId: '6915bb41efc107ce960110d9',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dbc024597771384a510d',
+                          name: 'Interchange',
+                      },
+                      positions: [
+                          {
+                              x: -347.67465,
+                              y: 23.4571,
+                              z: -42.61618,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '6915bb41efc107ce960110e3',
               type: 'main',
               description: 'Figure out where the Bogatyr squad got ambushed',
               sourceQuestId: '6915bb41efc107ce960110d9',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dbc024597771384a510d',
+                          name: 'Interchange',
+                      },
+                      positions: [
+                          {
+                              x: -354.526,
+                              y: 23.207,
+                              z: -48.093,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '6915bb41efc107ce960110de',
+              ],
           },
           {
               id: '6915bb41efc107ce960110e5',
               type: 'main',
               description: 'Search the Gnezdo outpost',
               sourceQuestId: '6915bb41efc107ce960110d9',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dbc024597771384a510d',
+                          name: 'Interchange',
+                      },
+                      positions: [
+                          {
+                              x: -357.484,
+                              y: 23.91,
+                              z: -35.97,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '6915bb52dff93d50490eaf58',
               type: 'main',
               description: 'Learn more about the Bogatyr squad\'s activities',
               sourceQuestId: '6915bb52dff93d50490eaf54',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dbc024597771384a510d',
+                          name: 'Interchange',
+                      },
+                      positions: [
+                          {
+                              x: -356.909,
+                              y: 23.497,
+                              z: -46.201,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '6915bb52dff93d50490eaf5b',
               type: 'main',
               description: 'Learn more about the Bogatyr squad\'s members',
               sourceQuestId: '6915bb52dff93d50490eaf54',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dbc024597771384a510d',
+                          name: 'Interchange',
+                      },
+                      positions: [
+                          {
+                              x: -339.841,
+                              y: 23.411,
+                              z: -50.146,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68cd71414bff4d23910fa1f7',
@@ -860,12 +1199,48 @@
               type: 'main',
               description: 'Inspect Moreman\'s body',
               sourceQuestId: '68caba2d7d1e2d4df2032efe',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e3c2d2720bac5b8b4567',
+                          name: 'Woods',
+                      },
+                      positions: [
+                          {
+                              x: -440.1548,
+                              y: 15.7821,
+                              z: -34.463593,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68cd71414bff4d23910fa1f7',
+              ],
           },
           {
               id: '68dbcd695ac7893559edefe7',
               type: 'main',
               description: 'Obtain more information about the Bogatyr squad',
               sourceQuestId: '68caba2d7d1e2d4df2032efe',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e3c2d2720bac5b8b4567',
+                          name: 'Woods',
+                      },
+                      positions: [
+                          {
+                              x: -440.13306,
+                              y: 16.321,
+                              z: -35.924988,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68cd71414bff4d23910fa1f7',
+              ],
           },
           {
               id: '68cd72da971ca7fba504335a',
@@ -873,6 +1248,21 @@
               description: 'Locate and obtain Moreman\'s phone',
               sourceQuestId: '68caba2f28ffeb58ad030255',
               parentObjectiveId: '68f81b2cf92d7f60dac72678',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e3c2d2720bac5b8b4567',
+                          name: 'Woods',
+                      },
+                      positions: [
+                          {
+                              x: -440.13306,
+                              y: 16.321,
+                              z: -35.924988,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68f81b2cf92d7f60dac72678',
@@ -903,6 +1293,24 @@
               type: 'main',
               description: 'Find more information about the Bogatyr squad',
               sourceQuestId: '68caba33f193c0b4fb01cc2d',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e3c2d2720bac5b8b4567',
+                          name: 'Woods',
+                      },
+                      positions: [
+                          {
+                              x: 41.795044,
+                              y: 36.077,
+                              z: -331.564,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68cd75f985759834cdb8077e',
+              ],
           },
           {
               id: '68cd76423e506353c08a0b71',
@@ -915,30 +1323,105 @@
               type: 'main',
               description: 'Learn more about Voevoda',
               sourceQuestId: '68f9eed31dbc7a9f81001a3a',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dbc024597771384a510d',
+                          name: 'Interchange',
+                      },
+                      positions: [
+                          {
+                              x: 72.153,
+                              y: 33.094,
+                              z: -302.388,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68f9eed31dbc7a9f81001a49',
               type: 'main',
               description: 'Find the Bogatyr squad\'s personal notes',
               sourceQuestId: '68f9eed31dbc7a9f81001a3a',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dbc024597771384a510d',
+                          name: 'Interchange',
+                      },
+                      positions: [
+                          {
+                              x: 87.353,
+                              y: 32.593,
+                              z: -285.476,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68f9ef8a1dbc7a9f81001a92',
               type: 'main',
               description: 'Learn more about Taran',
               sourceQuestId: '68f9ef8a1dbc7a9f81001a87',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dbc024597771384a510d',
+                          name: 'Interchange',
+                      },
+                      positions: [
+                          {
+                              x: 67.921,
+                              y: 27.2419,
+                              z: -298.1457,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68f9ef8a1dbc7a9f81001a94',
               type: 'main',
               description: 'Learn more about Strelets',
               sourceQuestId: '68f9ef8a1dbc7a9f81001a87',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dbc024597771384a510d',
+                          name: 'Interchange',
+                      },
+                      positions: [
+                          {
+                              x: 86.2054,
+                              y: 32.6955,
+                              z: -286.7695,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68f9ef8a1dbc7a9f81001a98',
               type: 'main',
               description: 'Find Voevoda\'s personal belongings',
               sourceQuestId: '68f9ef8a1dbc7a9f81001a87',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dbc024597771384a510d',
+                          name: 'Interchange',
+                      },
+                      positions: [
+                          {
+                              x: 62.1,
+                              y: 28.1191,
+                              z: -302.994,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68d52f63e94e3689328fc3b0',
@@ -1047,6 +1530,21 @@
               type: 'main',
               description: 'Locate the traces of the traitors',
               sourceQuestId: '68caba3da331c68e8209b55a',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e4dad2720bb55b8b4567',
+                          name: 'Lighthouse',
+                      },
+                      positions: [
+                          {
+                              x: -59.3835,
+                              y: 39.7745,
+                              z: 458.6492,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68dbed24038b894e38a30aa1',
@@ -1080,6 +1578,34 @@
               type: 'main',
               description: 'Figure out how the cultists are connected to the General',
               sourceQuestId: '68caba3fcc16a93b26096721',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '56f40101d2720b2a4d8b45d6',
+                          name: 'Customs',
+                      },
+                      positions: [
+                          {
+                              x: 182.85265,
+                              y: 6.4049997,
+                              z: 185.0715,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '5704e3c2d2720bac5b8b4567',
+                          name: 'Woods',
+                      },
+                      positions: [
+                          {
+                              x: 192.96704,
+                              y: 0.3119,
+                              z: -7.100006,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68fac653495c7aedaef6cd69',
@@ -1087,6 +1613,21 @@
               description: 'Investigate the cultist circle on Shoreline',
               sourceQuestId: '68caba3fcc16a93b26096721',
               parentObjectiveId: '68dbfc3fa283629c9270d9be',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e554d2720bac5b8b456e',
+                          name: 'Shoreline',
+                      },
+                      positions: [
+                          {
+                              x: 243.45738,
+                              y: -63.457695,
+                              z: 436.4206,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68dc05109075f2e13953ebec',
@@ -1126,6 +1667,21 @@
               type: 'main',
               description: 'Read the agent network deployment report',
               sourceQuestId: '68caba4119f13a8d1b0ad3ac',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e4dad2720bb55b8b4567',
+                          name: 'Lighthouse',
+                      },
+                      positions: [
+                          {
+                              x: 442.5211,
+                              y: 32.6248,
+                              z: 460.0627,
+                          },
+                      ],
+                  },
+              ],
           },
       ],
       mutuallyExclusiveQuestPairs: [
@@ -1171,36 +1727,222 @@
               type: 'main',
               description: 'Learn more about The Unheard',
               sourceQuestId: '68ec5135459f4ca1d60c601d',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dc692459777137212e12',
+                          name: 'Streets of Tarkov',
+                      },
+                      positions: [
+                          {
+                              x: -32.2846,
+                              y: 7.49,
+                              z: -118.62691,
+                          },
+                          {
+                              x: 59.0498,
+                              y: 0.9265995,
+                              z: -72.7917,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '65b8d6f5cdde2479cb2a3125',
+                          name: 'Ground Zero 21+',
+                      },
+                      positions: [
+                          {
+                              x: -12.059028,
+                              y: 30.693,
+                              z: 49.785,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68ec5551096cabc6d676bd9c',
               type: 'main',
               description: 'Learn more about The Unheard',
               sourceQuestId: '68ec5137062b3169d009eaf9',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dc692459777137212e12',
+                          name: 'Streets of Tarkov',
+                      },
+                      positions: [
+                          {
+                              x: -32.2846,
+                              y: 7.49,
+                              z: -118.62691,
+                          },
+                          {
+                              x: 59.0498,
+                              y: 0.9265995,
+                              z: -72.7917,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '65b8d6f5cdde2479cb2a3125',
+                          name: 'Ground Zero 21+',
+                      },
+                      positions: [
+                          {
+                              x: -12.059028,
+                              y: 30.693,
+                              z: 49.785,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '690095af2ee6b9e3fb09b38d',
               type: 'main',
               description: 'Learn more about The Unheard',
               sourceQuestId: '69009349b7d28358f80b942c',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dc692459777137212e12',
+                          name: 'Streets of Tarkov',
+                      },
+                      positions: [
+                          {
+                              x: -32.2846,
+                              y: 7.49,
+                              z: -118.62691,
+                          },
+                          {
+                              x: 59.0498,
+                              y: 0.9265995,
+                              z: -72.7917,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '65b8d6f5cdde2479cb2a3125',
+                          name: 'Ground Zero 21+',
+                      },
+                      positions: [
+                          {
+                              x: -12.059028,
+                              y: 30.693,
+                              z: 49.785,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68ec56e7fdf6af65ee217461',
               type: 'main',
               description: 'Learn more about TerraGroup\'s activities',
               sourceQuestId: '67ced00eceefc356a10fd405',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5b0fc42d86f7744a585f9105',
+                          name: 'The Lab',
+                      },
+                      positions: [
+                          {
+                              x: -158.096,
+                              y: 0.858,
+                              z: -376.678,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '6a294a5b5eb5f9a1700417b7',
+                          name: 'The Lab (Dark)',
+                      },
+                      positions: [
+                          {
+                              x: -158.096,
+                              y: 0.858,
+                              z: -376.678,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68ec571087d1dcf9407e2439',
               type: 'main',
               description: 'Learn more about the "fuel" mentioned in the note',
               sourceQuestId: '67ced00eceefc356a10fd405',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5b0fc42d86f7744a585f9105',
+                          name: 'The Lab',
+                      },
+                      positions: [
+                          {
+                              x: -141.278,
+                              y: 4.6622,
+                              z: -404.12,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '6a294a5b5eb5f9a1700417b7',
+                          name: 'The Lab (Dark)',
+                      },
+                      positions: [
+                          {
+                              x: -141.278,
+                              y: 4.6622,
+                              z: -404.12,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68ec56e7fdf6af65ee217461',
+              ],
           },
           {
               id: '68ec579e6fee9c2b91240914',
               type: 'main',
               description: 'Find more information about the special catalyst shipment',
               sourceQuestId: '67ced00fd47d32692302aca6',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '55f2d3fd4bdc2d5f408b4567',
+                          name: 'Factory',
+                      },
+                      positions: [
+                          {
+                              x: -4.7786007,
+                              y: 0.8344,
+                              z: -16.535301,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '59fc81d786f774390775787e',
+                          name: 'Night Factory',
+                      },
+                      positions: [
+                          {
+                              x: -4.7786007,
+                              y: 0.8344,
+                              z: -16.535301,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '67e560b517db48126aa3489b',
@@ -1213,6 +1955,24 @@
               type: 'main',
               description: 'Obtain Rzhevsky\'s personal belongings',
               sourceQuestId: '67ced012152372f12708b7b6',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dc692459777137212e12',
+                          name: 'Streets of Tarkov',
+                      },
+                      positions: [
+                          {
+                              x: 22.765999,
+                              y: 3.5569997,
+                              z: 357.55,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '67e560b517db48126aa3489b',
+              ],
           },
           {
               id: '68ec65d9ea92f36f080dca1f',
@@ -1231,30 +1991,177 @@
               type: 'main',
               description: 'Take the hard drive from Rzhevsky\'s car',
               sourceQuestId: '68ec64b49012da9779025825',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dc692459777137212e12',
+                          name: 'Streets of Tarkov',
+                      },
+                      positions: [
+                          {
+                              x: 22.765999,
+                              y: 3.5569997,
+                              z: 357.55,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68ec664b7c14902b2619508d',
               type: 'main',
               description: 'Locate and obtain the documents on the Blue Ice fuel catalyst research',
               sourceQuestId: '67ced014c43709665f0fbe46',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '55f2d3fd4bdc2d5f408b4567',
+                          name: 'Factory',
+                      },
+                      positions: [
+                          {
+                              x: -24.003004,
+                              y: -1.811,
+                              z: 46.435005,
+                          },
+                          {
+                              x: -21.835234,
+                              y: -1.7129999,
+                              z: 44.37488,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '59fc81d786f774390775787e',
+                          name: 'Night Factory',
+                      },
+                      positions: [
+                          {
+                              x: -24.003004,
+                              y: -1.811,
+                              z: 46.435005,
+                          },
+                          {
+                              x: -21.835234,
+                              y: -1.7129999,
+                              z: 44.37488,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68ec665bcd1c8c1d5fa37586',
               type: 'main',
               description: 'Find as much information as possible about the plans of The Unheard',
               sourceQuestId: '67ced014c43709665f0fbe46',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '55f2d3fd4bdc2d5f408b4567',
+                          name: 'Factory',
+                      },
+                      positions: [
+                          {
+                              x: -23.227406,
+                              y: -1.851,
+                              z: 45.164528,
+                          },
+                          {
+                              x: -19.689466,
+                              y: -1.907,
+                              z: 48.838123,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '59fc81d786f774390775787e',
+                          name: 'Night Factory',
+                      },
+                      positions: [
+                          {
+                              x: -23.227406,
+                              y: -1.851,
+                              z: 45.164528,
+                          },
+                          {
+                              x: -19.689466,
+                              y: -1.907,
+                              z: 48.838123,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68ec672d4ef38889a15a14df',
               type: 'main',
               description: 'Learn more about A.P.\'s activities',
               sourceQuestId: '67ced0157844ea90d80fd6a5',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5b0fc42d86f7744a585f9105',
+                          name: 'The Lab',
+                      },
+                      positions: [
+                          {
+                              x: -214.6199,
+                              y: 0.3823,
+                              z: -311.0731,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '6a294a5b5eb5f9a1700417b7',
+                          name: 'The Lab (Dark)',
+                      },
+                      positions: [
+                          {
+                              x: -214.6199,
+                              y: 0.3823,
+                              z: -311.0731,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68ec673ae7240106cfdb33ce',
               type: 'main',
               description: 'Learn more about A.P.\'s role',
               sourceQuestId: '67ced0157844ea90d80fd6a5',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5b0fc42d86f7744a585f9105',
+                          name: 'The Lab',
+                      },
+                      positions: [
+                          {
+                              x: -210.2018,
+                              y: 1.4261,
+                              z: -307.1745,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '6a294a5b5eb5f9a1700417b7',
+                          name: 'The Lab (Dark)',
+                      },
+                      positions: [
+                          {
+                              x: -210.2018,
+                              y: 1.4261,
+                              z: -307.1745,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68ec674cb90b000b931f25c6',
@@ -1274,6 +2181,21 @@
               description: 'Find out which room A.P. was assigned to',
               sourceQuestId: '67ced017029b9dbe190f3c77',
               parentObjectiveId: '67e561c8975a2620b00b388f',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e554d2720bac5b8b456e',
+                          name: 'Shoreline',
+                      },
+                      positions: [
+                          {
+                              x: -195.54102,
+                              y: -2.9655952,
+                              z: -77.316986,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68ec68e1137e88d6f94cf1fa',
@@ -1286,6 +2208,24 @@
               type: 'main',
               description: 'Obtain A.P.\'s data storage device',
               sourceQuestId: '67ced017029b9dbe190f3c77',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e554d2720bac5b8b456e',
+                          name: 'Shoreline',
+                      },
+                      positions: [
+                          {
+                              x: -283.71912,
+                              y: 2.8676033,
+                              z: -88.14191,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '67e561c8975a2620b00b388f',
+              ],
           },
           {
               id: '68ec69606665411e26746c35',
@@ -1298,6 +2238,21 @@
               type: 'main',
               description: 'Take the flash drive from A.P.\'s room',
               sourceQuestId: '67ced018d1e611aa410235e5',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e554d2720bac5b8b456e',
+                          name: 'Shoreline',
+                      },
+                      positions: [
+                          {
+                              x: -283.71912,
+                              y: 2.8676033,
+                              z: -88.14191,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68feaf8caa7a8463b8e873a6',
@@ -1358,24 +2313,101 @@
               type: 'main',
               description: 'Study the TerraGroup documentation in A.P.\'s office',
               sourceQuestId: '67ced01df816f16d9a00d586',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dc692459777137212e12',
+                          name: 'Streets of Tarkov',
+                      },
+                      positions: [
+                          {
+                              x: 143.24998,
+                              y: 3.2059999,
+                              z: -34.91011,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '67e56349cefdf8b088f2edc9',
+              ],
           },
           {
               id: '68efb3141b50f578fd8ce68e',
               type: 'main',
               description: 'Study the role of the Blue Ice catalyst in The Unheard\'s protocol',
               sourceQuestId: '67ced01df816f16d9a00d586',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dc692459777137212e12',
+                          name: 'Streets of Tarkov',
+                      },
+                      positions: [
+                          {
+                              x: 140.93707,
+                              y: 3.9409995,
+                              z: -34.406044,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '67e56349cefdf8b088f2edc9',
+              ],
           },
           {
               id: '68efb34a34386cb7350e552a',
               type: 'main',
               description: 'Learn more about The Unheard\'s protocol',
               sourceQuestId: '67ced01df816f16d9a00d586',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dc692459777137212e12',
+                          name: 'Streets of Tarkov',
+                      },
+                      positions: [
+                          {
+                              x: -87.287994,
+                              y: 2.3659992,
+                              z: 239.539,
+                          },
+                          {
+                              x: 141.73799,
+                              y: 3.389,
+                              z: -34.775,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '67e56349cefdf8b088f2edc9',
+              ],
           },
           {
               id: '68efb3512b07b367450de5fc',
               type: 'main',
               description: 'Figure out how The Unheard are connected to Tarkov',
               sourceQuestId: '67ced01df816f16d9a00d586',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dc692459777137212e12',
+                          name: 'Streets of Tarkov',
+                      },
+                      positions: [
+                          {
+                              x: 143.302,
+                              y: 3.955,
+                              z: -32.906998,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '67e56349cefdf8b088f2edc9',
+              ],
           },
       ],
       rewards: null,
@@ -1424,6 +2456,26 @@
               type: 'main',
               description: 'Locate and obtain the device fragment',
               sourceQuestId: '67b892b4884d39aaea04ef26',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dc692459777137212e12',
+                          name: 'Streets of Tarkov',
+                      },
+                      positions: [
+                          {
+                              x: 65.651,
+                              y: 8.205,
+                              z: 317.266,
+                          },
+                          {
+                              x: 190.6231,
+                              y: 0.1277,
+                              z: 228.5146,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '67dbffd3805e26244091af8e',
@@ -1454,12 +2506,81 @@
               type: 'main',
               description: 'Find a lead on Item 1156',
               sourceQuestId: '67b892bb1c013f0fcb058246',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e4dad2720bb55b8b4567',
+                          name: 'Lighthouse',
+                      },
+                      positions: [
+                          {
+                              x: -81.425,
+                              y: 19.59,
+                              z: -77.676,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '5b0fc42d86f7744a585f9105',
+                          name: 'The Lab',
+                      },
+                      positions: [
+                          {
+                              x: -195.7232,
+                              y: 4.95687,
+                              z: -401.0529,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '65b8d6f5cdde2479cb2a3125',
+                          name: 'Ground Zero 21+',
+                      },
+                      positions: [
+                          {
+                              x: -19.5214,
+                              y: 30.5539,
+                              z: 46.3186,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '6a294a5b5eb5f9a1700417b7',
+                          name: 'The Lab (Dark)',
+                      },
+                      positions: [
+                          {
+                              x: -195.7232,
+                              y: 4.95687,
+                              z: -401.0529,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68e8d86c4164b921197ef0af',
               type: 'main',
               description: 'Investigate the Rus Post office',
               sourceQuestId: '67b892bd55eaf7b06d011436',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dc692459777137212e12',
+                          name: 'Streets of Tarkov',
+                      },
+                      positions: [
+                          {
+                              x: 51.335,
+                              y: 1.941,
+                              z: 113.432,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68e8d8c79a957773413b115f',
@@ -1472,6 +2593,24 @@
               type: 'main',
               description: 'Obtain the blueprint for Item 1156',
               sourceQuestId: '67b892bd55eaf7b06d011436',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dc692459777137212e12',
+                          name: 'Streets of Tarkov',
+                      },
+                      positions: [
+                          {
+                              x: 23.383,
+                              y: 1.271,
+                              z: 106.101,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68e8d8c79a957773413b115f',
+              ],
           },
       ],
       mutuallyExclusiveQuestPairs: [
@@ -1512,6 +2651,75 @@
               type: 'main',
               description: 'Learn more about the people leaving strange symbols in Tarkov',
               sourceQuestId: '68e79a92aded99fd1a06023c',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '56f40101d2720b2a4d8b45d6',
+                          name: 'Customs',
+                      },
+                      positions: [
+                          {
+                              x: 183.114,
+                              y: 5.9715,
+                              z: 182.225,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '5704e3c2d2720bac5b8b4567',
+                          name: 'Woods',
+                      },
+                      positions: [
+                          {
+                              x: -90.47095,
+                              y: 12.579,
+                              z: -716.927,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '5704e554d2720bac5b8b456e',
+                          name: 'Shoreline',
+                      },
+                      positions: [
+                          {
+                              x: 243.23439,
+                              y: -63.480495,
+                              z: 438.24542,
+                          },
+                          {
+                              x: 245.37697,
+                              y: -63.594597,
+                              z: 435.81012,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '5704e5fad2720bc05b8b4567',
+                          name: 'Reserve',
+                      },
+                      positions: [
+                          {
+                              x: -154.682,
+                              y: -8.4762,
+                              z: 71.16101,
+                          },
+                          {
+                              x: -123.26599,
+                              y: -13.687,
+                              z: 30.791016,
+                          },
+                          {
+                              x: 191.30103,
+                              y: -6.058,
+                              z: -227.43498,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68bc19ad0be47ffe301db8a0',
@@ -1524,6 +2732,24 @@
               type: 'main',
               description: 'Learn more about the cultists\' victim from the torture room',
               sourceQuestId: '68588ec88b0cb7b6f80f9339',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e4dad2720bb55b8b4567',
+                          name: 'Lighthouse',
+                      },
+                      positions: [
+                          {
+                              x: -301.8365,
+                              y: 0.5618,
+                              z: -315.2741,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68bc19ad0be47ffe301db8a0',
+              ],
           },
           {
               id: '68bc344f639c10be50558d6a',
@@ -1543,18 +2769,72 @@
               type: 'main',
               description: 'Investigate the victim\'s apartment',
               sourceQuestId: '68588eca1d2ea426e9085c29',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dc692459777137212e12',
+                          name: 'Streets of Tarkov',
+                      },
+                      positions: [
+                          {
+                              x: -55.5792,
+                              y: 10.0641,
+                              z: -155.3683,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68bc344f639c10be50558d6a',
+              ],
           },
           {
               id: '68e2f43f658e1944967717d6',
               type: 'main',
               description: 'Obtain the victim\'s first audio tape',
               sourceQuestId: '68588eca1d2ea426e9085c29',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dc692459777137212e12',
+                          name: 'Streets of Tarkov',
+                      },
+                      positions: [
+                          {
+                              x: -55.169,
+                              y: 10.0618,
+                              z: -155.056,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68bc344f639c10be50558d6a',
+              ],
           },
           {
               id: '68e2f412da3da7800550bcca',
               type: 'main',
               description: 'Obtain and read the book that the cultists planted with Igor',
               sourceQuestId: '68588eca1d2ea426e9085c29',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dc692459777137212e12',
+                          name: 'Streets of Tarkov',
+                      },
+                      positions: [
+                          {
+                              x: -56.9195,
+                              y: 10.5607,
+                              z: -152.9323,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68e2f43f658e1944967717d6',
+              ],
           },
           {
               id: '68bc47ec6de448aac12c22e9',
@@ -1580,6 +2860,62 @@
               type: 'main',
               description: 'Obtain more information on the Eye of the World',
               sourceQuestId: '68588ed2b2a45312020df028',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '56f40101d2720b2a4d8b45d6',
+                          name: 'Customs',
+                      },
+                      positions: [
+                          {
+                              x: 183.263,
+                              y: 5.976,
+                              z: 184.846,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '5704e5fad2720bc05b8b4567',
+                          name: 'Reserve',
+                      },
+                      positions: [
+                          {
+                              x: -154.96997,
+                              y: -8.594122,
+                              z: 76.86499,
+                          },
+                          {
+                              x: -121.526,
+                              y: -13.651,
+                              z: 25.575012,
+                          },
+                          {
+                              x: 189.42358,
+                              y: -6.2035,
+                              z: -227.17848,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '5714dc692459777137212e12',
+                          name: 'Streets of Tarkov',
+                      },
+                      positions: [
+                          {
+                              x: -132.5416,
+                              y: 8.7219,
+                              z: 269.8944,
+                          },
+                          {
+                              x: 186.3054,
+                              y: 1.154,
+                              z: 226.2638,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68bc4e7c6152f6fbaa4f1201',
@@ -1592,6 +2928,29 @@
               type: 'main',
               description: 'Investigate the area around the Sordi communications tower',
               sourceQuestId: '68588ed4257202ddee073e07',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e554d2720bac5b8b456e',
+                          name: 'Shoreline',
+                      },
+                      positions: [
+                          {
+                              x: -710.00305,
+                              y: -29.730698,
+                              z: 106.805,
+                          },
+                          {
+                              x: 293.81525,
+                              y: -56.215897,
+                              z: 121.8376,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68bc4e7c6152f6fbaa4f1201',
+              ],
           },
           {
               id: '68bc5954ea85c1ca2df2c19c',
@@ -1610,6 +2969,24 @@
               type: 'main',
               description: 'Investigate the cultists\' house marked with the Eye of the World',
               sourceQuestId: '68588ed4257202ddee073e07',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e3c2d2720bac5b8b4567',
+                          name: 'Woods',
+                      },
+                      positions: [
+                          {
+                              x: -135.30298,
+                              y: 10.874,
+                              z: -684.219,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68bc683e2e2cb4ecf0c534e8',
+              ],
           },
           {
               id: '68bc6bb66bdc2ed0e15d1762',
@@ -1622,6 +2999,24 @@
               type: 'main',
               description: 'Investigate the ransacked cultist room in the chalet',
               sourceQuestId: '68588ed5c7a9b3b530005ec8',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e4dad2720bb55b8b4567',
+                          name: 'Lighthouse',
+                      },
+                      positions: [
+                          {
+                              x: -74.4043,
+                              y: 21.962,
+                              z: -67.7018,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68bc6bb66bdc2ed0e15d1762',
+              ],
           },
           {
               id: '68bc6cda0fd9f69c1c860815',
@@ -1641,6 +3036,24 @@
               type: 'main',
               description: 'Locate and obtain the key mentioned in the victim\'s note',
               sourceQuestId: '68588ed5c7a9b3b530005ec8',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e4dad2720bb55b8b4567',
+                          name: 'Lighthouse',
+                      },
+                      positions: [
+                          {
+                              x: -94.951,
+                              y: 18.599,
+                              z: -16.103,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68e3cfb56d2dff9ad6b618a4',
+              ],
           },
           {
               id: '68bc6fe3131e42073d622dc1',
@@ -1659,6 +3072,21 @@
               type: 'main',
               description: 'Locate and obtain K. Arshavin\'s pass',
               sourceQuestId: '690413d50750895a590a3bbd',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e4dad2720bb55b8b4567',
+                          name: 'Lighthouse',
+                      },
+                      positions: [
+                          {
+                              x: -94.951,
+                              y: 18.599,
+                              z: -16.103,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68bc7db61eac78aabb22522c',
@@ -1701,6 +3129,21 @@
               type: 'main',
               description: 'Collect the flash drive from the ARRS station',
               sourceQuestId: '6914d59b1bd36f988e0d95bc',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dbc024597771384a510d',
+                          name: 'Interchange',
+                      },
+                      positions: [
+                          {
+                              x: -204.2706,
+                              y: 17.9604,
+                              z: -363.6267,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '691509592ce11cbec81adf13',
@@ -1719,18 +3162,63 @@
               type: 'main',
               description: 'Collect the flash drive from the ARRS station',
               sourceQuestId: '68588edc157cc3165608f2b7',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dbc024597771384a510d',
+                          name: 'Interchange',
+                      },
+                      positions: [
+                          {
+                              x: -204.2706,
+                              y: 17.9604,
+                              z: -363.6267,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68e5976a0a045554d26a7d8c',
               type: 'main',
               description: 'Investigate ARRS Station 14-4 KORD thoroughly',
               sourceQuestId: '68588ede90466842410d7bb8',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dbc024597771384a510d',
+                          name: 'Interchange',
+                      },
+                      positions: [
+                          {
+                              x: -204.1462,
+                              y: 18.517,
+                              z: -356.9037,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '690420e9f34c0074532b1aa2',
               type: 'main',
               description: 'Find a way to disconnect the station from external agents',
               sourceQuestId: '68588edf975681ee130def28',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dbc024597771384a510d',
+                          name: 'Interchange',
+                      },
+                      positions: [
+                          {
+                              x: -208.9501,
+                              y: 18.3181,
+                              z: -356.9626,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '690a144cb3bb1e6f6cb9b95d',
@@ -1800,12 +3288,45 @@
               type: 'main',
               description: 'Read the note on Kozlov\'s door',
               sourceQuestId: '68f0f54bdae477041501acfc',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '56f40101d2720b2a4d8b45d6',
+                          name: 'Customs',
+                      },
+                      positions: [
+                          {
+                              x: 231.3822,
+                              y: 1.3087,
+                              z: 160.72774,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68f0f7d9a3fa68269236e047',
+              ],
           },
           {
               id: '68f10c6d450cc4e461d7d95b',
               type: 'main',
               description: 'Find out what Kozlov was involved in',
               sourceQuestId: '68f0f54d0a378517c900226e',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '56f40101d2720b2a4d8b45d6',
+                          name: 'Customs',
+                      },
+                      positions: [
+                          {
+                              x: 227.4276,
+                              y: 0.7783,
+                              z: 160.0569,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68f0ff6bb0c5f1c1e59ee772',
@@ -1820,6 +3341,21 @@
               description: 'Figure out where to get Kozlov\'s key',
               sourceQuestId: '68f0f54d0a378517c900226e',
               parentObjectiveId: '68f10c6d450cc4e461d7d95b',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '56f40101d2720b2a4d8b45d6',
+                          name: 'Customs',
+                      },
+                      positions: [
+                          {
+                              x: 230.1071,
+                              y: 0.894052,
+                              z: 154.58746,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68f10ca30e1534718d91279f',
@@ -1852,6 +3388,34 @@
               type: 'main',
               description: 'Learn more about Skier\'s accomplice',
               sourceQuestId: '68f0f5516871d33422038cd2',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dc692459777137212e12',
+                          name: 'Streets of Tarkov',
+                      },
+                      positions: [
+                          {
+                              x: 99.92601,
+                              y: 0.93600273,
+                              z: 138.12097,
+                          },
+                          {
+                              x: 100.66301,
+                              y: 1.0850029,
+                              z: 134.97427,
+                          },
+                          {
+                              x: 102.812,
+                              y: 1.1290026,
+                              z: 140.20598,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68f117d2c52671056c769396',
+              ],
           },
           {
               id: '6907e6e7dfe4440eca8e7c4b',
@@ -1859,12 +3423,58 @@
               description: 'Investigate the apartment',
               sourceQuestId: '68f0f5516871d33422038cd2',
               parentObjectiveId: '68f11ad800eefa59290cede0',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dc692459777137212e12',
+                          name: 'Streets of Tarkov',
+                      },
+                      positions: [
+                          {
+                              x: 99.309006,
+                              y: 1.5800028,
+                              z: 138.68698,
+                          },
+                          {
+                              x: 103.003006,
+                              y: 1.5840025,
+                              z: 134.82298,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68f117d2c52671056c769396',
+              ],
           },
           {
               id: '68f11ad800eefa59290cede0',
               type: 'main',
               description: 'Read the documents in Skier\'s accomplice\'s apartment',
               sourceQuestId: '68f0f5516871d33422038cd2',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dc692459777137212e12',
+                          name: 'Streets of Tarkov',
+                      },
+                      positions: [
+                          {
+                              x: 98.7619,
+                              y: 1.4140029,
+                              z: 137.49818,
+                          },
+                          {
+                              x: 100.26201,
+                              y: 0.99900293,
+                              z: 135.49698,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68f117d2c52671056c769396',
+              ],
           },
           {
               id: '68f11af4fdaaf4ef0473e514',
@@ -1895,12 +3505,48 @@
               type: 'main',
               description: 'Learn more about Anastasia',
               sourceQuestId: '68f0f556dae477041501acfe',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dc692459777137212e12',
+                          name: 'Streets of Tarkov',
+                      },
+                      positions: [
+                          {
+                              x: 226.78,
+                              y: 2.6019998,
+                              z: 223.432,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68f3c0bd71c8131919a831b9',
+              ],
           },
           {
               id: '68f3c0fa5c45556144c8ae24',
               type: 'main',
               description: 'Investigate the entrance to Anastasia\'s building',
               sourceQuestId: '68f0f556dae477041501acfe',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dc692459777137212e12',
+                          name: 'Streets of Tarkov',
+                      },
+                      positions: [
+                          {
+                              x: 226.8019,
+                              y: 2.658001,
+                              z: 223.5899,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68f3c0bd71c8131919a831b9',
+              ],
           },
           {
               id: '68f3c1a2c82e41734e534113',
@@ -1913,6 +3559,24 @@
               type: 'main',
               description: 'Search the ambush spot',
               sourceQuestId: '68f0f557ac6ab778470752ad',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '56f40101d2720b2a4d8b45d6',
+                          name: 'Customs',
+                      },
+                      positions: [
+                          {
+                              x: 280.046,
+                              y: 2.281,
+                              z: 135.0892,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68f3c1a2c82e41734e534113',
+              ],
           },
           {
               id: '68f3c383821de27bfba5655d',
@@ -1945,6 +3609,24 @@
               type: 'main',
               description: 'Investigate Reshala\'s bunkhouse',
               sourceQuestId: '68f0f55b6310272fc402e2dc',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '56f40101d2720b2a4d8b45d6',
+                          name: 'Customs',
+                      },
+                      positions: [
+                          {
+                              x: 85.7413,
+                              y: 2.2573,
+                              z: -102.5802,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68f3c3b9840a2e65ebc7fee1',
+              ],
           },
           {
               id: '68f3c4a12ae2a7bb9c6a7c8a',
@@ -1952,6 +3634,24 @@
               description: 'Obtain Reshala\'s work notes',
               sourceQuestId: '68f0f55b6310272fc402e2dc',
               parentObjectiveId: '68f3c48fd6712209faa7b385',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '56f40101d2720b2a4d8b45d6',
+                          name: 'Customs',
+                      },
+                      positions: [
+                          {
+                              x: 84.0841,
+                              y: 2.824,
+                              z: -105.86,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68f3c3b9840a2e65ebc7fee1',
+              ],
           },
           {
               id: '6907f9955766c2f7c917f84e',
@@ -1959,6 +3659,21 @@
               description: 'Obtain courier Pasha\'s belongings',
               sourceQuestId: '68f0f55b6310272fc402e2dc',
               parentObjectiveId: '68f3c48fd6712209faa7b385',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '56f40101d2720b2a4d8b45d6',
+                          name: 'Customs',
+                      },
+                      positions: [
+                          {
+                              x: 83.9509,
+                              y: 1.9557,
+                              z: -104.0642,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68f3c5703dba2961fcf0fa76',
@@ -1971,6 +3686,24 @@
               type: 'main',
               description: 'Locate and obtain Kozlov\'s evidence',
               sourceQuestId: '68f0f55ea607c91a6006cebb',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e554d2720bac5b8b456e',
+                          name: 'Shoreline',
+                      },
+                      positions: [
+                          {
+                              x: 302.37354,
+                              y: -55.817696,
+                              z: 118.79,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68f3c5703dba2961fcf0fa76',
+              ],
           },
       ],
       rewards: null,
@@ -2024,6 +3757,21 @@
               type: 'main',
               description: 'Figure out what happened to the BEAR squad',
               sourceQuestId: '68e3a3d2ff05916c250a898b',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '6733700029c367a3d40b02af',
+                          name: 'The Labyrinth',
+                      },
+                      positions: [
+                          {
+                              x: 8.548301,
+                              y: 0.0511,
+                              z: 3.1995006,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68e4dc6ce8f4a928b9c97683',
@@ -2045,6 +3793,24 @@
               description: 'Locate the traces of the BEAR squad in The Labyrinth',
               sourceQuestId: '68e3a3d2ff05916c250a898b',
               parentObjectiveId: '694a79ac3b98590cfb8423b0',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '6733700029c367a3d40b02af',
+                          name: 'The Labyrinth',
+                      },
+                      positions: [
+                          {
+                              x: -12.567916,
+                              y: 0.1175,
+                              z: -22.765644,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68e4dc6ce8f4a928b9c97683',
+              ],
           },
           {
               id: '68e4e506dbb7abb1bc047018',
@@ -2066,6 +3832,24 @@
               description: 'Gather more information about the squad',
               sourceQuestId: '68e3a3d2ff05916c250a898b',
               parentObjectiveId: '694a79ac3b98590cfb8423b0',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '6733700029c367a3d40b02af',
+                          name: 'The Labyrinth',
+                      },
+                      positions: [
+                          {
+                              x: 16.563803,
+                              y: 0.0461,
+                              z: 4.6572003,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68e4e5235f8c749cfca48679',
+              ],
           },
           {
               id: '68ffe508dcb52296aa8a4006',
@@ -2086,6 +3870,24 @@
               type: 'main',
               description: 'Listen to the audio tape from the office',
               sourceQuestId: '68e3a3d2ff05916c250a898b',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '6733700029c367a3d40b02af',
+                          name: 'The Labyrinth',
+                      },
+                      positions: [
+                          {
+                              x: 8.548301,
+                              y: 0.0511,
+                              z: 3.1995006,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68e4e8b45fae2c907a1c4343',
+              ],
           },
           {
               id: '68ffe3c1a2925d6e5d85cc40',
@@ -2099,12 +3901,42 @@
               description: 'Locate and obtain the Labyrinth facility research report',
               sourceQuestId: '68e3a3e51edf1ca810009a99',
               parentObjectiveId: '68ffd719b3d6b70b0d469760',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e554d2720bac5b8b456e',
+                          name: 'Shoreline',
+                      },
+                      positions: [
+                          {
+                              x: -272.2697,
+                              y: -65.37669,
+                              z: 480.986,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68ffd719b3d6b70b0d469760',
               type: 'main',
               description: 'Read the Labyrinth facility research report',
               sourceQuestId: '68e3a3e51edf1ca810009a99',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e554d2720bac5b8b456e',
+                          name: 'Shoreline',
+                      },
+                      positions: [
+                          {
+                              x: -272.2697,
+                              y: -65.37669,
+                              z: 480.986,
+                          },
+                      ],
+                  },
+              ],
           },
       ],
       rewards: null,
@@ -2179,6 +4011,26 @@
               type: 'optional',
               description: 'Find any clues about Prapor\'s people\'s intentions',
               sourceQuestId: '67bc6acd21692c74e700bc66',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e4dad2720bb55b8b4567',
+                          name: 'Lighthouse',
+                      },
+                      positions: [
+                          {
+                              x: -57.383842,
+                              y: 39.8674,
+                              z: 456.27435,
+                          },
+                          {
+                              x: -55.57206,
+                              y: 39.5757,
+                              z: 461.51907,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '68f4de9df50153689f033322',
@@ -2269,6 +4121,54 @@
               type: 'main',
               description: 'Obtain the experimental signal jammer',
               sourceQuestId: '67bc86024e7dbc3aa202431b',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5b0fc42d86f7744a585f9105',
+                          name: 'The Lab',
+                      },
+                      positions: [
+                          {
+                              x: -231.465,
+                              y: 4.8372,
+                              z: -340.676,
+                          },
+                          {
+                              x: -213.42912,
+                              y: 1.141,
+                              z: -305.78516,
+                          },
+                          {
+                              x: -101.158,
+                              y: 0.942,
+                              z: -430.9481,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '6a294a5b5eb5f9a1700417b7',
+                          name: 'The Lab (Dark)',
+                      },
+                      positions: [
+                          {
+                              x: -231.465,
+                              y: 4.8372,
+                              z: -340.676,
+                          },
+                          {
+                              x: -213.42912,
+                              y: 1.141,
+                              z: -305.78516,
+                          },
+                          {
+                              x: -101.158,
+                              y: 0.942,
+                              z: -430.9481,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '67bc886390e71643f037a60f',
@@ -2331,6 +4231,34 @@
               type: 'optional',
               description: 'Obtain the Laboratory master pass',
               sourceQuestId: '67bc9970a23671dbdd023d38',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5b0fc42d86f7744a585f9105',
+                          name: 'The Lab',
+                      },
+                      positions: [
+                          {
+                              x: -269.087,
+                              y: 5.2523,
+                              z: -372.768,
+                          },
+                      ],
+                  },
+                  {
+                      map: {
+                          id: '6a294a5b5eb5f9a1700417b7',
+                          name: 'The Lab (Dark)',
+                      },
+                      positions: [
+                          {
+                              x: -269.087,
+                              y: 5.2523,
+                              z: -372.768,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '67bc9a1bee1bde80279ca7d4',
@@ -2409,6 +4337,21 @@
               type: 'optional',
               description: 'Collect the RFID card encryption device',
               sourceQuestId: '67bca04f21692c74e700bc72',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5714dc692459777137212e12',
+                          name: 'Streets of Tarkov',
+                      },
+                      positions: [
+                          {
+                              x: 226.529,
+                              y: -3.993,
+                              z: 56.992,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '67bca11cf4b9a801e92f1958',
@@ -2569,6 +4512,24 @@
               sourceQuestId: '67bdf8c066ca1d79a202463a',
               endingId: '68a6e8f1a7455e5e23099ad8',
               parentObjectiveId: '68f7eadf2379685b4546303d',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '65cc8f81a9aac3e77d0cfd3e',
+                          name: 'Terminal',
+                      },
+                      positions: [
+                          {
+                              x: 188.28198,
+                              y: -59.4224,
+                              z: -246.68597,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68f7eadf2379685b4546303d',
+              ],
           },
           {
               id: '68f7eb1280b4d1114f1acb5e',
@@ -2624,6 +4585,39 @@
               sourceQuestId: '67bdf8c066ca1d79a202463a',
               endingId: '68a6e8f1a7455e5e23099ad8',
               parentObjectiveId: '68f7eadf2379685b4546303d',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '65cc8f81a9aac3e77d0cfd3e',
+                          name: 'Terminal',
+                      },
+                      positions: [
+                          {
+                              x: -258.412,
+                              y: -59.087,
+                              z: 339.77002,
+                          },
+                          {
+                              x: 75.50342,
+                              y: -59.3632,
+                              z: -149.16022,
+                          },
+                          {
+                              x: 126.19397,
+                              y: -59.616,
+                              z: -417.664,
+                          },
+                          {
+                              x: 189.12903,
+                              y: -59.466,
+                              z: -243.00098,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68f7ed640efeca1d4e693371',
+              ],
           },
           {
               id: '68f7ef835b65e040bc7a1317',
@@ -2687,6 +4681,24 @@
               sourceQuestId: '67bdf8c066ca1d79a202463a',
               endingId: '68a6e8f1a7455e5e23099ad8',
               parentObjectiveId: '68f7eadf2379685b4546303d',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '65cc8f81a9aac3e77d0cfd3e',
+                          name: 'Terminal',
+                      },
+                      positions: [
+                          {
+                              x: 177.857,
+                              y: -59.523,
+                              z: 256.515,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68f7eeb4fc3c24f0eb31ab8f',
+              ],
           },
           {
               id: '68f8bac80d780029e9a1e4bb',
@@ -2695,6 +4707,24 @@
               sourceQuestId: '67bdf8c066ca1d79a202463a',
               endingId: '68a6e8f1a7455e5e23099ad8',
               parentObjectiveId: '68f7eadf2379685b4546303d',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '65cc8f81a9aac3e77d0cfd3e',
+                          name: 'Terminal',
+                      },
+                      positions: [
+                          {
+                              x: 177.84808,
+                              y: -59.524,
+                              z: 256.54114,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '68f8babc010865c5d0e0ae19',
+              ],
           },
           {
               id: '68f174e12488a7ab54dedeb7',
@@ -2812,6 +4842,21 @@
               type: 'main',
               description: 'Locate and obtain the Paradigm Shipping documentation',
               sourceQuestId: '69aaecdf174ff467ef0acc38',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e4dad2720bb55b8b4567',
+                          name: 'Lighthouse',
+                      },
+                      positions: [
+                          {
+                              x: 35.6381,
+                              y: 12.847803,
+                              z: -846.05145,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '69aaf0bd45c4183bf79bcb31',
@@ -2843,6 +4888,46 @@
               description: 'Locate and obtain the AMG-10 fluid on Reserve',
               sourceQuestId: '69b2b0cc0a7db6b331031267',
               parentObjectiveId: '69b2b143b6449f7050b302ed',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '5704e5fad2720bc05b8b4567',
+                          name: 'Reserve',
+                      },
+                      positions: [
+                          {
+                              x: -163.518,
+                              y: -9.223,
+                              z: -15.284973,
+                          },
+                          {
+                              x: -136.84998,
+                              y: -9.145,
+                              z: -22.442993,
+                          },
+                          {
+                              x: -133.02002,
+                              y: -9.038,
+                              z: -29.815002,
+                          },
+                          {
+                              x: -128.508,
+                              y: -4.945,
+                              z: 26.114014,
+                          },
+                          {
+                              x: -124.25568,
+                              y: -4.5758,
+                              z: 35.271698,
+                          },
+                          {
+                              x: -116.82703,
+                              y: -6.923,
+                              z: 47.955994,
+                          },
+                      ],
+                  },
+              ],
           },
           {
               id: '69b2b143b6449f7050b302ed',
@@ -2994,6 +5079,24 @@
               description: 'Inspect the crew living quarters in the icebreaker superstructure',
               sourceQuestId: '69baaaae8f45d6b3fa020ade',
               parentObjectiveId: '69bab59e8e59c8f34c271c22',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '69af492a4819ea4ba10a69c5',
+                          name: 'Icebreaker',
+                      },
+                      positions: [
+                          {
+                              x: -10.963701,
+                              y: 27.3713,
+                              z: 29.156105,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '69bab59e8e59c8f34c271c22',
+              ],
           },
           {
               id: '69bab5d9a808cc922348458b',
@@ -3145,18 +5248,72 @@
               type: 'main',
               description: 'Search the servers in compartment C-1',
               sourceQuestId: '69bbfae89ce356593c0e2f35',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '69af492a4819ea4ba10a69c5',
+                          name: 'Icebreaker',
+                      },
+                      positions: [
+                          {
+                              x: -4.012201,
+                              y: 34.8468,
+                              z: 30.685802,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '69bbfe405997a15939caf7c4',
+              ],
           },
           {
               id: '69bc101598f575dac79155a7',
               type: 'main',
               description: 'Search the area near the workstation in compartment C-1',
               sourceQuestId: '69bbfae89ce356593c0e2f35',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '69af492a4819ea4ba10a69c5',
+                          name: 'Icebreaker',
+                      },
+                      positions: [
+                          {
+                              x: -1.1245004,
+                              y: 35.0498,
+                              z: 29.427105,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '69bbfe405997a15939caf7c4',
+              ],
           },
           {
               id: '69bc101d3367f489d59e77ca',
               type: 'main',
               description: 'Search the shelves in compartment C-1',
               sourceQuestId: '69bbfae89ce356593c0e2f35',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '69af492a4819ea4ba10a69c5',
+                          name: 'Icebreaker',
+                      },
+                      positions: [
+                          {
+                              x: -3.0112014,
+                              y: 35.4981,
+                              z: 31.055103,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '69bbfe405997a15939caf7c4',
+              ],
           },
           {
               id: '69bc0b6069651f9af0993d2c',
@@ -3196,6 +5353,24 @@
               type: 'main',
               description: 'Inspect the upper decks of the icebreaker superstructure',
               sourceQuestId: '69bbfae89ce356593c0e2f35',
+              possibleLocations: [
+                  {
+                      map: {
+                          id: '69af492a4819ea4ba10a69c5',
+                          name: 'Icebreaker',
+                      },
+                      positions: [
+                          {
+                              x: -5.466201,
+                              y: 35.8065,
+                              z: 29.636604,
+                          },
+                      ],
+                  },
+              ],
+              visibilityConditionIds: [
+                  '69bbfd1f4a8e7c1bc4896ea2',
+              ],
           },
           {
               id: '69bc1365df7ea56ae5b7ec73',

@@ -13,6 +13,7 @@
  *   not broken by wording/order changes on regeneration.
  * - EFT wiki (data/eft/story-wiki-objectives.json via scripts/eft-story-wiki.ts):
  *   the player-facing optional/required distinction, matched by fuzzy text.
+ * - Reviewed SPT pickup locations keyed by quest, condition, type and item.
  * - Curated (scripts/story-chapter-meta.json): chapter id/name/order/wikiLink/
  *   activation/requirements, stable-id narrative ordering, stage unlocks and
  *   evidenced optional corrections. Objective existence is NOT curated -
@@ -48,6 +49,7 @@ import {
   type ExpandedObjective,
   type JsonRecord,
 } from './lib/story-objectives.js';
+import { locationKey, markerData, readLocations } from './lib/story-locations.js';
 import { loadReference } from './lib/story-reference.js';
 
 export {
@@ -422,6 +424,21 @@ function main(): void {
     out[chapterId] = buildChapter(chapterId, meta, expansion, emitted.objectives);
   }
 
+  const locations = readLocations();
+  const objectives: StoryObjective[] = Object.values(out).flatMap((chapter) => chapter.objectives);
+  const known = new Set(objectives.map((objective) => objective.id));
+  for (const objective of objectives) {
+    const conditions = byId.get(objective.sourceQuestId)!.conditions.AvailableForFinish;
+    const condition = conditions.find((entry: JsonRecord) => entry.id === objective.id);
+    const key = locationKey(objective.sourceQuestId, condition);
+    if (!key || !locations[key]) continue;
+    const data = markerData(condition, locations[key], known);
+    if (!data) throw new Error('Unresolved story visibility for ' + objective.id);
+    Object.assign(objective, data);
+    delete locations[key];
+  }
+  if (Object.keys(locations).length)
+    throw new Error('Stale story locations. Re-run eft:story-locations.');
   reportMatchStats(stats, out);
   validateChapters(out);
   const payload = JSON.stringify(out, null, 2);
