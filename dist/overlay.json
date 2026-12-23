@@ -26121,8 +26121,8 @@
     }
   },
   "$meta": {
-    "version": "1.225",
-    "generated": "2026-12-19T08:27:46.749Z",
-    "sha256": "7a64e23b16df1d95e9169114aaebfca2f37b7bf23b8527ce81c1d6ffc0acb7a4"
+    "version": "1.226",
+    "generated": "2026-12-23T12:59:20.751Z",
+    "sha256": "0db452682e569df7084545473be74e6097f62fdd99eac9ffbe836754a0d19e75"
   }
 }
