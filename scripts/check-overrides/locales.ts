@@ -5,6 +5,7 @@ import {
   type LocaleValidationResult,
   printHeader,
   formatCountLabel,
+  formatValue,
   bold,
   dim,
   type EndpointCache,
@@ -16,6 +17,8 @@ import {
   validateLocaleOverrides,
   type LocaleOverlay,
 } from '../../src/lib/index.js';
+import { prefetch } from './prefetch.js';
+import { summaryOnly } from './summary.js';
 import { join } from 'path';
 import { srcDir } from './loaders.js';
 
@@ -47,6 +50,21 @@ const LOCALE_VERDICT_META: Record<
   },
 };
 
+function obsoleteLocalePatch({ verdict }: LocaleValidationResult): boolean {
+  return verdict === 'STALE' || verdict === 'REMOVED';
+}
+
+function printLocaleDetail(result: LocaleValidationResult): void {
+  const { entityType, entityId, field, overrideValue, bundleValue, message } = result;
+  console.log(`  - ${entityType}/${entityId} ${bold(field)}`);
+  if (overrideValue !== undefined) {
+    const bundle = bundleValue === undefined ? dim('(not found)') : formatValue(bundleValue);
+    console.log(`      override: ${formatValue(overrideValue)}`);
+    console.log(`      bundle:   ${bundle}`);
+  }
+  console.log(`      ${dim(message)}`);
+}
+
 export function printLocaleResults(locale: string, results: LocaleValidationResult[]): void {
   printHeader(`LOCALE OVERRIDES CHECK (${locale})`);
 
@@ -54,19 +72,13 @@ export function printLocaleResults(locale: string, results: LocaleValidationResu
     const subset = results.filter((r) => r.verdict === verdict);
     const meta = LOCALE_VERDICT_META[verdict];
     console.log(`${formatCountLabel(meta.label, subset.length, meta.color)} : ${meta.icon}`);
-    for (const r of subset) {
-      console.log(`  - ${r.entityType}/${r.entityId} ${bold(r.field)}`);
-      if (r.overrideValue !== undefined) {
-        console.log(`      override: ${r.overrideValue}`);
-        console.log(`      bundle:   ${r.bundleValue ?? dim('(not found)')}`);
-      }
-      console.log(`      ${dim(r.message)}`);
-    }
+    if (summaryOnly() && (verdict === 'NEEDED' || verdict === 'UNVERIFIABLE')) continue;
+    subset.forEach(printLocaleDetail);
     if (subset.length === 0) console.log(`  ${dim('None')}`);
     console.log();
   }
 
-  const obsolete = results.filter((r) => r.verdict === 'STALE' || r.verdict === 'REMOVED').length;
+  const obsolete = results.filter(obsoleteLocalePatch).length;
   if (obsolete > 0) {
     console.log(`${bold('RECOMMENDATION')} : ${icons.lightbulb}`);
     console.log(
@@ -83,29 +95,46 @@ export function printLocaleResults(locale: string, results: LocaleValidationResu
  * supported mode is therefore fetched and consulted before a patch is reported
  * as removed.
  */
-export async function checkLocaleOverrides(cache: EndpointCache): Promise<number> {
-  const localesDir = join(srcDir, 'overrides', 'locales');
-  const localeOverrides = loadAllJson5FromDir(localesDir);
-  const locales = Object.keys(localeOverrides).sort();
-  if (locales.length === 0) return 0;
-
-  let stale = 0;
-  for (const locale of locales) {
-    printProgress(`Fetching ${locale} locale bundles from tarkov.dev...`);
-    const bundles = await Promise.all(
-      SUPPORTED_GAME_MODES.map((mode) => fetchLocaleBundle(mode, locale, cache))
-    );
-    printSuccess(`Fetched ${locale} bundle for ${SUPPORTED_GAME_MODES.length} mode(s)\n`);
-
-    const results = validateLocaleOverrides(
-      locale,
-      localeOverrides[locale] as LocaleOverlay,
-      bundles
-    );
-    printLocaleResults(locale, results);
-    stale += results.filter(
-      (result) => result.verdict === 'STALE' || result.verdict === 'REMOVED'
-    ).length;
+export function prefetchLocaleOverrides(
+  cache: EndpointCache,
+  loadLocales = () => loadAllJson5FromDir(join(srcDir, 'overrides', 'locales')),
+  fetchBundle = fetchLocaleBundle
+) {
+  let localeOverrides;
+  try {
+    localeOverrides = loadLocales();
+  } catch (error) {
+    // Parsing now starts early too. Report failures only at the locale step.
+    return async () => {
+      throw error;
+    };
   }
-  return stale;
+  const locales = Object.keys(localeOverrides).sort();
+  // Each locale already fans out across every mode and translation endpoint.
+  const batchSize = 2;
+  const startBatch = (offset: number) =>
+    prefetch(locales.slice(offset, offset + batchSize), (locale) =>
+      Promise.all(SUPPORTED_GAME_MODES.map((mode) => fetchBundle(mode, locale, cache)))
+    );
+  const firstBatch = startBatch(0);
+
+  return async function checkLocaleOverrides(): Promise<number> {
+    let getBundles = firstBatch;
+    let stale = 0;
+    for (const [index, locale] of locales.entries()) {
+      if (index && index % batchSize === 0) getBundles = startBatch(index);
+      printProgress(`Fetching ${locale} locale bundles from tarkov.dev...`);
+      const bundles = await getBundles(locale);
+      printSuccess(`Fetched ${locale} bundle for ${SUPPORTED_GAME_MODES.length} mode(s)\n`);
+
+      const results = validateLocaleOverrides(
+        locale,
+        localeOverrides[locale] as LocaleOverlay,
+        bundles
+      );
+      printLocaleResults(locale, results);
+      stale += results.filter(obsoleteLocalePatch).length;
+    }
+    return stale;
+  };
 }

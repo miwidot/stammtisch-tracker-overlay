@@ -18,6 +18,7 @@ import {
   type AdditionResult,
   type EditionTaskReference,
 } from './task-additions.js';
+import { printInformationalSection, summaryOnly } from './summary.js';
 import { countRequirementTypes } from './gates.js';
 
 const STATUS_ICONS: Record<ValidationResult['status'], string> = {
@@ -42,6 +43,31 @@ type ResultPrintOptions = {
   overridePath?: string;
 };
 
+function printTaskDetails(result: ValidationResult): void {
+  const summary = summaryOnly();
+  const rows = visibleComparisons(result.comparison);
+  const details = summary
+    ? result.details.filter(
+        (detail) => detail.status === 'check' && !/unverified/i.test(detail.message)
+      )
+    : result.details;
+  if (summary && !rows.length && !details.length && result.status !== 'NOT_FOUND') return;
+  const icon = STATUS_ICONS[result.status];
+  console.log(`${bold(result.name)} ${dim(`(${result.id})`)} : ${icon}`);
+  for (const row of rows) {
+    console.log(`   ${row.field}: ${row.status.toUpperCase()} - ${row.reason}`);
+  }
+  for (const detail of details) {
+    const color = DETAIL_COLORS[detail.status];
+    console.log(`   ${color}${detail.message}${colors.reset}`);
+  }
+  console.log();
+}
+
+function visibleComparisons(rows: ValidationResult['comparison'] = []) {
+  return summaryOnly() ? rows.filter((row) => row.status === 'invalid') : rows;
+}
+
 export function printResults(
   results: ValidationResult[],
   options: ResultPrintOptions = {}
@@ -53,20 +79,7 @@ export function printResults(
 
   printHeader(title);
 
-  // Print details for each task
-  for (const result of results) {
-    const icon = STATUS_ICONS[result.status];
-    console.log(`${bold(result.name)} ${dim(`(${result.id})`)} : ${icon}`);
-
-    for (const row of result.comparison ?? []) {
-      console.log(`   ${row.field}: ${row.status.toUpperCase()} - ${row.reason}`);
-    }
-    for (const detail of result.details) {
-      const color = DETAIL_COLORS[detail.status];
-      console.log(`   ${color}${detail.message}${colors.reset}`);
-    }
-    console.log();
-  }
+  results.forEach(printTaskDetails);
 
   // Print summary
   printHeader(options.titlePrefix ? `${options.titlePrefix} SUMMARY` : 'SUMMARY');
@@ -74,7 +87,7 @@ export function printResults(
   const { stillNeeded, fixed, removedFromApi } = categorizeResults(results);
   const line = (r: ValidationResult) => `${r.name} (${r.id})`;
 
-  printCountSection(
+  printInformationalSection(
     'Not redundant; correctness requires supporting evidence',
     'yellow',
     stillNeeded.map(line),
@@ -136,11 +149,13 @@ export function printAdditionResults(
   printHeader(checkTitle);
 
   for (const result of results) {
+    const rows = visibleComparisons(result.comparison);
+    if (summaryOnly() && result.status === 'MISSING' && !result.adopted && !rows.length) continue;
     const icon = ADDITION_ICONS[result.status];
     const color = ADDITION_COLORS[result.status];
     console.log(`${bold(result.name)} ${dim(`(${result.key})`)} : ${icon}`);
     console.log(`   ${color}${result.message}${colors.reset}`);
-    for (const detail of result.comparison ?? []) {
+    for (const detail of rows) {
       console.log(`   ${detail.field}: ${detail.status.toUpperCase()} - ${detail.reason}`);
     }
     console.log();
@@ -157,7 +172,7 @@ export function printAdditionResults(
     byStatus('RESOLVED'),
     icons.success
   );
-  printCountSection('Still missing from API', 'yellow', byStatus('MISSING'), icons.warning);
+  printInformationalSection('Still missing from API', 'yellow', byStatus('MISSING'), icons.warning);
   printCountSection(
     'Needs review (identity, value or ambiguous name matches)',
     'yellow',

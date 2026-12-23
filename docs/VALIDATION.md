@@ -2,6 +2,11 @@
 
 Run `npm run check-overrides` to compare the overlay with current upstream data. The [maintenance quick start](../README.md#maintenance) lists the available gates and exit codes.
 
+Use `npm run check-overrides -- --summary` for section totals, review findings,
+stale entries and upstream problems. It omits routine comparisons and unverified
+field lists. Combine it with `--strict --fail-on-stale` or `--fail-on-upstream`
+without changing checks or exit codes. Omit `--summary` for per-field evidence.
+
 ## Shared and mode-specific corrections
 
 Mode-specific values that match upstream but cancel a different shared patch are
@@ -18,7 +23,7 @@ This command reports upstream comparison results and the limits of each check:
 
 ## Field and reference checks
 
-Every supplied field is reported, including nested objects, array members,
+By default, every supplied field is reported, including nested objects, array members,
 unknown extensions and unavailable upstream values. Items and crafts retain the
 upstream field format; task additions retain the existing adapted overlay
 contract for consumer compatibility. Format and reference checks validate item,

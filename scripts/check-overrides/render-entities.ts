@@ -8,6 +8,7 @@ import {
   type StoryChapterIssue,
   type SuppressionStaleness,
 } from '../../src/lib/index.js';
+import { printInformationalSection, summaryOnly } from './summary.js';
 
 function isFieldAncestor(ancestor: string, field: string): boolean {
   return ['.', '[', ':'].some((separator) => field.startsWith(`${ancestor}${separator}`));
@@ -50,17 +51,17 @@ export function printEntityResults(
     grouped.removedFromApi.map((r) => r.id),
     icons.error
   );
-  printCountSection(
+  printInformationalSection(
     'Not redundant; correctness requires supporting evidence',
     'yellow',
-    lines(grouped.stillNeeded),
+    summaryOnly() ? [] : lines(grouped.stillNeeded),
     icons.warning,
     grouped.stillNeeded.length
   );
   printCountSection(
     'Fixed upstream - safe to retire',
     'green',
-    lines(grouped.fixed),
+    summaryOnly() ? grouped.fixed.map((r) => r.id) : lines(grouped.fixed),
     icons.success,
     grouped.fixed.length
   );
@@ -77,18 +78,29 @@ export function printEntityResults(
     printCountSection('Identity/consistency problems', 'red', identityErrors, icons.error);
   }
 
-  const staleFieldsInNeededEntries = grouped.stillNeeded
+  const adopted = grouped.stillNeeded.filter((result) => result.adopted);
+  const staleFields = grouped.stillNeeded
     .filter((result) => result.adopted === undefined)
     .flatMap((result) =>
-      result.details.filter((detail) => isRetirableEntityField(detail, result.details))
-    ).length;
+      result.details
+        .filter((detail) => isRetirableEntityField(detail, result.details))
+        .map((detail) => `${result.id} ${detail.field}: ${detail.message}`)
+    );
+  if (summaryOnly()) {
+    if (adopted.length)
+      printCountSection(
+        'Duplicate additions upstream (review)',
+        'yellow',
+        adopted.map((r) => r.id),
+        icons.warning
+      );
+    if (staleFields.length)
+      printCountSection('Individual fields fixed upstream', 'yellow', staleFields, icons.sync);
+  }
 
   return {
     errors: grouped.removedFromApi.length + identityErrors.length,
-    stale:
-      grouped.fixed.length +
-      grouped.stillNeeded.filter((result) => result.adopted).length +
-      staleFieldsInNeededEntries,
+    stale: grouped.fixed.length + adopted.length + staleFields.length,
   };
 }
 
@@ -140,7 +152,7 @@ export function printSuppressionResults(results: SuppressionStaleness[]): { stal
     stale.map((r) => `${r.taskId}${r.objectiveId ? ` / ${r.objectiveId}` : ''}: ${r.message}`),
     icons.warning
   );
-  printCountSection(
+  printInformationalSection(
     'Suppressions still relevant',
     'green',
     live.map((r) => `${r.taskId}${r.objectiveId ? ` / ${r.objectiveId}` : ''}: ${r.message}`),

@@ -1,5 +1,4 @@
 import {
-  type EndpointCache,
   type GameMode,
   type TaskDataWithRequirementCounts,
   fetchTasksWithRequirementCounts,
@@ -39,33 +38,13 @@ import { checkModeOverrides, checkSharedTaskOverrides } from './task-retirement.
 import { type TasksByMode, type ValidationGateCounts, getValidationExitCode } from './gates.js';
 import { printDivergenceCoverage, printDivergenceReport } from './divergences.js';
 import { assertComparisonCoverage } from '../../src/lib/comparison-coverage.js';
-import { checkAdditionContracts } from '../check-addition-contracts.js';
+import { checkAdditionContracts, fetchContractContext } from '../check-addition-contracts.js';
 import { checkEntityData, checkMapData, checkStoryData, checkSuppressions } from './entities.js';
 import { checkSupplements } from '../check-supplements.js';
 import { printReferenceCrossCheck } from './reference.js';
-import { checkLocaleOverrides } from './locales.js';
-
-/**
- * Fetch tasks once per game mode. The base pass and the mode loop both need
- * regular-mode data; without memoization the (large) regular-mode payloads
- * would be downloaded twice in a single run.
- */
-function createTaskFetcher(
-  endpoints: EndpointCache
-): (mode?: GameMode) => Promise<TaskDataWithRequirementCounts> {
-  const cache = new Map<GameMode, Promise<TaskDataWithRequirementCounts>>();
-  return (mode: GameMode = 'regular') => {
-    let tasks = cache.get(mode);
-    if (!tasks) {
-      tasks = fetchTasksWithRequirementCounts(mode, endpoints).catch((error) => {
-        cache.delete(mode);
-        throw error;
-      });
-      cache.set(mode, tasks);
-    }
-    return tasks;
-  };
-}
+import { prefetchLocaleOverrides } from './locales.js';
+import { prefetch } from './prefetch.js';
+import { reportSection } from './summary.js';
 
 function checkModeAdditions(
   mode: GameMode,
@@ -95,7 +74,7 @@ function checkSharedModeAdditions(
 }
 
 async function checkModeTasks(
-  getTasksForMode: ReturnType<typeof createTaskFetcher>,
+  getTasksForMode: (mode: GameMode) => Promise<TaskDataWithRequirementCounts>,
   overrides: Record<string, TaskOverride>,
   additions: Record<string, TaskAddition>,
   resolvedSharedKeys: Set<string>,
@@ -206,14 +185,14 @@ function printGateProblems({
 }
 
 /**
- * Main validation function
+ * --summary keeps section totals, review findings and gate diagnostics while
+ * omitting routine field comparisons. It never changes which checks run.
  */
 export async function main(): Promise<void> {
   const strict = process.argv.includes('--strict');
   const failOnStale = process.argv.includes('--fail-on-stale');
   const failOnUpstream = process.argv.includes('--fail-on-upstream');
   const cache = createEndpointCache();
-  const getTasksForMode = createTaskFetcher(cache);
   /** Problems that mean data is being served wrong or the overlay is inconsistent. */
   let actionable = 0;
   /** Overlay entries or fields now supplied upstream and safe to remove. */
@@ -246,7 +225,15 @@ export async function main(): Promise<void> {
     printSuccess(`Found ${additionsCount} task addition(s) and ${editionsCount} edition(s)\n`);
 
     printProgress('Fetching current data from tarkov.dev API...');
-    const { tasks: apiTasks } = await getTasksForMode();
+    // Reuse the regular snapshot for the base pass. Each mode can start its
+    // contract requests as soon as its own task snapshot is ready.
+    const getTasksForMode = prefetch(SUPPORTED_GAME_MODES, (mode) =>
+      fetchTasksWithRequirementCounts(mode, cache)
+    );
+    const getContext = prefetch(SUPPORTED_GAME_MODES, async (mode) =>
+      fetchContractContext(mode, (await getTasksForMode(mode)).tasks, cache)
+    );
+    const { tasks: apiTasks } = await getTasksForMode('regular');
     printSuccess(`Fetched ${apiTasks.length} tasks from API\n`);
 
     // Collect every override group for the reference cross-check below.
@@ -277,22 +264,23 @@ export async function main(): Promise<void> {
 
     actionable += checkModeDivergences(overrides, apiTasksByMode, modeOverridesByMode);
 
-    const contractCounts = await checkAdditionContracts(
-      srcDir,
-      apiTasksByMode,
-      undefined,
-      undefined,
-      cache
+    // Entity and map checks reuse the warmed endpoints. Supplements also
+    // need the item IDs collected by checkEntityData, so keep reports serial.
+    const checkLocaleOverrides = prefetchLocaleOverrides(cache);
+    const contractCounts = await reportSection('Addition contracts', () =>
+      checkAdditionContracts(srcDir, apiTasksByMode, getContext, undefined, cache)
     );
     const itemIdsByMode: Partial<Record<GameMode, ReadonlySet<string>>> = {};
     const entityCounts = await checkEntityData(srcDir, itemIdsByMode, cache);
     const mapCounts = await checkMapData(srcDir, (mode) => fetchMapValidationData(mode, cache));
     const supplementCounts = {
-      ...(await checkSupplements(
-        srcDir,
-        (path, retry) => fetchTarkovEnvelope(path, retry, cache),
-        sourceTaskDataByMode,
-        itemIdsByMode
+      ...(await reportSection('Supplements', () =>
+        checkSupplements(
+          srcDir,
+          (path, retry) => fetchTarkovEnvelope(path, retry, cache),
+          sourceTaskDataByMode,
+          itemIdsByMode
+        )
       )),
       upstreamProblems: 0,
     };
@@ -314,7 +302,7 @@ export async function main(): Promise<void> {
     actionable += printReferenceCrossCheck(crossCheckGroups);
 
     printProgress('Checking locale overrides against tarkov.dev bundles...\n');
-    staleProblems += await checkLocaleOverrides(cache);
+    staleProblems += await checkLocaleOverrides();
 
     // Every problem that has a count gets its summary printed, so enabling one
     // gate never hides another's findings in a multi-thousand-line log. Only the

@@ -8,6 +8,7 @@ import {
   dim,
   categorizeDivergenceResults,
 } from '../../src/lib/index.js';
+import { printInformationalSection } from './summary.js';
 
 /**
  * Report the mode-divergence registry against every recorded upstream mode.
@@ -34,7 +35,7 @@ export function printDivergenceCoverage(registry: Record<string, TaskDivergence>
     }
   }
 
-  printCountSection(
+  printInformationalSection(
     'Unverified mode values (capture/proof needed; not assumed from upstream)',
     'yellow',
     missing,
@@ -86,19 +87,19 @@ export function printDivergenceReport(results: DivergenceResult[]): { actionable
     icons.warning
   );
 
-  printCountSection(
+  printInformationalSection(
     'Overrides doing necessary work',
     'green',
     grouped.active.map(describe),
     icons.success
   );
-  printCountSection(
+  printInformationalSection(
     'Redundant guards - upstream currently correct, KEEP for flip protection',
     'cyan',
     grouped.redundant.map(describe),
     icons.info
   );
-  printCountSection(
+  printInformationalSection(
     'Upstream already correct, no override needed',
     'green',
     grouped.upstreamCorrect.map(
@@ -109,7 +110,7 @@ export function printDivergenceReport(results: DivergenceResult[]): { actionable
   );
 
   if (grouped.notInMode.length > 0) {
-    printCountSection(
+    printInformationalSection(
       'Registered field not applicable (task absent from that mode)',
       'cyan',
       grouped.notInMode.map((r) => `${r.taskName} (${r.taskId}) ${r.mode}.${r.field}`),
