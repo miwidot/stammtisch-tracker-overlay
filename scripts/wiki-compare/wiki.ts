@@ -141,6 +141,98 @@ const ROMAN_TIERS = new Map([
   ['iv', 4],
 ]);
 
+type LoyaltyTier = { index: number; level: number };
+type LoyaltyGates = WikiTaskData['traderLoyalty'];
+
+function loyaltyTiers(text: string): LoyaltyTier[] {
+  const tiers: LoyaltyTier[] = [];
+  // Only tiers paired with loyalty count, never a player level or building floor.
+  for (const match of text.matchAll(
+    /\bloyalty\s+level\s*(\d+|iv|i{1,3})\b|\blevel\s*(\d+|iv|i{1,3})\s+loyalty\b/gi
+  )) {
+    const value = match[1] ?? match[2];
+    const level = ROMAN_TIERS.get(value.toLowerCase()) ?? Number(value);
+    if (Number.isInteger(level) && level >= 1 && level <= 4) {
+      tiers.push({ index: match.index, level });
+    }
+  }
+  return tiers;
+}
+
+function traderWords(text: string): string[] {
+  return text
+    .toLowerCase()
+    .split(/[^a-z0-9_]+/)
+    .filter(Boolean);
+}
+
+// Token equality handles punctuation without matching "BTR Driver" inside
+// "NotBTR Driver" or building a regular expression from wiki text.
+function createTraderMatcher(names: Iterable<string>) {
+  const traders = Array.from(names, (trader) => ({ trader, parts: traderWords(trader) })).filter(
+    ({ parts }) => parts.length > 0
+  );
+
+  return (span: string): string[] => {
+    const words = traderWords(span);
+    const found: Array<{ trader: string; at: number }> = [];
+    for (const { trader, parts } of traders) {
+      const at = words.findIndex((_, i) => parts.every((part, j) => words[i + j] === part));
+      if (at !== -1) found.push({ trader, at });
+    }
+    return found.sort((a, b) => a.at - b.at).map(({ trader }) => trader);
+  };
+}
+
+// Unequal counts can mean several traders share one tier. Use the first
+// mention to decide which side of each tier contains its traders.
+function matchTierSpans(
+  text: string,
+  tiers: LoyaltyTier[],
+  named: string[],
+  namedInOrder: (span: string) => string[]
+): LoyaltyGates {
+  const traderFirst = namedInOrder(text.slice(0, tiers[0].index)).length > 0;
+  const remaining = new Set(named);
+  const gates: LoyaltyGates = [];
+  for (const [i, tier] of tiers.entries()) {
+    // An absent neighbor lets slice extend to that end of the line.
+    const span = traderFirst
+      ? text.slice(tiers[i - 1]?.index, tier.index)
+      : text.slice(tier.index, tiers[i + 1]?.index);
+    for (const trader of namedInOrder(span)) {
+      remaining.delete(trader);
+      gates.push({ trader, level: tier.level });
+    }
+  }
+  // Preserve names outside every span at the trailing or leading tier.
+  const fallback = traderFirst ? tiers[tiers.length - 1] : tiers[0];
+  for (const trader of remaining) gates.push({ trader, level: fallback.level });
+  return gates;
+}
+
+function loyaltyGatesForLine(
+  text: string,
+  namedInOrder: (span: string) => string[],
+  giver?: string
+): LoyaltyGates {
+  if (!LOYALTY_MENTION.test(text)) return [];
+  const tiers = loyaltyTiers(text);
+  if (tiers.length === 0) return [];
+
+  const named = namedInOrder(text);
+  if (named.length === 0) {
+    // An infobox attribution must remain distinguishable from a quoted gate.
+    return giver ? [{ trader: giver, level: tiers[0].level, inferredTrader: true }] : [];
+  }
+  if (tiers.length === 1) return named.map((trader) => ({ trader, level: tiers[0].level }));
+  // Pair equal counts in mention order even if the wording switches mid-line.
+  if (named.length === tiers.length) {
+    return named.map((trader, i) => ({ trader, level: tiers[i].level }));
+  }
+  return matchTierSpans(text, tiers, named, namedInOrder);
+}
+
 /**
  * Trader loyalty gates from a wiki Requirements section.
  *
@@ -164,102 +256,19 @@ export function parseTraderLoyalty(
   const known = new Map<string, string>();
   for (const name of traderNames) known.set(name.toLowerCase(), name);
 
-  const out: Array<{ trader: string; level: number; inferredTrader?: boolean }> = [];
+  const namedInOrder = createTraderMatcher(known.values());
+  const giver = questGiver && known.get(questGiver.toLowerCase());
+  const gates: LoyaltyGates = [];
   const seen = new Set<string>();
-  const add = (trader: string, level: number, inferredTrader = false) => {
-    const key = `${trader}:${level}`;
-    if (seen.has(key)) return;
-    seen.add(key);
-    out.push(inferredTrader ? { trader, level, inferredTrader } : { trader, level });
-  };
-
   for (const line of requirements) {
-    const text = stripWikiMarkup(line);
-    if (!LOYALTY_MENTION.test(text)) continue;
-
-    // Match the tier paired with loyalty, not a player level or building floor.
-    // A line can carry more than one gate ("Loyalty Level 3 with Prapor and
-    // Loyalty Level 2 with Skier"), so collect every tier with its position
-    // rather than taking the first and applying it to the whole line.
-    const tiers: Array<{ index: number; level: number }> = [];
-    for (const match of text.matchAll(
-      /\bloyalty\s+level\s*(\d+|iv|i{1,3})\b|\blevel\s*(\d+|iv|i{1,3})\s+loyalty\b/gi
-    )) {
-      const value = match[1] ?? match[2];
-      if (!value) continue;
-      const level = ROMAN_TIERS.get(value.toLowerCase()) ?? Number(value);
-      if (!Number.isInteger(level) || level < 1 || level > 4) continue;
-      tiers.push({ index: match.index, level });
-    }
-    if (tiers.length === 0) continue;
-
-    // Tokenized per span: punctuation and wiki markup collapse to single spaces, so
-    // a known name matches only on whole-word boundaries and "NotBTR Driver" cannot
-    // match "BTR Driver". Token equality is used rather than a constructed pattern,
-    // so no regular expression is ever built from wiki text.
-    const namedInOrder = (span: string): string[] => {
-      const words = span
-        .toLowerCase()
-        .split(/[^a-z0-9_]+/)
-        .filter(Boolean);
-      const found: Array<{ trader: string; at: number }> = [];
-      for (const [lower, canonical] of known) {
-        const parts = lower.split(/[^a-z0-9_]+/).filter(Boolean);
-        if (parts.length === 0) continue;
-        for (let i = 0; i + parts.length <= words.length; i += 1) {
-          if (parts.every((part, j) => words[i + j] === part)) {
-            found.push({ trader: canonical, at: i });
-            break;
-          }
-        }
-      }
-      return found.sort((a, b) => a.at - b.at).map((entry) => entry.trader);
-    };
-
-    const named = namedInOrder(text);
-
-    if (named.length > 0) {
-      if (tiers.length === 1) {
-        // One tier governs the whole line, including "Level 4 with X, Y and Z".
-        for (const trader of named) add(trader, tiers[0].level);
-      } else if (named.length === tiers.length) {
-        // Equal counts: gates are written one per trader, so pair them in the order
-        // they appear. This holds for either word order - "Level 3 with Prapor and
-        // Level 2 with Skier" and "Prapor at Level 3 and Skier at Level 2" - and for
-        // a line that mixes the two, which a per-line order rule would mis-pair.
-        named.forEach((trader, i) => add(trader, tiers[i].level));
-      } else {
-        // Counts disagree, so fall back to reading each tier's own span. Which side
-        // of a tier its traders sit on is decided once per line from whether
-        // anything is named before the first tier.
-        const traderFirst = namedInOrder(text.slice(0, tiers[0].index)).length > 0;
-        const assigned = new Set<string>();
-        tiers.forEach((tier, i) => {
-          const span = traderFirst
-            ? text.slice(i === 0 ? 0 : tiers[i - 1].index, tier.index)
-            : text.slice(tier.index, tiers[i + 1]?.index ?? text.length);
-          for (const trader of namedInOrder(span)) {
-            assigned.add(trader);
-            add(trader, tier.level);
-          }
-        });
-        // A name outside every span still had a gate on this line. The fallback
-        // follows the line's order - the last tier when tiers trail their traders,
-        // the first when they lead - so it stays visible without inventing a tier
-        // from the opposite end of the sentence.
-        const fallback = (traderFirst ? tiers[tiers.length - 1] : tiers[0]).level;
-        for (const trader of named) if (!assigned.has(trader)) add(trader, fallback);
-      }
-    } else if (questGiver && known.has(questGiver.toLowerCase())) {
-      // "Must be Loyalty Level N to start this quest" - the tier belongs to the
-      // quest giver, which the sentence leaves implicit. That is an inference,
-      // not a quoted requirement, so mark it: trader loyalty is
-      // progression-critical, and a reviewer must be able to see which entries
-      // came from the sentence naming a trader and which came from the infobox.
-      add(known.get(questGiver.toLowerCase())!, tiers[0].level, true);
+    for (const gate of loyaltyGatesForLine(stripWikiMarkup(line), namedInOrder, giver)) {
+      const key = `${gate.trader}:${gate.level}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      gates.push(gate);
     }
   }
-  return out;
+  return gates;
 }
 
 /** The PMC faction gate ("This quest is only obtainable by [[USEC]] PMCs."). */
@@ -301,16 +310,14 @@ export function parseScavKarma(
   return undefined;
 }
 
-/** Remove linked names with a bounded Aho-Corasick matcher. */
-function removeLinkedNames(value: string, patterns: string[]): string | undefined {
-  if (patterns.length === 0) return value;
-  if (patterns.some((pattern) => pattern.length > MAX_LINK_PATTERN_LENGTH)) return undefined;
+type LinkNode = {
+  children: Map<string, number>;
+  failure: number;
+  outputLength: number;
+};
 
-  const nodes: Array<{
-    children: Map<string, number>;
-    failure: number;
-    outputLength: number;
-  }> = [{ children: new Map(), failure: 0, outputLength: 0 }];
+function buildLinkTrie(patterns: string[]): LinkNode[] | undefined {
+  const nodes: LinkNode[] = [{ children: new Map(), failure: 0, outputLength: 0 }];
 
   for (const pattern of patterns) {
     let nodeIndex = 0;
@@ -328,31 +335,37 @@ function removeLinkedNames(value: string, patterns: string[]): string | undefine
     nodes[nodeIndex].outputLength = Math.max(nodes[nodeIndex].outputLength, pattern.length);
   }
 
+  return nodes;
+}
+
+// Follow suffixes until the next character matches, or restart at the root.
+function advanceLinkMatcher(nodes: LinkNode[], index: number, character: string): number {
+  while (index !== 0 && !nodes[index].children.has(character)) {
+    index = nodes[index].failure;
+  }
+  return nodes[index].children.get(character) ?? 0;
+}
+
+function linkSuffixes(nodes: LinkNode[]): void {
   const queue: number[] = [...nodes[0].children.values()];
   for (let queueIndex = 0; queueIndex < queue.length; queueIndex += 1) {
     const nodeIndex = queue[queueIndex];
     for (const [character, childIndex] of nodes[nodeIndex].children) {
-      let fallback = nodes[nodeIndex].failure;
-      while (fallback !== 0 && !nodes[fallback].children.has(character)) {
-        fallback = nodes[fallback].failure;
-      }
-      nodes[childIndex].failure = nodes[fallback].children.get(character) ?? 0;
-      nodes[childIndex].outputLength = Math.max(
-        nodes[childIndex].outputLength,
-        nodes[nodes[childIndex].failure].outputLength
-      );
+      const suffix = advanceLinkMatcher(nodes, nodes[nodeIndex].failure, character);
+      const child = nodes[childIndex];
+      child.failure = suffix;
+      child.outputLength = Math.max(child.outputLength, nodes[suffix].outputLength);
       queue.push(childIndex);
     }
   }
+}
 
+// Mark both ends of each match so overlapping names are removed as a union.
+function linkRemovalRanges(value: string, nodes: LinkNode[]): Int32Array {
   const removalRanges = new Int32Array(value.length + 1);
   let nodeIndex = 0;
   for (let index = 0; index < value.length; index += 1) {
-    const character = value[index];
-    while (nodeIndex !== 0 && !nodes[nodeIndex].children.has(character)) {
-      nodeIndex = nodes[nodeIndex].failure;
-    }
-    nodeIndex = nodes[nodeIndex].children.get(character) ?? 0;
+    nodeIndex = advanceLinkMatcher(nodes, nodeIndex, value[index]);
     const matchLength = nodes[nodeIndex].outputLength;
     if (matchLength > 0) {
       removalRanges[index - matchLength + 1] += 1;
@@ -360,6 +373,18 @@ function removeLinkedNames(value: string, patterns: string[]): string | undefine
     }
   }
 
+  return removalRanges;
+}
+
+/** Remove linked names with a bounded Aho-Corasick matcher. */
+function removeLinkedNames(value: string, patterns: string[]): string | undefined {
+  if (patterns.length === 0) return value;
+  if (patterns.some((pattern) => pattern.length > MAX_LINK_PATTERN_LENGTH)) return undefined;
+
+  const nodes = buildLinkTrie(patterns);
+  if (!nodes) return undefined;
+  linkSuffixes(nodes);
+  const removalRanges = linkRemovalRanges(value, nodes);
   const characters: string[] = [];
   let activeRanges = 0;
   for (let index = 0; index < value.length; index += 1) {
@@ -522,54 +547,44 @@ export function parseObjectives(
   return objectives;
 }
 
+function rewardAmount(line: string, pattern: RegExp): number | undefined {
+  const amount = line.match(pattern)?.[1];
+  return amount ? Number(amount.replace(/,/g, '')) : undefined;
+}
+
+function parseReputation(line: string): TraderReputation | undefined {
+  const match = line.match(/(\w+)\s+Rep\s*\+?([0-9.]+)/i);
+  if (match) return { trader: match[1], value: Number(match[2]) };
+  return undefined;
+}
+
 function parseRewards(lines: string[]): WikiRewards {
-  let xp: number | undefined;
-  const reputations: TraderReputation[] = [];
-  let money: number | undefined;
-  const items: Array<{ name: string; count: number }> = [];
+  const raw = lines.map(stripWikiMarkup);
+  const rewards: WikiRewards = { xp: undefined, reputations: [], money: undefined, items: [], raw };
 
-  for (const line of lines) {
-    const clean = stripWikiMarkup(line);
-
-    const xpMatch = clean.match(/\+?([\d,]+)\s*EXP/i);
-    if (xpMatch && xpMatch[1]) {
-      xp = Number(xpMatch[1].replace(/,/g, ''));
+  for (const line of raw) {
+    const xp = rewardAmount(line, /\+?([\d,]+)\s*EXP/i);
+    if (xp !== undefined) {
+      rewards.xp = xp;
       continue;
     }
 
-    // Extract trader name and reputation value
-    // Wiki format: "[[Prapor]] Rep +0.02" or "Prapor Rep +0.02"
-    const repMatch = clean.match(/(\w+)\s+Rep\s*\+?([0-9.]+)/i);
-    if (repMatch && repMatch[1] && repMatch[2]) {
-      reputations.push({
-        trader: repMatch[1],
-        value: Number(repMatch[2]),
-      });
+    const rep = parseReputation(line);
+    if (rep) {
+      rewards.reputations.push(rep);
       continue;
     }
 
-    // Only take first rouble value (base amount, not IC bonuses)
-    if (money === undefined) {
-      const moneyMatch = clean.match(/([\d,]+)\s*Roubles/i);
-      if (moneyMatch && moneyMatch[1]) {
-        money = Number(moneyMatch[1].replace(/,/g, ''));
-        continue;
-      }
+    // Only the first rouble value is the base payout. Later lines may still be items.
+    if (rewards.money === undefined) {
+      rewards.money = rewardAmount(line, /([\d,]+)\s*Roubles/i);
+      if (rewards.money !== undefined) continue;
     }
 
-    const itemMatch = clean.match(new RegExp(`^(\\d+)\\s*(?:x|\\u00d7)\\s*(.+)$`, 'i'));
-    if (itemMatch && itemMatch[1] && itemMatch[2]) {
-      items.push({ count: Number(itemMatch[1]), name: itemMatch[2].trim() });
-    }
+    const item = line.match(/^(\d+)\s*(?:x|\u00d7)\s*(.+)$/i);
+    if (item) rewards.items.push({ count: Number(item[1]), name: item[2].trim() });
   }
-
-  return {
-    xp,
-    reputations,
-    money,
-    items,
-    raw: lines.map(stripWikiMarkup),
-  };
+  return rewards;
 }
 
 function parseRelatedQuestItems(wikitext: string): WikiRelatedItem[] {
@@ -600,12 +615,10 @@ function parseRelatedQuestItems(wikitext: string): WikiRelatedItem[] {
   };
 
   for (const line of lines) {
-    if (!inTable && /Related Quest Items/i.test(line)) {
-      inTable = true;
+    if (!inTable) {
+      inTable = /Related Quest Items/i.test(line);
       continue;
     }
-
-    if (!inTable) continue;
 
     const trimmed = line.trim();
     if (trimmed.startsWith('|}')) {
@@ -630,24 +643,8 @@ function parseRelatedQuestItems(wikitext: string): WikiRelatedItem[] {
   return items;
 }
 
-function parseInfoboxLinks(wikitext: string, field: string): string[] {
-  // Use [ \t]* instead of \s* to avoid matching newlines
-  const regex = new RegExp(`^\\|\\s*${escapeRegExp(field)}\\s*=[ \\t]*(.+)$`, 'mi');
-  const match = wikitext.match(regex);
-  if (!match || !match[1]) return [];
-  const value = match[1].trim();
-  const results: string[] = [];
-
-  const linkRegex = /\[\[([^|\]]+)/g;
-  let linkMatch: RegExpExecArray | null = linkRegex.exec(value);
-  while (linkMatch) {
-    if (linkMatch[1]) {
-      results.push(stripWikiMarkup(linkMatch[1]));
-    }
-    linkMatch = linkRegex.exec(value);
-  }
-
-  return results;
+function infoboxLinkTargets(value: string): string[] {
+  return Array.from(value.matchAll(/\[\[([^|\]]+)/g), (match) => stripWikiMarkup(match[1]));
 }
 
 function parseInfoboxValue(wikitext: string, field: string): string | undefined {
@@ -656,6 +653,34 @@ function parseInfoboxValue(wikitext: string, field: string): string | undefined 
   const match = wikitext.match(regex);
   if (!match || !match[1]) return undefined;
   return match[1].trim();
+}
+
+function parseInfoboxLinks(wikitext: string, field: string): string[] {
+  return infoboxLinkTargets(parseInfoboxValue(wikitext, field) ?? '');
+}
+
+function infoboxMaps(wikitext: string, mapAliasMap: Map<string, string>): string[] {
+  const maps = new Set<string>();
+  for (const field of ['location', 'map', 'maps', 'locations']) {
+    const value = parseInfoboxValue(wikitext, field);
+    if (!value) continue;
+
+    const links = infoboxLinkTargets(value);
+    if (links.length === 0) {
+      for (const map of extractMapsFromText(value, mapAliasMap)) maps.add(map);
+      continue;
+    }
+    for (const link of links) {
+      const canonical = mapAliasMap.get(normalizeMapName(link));
+      if (canonical && !isExcludedMapMention(value, link)) maps.add(canonical);
+    }
+  }
+  return [...maps];
+}
+
+function nextTaskLinks(wikitext: string): string[] {
+  const fields = ['next', 'next_task', 'next task', 'next_quest', 'next quest'];
+  return uniqueList(fields.flatMap((field) => parseInfoboxLinks(wikitext, field)));
 }
 
 export function parseWikiTask(
@@ -670,28 +695,7 @@ export function parseWikiTask(
   const requirements = extractSectionLines(wikitext, 'Requirements');
   const objectivesLines = extractSectionLines(wikitext, 'Objectives');
   const rewardsLines = extractSectionLines(wikitext, 'Rewards');
-  const mapFields = ['location', 'map', 'maps', 'locations'];
-  const mapsFromInfobox = new Set<string>();
-
-  for (const field of mapFields) {
-    const links = parseInfoboxLinks(wikitext, field);
-    for (const link of links) {
-      const canonical = mapAliasMap.get(normalizeMapName(link));
-      const rawValue = parseInfoboxValue(wikitext, field) ?? '';
-      if (canonical && !isExcludedMapMention(rawValue, link)) {
-        mapsFromInfobox.add(canonical);
-      }
-    }
-    if (links.length === 0) {
-      const rawValue = parseInfoboxValue(wikitext, field);
-      if (rawValue) {
-        for (const mapName of extractMapsFromText(rawValue, mapAliasMap)) {
-          mapsFromInfobox.add(mapName);
-        }
-      }
-    }
-  }
-
+  const maps = infoboxMaps(wikitext, mapAliasMap);
   const relatedItems = parseRelatedQuestItems(wikitext);
   const relatedRequiredItems = uniqueList(
     relatedItems.filter((item) => /required/i.test(item.requirement ?? '')).map((item) => item.name)
@@ -699,14 +703,6 @@ export function parseWikiTask(
   const relatedHandoverItems = uniqueList(
     relatedItems.filter((item) => /handover/i.test(item.requirement ?? '')).map((item) => item.name)
   );
-
-  const nextTasks = uniqueList([
-    ...parseInfoboxLinks(wikitext, 'next'),
-    ...parseInfoboxLinks(wikitext, 'next_task'),
-    ...parseInfoboxLinks(wikitext, 'next task'),
-    ...parseInfoboxLinks(wikitext, 'next_quest'),
-    ...parseInfoboxLinks(wikitext, 'next quest'),
-  ]);
 
   return {
     pageTitle,
@@ -722,8 +718,8 @@ export function parseWikiTask(
     factionName: parseFactionRequirement(requirements),
     scavKarma: parseScavKarma(requirements),
     previousTasks: parseInfoboxLinks(wikitext, 'previous'),
-    nextTasks,
-    maps: Array.from(mapsFromInfobox),
+    nextTasks: nextTaskLinks(wikitext),
+    maps,
     relatedItems,
     relatedRequiredItems,
     relatedHandoverItems,
@@ -731,25 +727,21 @@ export function parseWikiTask(
   };
 }
 
-export function printWikiData(wiki: WikiTaskData): void {
-  printHeader('WIKI EXTRACTION');
-  console.log(`${bold('Page')}: ${wiki.pageTitle}`);
+function printRevision(revision: NonNullable<WikiTaskData['lastRevision']>): void {
+  const revDate = new Date(revision.timestamp);
+  const daysAgo = Math.floor((Date.now() - revDate.getTime()) / (1000 * 60 * 60 * 24));
+  const dateStr = revDate.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
+  const isPost1_0 = revDate >= TARKOV_1_0_LAUNCH;
+  const freshness = isPost1_0 ? colorize('[POST-1.0]', 'green') : colorize('[PRE-1.0]', 'red');
+  console.log(`${bold('Last Edit')}: ${dateStr} (${daysAgo} days ago) ${freshness}`);
+  console.log(`  ${dim(`by ${revision.user}`)}`);
+}
 
-  // Show last revision info
-  if (wiki.lastRevision) {
-    const revDate = new Date(wiki.lastRevision.timestamp);
-    const daysAgo = Math.floor((Date.now() - revDate.getTime()) / (1000 * 60 * 60 * 24));
-    const dateStr = revDate.toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-    });
-    const isPost1_0 = revDate >= TARKOV_1_0_LAUNCH;
-    const freshness = isPost1_0 ? colorize('[POST-1.0]', 'green') : colorize('[PRE-1.0]', 'red');
-    console.log(`${bold('Last Edit')}: ${dateStr} (${daysAgo} days ago) ${freshness}`);
-    console.log(`  ${dim(`by ${wiki.lastRevision.user}`)}`);
-  }
-
+function printRequirements(wiki: WikiTaskData): void {
   console.log(`${bold('Requirements')}: ${wiki.requirements.length}`);
   for (const line of wiki.requirements) {
     console.log(`  - ${stripWikiMarkup(line)}`);
@@ -777,23 +769,36 @@ export function printWikiData(wiki: WikiTaskData): void {
   if (wiki.maps.length > 0) {
     console.log(`  ${dim(`Detected map(s): ${wiki.maps.join(', ')}`)}`);
   }
+}
 
-  console.log();
-  console.log(`${bold('Objectives')}: ${wiki.objectives.length}`);
-  for (const obj of wiki.objectives) {
+function printObjectives(objectives: WikiObjective[]): void {
+  console.log(`${bold('Objectives')}: ${objectives.length}`);
+  for (const obj of objectives) {
     const count = obj.count !== undefined ? ` (count: ${obj.count})` : '';
     console.log(`  - ${obj.text}${count}`);
   }
+}
 
-  console.log();
-  console.log(`${bold('Rewards')}: ${wiki.rewards.raw.length}`);
-  for (const reward of wiki.rewards.raw) {
+function printRewards(rewards: WikiRewards): void {
+  console.log(`${bold('Rewards')}: ${rewards.raw.length}`);
+  for (const reward of rewards.raw) {
     console.log(`  - ${reward}`);
   }
-  if (wiki.rewards.items.length > 0) {
-    console.log(`  ${dim(`Parsed ${wiki.rewards.items.length} reward item(s)`)}`);
+  if (rewards.items.length > 0) {
+    console.log(`  ${dim(`Parsed ${rewards.items.length} reward item(s)`)}`);
   }
+}
 
+export function printWikiData(wiki: WikiTaskData): void {
+  printHeader('WIKI EXTRACTION');
+  console.log(`${bold('Page')}: ${wiki.pageTitle}`);
+
+  if (wiki.lastRevision) printRevision(wiki.lastRevision);
+  printRequirements(wiki);
+  console.log();
+  printObjectives(wiki.objectives);
+  console.log();
+  printRewards(wiki.rewards);
   console.log();
   if (wiki.previousTasks.length > 0) {
     console.log(`${bold('Previous Tasks')}: ${wiki.previousTasks.join(', ')}`);
