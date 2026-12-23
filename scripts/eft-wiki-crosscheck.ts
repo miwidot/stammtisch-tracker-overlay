@@ -23,8 +23,6 @@
 import {
   isDirectExecution,
   sleep,
-  fetchTasks,
-  findTaskById,
   printHeader,
   printProgress,
   printSuccess,
@@ -35,7 +33,8 @@ import {
   icons,
   type TaskData,
 } from '../src/lib/index.js';
-import { loadReferenceTasks, parseModeArgs, writeJsonOutput } from './lib/eft-cli.js';
+import { loadComparisonTasks } from './eft-compare.js';
+import { parseModeArgs, writeJsonOutput } from './lib/eft-cli.js';
 import { numericDiscrepancies } from './lib/eft-comparison.js';
 import type { EftTask } from './lib/eft-reference.js';
 import { fetchWikitext } from './lib/wiki-api.js';
@@ -83,13 +82,20 @@ interface NumericDiscrepancy {
   eft: number;
 }
 
-function buildDiscrepancies(
+export function buildDiscrepancies(
   eftTasks: Map<string, EftTask>,
   apiTasks: TaskData[]
 ): NumericDiscrepancy[] {
+  const apiById = new Map<string, TaskData>();
+  for (const task of apiTasks) {
+    // Preserve the first match if the API repeats an ID.
+    const { id } = task;
+    if (!apiById.has(id)) apiById.set(id, task);
+  }
+
   const rows: NumericDiscrepancy[] = [];
   for (const eft of eftTasks.values()) {
-    const task = findTaskById(apiTasks, eft.id);
+    const task = apiById.get(eft.id);
     if (!task) continue;
     for (const discrepancy of numericDiscrepancies(eft, task)) {
       rows.push({ task, ...discrepancy });
@@ -232,17 +238,7 @@ export async function crossCheckWiki(discrepancies: NumericDiscrepancy[]): Promi
 async function main(): Promise<void> {
   try {
     const opts = parseModeArgs(process.argv.slice(2));
-
-    printProgress(`Parsing quest reference file from ${opts.eftDir}...`);
-    const { tasks: eftTasks } = loadReferenceTasks(opts);
-
-    // The reference file is mode-specific; refuse a mismatch so wiki rows
-    // aren't built from cross-mode data (loadReferenceTasks already guards it).
-    printSuccess(`Parsed ${eftTasks.size} quests from reference file`);
-
-    printProgress(`Fetching ${opts.mode} tasks from tarkov.dev...`);
-    const apiTasks = await fetchTasks(opts.mode);
-    printSuccess(`Fetched ${apiTasks.length} ${opts.mode} tasks from API`);
+    const { eftTasks, apiTasks } = await loadComparisonTasks(opts);
 
     const discrepancies = buildDiscrepancies(eftTasks, apiTasks);
     printSuccess(`Found ${discrepancies.length} numeric discrepancies to cross-check\n`);

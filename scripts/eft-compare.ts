@@ -39,50 +39,41 @@ import {
   colors,
   icons,
 } from '../src/lib/index.js';
-import { parseModeArgs, writeJsonOutput } from './lib/eft-cli.js';
+import { loadReferenceTasks, parseModeArgs, writeJsonOutput } from './lib/eft-cli.js';
 import { compare, type Discrepancy } from './lib/eft-comparison.js';
-import {
-  findReferenceFile,
-  parseEftTasks,
-  readQuestArray,
-  requireMatchingReferenceMode,
-} from './lib/eft-reference.js';
 
-function printReport(discrepancies: Discrepancy[], matched: number, apiMissing: number): void {
-  printHeader('REFERENCE vs TARKOV.DEV');
-
-  const isDescription = (d: Discrepancy) => d.field.endsWith('.description');
-  const isCount = (d: Discrepancy) => d.field.endsWith('.count');
-
+export function groupDiscrepancies(discrepancies: Discrepancy[]): Map<string, Discrepancy[]> {
   const byField = new Map<string, Discrepancy[]>();
   for (const d of discrepancies) {
-    const key = isCount(d)
-      ? 'objective.count'
-      : isDescription(d)
-        ? 'objective.description'
-        : d.field;
-    (byField.get(key) ?? byField.set(key, []).get(key)!).push(d);
+    const key = d.field.replace(/^objective\[.*\]\./, 'objective.');
+    const items = byField.get(key);
+    if (items) items.push(d);
+    else byField.set(key, [d]);
   }
+  return byField;
+}
 
-  for (const [field, items] of byField) {
+export function formatDiscrepancy(d: Discrepancy): string {
+  const task = `  ${d.taskName} ${dim(`(${d.taskId})`)}`;
+  const api = `api: ${colors.red}${d.api}${colors.reset}`;
+  const eft = `eft: ${colors.green}${d.eft}${colors.reset}`;
+  if (d.field.endsWith('.description')) {
+    const objId = d.field.replace(/^objective\[(.*)\]\.description$/, '$1');
+    return `${task} ${dim(objId)} : ${icons.warning}\n     ${api}\n     ${eft}`;
+  }
+  const count = d.field.endsWith('.count') ? `  ${dim(d.field)}` : '';
+  return `${task} : ${icons.warning}\n     ${api}  ${eft}${count}`;
+}
+
+export function printReport(
+  discrepancies: Discrepancy[],
+  matched: number,
+  apiMissing: number
+): void {
+  printHeader('REFERENCE vs TARKOV.DEV');
+  for (const [field, items] of groupDiscrepancies(discrepancies)) {
     console.log(bold(`\n${field} (${items.length})`));
-    for (const d of items) {
-      if (field === 'objective.description') {
-        const objId = d.field.replace(/^objective\[(.*)\]\.description$/, '$1');
-        console.log(
-          `  ${d.taskName} ${dim(`(${d.taskId})`)} ${dim(objId)} : ${icons.warning}\n` +
-            `     api: ${colors.red}${d.api}${colors.reset}\n` +
-            `     eft: ${colors.green}${d.eft}${colors.reset}`
-        );
-      } else {
-        console.log(
-          `  ${d.taskName} ${dim(`(${d.taskId})`)} : ${icons.warning}\n` +
-            `     api: ${colors.red}${d.api}${colors.reset}  ` +
-            `eft: ${colors.green}${d.eft}${colors.reset}` +
-            (isCount(d) ? `  ${dim(d.field)}` : '')
-        );
-      }
-    }
+    for (const d of items) console.log(formatDiscrepancy(d));
   }
 
   printHeader('SUMMARY');
@@ -92,31 +83,30 @@ function printReport(discrepancies: Discrepancy[], matched: number, apiMissing: 
   console.log();
 }
 
+/** Both comparisons must validate the reference before fetching the matching API mode. */
+export async function loadComparisonTasks(opts: ReturnType<typeof parseModeArgs>) {
+  printProgress(`Parsing quest reference file from ${opts.eftDir}...`);
+  const { tasks: eftTasks } = loadReferenceTasks(opts);
+  printSuccess(`Parsed ${eftTasks.size} quests from reference file`);
+
+  printProgress(`Fetching ${opts.mode} tasks from tarkov.dev...`);
+  const apiTasks = await fetchTasks(opts.mode);
+  printSuccess(`Fetched ${apiTasks.length} ${opts.mode} tasks from API`);
+  return { eftTasks, apiTasks };
+}
+
 async function main(): Promise<void> {
   try {
     const opts = parseModeArgs(process.argv.slice(2), ['--descriptions']);
-
-    printProgress(`Parsing quest reference file from ${opts.eftDir}...`);
-    const refFile = findReferenceFile(opts.eftDir, opts.mode);
-
-    // The reference file is mode-specific; refuse a mismatch.
-    requireMatchingReferenceMode(opts.eftDir, opts.mode);
-
-    const eftTasks = parseEftTasks(readQuestArray(refFile));
-    printSuccess(`Parsed ${eftTasks.size} quests from reference file`);
-
-    printProgress(`Fetching ${opts.mode} tasks from tarkov.dev...`);
-    const apiTasks = await fetchTasks(opts.mode);
-    printSuccess(`Fetched ${apiTasks.length} ${opts.mode} tasks from API\n`);
+    const { eftTasks, apiTasks } = await loadComparisonTasks(opts);
+    console.log();
 
     const { discrepancies, matched, apiMissing } = compare(eftTasks, apiTasks, {
       descriptions: opts.flags.has('--descriptions'),
     });
     printReport(discrepancies, matched, apiMissing);
 
-    if (opts.jsonOut) {
-      writeJsonOutput(opts.jsonOut, discrepancies, 'discrepancies');
-    }
+    writeJsonOutput(opts.jsonOut, discrepancies, 'discrepancies');
 
     process.exit(0);
   } catch (error) {
