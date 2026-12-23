@@ -1,13 +1,16 @@
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { setImmediate } from 'node:timers/promises';
 import { afterEach, describe, expect, it, vi } from './test-support.js';
-import type { OverlayOutput, TaskAddition } from '../src/lib/index.js';
+import type { OverlayOutput, TaskAddition, TaskData } from '../src/lib/index.js';
 import {
   buildReport,
-  getTaskAddition as getReportTaskAddition,
+  main,
   getTasksForMode,
   loadOverlay,
   parseArgs,
 } from '../scripts/task-availability.js';
-import type { TaskData } from '../src/lib/index.js';
 
 const sharedAddition = {
   id: 'task-id',
@@ -24,11 +27,29 @@ const modeAddition = {
 } satisfies TaskAddition;
 
 const overlay = {
+  $meta: { version: '1' },
   tasksAdd: { sharedKey: sharedAddition },
   modes: {
     pve: { tasksAdd: { modeKey: modeAddition } },
   },
 } as unknown as OverlayOutput;
+
+// Let regular finish before PvE without relying on wall-clock delays.
+function stubModes(empty = false) {
+  const started: string[] = [];
+  vi.stubGlobal('fetch', async (url: string) => {
+    const [, mode, endpoint] = new URL(url).pathname.split('/');
+    if (endpoint === 'tasks') {
+      started.push(mode);
+      if (mode === 'pve') await setImmediate();
+      return Response.json({
+        data: { tasks: empty ? {} : { upstream: { id: 'upstream', name: mode } } },
+      });
+    }
+    return Response.json({ data: endpoint.endsWith('_en') ? {} : { [endpoint]: {} } });
+  });
+  return started;
+}
 
 describe('task availability report helpers', () => {
   afterEach(() => {
@@ -36,17 +57,83 @@ describe('task availability report helpers', () => {
     vi.restoreAllMocks();
   });
 
-  it('prefers the mode-specific addition when resolving report metadata', () => {
-    expect(getReportTaskAddition(overlay, 'pve', sharedAddition.id)).toBe(modeAddition);
-    expect(getReportTaskAddition(overlay, 'regular', sharedAddition.id)).toBe(sharedAddition);
+  it.each([['--help'], ['-h']])('prints usage for %s without fetching', async (flag) => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const started = stubModes();
+    await main([flag]);
+    expect(log).toHaveBeenCalledWith(expect.stringContaining('Usage: npm run tasks:availability'));
+    expect(started).toEqual([]);
   });
 
-  it('ignores a source key that disagrees with an addition id', () => {
-    const mismatched = {
-      tasksAdd: { [sharedAddition.id]: { ...sharedAddition, id: 'different-id' } },
-    } as unknown as OverlayOutput;
+  it.each([
+    [['--mode', 'regular,bad'], 'Unknown game mode(s): bad'],
+    [['--mode', ' , '], '--mode requires at least one game mode'],
+    [['--mode'], '--mode requires a value'],
+    [['--out', '--stdout'], '--out requires a file or directory path'],
+    [['--json'], '--json requires a file or directory path'],
+  ] as [string[], string][])('rejects invalid options %#', (args, message) => {
+    expect(() => parseArgs(args)).toThrow(message);
+  });
 
-    expect(getReportTaskAddition(mismatched, 'regular', sharedAddition.id)).toBeUndefined();
+  it('uses the mode addition by id and includes disabled metadata on request', async () => {
+    stubModes();
+    const options = parseArgs(['--include-disabled']);
+    const report = await buildReport('pve', overlay, options?.includeDisabled ?? false);
+    expect(report.tasks[sharedAddition.id]).toMatchObject({
+      name: modeAddition.name,
+      disabled: true,
+    });
+    expect(report.$meta.disabledTaskCount).toBe(1);
+    expect(report.tasks.modeKey).toBeUndefined();
+    expect((await buildReport('regular', overlay, false)).tasks[sharedAddition.id].name).toBe(
+      sharedAddition.name
+    );
+  });
+
+  it('starts modes together and prints upstream-only JSON in deduplicated request order', async () => {
+    const started = stubModes();
+    const write = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const pending = main(['--stdout', '--no-overlay', '--mode', 'pve,regular,pve']);
+    const initial = [...started];
+    await pending;
+    expect(initial).toEqual(['pve', 'regular']);
+    expect(started).toEqual(initial);
+    const reports = JSON.parse(String(write.mock.calls[0][0]));
+    expect(Object.keys(reports)).toEqual(['pve', 'regular']);
+    expect(Object.keys(reports.pve.tasks)).toEqual(['upstream']);
+    expect(reports.pve.tasks.upstream.name).toBe('pve');
+    expect(reports.regular.tasks.upstream.name).toBe('regular');
+    expect(reports.pve.$meta.overlayVersion).toBeUndefined();
+  });
+
+  it('writes mode files in request order', async () => {
+    stubModes();
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const dir = mkdtempSync(join(tmpdir(), 'availability-'));
+    try {
+      await main(['--mode', 'pve,regular', '--out', dir, '--no-overlay']);
+      expect(log.mock.calls.map(([line]) => line)).toEqual(
+        ['pve', 'regular'].map(
+          (mode) => `Wrote ${mode} availability report: ${join(dir, mode + '.json')}`
+        )
+      );
+      for (const mode of ['pve', 'regular']) {
+        expect(JSON.parse(readFileSync(join(dir, mode + '.json'), 'utf8')).$meta.gameMode).toBe(
+          mode
+        );
+      }
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('reports the first requested failure even when it arrives last', async () => {
+    stubModes(true);
+    const write = vi.spyOn(console, 'log').mockImplementation(() => {});
+    await expect(main(['--mode', 'pve,regular', '--stdout', '--no-overlay'])).rejects.toThrow(
+      'Invalid pve/tasks: empty task collection'
+    );
+    expect(write).not.toHaveBeenCalled();
   });
 
   it('builds a mode report with overlay precedence, additions, filtering, and access data', async () => {
@@ -176,30 +263,12 @@ describe('task availability report helpers', () => {
     expect(loadOverlay(true)).toEqual(expect.objectContaining({ $meta: expect.any(Object) }));
   });
 
-  it('rejects an addition that collides with an upstream task ID', () => {
+  it.each([[true], [false]])('rejects a colliding addition (disabled=%s)', (disabled) => {
     const apiTask = { id: 'task-id', name: 'API task' } as TaskData;
-    const collidingOverlay = {
-      tasksAdd: { local_key: sharedAddition },
-    } as unknown as OverlayOutput;
-
-    expect(() => getTasksForMode([apiTask], collidingOverlay, 'regular')).toThrow(
+    const additions = new Map([[sharedAddition.id, { ...sharedAddition, disabled }]]);
+    expect(() => getTasksForMode([apiTask], additions)).toThrow(
       'collides with a task served by tarkov.dev'
     );
-  });
-
-  it('rejects a disabled addition that collides with an upstream task ID', () => {
-    const apiTask = { id: 'task-id', name: 'API task' } as TaskData;
-    const collidingOverlay = {
-      tasksAdd: { local_key: { ...sharedAddition, disabled: true } },
-    } as unknown as OverlayOutput;
-
-    expect(() => getTasksForMode([apiTask], collidingOverlay, 'regular')).toThrow(
-      'collides with a task served by tarkov.dev'
-    );
-  });
-
-  it('includes disabled additions for accounting before report filtering', () => {
-    expect(getTasksForMode([], overlay, 'pve').map((task) => task.id)).toEqual([sharedAddition.id]);
   });
 
   it('rejects duplicate upstream task IDs instead of silently dropping one', () => {
@@ -209,8 +278,7 @@ describe('task availability report helpers', () => {
           { id: 'duplicate', name: 'One' },
           { id: 'duplicate', name: 'Two' },
         ],
-        undefined,
-        'regular'
+        new Map()
       )
     ).toThrow("duplicate task id 'duplicate'");
   });
