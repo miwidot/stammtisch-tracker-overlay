@@ -24,6 +24,7 @@ import JSON5 from 'json5';
 import {
   bold,
   colorize,
+  createEndpointCache,
   dim,
   fetchLocaleBundle,
   getProjectPaths,
@@ -97,51 +98,44 @@ export function readDataCorrections(file: string): Map<string, string> {
   return corrections;
 }
 
-/**
- * Pair every recorded English source with the entry it documents.
- *
- * Textual because JSON5.parse drops comments. Both placements in the file are
- * handled: above the id, and inside the entry above `description`.
- */
+interface SourceContext {
+  taskName?: string;
+  objectiveId?: string;
+}
+
+// Both an id and its text field can follow a source comment.
+function sourceKey(line: string, context: SourceContext): string | undefined {
+  const task = line.match(/^ {4}'([0-9a-f]{24})': \{$/);
+  if (task) {
+    context.taskName = task[1] + ' name';
+    context.objectiveId = undefined;
+    return context.taskName;
+  }
+  const objective = line.match(/^ {6,}'([0-9a-f]{24})': \{$/);
+  if (objective) {
+    context.objectiveId = objective[1];
+    return context.objectiveId;
+  }
+  if (/^\s*name:/.test(line)) return context.taskName;
+  if (/^\s*description:/.test(line)) return context.objectiveId;
+  return undefined;
+}
+
+/** Pair source comments with bundle keys before JSON5 parsing discards them. */
 export function readWasComments(file: string): { id: string; was: string }[] {
   const out: { id: string; was: string }[] = [];
-  let taskId: string | null = null;
-  let objectiveId: string | null = null;
-  let pending: string | null = null;
+  const context: SourceContext = {};
+  let pending: string | undefined;
   for (const line of readFileSync(file, 'utf-8').split(/\r?\n/)) {
-    const task = line.match(/^ {4}'([0-9a-f]{24})': \{$/);
-    const nested = line.match(/^ {6,}'([0-9a-f]{24})': \{$/);
     const comment = line.match(SOURCE_COMMENT);
     if (comment) {
       pending = comment[1]!.trim();
       continue;
     }
-    if (task) {
-      taskId = task[1]!;
-      objectiveId = null;
-      if (pending) {
-        out.push({ id: `${taskId} name`, was: pending });
-        pending = null;
-      }
-      continue;
-    }
-    if (nested) {
-      objectiveId = nested[1]!;
-      if (pending) {
-        out.push({ id: objectiveId, was: pending });
-        pending = null;
-      }
-      continue;
-    }
-    if (/^\s*name:/.test(line) && pending && taskId) {
-      out.push({ id: `${taskId} name`, was: pending });
-      pending = null;
-      continue;
-    }
-    // The older placement: comment inside the entry, above `description`.
-    if (/^\s*description:/.test(line) && pending && objectiveId) {
-      out.push({ id: objectiveId, was: pending });
-      pending = null;
+    const id = sourceKey(line, context);
+    if (id && pending) {
+      out.push({ id, was: pending });
+      pending = undefined;
     }
   }
   return out;
@@ -237,17 +231,10 @@ export function analyse(input: AnalysisInput): Analysis {
   return { rows, noop, drifted };
 }
 
-export async function statusLocale(locale: string): Promise<number> {
-  const { srcDir } = getProjectPaths();
-  const overrideFile = join(srcDir, 'overrides', 'locales', `${locale}.json5`);
-
-  printProgress(`Loading ${locale}.json5 and both locale bundles...`);
-  const coverage = readCoverage(overrideFile);
-  const [en, translated] = await Promise.all([
-    fetchLocaleBundle('regular', 'en'),
-    fetchLocaleBundle('regular', locale),
-  ]);
-
+function loadEffectiveEnglish(
+  srcDir: string,
+  raw: AnalysisInput['englishRaw']
+): AnalysisInput['english'] {
   // The English a translation was written from is not what the bundle serves.
   // Two layers sit on top, and skipping either reports drift that is not there:
   //
@@ -257,29 +244,17 @@ export async function statusLocale(locale: string): Promise<number> {
   //
   //   locales/en.json5 fixes the English bundle itself (it once carried the
   //   German string for the New Beginning quests). It may be empty.
-  const english: Record<string, unknown> = { ...en.tasksLocale };
+  const english: Record<string, unknown> = { ...raw };
   for (const [key, value] of readDataCorrections(join(srcDir, 'overrides', 'tasks.json5'))) {
     english[key] = value;
   }
   for (const [key, value] of readCoverage(join(srcDir, 'overrides', 'locales', 'en.json5'))) {
     english[key] = value;
   }
+  return english;
+}
 
-  const {
-    rows: rowMap,
-    noop,
-    drifted,
-  } = analyse({
-    tasksById: en.tasksById,
-    english,
-    englishRaw: en.tasksLocale,
-    translated: translated.tasksLocale,
-    coverage,
-    wasComments: readWasComments(overrideFile),
-    traderOf: (task) => traderName(en, task.trader),
-  });
-  const rows = rowMap;
-
+function printTranslationTable(locale: string, rows: Analysis['rows']): void {
   printHeader(`TRANSLATION STATUS (${locale})`);
   const sorted = [...rows.values()].sort(
     (a, b) => b.openNames + b.openObjectives - (a.openNames + a.openObjectives)
@@ -311,7 +286,9 @@ export async function statusLocale(locale: string): Promise<number> {
         '  read the same in both languages and need no override.'
     )
   );
+}
 
+function printDriftSection(drifted: Analysis['drifted']): void {
   printHeader('ENGLISH SOURCE CHANGED SINCE THE TRANSLATION');
   if (drifted.length === 0) {
     console.log(
@@ -324,14 +301,44 @@ export async function statusLocale(locale: string): Promise<number> {
       console.log(`      now: ${now}`);
     }
   }
+}
 
+function printNoopSection(noop: Analysis['noop']): void {
   printHeader('OVERRIDES THE BUNDLE NOW MATCHES');
   if (noop.length === 0) {
     console.log(colorize('  None — every override still changes something.', 'green'));
   } else {
     for (const entry of noop) console.log(colorize(`  ${entry}`, 'yellow'));
   }
+}
 
+export async function statusLocale(
+  locale: string,
+  srcDir = getProjectPaths().srcDir
+): Promise<number> {
+  const overrideFile = join(srcDir, 'overrides', 'locales', `${locale}.json5`);
+
+  printProgress(`Loading ${locale}.json5 and both locale bundles...`);
+  const coverage = readCoverage(overrideFile);
+  const cache = createEndpointCache();
+  const [en, translated] = await Promise.all([
+    fetchLocaleBundle('regular', 'en', cache),
+    fetchLocaleBundle('regular', locale, cache),
+  ]);
+
+  const { rows, noop, drifted } = analyse({
+    tasksById: en.tasksById,
+    english: loadEffectiveEnglish(srcDir, en.tasksLocale),
+    englishRaw: en.tasksLocale,
+    translated: translated.tasksLocale,
+    coverage,
+    wasComments: readWasComments(overrideFile),
+    traderOf: (task) => traderName(en, task.trader),
+  });
+
+  printTranslationTable(locale, rows);
+  printDriftSection(drifted);
+  printNoopSection(noop);
   return drifted.length > 0 || noop.length > 0 ? 1 : 0;
 }
 

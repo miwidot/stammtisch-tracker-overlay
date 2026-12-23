@@ -7,15 +7,17 @@
  * one instead, because the file uses two comment placements and the scan only
  * understood one.
  */
-import { mkdtempSync, rmSync, writeFileSync } from 'fs';
+import { stripVTControlCharacters } from 'node:util';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { afterEach, beforeEach, describe, expect, it } from './test-support.js';
+import { afterEach, beforeEach, describe, expect, it, vi } from './test-support.js';
 import {
   analyse,
   readCoverage,
   readDataCorrections,
   readWasComments,
+  statusLocale,
 } from '../scripts/status-locale.js';
 
 let dir: string;
@@ -62,68 +64,38 @@ describe('readWasComments', () => {
       { id: B, was: 'Original objective' },
     ]);
   });
-  it('pairs a comment placed above the objective id', () => {
-    const file = write(
-      [
-        '{',
-        '  tasks: {',
-        `    '${A}': {`,
-        '      objectives: {',
-        '        // Was: Eliminate any target',
-        `        '${B}': {`,
-        "          description: 'Eliminiere ein beliebiges Ziel',",
-        '        },',
-        '      },',
-        '    },',
-        '  },',
-        '}',
-      ].join('\n')
-    );
-    expect(readWasComments(file)).toEqual([{ id: B, was: 'Eliminate any target' }]);
-  });
-
-  it('pairs a comment placed inside the entry, above description', () => {
-    const file = write(
-      [
-        '{',
-        '  tasks: {',
-        `    '${A}': {`,
-        '      objectives: {',
-        `        '${B}': {`,
-        '          // Was: Eliminate any target',
-        "          description: 'Eliminiere ein beliebiges Ziel',",
-        '        },',
-        '      },',
-        '    },',
-        '  },',
-        '}',
-      ].join('\n')
-    );
-    expect(readWasComments(file)).toEqual([{ id: B, was: 'Eliminate any target' }]);
-  });
-
-  it('pairs a name comment with the task, not with the objective below it', () => {
-    const file = write(
-      [
-        '{',
-        '  tasks: {',
-        '    // Was: The Punisher - Part 1',
-        `    '${A}': {`,
-        "      name: 'Der Peiniger – Teil 1',",
-        '      objectives: {',
-        '        // Was: Eliminate Scavs',
-        `        '${B}': {`,
-        "          description: 'Eliminiere Scavs',",
-        '        },',
-        '      },',
-        '    },',
-        '  },',
-        '}',
-      ].join('\n')
-    );
+  it.each(['Was', 'EN'])('pairs // %s: above both ids and inside both entries', (prefix) => {
+    const secondTask = 'c'.repeat(24);
+    const secondObjective = 'd'.repeat(24);
+    const file = write(`{
+  tasks: {
+    // ${prefix}: First name
+    '${A}': {
+      name: 'Erste',
+      objectives: {
+        // ${prefix}: First objective
+        '${B}': {
+          description: 'Ziel',
+        },
+      },
+    },
+    '${secondTask}': {
+      // ${prefix}: Second name
+      name: 'Zweite',
+      objectives: {
+        '${secondObjective}': {
+          // ${prefix}: Second objective
+          description: 'Ziel',
+        },
+      },
+    },
+  },
+}`);
     expect(readWasComments(file)).toEqual([
-      { id: `${A} name`, was: 'The Punisher - Part 1' },
-      { id: B, was: 'Eliminate Scavs' },
+      { id: `${A} name`, was: 'First name' },
+      { id: B, was: 'First objective' },
+      { id: `${secondTask} name`, was: 'Second name' },
+      { id: secondObjective, was: 'Second objective' },
     ]);
   });
 });
@@ -286,5 +258,106 @@ describe('drift against corrected English', () => {
       traderOf: () => 'Peacekeeper',
     });
     expect(drifted).toEqual([]);
+  });
+});
+
+describe('statusLocale', () => {
+  beforeEach(() => {
+    const locales = join(dir, 'overrides', 'locales');
+    mkdirSync(locales, { recursive: true });
+    writeFileSync(
+      join(dir, 'overrides', 'tasks.json5'),
+      `{'${A}': {name: 'Data name', objectives: {'${B}': {description: 'Corrected'}}}}`
+    );
+    writeFileSync(join(locales, 'en.json5'), `{tasks: {'${A}': {name: 'English name'}}}`);
+    writeFileSync(
+      join(locales, 'de.json5'),
+      `{
+  tasks: {
+    // Was: English name
+    '${A}': {
+      name: 'Name',
+      objectives: {
+        // EN: Corrected
+        '${B}': {
+          description: 'Ziel',
+        },
+      },
+    },
+  },
+}`
+    );
+  });
+
+  afterEach(() => vi.restoreAllMocks());
+
+  function mockBundles(description = 'Other') {
+    const requests: string[] = [];
+    const data: Record<string, unknown> = {
+      tasks: {
+        tasks: [
+          { id: A, trader: 'x', objectives: [{ id: B }] },
+          { id: 'open', trader: 'y' },
+        ],
+      },
+      items: { items: [] },
+      maps: { maps: [] },
+      traders: [],
+      traders_en: { 'x Nickname': 'Prapor', 'y Nickname': 'Fence' },
+      tasks_en: { [`${A} name`]: 'Raw', [B]: 'Raw', 'open name': 'Open' },
+      tasks_de: { [B]: description, 'open name': 'Open' },
+    };
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
+      const endpoint = new URL(String(url)).pathname.replace('/regular/', '');
+      requests.push(endpoint);
+      return Response.json({ data: data[endpoint] ?? {} });
+    });
+    const lines: string[] = [];
+    vi.spyOn(console, 'log').mockImplementation((line = '') => {
+      lines.push(stripVTControlCharacters(line));
+    });
+    return { requests, lines };
+  }
+
+  it('shares core requests across languages and starts fresh on each run', async () => {
+    const { requests } = mockBundles();
+    const endpoints = ['tasks', 'items', 'maps', 'traders'].flatMap((key) => [
+      key,
+      key + '_en',
+      key + '_de',
+    ]);
+    for (let run = 0; run < 2; run++) {
+      await statusLocale('de', dir);
+      expect(requests.splice(0).sort()).toEqual([...endpoints].sort());
+    }
+  });
+
+  it('applies both English layers and lists open traders first with totals', async () => {
+    const { lines } = mockBundles();
+    expect(await statusLocale('de', dir)).toBe(0);
+    expect(
+      lines
+        .filter((line) => /^  (Fence|Prapor|TOTAL)/.test(line))
+        .map((line) => line.trim().replace(/\s+/g, ' '))
+    ).toEqual(['Fence 1 0 | 1 (1 + 0) | 0', 'Prapor 1 1 | 0 (0 + 0) | 2', 'TOTAL | 1 | 2']);
+    expect(lines).toContain(
+      '  None — every recorded English source still matches the English bundle.'
+    );
+    expect(lines).toContain('  None — every override still changes something.');
+  });
+
+  it('returns 1 for drift alone and prints the old and new wording', async () => {
+    writeFileSync(join(dir, 'overrides', 'locales', 'en.json5'), '{}');
+    const { lines } = mockBundles();
+    expect(await statusLocale('de', dir)).toBe(1);
+    expect(lines).toContain(`  ${A} name`);
+    expect(lines).toContain('      was: English name');
+    expect(lines).toContain('      now: Data name');
+  });
+
+  it('returns 1 for a no-op alone and identifies the matching objective', async () => {
+    const { lines } = mockBundles('Ziel');
+    expect(await statusLocale('de', dir)).toBe(1);
+    expect(lines).toContain(`  ${B} — bundle now says exactly this`);
   });
 });
