@@ -598,13 +598,13 @@
           {
               id: '68b5758c09b1506a5cd4e3a3',
               type: 'main',
-              description: 'Collect the required amount in USD',
+              description: 'Collect the required 2,000 USD',
               sourceQuestId: '678fa1463977eb69290a3a06',
           },
           {
               id: '678fa1b62f3482f90842ff2f',
               type: 'main',
-              description: 'Hand over the cash to Therapist',
+              description: 'Hand over 2,000 USD to Therapist',
               sourceQuestId: '678fa1463977eb69290a3a06',
           },
           {
@@ -661,37 +661,37 @@
           {
               id: '68b95c8cf26f696276119422',
               type: 'main',
-              description: 'Find the item in raid: Toolset',
+              description: 'Find 2 Toolsets in raid',
               sourceQuestId: '678fa2fe2e048957490ce617',
           },
           {
               id: '678fa38cc5377951addd369f',
               type: 'main',
-              description: 'Hand over the item to Prapor: Toolset',
+              description: 'Hand over 2 Toolsets found in raid to Prapor',
               sourceQuestId: '678fa2fe2e048957490ce617',
           },
           {
               id: '68b95cad7b5e2749d0f9bd46',
               type: 'main',
-              description: 'Find the item in raid: Printed circuit board',
+              description: 'Find 5 Printed circuit boards in raid',
               sourceQuestId: '678fa2fe2e048957490ce617',
           },
           {
               id: '678fa3a6a65842dba9d420f8',
               type: 'main',
-              description: 'Hand over the item to Prapor: Printed circuit board',
+              description: 'Hand over 5 Printed circuit boards found in raid to Prapor',
               sourceQuestId: '678fa2fe2e048957490ce617',
           },
           {
               id: '68b95cca591ec8a847687a27',
               type: 'main',
-              description: 'Find the item in raid: Rechargeable battery',
+              description: 'Find 3 Rechargeable batteries in raid',
               sourceQuestId: '678fa2fe2e048957490ce617',
           },
           {
               id: '678fa3bd675748f2b6d98c7e',
               type: 'main',
-              description: 'Hand over the item to Prapor: Rechargeable battery',
+              description: 'Hand over 3 Rechargeable batteries found in raid to Prapor',
               sourceQuestId: '678fa2fe2e048957490ce617',
           },
           {
@@ -1510,13 +1510,13 @@
           {
               id: '68d9bb9ad5c5839176775f2a',
               type: 'main',
-              description: 'Eliminate PMC operatives without dying',
+              description: 'Eliminate 4 PMC operatives without dying',
               sourceQuestId: '68d9b97c42007d9a0a0f901c',
           },
           {
               id: '68d9bbce89faeea65cedb507',
               type: 'main',
-              description: 'Eliminate any target without dying',
+              description: 'Eliminate any 15 targets without dying',
               sourceQuestId: '68d9b97ef19ccd1e51002c80',
           },
           {
@@ -2263,13 +2263,13 @@
           {
               id: '68feac1954fb4abc26e3cc22',
               type: 'main',
-              description: 'Collect the required amount in RUB',
+              description: 'Collect the required 5,000,000 RUB',
               sourceQuestId: '67ced018d1e611aa410235e5',
           },
           {
               id: '68ec69e3234c86444b09d2f2',
               type: 'main',
-              description: 'Hand over the cash to Mechanic',
+              description: 'Hand over 5,000,000 RUB to Mechanic',
               sourceQuestId: '67ced018d1e611aa410235e5',
           },
           {
@@ -4059,13 +4059,13 @@
           {
               id: '67bc79d9d5807d6fa5b18466',
               type: 'optional',
-              description: 'Obtain the item: TerraGroup "Blue Folders" materials',
+              description: 'Obtain 3 TerraGroup "Blue Folders" materials',
               sourceQuestId: '67bc798e612537def10eac17',
           },
           {
               id: '67bc79ed0e70fe1ee20ca3eb',
               type: 'optional',
-              description: 'Bring the found items to Lightkeeper',
+              description: 'Bring 3 TerraGroup "Blue Folders" materials to Lightkeeper',
               sourceQuestId: '67bc798e612537def10eac17',
           },
           {
@@ -4077,7 +4077,7 @@
           {
               id: '67bc7afbff2e9e386993ea66',
               type: 'optional',
-              description: 'Eliminate any target in one raid on Interchange',
+              description: 'Eliminate any 15 targets in one raid on Interchange',
               sourceQuestId: '67bc7abc7801bf5c41017b68',
           },
           {
@@ -4317,13 +4317,13 @@
           {
               id: '67bc9f527b52304e9e27ee5a',
               type: 'optional',
-              description: 'Hand over the Physical Bitcoins to Mechanic',
+              description: 'Hand over 40 Physical Bitcoins to Mechanic',
               sourceQuestId: '67bc9eda1d99d6ebe5014b65',
           },
           {
               id: '68e6aa67ad4bcfc1a03333c9',
               type: 'optional',
-              description: 'Obtain Physical Bitcoins to pay for Elektronik\'s services',
+              description: 'Obtain 40 Physical Bitcoins to pay for Elektronik\'s services',
               sourceQuestId: '67bc9eda1d99d6ebe5014b65',
           },
           {
@@ -4446,13 +4446,13 @@
           {
               id: '69247e3953de0941eff6df58',
               type: 'optional',
-              description: 'Eliminate PMC operatives on Interchange (in one raid)',
+              description: 'Eliminate 5 PMC operatives in one raid on Interchange',
               sourceQuestId: '69247ccc803723e83c0439fd',
           },
           {
               id: '6924820dbf8cf5498b05dac2',
               type: 'optional',
-              description: 'Eliminate PMC operatives on Shoreline (in one raid)',
+              description: 'Eliminate 5 PMC operatives in one raid on Shoreline',
               sourceQuestId: '6924820dbf8cf5498b05dac0',
           },
           {
@@ -4950,7 +4950,7 @@
           {
               id: '69b2d6f684c22c8abf711981',
               type: 'optional',
-              description: 'Eliminate any target at the smugglers\' territories',
+              description: 'Eliminate any 10 targets at the smugglers\' territories',
               sourceQuestId: '69b2c6beb8ae58006c084f73',
           },
           {
@@ -5006,7 +5006,7 @@
           {
               id: '69e787cf1a8e0d067c803580',
               type: 'optional',
-              description: 'Bring Euros to pay for the evacuation from the icebreaker',
+              description: 'Bring 2,500 EUR for the icebreaker evacuation objective',
               sourceQuestId: '69ba8cd91c440c14bb09a955',
               parentObjectiveId: '69ba8d651b499fbada0cd5ae',
           },
@@ -5120,7 +5120,7 @@
           {
               id: '69e788a5aa6ebbdbf9fad1ef',
               type: 'optional',
-              description: 'Bring Euros to pay for the evacuation from the icebreaker',
+              description: 'Bring 2,500 EUR for the icebreaker evacuation objective',
               sourceQuestId: '69baaaae8f45d6b3fa020ade',
               parentObjectiveId: '69baae00923698875e7b2941',
           },
@@ -5331,7 +5331,7 @@
           {
               id: '69e78b1409ffeb5a0cbffff3',
               type: 'optional',
-              description: 'Bring Euros to pay for the evacuation from the icebreaker',
+              description: 'Bring 2,500 EUR for the icebreaker evacuation objective',
               sourceQuestId: '69bbfae89ce356593c0e2f35',
               parentObjectiveId: '69bbfae89ce356593c0e2f39',
           },
@@ -5375,13 +5375,13 @@
           {
               id: '69bc1365df7ea56ae5b7ec73',
               type: 'main',
-              description: 'Find the item in raid: Ultralink satellite communication module',
+              description: 'Find 3 Ultralink satellite communication modules in raid',
               sourceQuestId: '69bc1265402142259105e144',
           },
           {
               id: '69bc1373ceb4678a2e393625',
               type: 'main',
-              description: 'Hand over the Ultralink satellite modules to Mechanic',
+              description: 'Hand over 3 Ultralink satellite communication modules found in raid to Mechanic',
               sourceQuestId: '69bc1265402142259105e144',
           },
           {
@@ -5423,14 +5423,14 @@
           {
               id: '69c15a0fb61d78c89b5fe307',
               type: 'optional',
-              description: 'Obtain respirators for the BTR driver',
+              description: 'Obtain 5 respirators for the BTR driver',
               sourceQuestId: '69c151fd9c9149a8dd01a29a',
               parentObjectiveId: '69c159ad1ba493f9f60a66fb',
           },
           {
               id: '69c15642d2d74180f90e78bb',
               type: 'main',
-              description: 'Eliminate any target on the icebreaker',
+              description: 'Eliminate any 20 targets on the icebreaker',
               sourceQuestId: '69c151fd9c9149a8dd01a29a',
           },
           {
@@ -5449,20 +5449,20 @@
           {
               id: '69c159ef9fa4c0e8f7d74a8e',
               type: 'optional',
-              description: 'Obtain class 5+ ballistic plates',
+              description: 'Obtain 2 class 5+ ballistic plates for the BTR driver',
               sourceQuestId: '69c151fd9c9149a8dd01a29a',
               parentObjectiveId: '69c158cd9e33113cb865839b',
           },
           {
               id: '69c158cd9e33113cb865839b',
               type: 'main',
-              description: 'Hand over class 5 or higher ballistic plates to the BTR driver',
+              description: 'Hand over 2 class 5+ ballistic plates to the BTR driver',
               sourceQuestId: '69c151fd9c9149a8dd01a29a',
           },
           {
               id: '69c159ad1ba493f9f60a66fb',
               type: 'main',
-              description: 'Hand over the respirators to the BTR driver',
+              description: 'Hand over 5 respirators to the BTR driver',
               sourceQuestId: '69c151fd9c9149a8dd01a29a',
           },
           {
