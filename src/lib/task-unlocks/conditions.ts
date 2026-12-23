@@ -134,6 +134,22 @@ function evaluateFactionCondition(
   };
 }
 
+/** A match is meaningful only when every status on both sides is supported. */
+function matchTaskStatuses(accepted: string[], actual: unknown[]): ConditionEvaluation {
+  const acceptedStatuses = denseArray(accepted).map(normalizeTaskStatus);
+  const actualStatuses = denseArray(actual).map(normalizeTaskStatus);
+  if (acceptedStatuses.includes(undefined) || actualStatuses.includes(undefined)) {
+    return { state: 'unknown', reason: 'task status contains an invalid value' };
+  }
+
+  const allowed = new Set(acceptedStatuses);
+  const matches = actualStatuses.some((status) => allowed.has(status));
+  return {
+    state: matches ? 'met' : 'unmet',
+    reason: `task status is one of: ${accepted.join(', ')}`,
+  };
+}
+
 /** Evaluate one task-status condition, including its accepted status aliases. */
 function evaluateTaskStatusCondition(
   condition: Extract<TaskUnlockCondition, { type: 'taskStatus' }>,
@@ -147,26 +163,12 @@ function evaluateTaskStatusCondition(
   }
   const actual = state.taskStatuses?.[condition.task.id];
   if (actual === undefined) return { state: 'unknown', reason: 'task status is not present' };
-  const statuses = Array.isArray(actual) ? denseArray(actual) : [actual];
+  const statuses = Array.isArray(actual) ? actual : [actual];
   if (statuses.length === 0) {
     return { state: 'unknown', reason: 'task status is empty' };
   }
 
-  const acceptedStatuses = denseArray(condition.statuses).map(normalizeTaskStatus);
-  const actualStatuses = statuses.map(normalizeTaskStatus);
-  if (
-    acceptedStatuses.some((status) => status === undefined) ||
-    actualStatuses.some((status) => status === undefined)
-  ) {
-    return { state: 'unknown', reason: 'task status contains an invalid value' };
-  }
-
-  const accepted = new Set(acceptedStatuses);
-  const matches = actualStatuses.some((status) => accepted.has(status));
-  return {
-    state: matches ? 'met' : 'unmet',
-    reason: `task status is one of: ${condition.statuses.join(', ')}`,
-  };
+  return matchTaskStatuses(condition.statuses, statuses);
 }
 
 /** Evaluate a trader level or reputation condition. */
@@ -213,6 +215,19 @@ function evaluateGlobalVariableCondition(
   );
 }
 
+/** An explicit flag takes precedence over the completed-ID list, even if malformed. */
+function dialogueFlag(requirementId: string, state: TaskUnlockState): boolean | undefined {
+  const { dialogues, completedConditionIds } = state;
+  if (dialogues && Object.prototype.hasOwnProperty.call(dialogues, requirementId)) {
+    const flag = dialogues[requirementId];
+    return typeof flag === 'boolean' ? flag : undefined;
+  }
+
+  if (!Array.isArray(completedConditionIds)) return undefined;
+  const ids = denseArray(completedConditionIds);
+  return ids.every(isNonEmptyString) ? ids.includes(requirementId) : undefined;
+}
+
 /** Evaluate a trader-dialogue acknowledgement condition. */
 function evaluateDialogueCondition(
   condition: Extract<TaskUnlockCondition, { type: 'dialogue' }>,
@@ -222,23 +237,11 @@ function evaluateDialogueCondition(
     !isNonEmptyString(condition.requirementId) ||
     !Array.isArray(condition.traders) ||
     condition.traders.length === 0 ||
-    denseArray(condition.traders).some((trader) => !isTaskRef(trader))
+    !denseArray(condition.traders).every(isTaskRef)
   ) {
     return { state: 'unknown', reason: 'dialogue requirement definition is invalid' };
   }
-  const dialogueMap = state.dialogues;
-  const completedConditionIds = state.completedConditionIds;
-  const validCompletedConditionIds =
-    Array.isArray(completedConditionIds) &&
-    denseArray(completedConditionIds).every((id) => typeof id === 'string' && id.length > 0);
-  const value =
-    dialogueMap && Object.prototype.hasOwnProperty.call(dialogueMap, condition.requirementId)
-      ? typeof dialogueMap[condition.requirementId] === 'boolean'
-        ? dialogueMap[condition.requirementId]
-        : undefined
-      : validCompletedConditionIds
-        ? denseArray(completedConditionIds).includes(condition.requirementId)
-        : undefined;
+  const value = dialogueFlag(condition.requirementId, state);
   if (value === undefined) return { state: 'unknown', reason: 'dialogue flag is not present' };
   return { state: value ? 'met' : 'unmet', reason: 'required trader dialogue is acknowledged' };
 }
@@ -369,7 +372,7 @@ function evaluateTiming(
   taskId: string,
   timing: TaskUnlockTiming,
   state: TaskUnlockState
-): Pick<EvaluatedTaskUnlockCondition, 'state' | 'reason'> {
+): ConditionEvaluation {
   const since = state.taskAvailableSince?.[taskId];
   if (!isFiniteNumber(since) || !isFiniteNumber(state.nowSeconds)) {
     return { state: 'unknown', reason: 'availability timing state is not present' };
@@ -379,12 +382,16 @@ function evaluateTiming(
     return { state: 'unknown', reason: 'availability timing definition is invalid' };
   }
 
-  const min = Math.max(0, timing.minSeconds ?? 0);
-  const max = Math.max(min, timing.maxSeconds ?? min);
-  const elapsed = state.nowSeconds - since;
+  return evaluateElapsedDelay(state.nowSeconds - since, timing);
+}
+
+/** A variable delay is uncertain from the minimum until the maximum is reached. */
+function evaluateElapsedDelay(elapsed: number, timing: TaskUnlockTiming): ConditionEvaluation {
   if (!Number.isFinite(elapsed)) {
     return { state: 'unknown', reason: 'availability timing state is invalid' };
   }
+  const min = timing.minSeconds ?? 0;
+  const max = timing.maxSeconds ?? min;
   if (elapsed < min) {
     return { state: 'unmet', reason: `availability delay is at least ${min} seconds` };
   }
