@@ -1,6 +1,6 @@
 # Fork-Abweichungen — Tarkov Stammtisch Daten-Overlay
 
-Privater Fork von [tarkovtracker-org/tarkov-data-overlay](https://github.com/tarkovtracker-org/tarkov-data-overlay) (**MIT**). Stand: Branch `sync/upstream-2026-11-30`, Upstream `main` = Version 1.195. Diese Datei wurde gegen `git diff --name-status upstream/main HEAD` abgeglichen.
+Privater Fork von [tarkovtracker-org/tarkov-data-overlay](https://github.com/tarkovtracker-org/tarkov-data-overlay) (**MIT**). Stand: Branch `sync/upstream-2026-12-26`, Upstream `main` = Version 1.235. Diese Datei wurde gegen `git diff --name-status upstream/main HEAD` abgeglichen.
 
 > ⚠️ **Namensverwirrung:** „Overlay" bedeutet bei uns drei Dinge.
 > Dieses Repo ist das **Spieldaten-Overlay**: Korrekturen an den Quest-/Item-Daten von tarkov.dev, reines JSON ohne Darstellung.
@@ -14,7 +14,7 @@ Zugehörig: App-Fork [`miwidot/stammtisch-tracker`](https://github.com/miwidot/s
 
 Der Tracker unterstützt **genau eine** Overlay-Quelle. Zeigt `OVERLAY_URL` auf eine eigene Datei, ist das Upstream-Overlay komplett weg, inklusive aller Korrekturen. Deshalb betreiben wir dieses Repo als Fork, der Upstream laufend einmerged, und bauen **eine** Datei aus Upstreams Stand.
 
-**Unsere deutschen Übersetzungen (`src/overrides/locales/de.json5`) sind überwiegend bei Upstream** (PRs #280/#281 für Quests, #545 für die zehn Storyline-Kapitel). Daneben trägt dieser Fork eine **kleine, bewusste Datenabweichung**: die deutschen Storyline-Texte gehen über Upstreams hinaus (Kapitel-Notizen, Aktivierungs-Zusammenfassungen, Belohnungen und Freischalt-Notizen; 483 statt 457 Texte, die 457 von Upstream sind wortgleich enthalten). Dafür sind `src/schemas/locale-override.schema.json` und `src/lib/types.ts` erweitert. Unsere Fassung ist eine Obermenge von Upstream: bei einem Merge-Konflikt in `de.json5` gilt `git checkout --ours`, nachdem geprüft wurde, dass jeder Upstream-Schlüssel mit identischem Text enthalten ist. Ziel bleibt ein PR an Upstream.
+**Unsere deutschen Übersetzungen (`src/overrides/locales/de.json5`) sind überwiegend bei Upstream** (PRs #280/#281 für Quests, #545 für die zehn Storyline-Kapitel). Daneben trägt dieser Fork eine **kleine, bewusste Datenabweichung**: die deutschen Storyline-Texte gehen über Upstreams hinaus (Kapitel-Notizen, Aktivierungs-Zusammenfassungen, Belohnungen und Freischalt-Notizen; 483 statt 457 Texte, die 457 von Upstream sind wortgleich enthalten). Dafür sind `src/schemas/locale-override.schema.json` und `src/lib/types/locales.ts` erweitert. Unsere Fassung ist eine Obermenge von Upstream: bei einem Merge-Konflikt in `de.json5` gilt `git checkout --ours`, nachdem geprüft wurde, dass jeder Upstream-Schlüssel mit identischem Text enthalten ist. Ziel bleibt ein PR an Upstream.
 
 Der Fork existiert außerdem wegen des **Katalog-Erzeugers** (unten) und weil Server und Cron aus unserem eigenen Remote arbeiten.
 
@@ -22,7 +22,7 @@ Der Fork existiert außerdem wegen des **Katalog-Erzeugers** (unten) und weil Se
 
 ## Was noch abweicht
 
-Gemessen mit `git diff --name-status upstream/main HEAD`: 25 Dateien (1 gelöscht, 7 geändert, 17 neu).
+Gemessen mit `git diff --name-status upstream/main HEAD`: 28 Dateien (1 gelöscht, 7 geändert, 20 neu).
 
 ### Gelöscht
 
@@ -39,7 +39,7 @@ Kein Dependabot-Versions-Update im privaten Fork.
 | `package.json`                                                   | zwei Zeilen unter `scripts`: `build:catalogs` und `parity` (Konfliktrisiko gering, nur bei Änderungen direkt daneben) |
 | `src/overrides/locales/de.json5`                                 | zusätzliche deutsche Storyline-Texte (Obermenge von Upstream, siehe oben); Konflikt beim Merge vom 2026-11-30         |
 | `src/schemas/locale-override.schema.json`                        | erlaubt die zusätzlichen Storyline-Felder                                                                             |
-| `src/lib/types.ts`                                               | passende Typen                                                                                                        |
+| `src/lib/types/locales.ts`                                       | passende Typen (bis 2026-11-30 in `src/lib/types.ts`)                                                                 |
 | `docs/INTEGRATION.md`                                            | Hinweis zum Katalog-Erzeuger                                                                                          |
 | `tests/locale-override.test.ts`, `tests/neutral-overlay.test.ts` | Tests für die erweiterten Locale-Felder und das Neutral-Overlay                                                       |
 
@@ -76,7 +76,7 @@ Vor jedem Push `git remote get-url origin` prüfen.
 
 ## Tags und Version
 
-Die Overlay-Version ist die **höchste Tag-Version `v*`, die in `HEAD` enthalten ist** (`git tag --merged HEAD --list 'v*'`, aktuell `v1.195`). Fehlen Upstream-Tags, baut ein frischer Klon oder der Server eine viel zu niedrige Version (so geschehen: 1.67 statt 1.184).
+Die Overlay-Version ist die **höchste Tag-Version `v*`, die in `HEAD` enthalten ist** (`git tag --merged HEAD --list 'v*'`, aktuell `v1.235`). Fehlen Upstream-Tags, baut ein frischer Klon oder der Server eine viel zu niedrige Version (so geschehen: 1.67 statt 1.184).
 
 - **`v1.0` bis `v1.7` zeigen jetzt auf Upstreams Commits** (alle liegen in `upstream/main`). Früher zeigten sie bei uns auf andere Commits (Altlast aus August 2026) und blockierten `git push --tags`.
 - **Unsere alten August-Tags sind erhalten** als `fork-2026-08/v1.0` bis `fork-2026-08/v1.7` (lokal und auf `origin`). `--merged HEAD --list 'v*'` zählt sie nicht mit, weil sie nicht mit `v` beginnen.

@@ -1,7 +1,7 @@
 /**
  * Duplicate keys in the override sources, and the scanner that finds them.
  *
- * JSON5 keeps the last of two identical keys and nothing warns, so a repeated
+ * JSON5 keeps the last of two identical keys without warning, so a repeated
  * key silently drops the earlier entry. Three task blocks lost a name and
  * thirteen objectives that way while every check stayed green.
  */
@@ -39,6 +39,40 @@ describe('override sources', () => {
 });
 
 describe('findDuplicateKeys', () => {
+  it.each(['\r\n', '\r', '\n', '\u2028', '\u2029'])(
+    'removes line continuation %# from quoted keys',
+    (newline) => {
+      expect(keys("{ 'a\\" + newline + "b': 1, ab: 2 }")).toEqual(['ab (2x)']);
+    }
+  );
+
+  it.each(['\r', '\u2028', '\u2029'])('ends a line comment at terminator %#', (newline) => {
+    expect(keys('{ a: 1, // a: 2,' + newline + 'a: 3 }')).toEqual(['a (2x)']);
+  });
+
+  it('matches escaped identifiers and quoted keys without decoding literal backslashes twice', () => {
+    expect(keys(String.raw`{ \u0061b: 1, a\u0062: 2, "\x61b": 3, '\\u0061b': 4 }`)).toEqual([
+      'ab (3x)',
+    ]);
+  });
+
+  it('compares astral identifiers, surrogate pairs and control escapes by decoded value', () => {
+    expect(keys(String.raw`{ 𐐀: 1, '\uD801\uDC00': 2, '\t\0\n': 3, '\x09\x00\x0A': 4 }`)).toEqual([
+      '𐐀 (2x)',
+      '\t\0\n (2x)',
+    ]);
+  });
+
+  it('counts scalar array elements in nested paths and ignores punctuation in values', () => {
+    expect(findDuplicateKeys("{ rows: [null, '],{', [true, 1.5, { x: 1, x: 2 }]] }")).toEqual([
+      { path: 'rows/[2]/[2]/x', key: 'x', count: 2 },
+    ]);
+  });
+
+  it('keeps child keys in distinct objects separate even when the parent key repeats', () => {
+    expect(keys('{ task: { id: 1 }, task: { id: 2 } }')).toEqual(['task (2x)']);
+  });
+
   it('reports a repeated single-quoted key', () => {
     expect(
       keys(lines('{', '  tasks: {', "    'a': { x: 1 },", "    'a': { y: 2 },", '  },', '}'))

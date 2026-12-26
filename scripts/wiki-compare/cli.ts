@@ -225,20 +225,19 @@ async function runSingleTask(
   compareTasks(task, wikiData, mapAliasMap, true, nextTaskMap, taskSuppressions);
 }
 
-async function runBulkMode(
-  tasks: ExtendedTaskData[],
-  mapAliasMap: Map<string, string>,
-  options: CliOptions
-): Promise<void> {
-  const tasksWithWiki = tasks.filter((t) => t.wikiLink);
-  printProgress(`Found ${tasksWithWiki.length}/${tasks.length} tasks with wiki links`);
+interface BulkComparison {
+  allDiscrepancies: Discrepancy[];
+  checked: number;
+  cacheHits: number;
+  failedTasks: Array<{ id: string; name: string; reason: string }>;
+}
 
+function loadBulkSuppressions(scope: NonNullable<CliOptions['gameMode']>) {
   // Load suppressed fields (overlay corrections + wiki-incorrect suppressions).
   // Scope to the active game mode so a PvE-only correction does not mask a
   // genuine regular-mode divergence (and vice versa).
-  const { suppressed, overlayCount, wikiIncorrectCount, wikiIncorrectKeys } = loadSuppressedFields(
-    options.gameMode ?? 'both'
-  );
+  const { suppressed, overlayCount, wikiIncorrectCount, wikiIncorrectKeys } =
+    loadSuppressedFields(scope);
   const taskSuppressions = loadTaskSuppressions();
   if (overlayCount > 0 || wikiIncorrectCount > 0) {
     printProgress(
@@ -248,14 +247,44 @@ async function runBulkMode(
   if (taskSuppressions.size > 0) {
     printProgress(`Loaded ${taskSuppressions.size} task suppression entries`);
   }
-  const requirementOverrides = loadTaskRequirementOverrides(options.gameMode ?? 'both');
-  const nextTaskMap = buildNextTaskMap(tasks, requirementOverrides);
+  return { suppressed, wikiIncorrectKeys, taskSuppressions };
+}
 
+async function loadBulkWiki(
+  id: string,
+  title: string,
+  useCache: boolean | undefined,
+  refresh: boolean | undefined
+): Promise<{ response: WikiFetchResult; cacheHit: boolean }> {
+  const cached = useCache && !refresh ? loadWikiCache(id) : null;
+  if (cached) {
+    return {
+      response: {
+        title: cached.title,
+        wikitext: cached.wikitext,
+        lastRevision: cached.lastRevision,
+      },
+      cacheHit: true,
+    };
+  }
+
+  const response = await fetchWikiWikitext(title);
+  saveWikiCache(id, response.title, response.wikitext, response.lastRevision);
+  await sleep(RATE_LIMIT_MS);
+  return { response, cacheHit: false };
+}
+
+async function collectBulkComparisons(
+  tasksWithWiki: ExtendedTaskData[],
+  mapAliasMap: Map<string, string>,
+  options: CliOptions,
+  nextTaskMap: ReturnType<typeof buildNextTaskMap>,
+  taskSuppressions: ReturnType<typeof loadTaskSuppressions>
+): Promise<BulkComparison> {
   const allDiscrepancies: Discrepancy[] = [];
   let checked = 0;
-  let errors = 0;
   let cacheHits = 0;
-  const failedTasks: Array<{ id: string; name: string; reason: string }> = [];
+  const failedTasks: BulkComparison['failedTasks'] = [];
 
   for (const task of tasksWithWiki) {
     checked += 1;
@@ -263,26 +292,13 @@ async function runBulkMode(
     process.stdout.write(`\r[${checked}/${tasksWithWiki.length}] ${task.name.padEnd(40)}`);
 
     try {
-      let wikiResponse: WikiFetchResult;
-      const wikiCache = options.useCache && !options.refresh ? loadWikiCache(task.id) : null;
-
-      if (wikiCache) {
-        wikiResponse = {
-          title: wikiCache.title,
-          wikitext: wikiCache.wikitext,
-          lastRevision: wikiCache.lastRevision,
-        };
-        cacheHits += 1;
-      } else {
-        wikiResponse = await fetchWikiWikitext(wikiTitle);
-        saveWikiCache(
-          task.id,
-          wikiResponse.title,
-          wikiResponse.wikitext,
-          wikiResponse.lastRevision
-        );
-        await sleep(RATE_LIMIT_MS);
-      }
+      const { response: wikiResponse, cacheHit } = await loadBulkWiki(
+        task.id,
+        wikiTitle,
+        options.useCache,
+        options.refresh
+      );
+      if (cacheHit) cacheHits += 1;
 
       const wikiData = parseWikiTask(
         wikiResponse.title,
@@ -300,18 +316,26 @@ async function runBulkMode(
       );
       allDiscrepancies.push(...discrepancies);
     } catch (error) {
-      errors += 1;
       const reason = error instanceof Error ? error.message : String(error);
       failedTasks.push({ id: task.id, name: task.name, reason });
       process.stderr.write(`\n${task.name} (${task.id}) failed: ${reason} : ${icons.error}\n`);
     }
   }
 
+  return { allDiscrepancies, checked, cacheHits, failedTasks };
+}
+
+function printBulkSummary({
+  checked,
+  cacheHits,
+  failedTasks,
+  allDiscrepancies,
+}: BulkComparison): void {
   console.log('\n');
   printHeader('BULK RESULTS');
   console.log(`Tasks checked: ${checked}`);
   console.log(`Wiki cache hits: ${cacheHits}`);
-  console.log(`Wiki errors: ${errors}`);
+  console.log(`Wiki errors: ${failedTasks.length}`);
   console.log(`Total discrepancies found: ${allDiscrepancies.length}`);
   if (failedTasks.length > 0) {
     console.log('Failed tasks:');
@@ -322,14 +346,9 @@ async function runBulkMode(
       console.log(`  ...and ${failedTasks.length - 10} more`);
     }
   }
+}
 
-  // Filter out suppressed discrepancies (overlay corrections + wiki-incorrect)
-  const newDiscrepancies = allDiscrepancies.filter((d) => {
-    const key = `${d.taskId}:${d.field}`;
-    return !suppressed.has(key) && !isTaskFieldSuppressed(taskSuppressions, d.taskId, d.field);
-  });
-  const filteredCount = allDiscrepancies.length - newDiscrepancies.length;
-
+function elevateDivergentDiscrepancies(newDiscrepancies: Discrepancy[]): void {
   // A discrepancy on a registered mode-divergent field indicates upstream mode
   // mirroring, so it outranks its normal field-based priority.
   const divergentKeys = loadDivergentFieldKeys();
@@ -346,14 +365,9 @@ async function runBulkMode(
   if (elevatedCount > 0) {
     console.log(dim(`Elevated to high priority (registered mode divergence): ${elevatedCount}`));
   }
+}
 
-  if (filteredCount > 0) {
-    console.log(
-      `${dim(`Suppressed (overlay + wiki-incorrect + task suppressions): ${filteredCount}`)}`
-    );
-  }
-  console.log(`${bold(`New discrepancies to review: ${newDiscrepancies.length}`)}`);
-
+function reportWikiFreshness(newDiscrepancies: Discrepancy[]) {
   // Post-1.0 wiki edit summary
   const post1_0Count = newDiscrepancies.filter((d) => d.wikiEditedPost1_0 === true).length;
   const pre1_0Count = newDiscrepancies.filter((d) => d.wikiEditedPost1_0 === false).length;
@@ -373,21 +387,29 @@ async function runBulkMode(
     }
   }
 
+  return { post1_0: post1_0Count, pre1_0: pre1_0Count, unknown: unknownCount };
+}
+
+function reportStaleWikiSuppressions(
+  allDiscrepancies: Discrepancy[],
+  tasksWithWiki: ExtendedTaskData[],
+  wikiIncorrectKeys: Set<string>
+): void {
   // Check for stale wiki-incorrect suppressions (wiki now matches API)
   const allDiscrepancyKeys = new Set(allDiscrepancies.map((d) => `${d.taskId}:${d.field}`));
-  const staleSuppresions: string[] = [];
+  const staleSuppressions: string[] = [];
   for (const key of wikiIncorrectKeys) {
     if (!allDiscrepancyKeys.has(key)) {
-      staleSuppresions.push(key);
+      staleSuppressions.push(key);
     }
   }
 
-  if (staleSuppresions.length > 0) {
+  if (staleSuppressions.length > 0) {
     console.log();
     printHeader('STALE WIKI-INCORRECT SUPPRESSIONS');
     console.log(`  ${bold('These suppressions can be removed')} - wiki now matches API:`);
     console.log();
-    for (const key of staleSuppresions) {
+    for (const key of staleSuppressions) {
       const [taskId, field] = key.split(':');
       const task = tasksWithWiki.find((t) => t.id === taskId);
       const taskName = task?.name ?? 'Unknown Task';
@@ -398,62 +420,111 @@ async function runBulkMode(
     console.log(`  ${dim(`Remove from: src/suppressions/wiki-incorrect.json5`)}`);
   }
   console.log();
+}
 
-  renderDiscrepancies(newDiscrepancies, options.groupBy ?? 'category');
+function saveBulkResults(
+  outputFile: string,
+  groupBy: NonNullable<CliOptions['groupBy']>,
+  comparison: BulkComparison,
+  newDiscrepancies: Discrepancy[],
+  filteredCount: number,
+  freshness: ReturnType<typeof reportWikiFreshness>
+): void {
+  const { checked, cacheHits, failedTasks, allDiscrepancies } = comparison;
+  ensureDir(path.dirname(outputFile));
 
-  // Save results to file if requested
+  // Group by priority
+  const byPriority: Record<string, Discrepancy[]> = {
+    high: [],
+    medium: [],
+    low: [],
+  };
+  for (const d of newDiscrepancies) {
+    byPriority[d.priority].push(d);
+  }
+
+  // Group by category
+  const byCategory: Record<string, Discrepancy[]> = {};
+  for (const d of newDiscrepancies) {
+    if (!byCategory[d.field]) byCategory[d.field] = [];
+    byCategory[d.field].push(d);
+  }
+
+  const results = {
+    meta: {
+      generatedAt: new Date().toISOString(),
+      tasksChecked: checked,
+      cacheHits,
+      errors: failedTasks.length,
+      totalDiscrepancies: allDiscrepancies.length,
+      alreadyAddressed: filteredCount,
+      newDiscrepancies: newDiscrepancies.length,
+      groupBy,
+    },
+    wikiDataFreshness: {
+      ...freshness,
+      note: 'Tarkov 1.0 launched Nov 15, 2025. Post-1.0 wiki edits are high confidence.',
+    },
+    summary: {
+      byPriority: {
+        high: byPriority.high.length,
+        medium: byPriority.medium.length,
+        low: byPriority.low.length,
+      },
+      byCategory: Object.fromEntries(Object.entries(byCategory).map(([k, v]) => [k, v.length])),
+    },
+    // Primary grouping based on --group-by flag
+    discrepancies: groupBy === 'category' ? byCategory : byPriority,
+  };
+  fs.writeFileSync(outputFile, JSON.stringify(results, null, 2));
+  printSuccess(`Results saved to ${outputFile}`);
+}
+
+async function runBulkMode(
+  tasks: ExtendedTaskData[],
+  mapAliasMap: Map<string, string>,
+  options: CliOptions
+): Promise<void> {
+  const tasksWithWiki = tasks.filter((t) => t.wikiLink);
+  printProgress(`Found ${tasksWithWiki.length}/${tasks.length} tasks with wiki links`);
+
+  const scope = options.gameMode ?? 'both';
+  const { suppressed, wikiIncorrectKeys, taskSuppressions } = loadBulkSuppressions(scope);
+  const requirementOverrides = loadTaskRequirementOverrides(scope);
+  const nextTaskMap = buildNextTaskMap(tasks, requirementOverrides);
+  const comparison = await collectBulkComparisons(
+    tasksWithWiki,
+    mapAliasMap,
+    options,
+    nextTaskMap,
+    taskSuppressions
+  );
+  printBulkSummary(comparison);
+  const { allDiscrepancies } = comparison;
+
+  // Filter out suppressed discrepancies (overlay corrections + wiki-incorrect)
+  const newDiscrepancies = allDiscrepancies.filter((d) => {
+    const key = `${d.taskId}:${d.field}`;
+    return !suppressed.has(key) && !isTaskFieldSuppressed(taskSuppressions, d.taskId, d.field);
+  });
+  const filteredCount = allDiscrepancies.length - newDiscrepancies.length;
+
+  elevateDivergentDiscrepancies(newDiscrepancies);
+  if (filteredCount > 0) {
+    console.log(
+      `${dim(`Suppressed (overlay + wiki-incorrect + task suppressions): ${filteredCount}`)}`
+    );
+  }
+  console.log(`${bold(`New discrepancies to review: ${newDiscrepancies.length}`)}`);
+
+  const freshness = reportWikiFreshness(newDiscrepancies);
+  reportStaleWikiSuppressions(allDiscrepancies, tasksWithWiki, wikiIncorrectKeys);
+  const groupBy = options.groupBy ?? 'category';
+  renderDiscrepancies(newDiscrepancies, groupBy);
+
   const outputFile = resolveOutputFilePath(options.output);
   if (outputFile) {
-    ensureDir(path.dirname(outputFile));
-    const groupBy = options.groupBy ?? 'category';
-
-    // Group by priority
-    const byPriority: Record<string, Discrepancy[]> = {
-      high: [],
-      medium: [],
-      low: [],
-    };
-    for (const d of newDiscrepancies) {
-      byPriority[d.priority].push(d);
-    }
-
-    // Group by category
-    const byCategory: Record<string, Discrepancy[]> = {};
-    for (const d of newDiscrepancies) {
-      if (!byCategory[d.field]) byCategory[d.field] = [];
-      byCategory[d.field].push(d);
-    }
-
-    const results = {
-      meta: {
-        generatedAt: new Date().toISOString(),
-        tasksChecked: checked,
-        cacheHits,
-        errors,
-        totalDiscrepancies: allDiscrepancies.length,
-        alreadyAddressed: filteredCount,
-        newDiscrepancies: newDiscrepancies.length,
-        groupBy,
-      },
-      wikiDataFreshness: {
-        post1_0: post1_0Count,
-        pre1_0: pre1_0Count,
-        unknown: unknownCount,
-        note: 'Tarkov 1.0 launched Nov 15, 2025. Post-1.0 wiki edits are high confidence.',
-      },
-      summary: {
-        byPriority: {
-          high: byPriority.high.length,
-          medium: byPriority.medium.length,
-          low: byPriority.low.length,
-        },
-        byCategory: Object.fromEntries(Object.entries(byCategory).map(([k, v]) => [k, v.length])),
-      },
-      // Primary grouping based on --group-by flag
-      discrepancies: groupBy === 'category' ? byCategory : byPriority,
-    };
-    fs.writeFileSync(outputFile, JSON.stringify(results, null, 2));
-    printSuccess(`Results saved to ${outputFile}`);
+    saveBulkResults(outputFile, groupBy, comparison, newDiscrepancies, filteredCount, freshness);
   }
 }
 

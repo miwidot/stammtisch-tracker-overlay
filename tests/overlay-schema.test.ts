@@ -5,49 +5,41 @@
 import { describe, it, expect } from './test-support.js';
 import Ajv from 'ajv';
 import { join } from 'path';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import {
   getProjectPaths,
-  loadAllJson5FromDir,
+  SOURCE_REGISTRY,
   loadJsonFile,
   SUPPORTED_GAME_MODES,
   SHARED_SCHEMA_FILES,
   type OverlayOutput,
 } from '../src/lib/index.js';
 
+import { loadSourceFiles } from '../scripts/build.js';
 function buildOverlayFixture(): OverlayOutput {
-  const { srcDir } = getProjectPaths();
-  const overrides = loadAllJson5FromDir(join(srcDir, 'overrides'));
-  const additions = loadAllJson5FromDir(join(srcDir, 'additions'), false);
-  const modes = {} as OverlayOutput['modes'];
-
-  for (const mode of SUPPORTED_GAME_MODES) {
-    const modeData = {
-      ...loadAllJson5FromDir(join(srcDir, 'overrides', 'modes', mode)),
-      ...loadAllJson5FromDir(join(srcDir, 'additions', 'modes', mode), false),
-    } as NonNullable<OverlayOutput['modes']>[typeof mode];
-
-    modes[mode] = modeData ?? {};
-  }
-
-  const output: OverlayOutput = {
-    ...overrides,
-    ...additions,
-    modes,
-    $meta: {
-      version: 'test',
-      generated: new Date(0).toISOString(),
-    },
-  };
-
-  const locales = loadAllJson5FromDir(join(srcDir, 'overrides', 'locales'));
-  if (Object.keys(locales).length > 0) {
-    output.locales = locales;
-  }
-
-  return output;
+  return { ...loadSourceFiles(), $meta: { version: 'test', generated: new Date(0).toISOString() } };
 }
 
 describe('overlay.schema.json', () => {
+  it('rejects overlapping counter groups when loading build sources', () => {
+    const root = mkdtempSync(join(tmpdir(), 'overlay-build-'));
+    try {
+      mkdirSync(join(root, 'additions'));
+      const derivation = {
+        type: 'taskGroupCompletions',
+        groups: [['task-a'], ['task-b', 'task-a']],
+      };
+      writeFileSync(
+        join(root, 'additions', 'progressionCounters.json5'),
+        JSON.stringify({ regular: { counter: { derivation } } })
+      );
+      expect(() => loadSourceFiles(root)).toThrow(/task appears in more than one group/);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it('includes storyChapters in root properties', () => {
     const { schemasDir } = getProjectPaths();
     const rootSchema = loadJsonFile(join(schemasDir, 'overlay.schema.json')) as {
@@ -120,24 +112,12 @@ describe('overlay.schema.json', () => {
       validateFormats: false,
     });
 
-    const referencedSchemas = [
-      'task-id-aliases.schema.json',
-      'edition.schema.json',
-      'item-additions.schema.json',
-      'prestige-override.schema.json',
-      'task-override.schema.json',
-      'task-additions.schema.json',
+    const referencedSchemas = new Set([
       ...SHARED_SCHEMA_FILES,
-      'story-chapter.schema.json',
-      'progression-counter.schema.json',
-      'trader-task-group.schema.json',
-      'locale-override.schema.json',
-      'seasonal-perk.schema.json',
-      'craft-additions.schema.json',
-      'map-override.schema.json',
-      'extract-requirements.schema.json',
-      'extract-cues.schema.json',
-    ];
+      ...SOURCE_REGISTRY.filter((section) => section.comparison).map(
+        (section) => section.schemaFile
+      ),
+    ]);
 
     for (const schemaFile of referencedSchemas) {
       const schema = loadJsonFile(join(schemasDir, schemaFile));
@@ -157,5 +137,10 @@ describe('overlay.schema.json', () => {
     }
 
     expect(valid).toBe(true);
+    for (const section of ['items', 'traders', 'hideout']) {
+      for (const invalid of [{ invalid: {} }, { '5a0327ba86f77456b9154236': 1 }]) {
+        expect(validate({ ...output, [section]: invalid })).toBe(false);
+      }
+    }
   });
 });

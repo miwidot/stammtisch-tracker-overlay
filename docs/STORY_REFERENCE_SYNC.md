@@ -110,6 +110,8 @@ $env:STORY_REFERENCE_UPDATE_LOCK = '1'
 $env:STORY_REFERENCE = 'data/reference/quest_list.rollinglatest.modified.json'
 $env:STORY_REFERENCE_SUPPLEMENTS = '["data/reference/story-supplements/pve.quest_list.json","data/reference/story-supplements/regular.quest_list.json"]'
 node --import tsx scripts/eft-story-wiki.ts
+node --import tsx scripts/eft-story-locations.ts
+if ($LASTEXITCODE -ne 0) { throw 'Story location audit failed' }
 node --import tsx scripts/eft-story-generate.ts > data/eft/story-final.json
 if ($LASTEXITCODE -ne 0) { throw 'Story generation failed' }
 node --import tsx scripts/eft-story-write.ts
@@ -126,3 +128,51 @@ Before publishing, compare objective IDs, texts, optional flags, exclusions and
 per-chapter coverage against the previous output. A missing template in a partial
 capture is not evidence that an existing objective was removed. Run validation,
 tests and a second generation to confirm deterministic data and lock output.
+
+## Story pickup locations
+
+Run `npm run eft:story-locations` from the repository root with the pinned quest
+references available. The audit reads the same chapter expansion as the generator.
+It downloads public data only. It never uploads captures. A cold run caches
+hash-checked SPT Git LFS objects under `data/cache/story-loot/`.
+
+- Review `data/eft/story-location-audit.json` for each condition, visibility
+  references, unresolved targets, trigger matches and coordinates by map.
+- `data/eft/story-locations.json` is the offline generator input. Its keys include
+  the source quest, objective, condition type and item. Both files stay local.
+- To refresh, set `sptRevision` in `scripts/story-locations.lock.json` to the
+  reviewed [SPT commit](https://github.com/SP-Tushonka/server-csharp/tree/f43145c6ad0f85dbf537c0e808ddd4d5fc8c569e/Libraries/SPTushonka.Server.Assets/SPT_Data/database/locations).
+  Run the audit, inspect changes against the existing chapter data and update
+  `sha256` from the summary only after review. Rerun the generator and writer
+  above. A digest mismatch stops publication. Never commit the raw inputs.
+
+The initial pass matched 102 of 437 conditions to 92 target items and 145 distinct
+map positions. All 102 agree with SPT quest templates on condition type, pickup
+target and visibility gates. The audit reports missing SPT conditions separately.
+It excludes contradictions, including the different visibility requirements
+for "Arrive at the icebreaker". SPT is corroboration, not a live player profile.
+
+Only single-unit FindItem targets in both regular and PvE quest
+item catalogs or positive CompletableItem targets qualify. A document can have
+separate pickup and reading steps. Seasonal data is comparison-only.
+SPT forced spawns and single-item always-spawn entries supply root items.
+Positive-weight group members replace the group origin. Compare finite XYZ
+coordinates against the [map feed](https://json.tarkov.dev/regular/maps) spawn
+and loose-loot extents with 25 m padding for sparse or clustered edge samples.
+This checks plausibility. It cannot confirm the room, floor, keys or live spawn.
+
+The [Blue Fire guide](https://escapefromtarkov.fandom.com/wiki/Blue_Fire) distinguishes
+the activation leaflet from the Item 1156 note. The latter matches Lighthouse,
+Ground Zero 21+ and The Lab. SPT also lists the dark Lab variant. The sole public
+task zone ID match, `q14_10_kill_ice`, has both Shoreline and Interchange geometry.
+Keep it unresolved pending evidence for the intended map. Seven conditions lack
+a fixed spawn, including decryption and reading steps. Do not copy positions from
+a preceding pickup.
+
+**Consumer contract**. Filter by active mode, source quest, chapter, branch and
+incomplete status before displaying a marker. Hide uncertain availability by
+default. `visibilityConditionIds` lists explicit CompleteCondition gates only.
+An empty list or omitted field cannot prove availability. Never infer progression
+from array order or layout parents. Treat all `possibleLocations` on one objective
+as alternatives. Stack coincident pins without merging independent progress.
+Opening or reading an item can still be required after pickup.

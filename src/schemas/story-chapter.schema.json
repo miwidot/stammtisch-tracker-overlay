@@ -396,8 +396,15 @@
                 "anyOf": [{ "required": ["outline"] }, { "required": ["position"] }]
               }
             },
+            "visibilityConditionIds": {
+              "description": "CompleteCondition visibility gates on mapped story objectives. Absence does not establish availability.",
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "type": "string", "pattern": "^[0-9a-f]{24}$" }
+            },
             "possibleLocations": {
-              "description": "Task-style point clusters for pickup, visit, or use-objective markers",
+              "description": "Alternative spawns for one story objective. Map groups and points are not independent completion requirements.",
               "type": "array",
               "items": {
                 "type": "object",

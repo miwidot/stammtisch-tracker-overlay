@@ -14,7 +14,6 @@
  * quest wants fifteen. The check has since been fixed; this makes sure the file
  * itself cannot drift back, without needing the network.
  */
-import { readFileSync } from 'fs';
 import { join } from 'path';
 import { describe, expect, it } from './test-support.js';
 import { getProjectPaths } from '../src/lib/index.js';

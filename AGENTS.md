@@ -39,7 +39,7 @@ Scripts share utilities via `src/lib/index.ts`:
 - `terminal.ts` - Console output formatting (colors, icons, progress, summary sections)
 - `types.ts` - Shared TypeScript interfaces and schema configs
 
-The wiki comparison tool is modular: `scripts/wiki-compare.ts` is a thin entry point re-exporting the public/test API, with the implementation in `scripts/wiki-compare/` (`types`, `cache`, `overlay`, `normalize`, `api`, `wiki`, `compare`, `cli`). Shared reference-file parsing (`findReferenceFile`, `parseEftTasks`, `detectReferenceMode`, `parseModeArgs`, `requireMatchingReferenceMode`) lives in `scripts/eft-compare.ts` and is imported by the other `eft:*` scripts.
+The wiki comparison tool is modular: `scripts/wiki-compare.ts` is a thin entry point re-exporting the public/test API, with the implementation in `scripts/wiki-compare/` (`types`, `cache`, `overlay`, `normalize`, `api`, `wiki`, `compare`, `cli`). The `eft:*` scripts share reference discovery, parsing, and mode validation through `scripts/lib/eft-reference.ts`, comparison helpers through `scripts/lib/eft-comparison.ts`, and CLI arguments and JSON output through `scripts/lib/eft-cli.ts`.
 
 ### Build Pipeline
 
@@ -75,6 +75,7 @@ keyed by BSG perk id. Keep metadata upstream and omit empty or stub effects.
 
 - `npm install` installs dependencies.
 - `npm run validate` validates JSON5 sources against schemas (run before opening a PR).
+- Use `npm run validate -- --offline` without network access. It checks schemas, invariants, trader requirement IDs and local story and placeholder references. Run `npm run validate` for full upstream locale ID checks before shipping.
 - `npm run build` generates `dist/overlay.json` from sources.
 - `npm run check-overrides` compares overrides to the live tarkov.dev API.
 - `npm run typecheck` runs `tsc --noEmit` (also run in CI).
@@ -240,7 +241,7 @@ capture generically instead (for example "a 1.1 PvE capture").
 
 ## Coding Style & Naming Conventions
 
-TypeScript uses 2-space indentation, semicolons, and ESM imports (see `"type": "module"`). Data files are JSON5 and may include comments. Use tarkov.dev entity IDs as keys and field names that match the tarkov.dev API exactly (camelCase). Every correction must include: entity name comment, proof link, and inline “Was:” value. For nested patches (like task objectives), use ID-keyed objects rather than arrays. To drop an objective tarkov.dev serves but the game lacks, list its upstream ID in `objectivesRemove` (shared and mode removals union); back it with proof that the objective is absent (an in-game capture or other proof, as for any correction) and a `Was:` comment. Empty override files are valid and skipped during build. When adding a new entity type, add its schema to `SCHEMA_CONFIGS` in `src/lib/types.ts`.
+TypeScript uses 2-space indentation, semicolons, and ESM imports (see `"type": "module"`). Data files are JSON5 and may include comments. Use tarkov.dev entity IDs as keys and field names that match the tarkov.dev API exactly (camelCase). Every correction must include: entity name comment, proof link, and inline “Was:” value. For nested patches (like task objectives), use ID-keyed objects rather than arrays. To drop an objective tarkov.dev serves but the game lacks, list its upstream ID in `objectivesRemove` (shared and mode removals union); back it with proof that the objective is absent (an in-game capture or other proof, as for any correction) and a `Was:` comment. Empty override files are valid and skipped during build. When adding a new entity type, register its schema and comparison coverage in `src/lib/source-registry.ts`.
 
 ## Testing Guidelines
 
@@ -303,6 +304,12 @@ overlay would not.
 ## Commit & Pull Request Guidelines
 
 Recent history favors Conventional Commit prefixes like `feat:`, `chore:`, and `refactor:`; build commits use `chore: build overlay [skip ci]`. PRs should include proof links for data changes and the commands you ran (at least `npm run validate`), plus the checked commit, worktree state, checks, and any missing review evidence. Never commit `dist/overlay.json` in a PR: the release workflow is its only writer and commits it after each merge, and CI rejects PRs that change it.
+
+When squash-merging, set the title and body explicitly so GitHub does not copy
+commit messages from the PR branch. A branch synced with `main` can include a
+generated overlay commit whose `[skip ci]` directive would skip the post-merge CI
+and release. Check the final squash message for
+[GitHub Actions skip directives](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs).
 
 ### PR review bots
 
@@ -373,4 +380,4 @@ Use the MediaWiki API instead — it is not challenged and returns full content 
 - Rendered HTML fragment: `...&prop=text`
 - Plain-text extract: `action=query&prop=extracts&...`
 
-The wiki-compare tool (run via `npm run wiki:compare`) already uses `api.php` (`WIKI_API_URL` in `scripts/wiki-compare/wiki.ts`); follow that pattern for any new wiki access. The `{{Historical content}}` / `{{Event content}}` templates at the top of a page's wikitext indicate expired/event content (verify before adding or for removing stale event additions).
+The wiki comparison, EFT wiki cross-check, and story extraction tools share the bounded MediaWiki API client in `scripts/lib/wiki-api.ts`. The `{{Historical content}}` / `{{Event content}}` templates at the top of a page's wikitext indicate expired/event content (verify before adding or for removing stale event additions).

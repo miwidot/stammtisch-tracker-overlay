@@ -31,7 +31,7 @@
 import { referenceDirectory, resolveReferenceDirectory } from './local-reference.js';
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { join, isAbsolute } from 'path';
-import { findReferenceFile, firstNumber, modeFromRequestUrl } from './eft-compare.js';
+import { findReferenceFile, firstNumber, modeFromRequestUrl } from './lib/eft-reference.js';
 import { isDirectExecution, printProgress, printSuccess, printError } from '../src/lib/index.js';
 import type { GameMode } from '../src/lib/types.js';
 
@@ -188,28 +188,57 @@ function normalizeStatus(status: unknown): string[] | undefined {
   return names.length > 0 ? names : undefined;
 }
 
-function normalizeQuest(raw: Record<string, any>, langs: string[] = []): CleanQuest | undefined {
-  const id = bareId(raw._id);
-  if (!id) return undefined;
+type Localization = Record<string, Record<string, string>>;
 
-  const localization: Record<string, Record<string, string>> = raw.localization ?? {};
-  const en: Record<string, string> = localization.en ?? {};
-  const start: any[] = raw.conditions?.AvailableForStart ?? [];
-  const finish: any[] = raw.conditions?.AvailableForFinish ?? [];
-
-  // Only request languages the reference actually carries for this quest.
-  const extraLangs = langs.filter((lg) => lg !== 'en' && localization[lg]);
-
-  // name: prefer inline label, fall back to localized `<id> name`.
-  const name = inlineLabel(raw.name) ?? en[`${id} name`];
-  const nameLocale: Record<string, string> = {};
-  for (const lg of extraLangs) {
-    const localizedName = localization[lg]?.[`${id} name`];
-    if (typeof localizedName === 'string' && localizedName.trim()) {
-      nameLocale[toBcp47(lg)] = localizedName;
-    }
+function localizedField(
+  localization: Localization,
+  languages: string[],
+  key: string
+): Record<string, string> {
+  const translations: Record<string, string> = {};
+  for (const lg of languages) {
+    const text = localization[lg]?.[key];
+    if (typeof text === 'string' && text.trim()) translations[toBcp47(lg)] = text;
   }
+  return translations;
+}
 
+function normalizeRequirements(start: any[]): CleanQuestRequirement[] {
+  return start
+    .filter((c) => c?.conditionType === 'Quest')
+    .map((c): CleanQuestRequirement | undefined => {
+      const reqId = bareId(c.target);
+      if (!reqId) return undefined;
+      const status = normalizeStatus(c.status);
+      return status ? { id: reqId, status } : { id: reqId };
+    })
+    .filter((r): r is CleanQuestRequirement => Boolean(r));
+}
+
+function normalizeObjectives(
+  finish: any[],
+  localization: Localization,
+  extraLangs: string[],
+  en: Record<string, string>
+): CleanObjective[] {
+  return finish
+    .filter((c) => c?.conditionType && OBJECTIVE_CONDITIONS.has(c.conditionType))
+    .map((c) => {
+      const oid = bareId(c.id);
+      if (!oid) return undefined;
+      const obj: CleanObjective = { id: oid, type: c.conditionType };
+      const text = en[oid];
+      if (typeof text === 'string') obj.description = text;
+      const count = asNumber(c.value);
+      if (count !== undefined) obj.count = count;
+      const locale = localizedField(localization, extraLangs, oid);
+      if (Object.keys(locale).length > 0) obj.locale = locale;
+      return obj;
+    })
+    .filter((o): o is CleanObjective => Boolean(o));
+}
+
+function normalizeGates(raw: Record<string, any>, start: any[]) {
   const minPlayerLevel = firstNumber(
     start,
     (c) => c?.conditionType === 'Level',
@@ -222,63 +251,65 @@ function normalizeQuest(raw: Record<string, any>, langs: string[] = []): CleanQu
     (r) => r.value
   );
 
-  const requires: CleanQuestRequirement[] = start
-    .filter((c) => c?.conditionType === 'Quest')
-    .map((c): CleanQuestRequirement | undefined => {
-      const reqId = bareId(c.target);
-      if (!reqId) return undefined;
-      const status = normalizeStatus(c.status);
-      return status ? { id: reqId, status } : { id: reqId };
-    })
-    .filter((r): r is CleanQuestRequirement => Boolean(r));
+  return { minPlayerLevel, experience, requires: normalizeRequirements(start) };
+}
 
-  const objectives: CleanObjective[] = finish
-    .filter((c) => c?.conditionType && OBJECTIVE_CONDITIONS.has(c.conditionType))
-    .map((c) => {
-      const oid = bareId(c.id);
-      if (!oid) return undefined;
-      const obj: CleanObjective = { id: oid, type: c.conditionType };
-      const text = en[oid];
-      if (typeof text === 'string') obj.description = text;
-      const count = asNumber(c.value);
-      if (count !== undefined) obj.count = count;
-      const locale: Record<string, string> = {};
-      for (const lg of extraLangs) {
-        const localized = localization[lg]?.[oid];
-        if (typeof localized === 'string' && localized.trim()) {
-          locale[toBcp47(lg)] = localized;
-        }
-      }
-      if (Object.keys(locale).length > 0) obj.locale = locale;
-      return obj;
-    })
-    .filter((o): o is CleanObjective => Boolean(o));
-
-  const trader: CleanRef = {
-    id: bareId(raw.traderId),
-    name: inlineLabel(raw.traderId),
-  };
-  const map: CleanRef = {
-    id: bareId(raw.location),
-    name: inlineLabel(raw.location),
-  };
-
-  const quest: CleanQuest = { id, objectives };
-  if (name) quest.name = name;
-  if (Object.keys(nameLocale).length > 0) quest.nameLocale = nameLocale;
+function applyQuestDetails(quest: CleanQuest, raw: Record<string, any>): void {
   if (typeof raw.type === 'string') quest.type = raw.type;
   const side = inlineLabel(raw.side);
   if (side) quest.side = side;
-  if (trader.id || trader.name) quest.trader = compactRef(trader);
-  if (map.id || map.name) quest.map = compactRef(map);
+  const trader = normalizeRef(raw.traderId);
+  const map = normalizeRef(raw.location);
+  if (trader) quest.trader = trader;
+  if (map) quest.map = map;
+}
+
+const QUEST_FLAGS = ['isKey', 'restartable', 'secretQuest', 'isStoryQuest'] as const;
+
+function applyQuestProgression(
+  quest: CleanQuest,
+  raw: Record<string, any>,
+  { minPlayerLevel, experience, requires }: ReturnType<typeof normalizeGates>
+): void {
   if (minPlayerLevel !== undefined) quest.minPlayerLevel = minPlayerLevel;
   if (experience !== undefined) quest.experience = experience;
-  if (raw.isKey === true) quest.isKey = true;
-  if (raw.restartable === true) quest.restartable = true;
-  if (raw.secretQuest === true) quest.secretQuest = true;
-  if (raw.isStoryQuest === true) quest.isStoryQuest = true;
+  for (const flag of QUEST_FLAGS) {
+    if (raw[flag] === true) quest[flag] = true;
+  }
   if (requires.length > 0) quest.requires = requires;
+}
 
+function selectLocalization(raw: Record<string, any>, languages: string[]) {
+  const localization: Localization = raw.localization ?? {};
+  const en = localization.en ?? {};
+  // Only request languages the reference actually carries for this quest.
+  const extraLangs = languages.filter((lg) => lg !== 'en' && localization[lg]);
+  return { localization, en, extraLangs };
+}
+
+function normalizeRef(value: unknown): CleanRef | undefined {
+  const ref: CleanRef = { id: bareId(value), name: inlineLabel(value) };
+  if (ref.id || ref.name) return compactRef(ref);
+  return undefined;
+}
+
+function normalizeQuest(raw: Record<string, any>, langs: string[] = []): CleanQuest | undefined {
+  const id = bareId(raw._id);
+  if (!id) return undefined;
+
+  const { localization, en, extraLangs } = selectLocalization(raw, langs);
+  const { AvailableForStart, AvailableForFinish } = raw.conditions ?? {};
+
+  // name: prefer inline label, fall back to localized `<id> name`.
+  const name = inlineLabel(raw.name) ?? en[`${id} name`];
+  const nameLocale = localizedField(localization, extraLangs, `${id} name`);
+  const gates = normalizeGates(raw, AvailableForStart ?? []);
+  const objectives = normalizeObjectives(AvailableForFinish ?? [], localization, extraLangs, en);
+  const quest: CleanQuest = { id, objectives };
+  if (name) quest.name = name;
+  if (Object.keys(nameLocale).length > 0) quest.nameLocale = nameLocale;
+  applyQuestDetails(quest, raw);
+  applyQuestProgression(quest, raw, gates);
   return quest;
 }
 

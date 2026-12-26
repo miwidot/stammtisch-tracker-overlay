@@ -306,44 +306,88 @@ describe('checkStoryChapterIntegrity', () => {
     expect(checkStoryChapterIntegrity(chapters, new Set(['q1', 'q2']))).toHaveLength(0);
   });
 
-  it('reports unresolvable chapter and objective quest ids', () => {
-    const issues = checkStoryChapterIntegrity(chapters, new Set(['unrelated']));
-    const kinds = issues.map((i) => i.kind);
-
-    expect(kinds).toContain('MISSING_CHAPTER_QUEST');
-    expect(kinds).toContain('MISSING_SOURCE_QUEST');
+  it('checks source quests without assuming a chapter catalog exists', () => {
+    const issues = checkStoryChapterIntegrity(chapters, new Set(['unrelated']), new Set());
+    expect(issues.map((issue) => issue.kind)).toEqual(['MISSING_SOURCE_QUEST']);
   });
 
-  it('detects a key/id mismatch', () => {
-    const issues = checkStoryChapterIntegrity({ tour: { id: 'other' } });
-
-    expect(issues[0].kind).toBe('ID_MISMATCH');
+  it('checks a separate chapter catalog even without a source catalog', () => {
+    for (const known of [undefined, new Set<string>(), new Set(['q1', 'q2'])]) {
+      expect(
+        checkStoryChapterIntegrity(chapters, known, new Set(['q2'])).map((i) => i.kind)
+      ).toEqual(['MISSING_CHAPTER_QUEST']);
+    }
+    expect(checkStoryChapterIntegrity(chapters, new Set())).toEqual([]);
+    expect(checkStoryChapterIntegrity(chapters, new Set(['q2']), new Set(['q1']))).toEqual([]);
   });
 
-  it('detects duplicate order values', () => {
-    const issues = checkStoryChapterIntegrity({
-      a: { id: 'a', order: 1 },
-      b: { id: 'b', order: 1 },
-    });
-
-    expect(issues[0].kind).toBe('DUPLICATE_ORDER');
+  it('reports all problems in chapter order with the original owner and exact diagnostics', () => {
+    const issues = checkStoryChapterIntegrity(
+      {
+        first: { order: 1, objectives: [{ id: 'dup' }] },
+        tour: {
+          ...chapters.tour,
+          id: 'other',
+          chapterRequirements: [{ id: 'ghost' }],
+          objectives: [{ id: 'dup', sourceQuestId: 'q2' }],
+        },
+      },
+      new Set(['unrelated'])
+    );
+    expect(issues).toEqual([
+      {
+        chapterId: 'tour',
+        kind: 'ID_MISMATCH',
+        message: "id 'other' does not match its key 'tour'",
+      },
+      { chapterId: 'tour', kind: 'DUPLICATE_ORDER', message: "order 1 already used by 'first'" },
+      {
+        chapterId: 'tour',
+        kind: 'MISSING_CHAPTER_QUEST',
+        message: "chapterQuestId 'q1' does not resolve to a known quest",
+      },
+      {
+        chapterId: 'tour',
+        kind: 'UNKNOWN_CHAPTER_REF',
+        message: "chapterRequirements references unknown chapter 'ghost'",
+      },
+      {
+        chapterId: 'tour',
+        kind: 'DUPLICATE_OBJECTIVE_ID',
+        message: "objective id 'dup' already used by chapter 'first'",
+      },
+      {
+        chapterId: 'tour',
+        kind: 'MISSING_SOURCE_QUEST',
+        message: "objective 'dup' sourceQuestId 'q2' does not resolve to a known quest",
+      },
+    ]);
   });
 
-  it('detects objective ids reused across chapters', () => {
-    const issues = checkStoryChapterIntegrity({
-      a: { id: 'a', objectives: [{ id: 'dup' }] },
-      b: { id: 'b', objectives: [{ id: 'dup' }] },
-    });
-
-    expect(issues[0].kind).toBe('DUPLICATE_OBJECTIVE_ID');
-  });
-
-  it('detects requirements naming a chapter that does not exist', () => {
-    const issues = checkStoryChapterIntegrity({
-      a: { id: 'a', chapterRequirements: [{ id: 'ghost', name: 'Ghost' }] },
-    });
-
-    expect(issues[0].kind).toBe('UNKNOWN_CHAPTER_REF');
+  it('detects local duplicates and labels unnamed objectives while skipping malformed entries', () => {
+    const issues = checkStoryChapterIntegrity(
+      {
+        empty: null,
+        list: [],
+        invalid: { objectives: {}, chapterRequirements: [null, 1] },
+        tour: {
+          objectives: [
+            null,
+            false,
+            { id: 'o' },
+            { id: 'o' },
+            { description: 'Find', sourceQuestId: 'q' },
+            { sourceQuestId: 'q' },
+          ],
+        },
+      },
+      new Set(['other'])
+    );
+    expect(issues.map((i) => i.message)).toEqual([
+      "objective id 'o' already used by chapter 'tour'",
+      "objective 'Find' sourceQuestId 'q' does not resolve to a known quest",
+      "objective '?' sourceQuestId 'q' does not resolve to a known quest",
+    ]);
   });
 
   it('accepts requirements naming an existing chapter', () => {
@@ -368,6 +412,20 @@ describe('checkTaskSuppressionStaleness', () => {
     const results = checkTaskSuppressionStaleness({ t1: { objectives: { dup1: true } } }, [task]);
 
     expect(results[0].stale).toBe(false);
+  });
+
+  it('keeps objectives found in any mode regardless of catalog order', () => {
+    const other = { ...task, objectives: [] };
+    for (const tasks of [
+      [task, other],
+      [other, task],
+    ]) {
+      const results = checkTaskSuppressionStaleness(
+        { t1: { objectives: { dup1: true, gone: true } } },
+        tasks
+      );
+      expect(results.map((row) => row.stale)).toEqual([false, true]);
+    }
   });
 
   it('flags a suppression whose objective is gone upstream', () => {

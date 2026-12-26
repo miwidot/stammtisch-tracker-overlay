@@ -1,19 +1,24 @@
-import { describe, it, expect } from './test-support.js';
+import { afterEach, describe, it, expect, vi } from './test-support.js';
 import { mkdtempSync, readFileSync, writeFileSync, utimesSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
+import { stripVTControlCharacters } from 'node:util';
+import { baseRoutes, mockEndpoints } from './tarkov-api-fixture.js';
+import {
+  formatDiscrepancy,
+  groupDiscrepancies,
+  loadComparisonTasks,
+  printReport,
+} from '../scripts/eft-compare.js';
 import {
   parseEftTasks,
-  compare,
-  crossCheckOverrides,
   findReferenceFile,
   firstNumber,
-  loadReferenceTasks,
   modeFromRequestUrl,
-  parseModeArgs,
   requireMatchingReferenceMode,
-  writeJsonOutput,
-} from '../scripts/eft-compare.js';
+} from '../scripts/lib/eft-reference.js';
+import { compare, crossCheckOverrides } from '../scripts/lib/eft-comparison.js';
+import { loadReferenceTasks, parseModeArgs, writeJsonOutput } from '../scripts/lib/eft-cli.js';
 import type { TaskData } from '../src/lib/index.js';
 
 describe('capture envelope and mode detection', () => {
@@ -150,6 +155,71 @@ describe('eft-compare', () => {
       },
     ];
     expect(compare(eft, api).discrepancies).toHaveLength(0);
+  });
+});
+
+describe('eft-compare report', () => {
+  const xp = { taskId: 'one', taskName: 'First', field: 'experience', api: '0', eft: '100' };
+  const level = { ...xp, field: 'minPlayerLevel', api: '4', eft: '6' };
+  const count = { ...xp, field: 'objective[a].count', api: '2', eft: '3' };
+  const otherCount = { ...count, taskId: 'two', taskName: 'Second', field: 'objective[b].count' };
+  const description = { ...xp, field: 'objective[a].description', api: 'Find', eft: 'Hand over' };
+  const rows = [xp, count, level, description, otherCount];
+
+  afterEach(() => vi.restoreAllMocks());
+
+  function captureReport(...args: Parameters<typeof printReport>): string {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    printReport(...args);
+    return stripVTControlCharacters(log.mock.calls.flat().join('\n'));
+  }
+
+  it('groups objectives across tasks in first-seen order and retains their full fields', () => {
+    expect([...groupDiscrepancies(rows)]).toEqual([
+      ['experience', [xp]],
+      ['objective.count', [count, otherCount]],
+      ['minPlayerLevel', [level]],
+      ['objective.description', [description]],
+    ]);
+  });
+
+  it('keeps numeric values together and puts the full objective path after counts', () => {
+    expect(stripVTControlCharacters(formatDiscrepancy(xp))).toBe(
+      '  First (one) : Warning\n     api: 0  eft: 100'
+    );
+    expect(stripVTControlCharacters(formatDiscrepancy(count))).toBe(
+      '  First (one) : Warning\n     api: 2  eft: 3  objective[a].count'
+    );
+  });
+
+  it('identifies the objective and prints each description on its own line', () => {
+    expect(stripVTControlCharacters(formatDiscrepancy(description))).toBe(
+      '  First (one) a : Warning\n     api: Find\n     eft: Hand over'
+    );
+  });
+
+  it('prints each group and row once, then summarizes tasks and individual discrepancies', () => {
+    const output = captureReport(rows, 7, 2);
+    expect(output).toContain('REFERENCE vs TARKOV.DEV');
+    expect(output.match(/^\S+ \(\d+\)$/gm)).toEqual([
+      'experience (1)',
+      'objective.count (2)',
+      'minPlayerLevel (1)',
+      'objective.description (1)',
+    ]);
+    expect(output.match(/ : Warning/g)).toHaveLength(5);
+    for (const row of rows)
+      expect(output).toContain(stripVTControlCharacters(formatDiscrepancy(row)));
+    expect(output).toContain('SUMMARY');
+    expect(output).toMatch(/Matched tasks \(reference ∩ api\):\s+7/);
+    expect(output).toMatch(/In reference but not in api:\s+2/);
+    expect(output).toMatch(/Discrepancies:\s+5/);
+  });
+
+  it('still prints the summary when every matched task agrees', () => {
+    const output = captureReport([], 3, 0);
+    expect(output).not.toContain('Warning');
+    expect(output).toMatch(/Discrepancies:\s+0/);
   });
 });
 
@@ -305,6 +375,23 @@ describe('reference file selection', () => {
     utimesSync(join(dir, 'quest_list.regular.json'), now - 3600, now - 3600);
     return dir;
   }
+
+  it('checks the reference before fetching API tasks for the requested mode', async () => {
+    const dir = makeRefDir();
+    const fetchMock = mockEndpoints(baseRoutes('pve'));
+    try {
+      const opts = { eftDir: dir, flags: new Set<string>() };
+      await expect(loadComparisonTasks({ ...opts, mode: 'pvp-season' })).rejects.toThrow();
+      expect(fetchMock).not.toHaveBeenCalled();
+
+      const { eftTasks, apiTasks } = await loadComparisonTasks({ ...opts, mode: 'pve' });
+      expect(eftTasks.size).toBe(0);
+      expect(apiTasks.map((task) => task.id)).toEqual(['fixture']);
+    } finally {
+      vi.unstubAllGlobals();
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
 
   it('prefers the newest capture overall when no mode is requested', () => {
     const dir = makeRefDir();

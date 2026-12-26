@@ -1,5 +1,6 @@
 import { describe, expect, it } from './test-support.js';
 import { join } from 'path';
+import { effectiveOverrides } from '../scripts/eft-audit.js';
 import {
   getProjectPaths,
   loadJson5File,
@@ -10,7 +11,11 @@ import {
   type TaskData,
   type TaskOverride,
 } from '../src/lib/index.js';
-import { applyTaskOverride, getTaskOverrideForMode } from '../examples/apply-overlay.js';
+import {
+  applyTaskOverride,
+  getTaskAdditionsForMode,
+  getTaskOverrideForMode,
+} from '../examples/apply-overlay.js';
 
 const TASK_IDS = {
   oldGlory: '639135b04ed9512be67647d7',
@@ -52,6 +57,120 @@ function loadSuppressions(): Record<string, Record<string, unknown>> {
 
 describe('task correction data', () => {
   const overrides = loadTaskOverrides();
+
+  it('uses current upstream PvE prerequisites for four tasks whose overrides are obsolete', () => {
+    for (const id of [
+      '5c51aac186f77432ea65c552', // Collector
+      '597a0e5786f77426d66c0636', // Chemical - Part 3
+      '5bc480a686f7741af0342e29', // The Tarkov Shooter - Part 4
+      '666314b2a9290f9e0806cca3', // Hell on Earth - Part 2
+    ]) {
+      expect(effectiveOverrides('pve')[id]?.taskRequirements).toBeUndefined();
+    }
+  });
+
+  it('applies the verified 15-second quest unlock delays in the captured modes', () => {
+    const pve = effectiveOverrides('pve');
+    const regular = effectiveOverrides('regular');
+    const seasonal = effectiveOverrides('pvp-season');
+    for (const id of [
+      '673f2cd5d3346c2167020484', // Shipping Delay - Part 2
+      '673f4e956f1b89c7bc0f56ef', // Hot Wheels
+      '673f629c5b555b53460cf827', // Building Foundations
+      '6740a02a69a58fceba0ff399', // Natural Exchange
+      '6744a728352b4da8e003eda9', // Battery Change
+      '6744aca8d3346c216702c583', // Discombobulate
+      '6745fcded0fbbc74ca0f721d', // Swift Retribution
+      '6745fdddd3346c216702e0bf', // Simple Side Job
+    ]) {
+      expect(pve[id]).toMatchObject({ availableDelaySecondsMin: 15, availableDelaySecondsMax: 15 });
+      if (id === '673f2cd5d3346c2167020484' || id === '673f4e956f1b89c7bc0f56ef') {
+        expect(regular[id]).toMatchObject({
+          availableDelaySecondsMin: 15,
+          availableDelaySecondsMax: 15,
+        });
+      } else {
+        expect(regular[id]?.availableDelaySecondsMin).toBeUndefined();
+      }
+      expect(seasonal[id]?.availableDelaySecondsMin).toBeUndefined();
+    }
+  });
+
+  it('uses the existing Escape Ground Zero story objective for A Familiar Face in both captured modes', () => {
+    const id = '6a763df2161e4b45b1015663';
+    expect(effectiveOverrides('pve')[id]?.otherRequirements).toMatchObject([
+      {
+        type: 'storyObjective',
+        storyChapter: { id: 'tour' },
+        objective: { id: '6895bc04162304804bdc056e' },
+      },
+    ]);
+    expect(effectiveOverrides('pve')[id]?.taskRequirements).toBeUndefined();
+    expect(effectiveOverrides('regular')[id]?.otherRequirements).toEqual(
+      effectiveOverrides('pve')[id]?.otherRequirements
+    );
+    expect(effectiveOverrides('pvp-season')[id]?.otherRequirements).toBeUndefined();
+  });
+
+  it.each([
+    ['597a0e5786f77426d66c0636', ['597a0b2986f77426d66c0633']],
+    ['666314b2a9290f9e0806cca3', ['666314b0acf8442f8b0531a1']],
+    ['66058ccbc7f3584787181478', ['66058cbd9f59e625462acc8e', '697877e0c639962b2e0cf24f']],
+  ] as const)('requires the completed regular predecessors for %s', (id, predecessors) => {
+    expect(effectiveOverrides('regular')[id]?.taskRequirements).toMatchObject(
+      predecessors.map((key) => ({ task: { id: key }, status: ['complete'] }))
+    );
+    expect(effectiveOverrides('pvp-season')[id]?.taskRequirements).toBeUndefined();
+  });
+
+  it('restores both regular Trophies hand-ins and the PMC counter', () => {
+    const task = effectiveOverrides('regular')['60e71ccb5688f6424c7bfec4'];
+    for (const id of ['60e8174d0367e10a450f7818', '60e81795479eef59b01b0bdf']) {
+      expect(task?.objectives?.[id]).toMatchObject({ dogTagLevel: 20 });
+      expect(task?.objectives?.[id]?.items).toHaveLength(
+        id === '60e8174d0367e10a450f7818' ? 29 : 28
+      );
+    }
+    expect(task?.objectivesAdd).toMatchObject([
+      {
+        id: '6ab4f1aeeb4a3127eba52703',
+        type: 'shoot',
+        count: 12,
+        optional: false,
+        targetNames: ['any PMC operatives'],
+      },
+    ]);
+  });
+
+  it('keeps one regular marker per vehicle group with three zones each', () => {
+    const task = effectiveOverrides('regular')['6179b4d1bca27a099552e04e'];
+    expect(task?.objectivesRemove).toEqual([
+      '6195231dd07bdc6de57b40a5',
+      '6195232a1e972a652931edb6',
+    ]);
+    for (const id of ['61952308aa0f643f9a0ae20f', '61952325aa0f643f9a0ae212']) {
+      expect(task?.objectives?.[id]?.zones).toHaveLength(3);
+    }
+  });
+
+  it('distinguishes wins from the optional Arena loss counter', () => {
+    const regular = effectiveOverrides('regular');
+    expect(regular['66058cc72cee99303f1ba069']?.objectives).toMatchObject({
+      '662bb23200ae352a6d5a415d': { count: 3 },
+      '665493a649bd17856482ba77': { count: 4, description: 'Failure Condition: Lose 4 matches' },
+    });
+    expect(
+      regular['69789418b2187365e70bb947']?.objectives?.['6978a28fe2bee676ada49c79']?.count
+    ).toBe(2);
+  });
+
+  it('removes the Battery Change gate for Protect the Sky only in PvE', () => {
+    const id = '6744ab1def61d56e020b5c56';
+    expect(effectiveOverrides('pve')[id]?.taskRequirements).toEqual([]);
+    for (const mode of ['regular', 'pvp-season'] as const) {
+      expect(effectiveOverrides(mode)[id]?.taskRequirements).toBeUndefined();
+    }
+  });
 
   it.each(SUPPORTED_GAME_MODES)('places the Ice Cream Cones visit zone at ZB-014 in %s', (mode) => {
     const id = '59675d6c86f7740a842fc482';
@@ -137,9 +256,16 @@ describe('task correction data', () => {
    * can be checked offline - no cycles, no self-references, consistent id/name
    * pairs - live in `tests/task-graph.test.ts`.
    */
-  it('keeps the faction lock on faction-restricted tasks', () => {
-    expect(overrides[TASK_IDS.tigrSafari]).toMatchObject({ factionName: 'USEC' });
-  });
+  it.each(SUPPORTED_GAME_MODES)(
+    'keeps upstream Tigr Safari faction and the LL1 correction in %s',
+    (mode) => {
+      const patch = effectiveOverrides(mode)[TASK_IDS.tigrSafari];
+      expect(patch?.factionName).toBeUndefined();
+      expect(patch?.traderRequirements).toMatchObject([
+        { trader: { id: '5935c25fb3acc3127c3d8cd9' }, value: 1 },
+      ]);
+    }
+  );
 
   it.each(SUPPORTED_GAME_MODES)('keeps upstream BEAR lock on Gunsmith - AKM in %s', (mode) => {
     const overlay = {
@@ -237,6 +363,47 @@ describe('task correction data', () => {
 });
 
 describe('mode-specific task correction consumption', () => {
+  it('uses The Other Side for Getting Acquainted in every mode', () => {
+    const overlay = loadJsonFile<Parameters<typeof getTaskAdditionsForMode>[0]>(
+      join(paths.distDir, 'overlay.json')
+    );
+    const gettingAcquaintedId = '625d700cc48e6c62a440fab5';
+    const knockKnockId = '625d7005a4eb80027c4f2e09';
+    const otherSideId = 'placeholder_to_the_light_the_other_side';
+    const tasksFor = (mode: (typeof SUPPORTED_GAME_MODES)[number]) =>
+      getTaskAdditionsForMode(overlay, mode) as TaskData[];
+
+    const regularTask = tasksFor('regular').find((task) => task.id === gettingAcquaintedId)!;
+
+    for (const mode of SUPPORTED_GAME_MODES) {
+      const tasks = tasksFor(mode);
+      const gettingAcquainted = tasks.find((task) => task.id === gettingAcquaintedId)!;
+      const otherSide = tasks.find((task) => task.id === otherSideId)!;
+      expect(otherSide.wikiLink).toBe(
+        'https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_The_Other_Side'
+      );
+      // PvE has no separate addition: the shared definition applies unchanged.
+      expect(gettingAcquainted).toEqual(regularTask);
+      expect(gettingAcquainted.taskRequirements).toEqual([
+        { task: { id: otherSide.id, name: otherSide.name }, status: ['complete'] },
+      ]);
+
+      const requirement = deriveTaskUnlockDefinition(gettingAcquainted);
+      for (const [status, expected] of [
+        ['active', 'blocked'],
+        ['complete', 'available'],
+      ] as const) {
+        expect(
+          evaluateTaskUnlock(gettingAcquainted, requirement, {
+            taskStatuses: { [otherSide.id]: status, [knockKnockId]: 'complete' },
+            traderUnlocked: { '5a7c2eca46aef81a7ca2145d': true },
+            mapAccess: { '5704e4dad2720bb55b8b4567': true },
+          }).status
+        ).toBe(expected);
+      }
+    }
+  });
+
   it('retires Lightkeeper patches whose IDs disappeared from every upstream mode', () => {
     // Verified against /{regular,pve,pvp-season}/tasks: none of these IDs
     // remains upstream. The shared and mode patches must not retain dead edits.
@@ -294,7 +461,7 @@ describe('mode-specific task correction consumption', () => {
         ],
       };
       const override = getTaskOverrideForMode(TASK_IDS.collector, overlay as never, mode);
-      expect(override).not.toHaveProperty('minPlayerLevel');
+      expect(override?.minPlayerLevel).toBeUndefined();
       const effective = applyTaskOverride(upstream, override) as TaskData | null;
       expect(effective?.minPlayerLevel).toBe(upstream.minPlayerLevel);
       expect(effective?.traderRequirements).toEqual(upstream.traderRequirements);
@@ -529,5 +696,42 @@ describe('availability corrections scoped by capture evidence', () => {
     for (const mode of SUPPORTED_GAME_MODES.filter((mode) => mode !== 'pve')) {
       expect(requirementsIn(id, mode), `${mode} must keep upstream's edge`).toBeUndefined();
     }
+  });
+
+  it('uses the captured offer unlocks and preserves the other reward categories', () => {
+    const pve = effectiveOverrides('pve');
+    const expectedOffers = {
+      '5a27b75b86f7742e97191958': [], // Fishing Gear
+      '639135bbc115f907b14700a6': [], // Audiophile
+      '59c50a9e86f7745fef66f4ff': ['5beed0f50db834001c062b12', '55d482194bdc2d1d4e8b456b'],
+      '6179b5eabca27a099552e052': [
+        '60098ad7c2240c0fe85c570a',
+        '655746010177119f4a097ff7',
+        '69413241b1ce1e5fbb09ed0a',
+      ],
+    };
+    for (const [id, offers] of Object.entries(expectedOffers)) {
+      expect(pve[id]?.finishRewards?.offerUnlock?.map((offer) => offer.item.id)).toEqual(offers);
+      expect(
+        effectiveOverrides('regular')[id]?.finishRewards?.offerUnlock?.map((offer) => offer.item.id)
+      ).toEqual(id === '6179b5eabca27a099552e052' ? undefined : offers);
+      expect(effectiveOverrides('pvp-season')[id]?.finishRewards?.offerUnlock).toBeUndefined();
+    }
+    expect(pve['6179b5eabca27a099552e052']?.finishRewards?.items).toMatchObject([
+      { item: { id: '5696686a4bdc2da3298b456a' }, count: 2750 },
+      { item: { id: '60098ad7c2240c0fe85c570a' }, count: 4 },
+      { item: { id: '69413241b1ce1e5fbb09ed0a' }, count: 1 },
+    ]);
+    expect(pve['59c50a9e86f7745fef66f4ff']?.finishRewards?.items).toBeUndefined();
+  });
+
+  it('removes the absent Ded Moroz objectives from Small Business - Part 1 only in PvE', () => {
+    const id = '6663148ed7f171c4c20226c1';
+    expect(effectiveOverrides('pve')[id]?.objectivesRemove).toEqual([
+      '666729738d4b7a9182ad4a89',
+      '66672a1a928cfea6db3ff6cb',
+    ]);
+    expect(effectiveOverrides('regular')[id]?.objectivesRemove).toBeUndefined();
+    expect(effectiveOverrides('pvp-season')[id]?.objectivesRemove).toBeUndefined();
   });
 });

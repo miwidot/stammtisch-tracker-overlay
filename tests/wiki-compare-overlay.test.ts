@@ -85,9 +85,6 @@ describe('loadSuppressedFields', () => {
     expect(suppressed.has(REGULAR_ONLY_COUNT_KEY)).toBe(true);
   });
 
-  // Without these keys, `wiki:compare --all` would re-report every loyalty and
-  // faction gate the overlay already corrects (160 loyalty blocks and 20+
-  // faction entries) as a fresh wiki/API discrepancy.
   it('suppresses traderRequirements corrected by the overlay', () => {
     const { suppressed } = loadSuppressedFields();
     // Pyramid Scheme - Skier LL3 gate.
@@ -96,25 +93,23 @@ describe('loadSuppressedFields', () => {
     expect(suppressed.has('608974af4b05530f55550c21:traderRequirements')).toBe(true);
   });
 
-  it('suppresses factionName corrected by the overlay', () => {
-    const { suppressed } = loadSuppressedFields();
-    // Never Too Late To Learn - wiki says USEC-only, upstream serves Any.
-    expect(suppressed.has('67af4c17f4f1fb58a907f8f6:factionName')).toBe(true);
-  });
-
-  it('does not suppress a task-wide report for ID-keyed trader patches', () => {
+  it('suppresses corrected factions but keeps ID-keyed trader patches visible', () => {
     const original = fs.readFileSync;
     const spy = vi.spyOn(fs, 'readFileSync').mockImplementation(((
       file: unknown,
       ...args: unknown[]
     ) => {
       if (String(file).endsWith(base))
-        return JSON.stringify({ fixture: { traderRequirements: { requirementId: { value: 3 } } } });
+        return JSON.stringify({
+          fixture: { factionName: 'USEC', traderRequirements: { requirementId: { value: 3 } } },
+        });
       return (original as (...values: unknown[]) => unknown)(file, ...args);
     }) as typeof fs.readFileSync);
     syncBuiltinESMExports();
     try {
-      expect(loadSuppressedFields().suppressed.has('fixture:traderRequirements')).toBe(false);
+      const { suppressed } = loadSuppressedFields();
+      expect(suppressed.has('fixture:factionName')).toBe(true);
+      expect(suppressed.has('fixture:traderRequirements')).toBe(false);
       expect(spy).toHaveBeenCalledWith(expect.stringContaining(base), 'utf-8');
     } finally {
       spy.mockRestore();
@@ -202,42 +197,40 @@ describe('shared compare helpers', () => {
 });
 
 describe('loadTaskRequirementOverrides (mode-aware)', () => {
-  // A shared-file value and a mode-file value for the same task used to collapse
-  // into one task-id map, so whichever file was read last won for every mode.
-  // Collector is the live case: base has Chemical - Part 3 (complete), PvE has
-  // Chemical - Part 4 (complete-or-failed).
-  const COLLECTOR = '5c51aac186f77432ea65c552';
-  const chemicalEdge = (
+  // Building Foundations uses the API prerequisite in regular and a mode-specific override in PvE.
+  const BUILDING_FOUNDATIONS = '673f629c5b555b53460cf827';
+  const foundationEdge = (
     reqs: ReturnType<typeof loadTaskRequirementOverrides>,
     mode: 'regular' | 'pve'
   ) =>
     reqs
       .get(mode)
-      ?.get(COLLECTOR)
-      ?.find((req) => /Chemical/.test(req?.task?.name ?? ''));
+      ?.get(BUILDING_FOUNDATIONS)
+      ?.find((req) => /A Helping Hand/.test(req?.task?.name ?? ''));
 
   it('keeps each mode on its own resolved requirement set', () => {
     const overrides = loadTaskRequirementOverrides('both');
     expect([...overrides.keys()]).toEqual(['regular', 'pve']);
 
-    const regular = chemicalEdge(overrides, 'regular');
-    const pve = chemicalEdge(overrides, 'pve');
-    expect(regular?.task?.name).toBe('Chemical - Part 3');
-    expect(regular?.status).toEqual(['complete']);
-    expect(pve?.task?.name).toBe('Chemical - Part 4');
-    expect(pve?.status).toEqual(['complete', 'failed']);
+    const regular = foundationEdge(overrides, 'regular');
+    const pve = foundationEdge(overrides, 'pve');
+    expect(regular).toBeUndefined();
+    expect(pve?.task?.name).toBe('A Helping Hand');
+    expect(pve?.status).toEqual(['complete']);
   });
 
   it('does not leak a mode-specific override into the other mode', () => {
     const overrides = loadTaskRequirementOverrides('both');
-    const regularNames = (overrides.get('regular')?.get(COLLECTOR) ?? []).map((r) => r?.task?.name);
-    expect(regularNames).not.toContain('Chemical - Part 4');
+    const regularNames = (overrides.get('regular')?.get(BUILDING_FOUNDATIONS) ?? []).map(
+      (r) => r?.task?.name
+    );
+    expect(regularNames).not.toContain('A Helping Hand');
   });
 
   it('scopes a single mode to that mode only', () => {
     const regularOnly = loadTaskRequirementOverrides('regular');
     expect([...regularOnly.keys()]).toEqual(['regular']);
-    expect(chemicalEdge(regularOnly, 'regular')?.task?.name).toBe('Chemical - Part 3');
+    expect(regularOnly.get('regular')?.has(BUILDING_FOUNDATIONS)).toBe(false);
   });
 });
 
@@ -245,22 +238,35 @@ describe('buildNextTaskMap', () => {
   it('attributes unlocks using each task entry\u2019s own game mode', () => {
     // Under the default "both" scope every task entry carries its mode, so a
     // divergent prerequisite must not be applied across modes: that would report
-    // Collector as unlocked by Chemical - Part 4 in regular as well.
+    // Building Foundations as unlocked by A Helping Hand in regular as well.
     const overrides = loadTaskRequirementOverrides('both');
+    const SWIFT_RETRIBUTION = '6745fcded0fbbc74ca0f721d';
+    const A_HELPING_HAND = '6752f6d83038f7df520c83e8';
+    const taskRequirements = [
+      { task: { id: SWIFT_RETRIBUTION, name: 'Swift Retribution' }, status: ['complete'] },
+    ];
     const tasks = [
-      { id: '5c51aac186f77432ea65c552', name: 'Collector', gameModes: ['regular'] },
-      { id: '5c51aac186f77432ea65c552', name: 'Collector', gameModes: ['pve'] },
+      {
+        id: '673f629c5b555b53460cf827',
+        name: 'Building Foundations',
+        gameModes: ['regular'],
+        taskRequirements,
+      },
+      {
+        id: '673f629c5b555b53460cf827',
+        name: 'Building Foundations',
+        gameModes: ['pve'],
+        taskRequirements,
+      },
     ] as unknown as Parameters<typeof buildNextTaskMap>[0];
 
     const next = buildNextTaskMap(tasks, overrides);
-    const PART3 = '597a0e5786f77426d66c0636';
-    const PART4 = '597a0f5686f774273b74f676';
 
-    expect(next.get(nextTaskKey('regular', PART3))).toEqual(['Collector']);
-    expect(next.get(nextTaskKey('pve', PART4))).toEqual(['Collector']);
+    expect(next.get(nextTaskKey('regular', SWIFT_RETRIBUTION))).toEqual(['Building Foundations']);
+    expect(next.get(nextTaskKey('pve', A_HELPING_HAND))).toEqual(['Building Foundations']);
     // The leak: keying by task id alone let each mode read the other's edge.
-    expect(next.get(nextTaskKey('regular', PART4))).toBeUndefined();
-    expect(next.get(nextTaskKey('pve', PART3))).toBeUndefined();
+    expect(next.get(nextTaskKey('regular', A_HELPING_HAND))).toBeUndefined();
+    expect(next.get(nextTaskKey('pve', SWIFT_RETRIBUTION))).toBeUndefined();
   });
 
   it('falls back to the API requirements when no override applies', () => {

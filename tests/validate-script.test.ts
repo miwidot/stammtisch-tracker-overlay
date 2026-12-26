@@ -3,8 +3,10 @@
  */
 
 import { describe, expect, it, vi } from './test-support.js';
+import JSON5 from 'json5';
+import { syncBuiltinESMExports } from 'module';
 import { join, relative, sep } from 'path';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs';
+import fs, { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import {
   getProjectPaths,
@@ -13,6 +15,7 @@ import {
   SUPPORTED_GAME_MODES,
 } from '../src/lib/index.js';
 import {
+  buildLocaleEntityIdIndex,
   buildLocalLocaleEntityIdIndex,
   getValidator,
   initializeValidators,
@@ -43,6 +46,83 @@ function stubLocaleFetch() {
 }
 
 describe('scripts/validate helpers', () => {
+  it('reads and parses each JSON5 source once across schema, task and locale checks', async () => {
+    const { srcDir } = getProjectPaths();
+    const read = vi.spyOn(fs, 'readFileSync');
+    // The shared loader imports readFileSync as a named ESM binding.
+    syncBuiltinESMExports();
+    const parse = vi.spyOn(JSON5, 'parse');
+    try {
+      const results = await validateSourceFiles(true);
+      const expected = results
+        .filter(({ file }) => file.endsWith('.json5'))
+        .map(({ file }) => join(srcDir, file));
+      const sources = read.mock.calls
+        .map(([path]) => String(path))
+        .filter((path) => path.endsWith('.json5'));
+      expect(sources.sort()).toEqual(expected.sort());
+      expect(parse).toHaveBeenCalledTimes(expected.length);
+      expect(results.filter(({ valid }) => !valid)).toEqual([]);
+    } finally {
+      parse.mockRestore();
+      read.mockRestore();
+      syncBuiltinESMExports();
+    }
+  });
+
+  it('starts every mode before the first response and merges mode-specific IDs', async () => {
+    const started: string[] = [];
+    let firstResponse: string[] | undefined;
+    vi.stubGlobal('fetch', async (url: string) => {
+      const [, mode, endpoint] = new URL(url).pathname.split('/');
+      started.push(`${mode}/${endpoint}`);
+      await Promise.resolve();
+      firstResponse ??= [...started];
+      const entries = [{ id: `only-${mode}` }];
+      return Response.json({ data: endpoint === 'traders' ? entries : { [endpoint]: entries } });
+    });
+    try {
+      const index = await buildLocaleEntityIdIndex();
+      const endpoints = ['tasks', 'items', 'maps', 'traders'] as const;
+      const expected = SUPPORTED_GAME_MODES.flatMap((mode) =>
+        endpoints.map((key) => `${mode}/${key}`)
+      );
+      expect(firstResponse?.sort()).toEqual(expected.sort());
+      for (const mode of SUPPORTED_GAME_MODES) {
+        for (const key of endpoints) expect(index[key].has(`only-${mode}`)).toBe(true);
+      }
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('rejects duplicate JSON5 keys with their full paths and counts before schema checks', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'validate-duplicates-'));
+    const file = join(dir, 'tasks.json5');
+    try {
+      writeFileSync(file, "{ task: { name: 'first', 'name': 'second', name: 'third' } }");
+      expect(validateFile(file, 'overrides/tasks.json5', initializeValidators())).toEqual({
+        file: 'overrides/tasks.json5',
+        valid: false,
+        errors: ['/task/name: duplicate JSON5 key "name" (3 occurrences)'],
+      });
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('validates local sources offline without any HTTP requests', async () => {
+    const fetch = stubLocaleFetch();
+    try {
+      const results = await validateSourceFiles(true);
+      expect(fetch).not.toHaveBeenCalled();
+      expect(results.length).toBeGreaterThan(0);
+      expect(results.filter((result) => !result.valid)).toEqual([]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('initializes validators for configured schema patterns', () => {
     const validators = initializeValidators();
 
@@ -909,6 +989,32 @@ describe('scripts/validate helpers', () => {
       expect(result.valid).toBe(true);
     } finally {
       rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
+
+  it('keeps local story and placeholder checks offline while deferring upstream IDs', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'offline-locale-'));
+    try {
+      const file = join(dir, 'en.json5');
+      writeFileSync(
+        file,
+        JSON.stringify({
+          tasks: { placeholder_missing: {}, upstream: {} },
+          storyChapters: { missing: {} },
+        })
+      );
+      const result = validateLocaleEntityIds(
+        file,
+        'overrides/locales/en.json5',
+        buildLocalLocaleEntityIdIndex(),
+        true
+      );
+      expect(result.errors?.map((error) => error.split(':')[0]).sort()).toEqual([
+        '/storyChapters/missing',
+        '/tasks/placeholder_missing',
+      ]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
     }
   });
 

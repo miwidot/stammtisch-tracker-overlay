@@ -6,13 +6,14 @@
  */
 
 import Ajv from 'ajv';
+import JSON5 from 'json5';
 import { existsSync, readdirSync } from 'fs';
 import { join } from 'path';
-import { assertStoryObjectiveParents } from '../src/lib/story-objective-parents.js';
-import { assertTaskIdAliases } from '../src/lib/task-id-aliases.js';
-import type { TaskIdAliases } from '../src/lib/types.js';
 import {
-  assertDisjointCounterGroups,
+  createEndpointCache,
+  findDuplicateKeys,
+  readFileText,
+  sourceSection,
   isDirectExecution,
   getProjectPaths,
   loadJson5File,
@@ -23,10 +24,10 @@ import {
   SUPPORTED_GAME_MODES,
   SYNTHETIC_REQUIREMENT_ID_PREFIX,
   icons,
+  type EndpointCache,
+  type GameMode,
   type LocaleOverlay,
-  type ProgressionCounterRegistry,
   type SchemaValidationResult,
-  type StoryChapter,
 } from '../src/lib/index.js';
 
 const { srcDir, schemasDir } = getProjectPaths();
@@ -129,146 +130,150 @@ export function getValidator(
   return validators.get(wildcardPattern) ?? null;
 }
 
-/**
- * Validate a single file against its schema
- */
+type DataCheck = (data: unknown) => string[];
+
+function parseSource(source: string, filePath: string): unknown {
+  try {
+    return JSON5.parse(source);
+  } catch (error) {
+    throw new Error(`Failed to parse JSON5 file '${filePath}': ${(error as Error).message}`);
+  }
+}
+
+function checkSource(
+  filePath: string,
+  displayPath: string,
+  check: DataCheck
+): SchemaValidationResult {
+  try {
+    if (displayPath.endsWith('.json')) {
+      return validationResult(displayPath, check(loadJsonFile(filePath)));
+    }
+    const source = readFileText(filePath);
+    const data = parseSource(source, filePath);
+    const duplicates = findDuplicateKeys(source).map(
+      ({ path, key, count }) =>
+        `/${path}: duplicate JSON5 key ${JSON.stringify(key)} (${count} occurrences)`
+    );
+    return validationResult(displayPath, duplicates.length ? duplicates : check(data));
+  } catch (error) {
+    return validationResult(displayPath, [(error as Error).message]);
+  }
+}
+
+function validationResult(file: string, errors: string[]): SchemaValidationResult {
+  return errors.length ? { file, valid: false, errors } : { file, valid: true };
+}
+
+function schemaErrors(data: unknown, displayPath: string, validators: ValidatorCache): string[] {
+  const validator = getValidator(displayPath, validators);
+  if (!validator) return ['No schema registered for source file'];
+
+  // Empty plain objects are valid by convention. Arrays, primitives and null still need validation.
+  const section = sourceSection(displayPath);
+  if (section?.allowEmpty !== false && isRecord(data) && Object.keys(data).length === 0) return [];
+  if (!validator(data)) {
+    return (
+      validator.errors?.map((e) => `${e.instancePath}: ${e.message}`) ?? [
+        'Schema validation failed',
+      ]
+    );
+  }
+  section?.assert?.(data);
+  return [];
+}
+
+/** Validate a single file against its schema. */
 export function validateFile(
   filePath: string,
   displayPath: string,
   validators: ValidatorCache
 ): SchemaValidationResult {
-  try {
-    const data = displayPath.endsWith('.json') ? loadJsonFile(filePath) : loadJson5File(filePath);
-
-    const validator = getValidator(displayPath, validators);
-    // Unknown source data must not receive the same success result as checked data.
-    if (!validator) {
-      return { file: displayPath, valid: false, errors: ['No schema registered for source file'] };
-    }
-
-    // Skip empty plain objects - they're valid by convention.
-    // Arrays/primitives/null should still be validated against schema.
-    if (
-      displayPath.endsWith('.json5') &&
-      displayPath !== 'additions/taskIdAliases.json5' &&
-      isRecord(data) &&
-      Object.keys(data).length === 0
-    ) {
-      return { file: displayPath, valid: true };
-    }
-
-    const valid = validator(data) as boolean;
-    const errors = valid
-      ? undefined
-      : validator.errors?.map((e) => `${e.instancePath}: ${e.message}`);
-
-    if (valid && displayPath === 'additions/storyChapters.json5') {
-      assertStoryObjectiveParents(data as Record<string, StoryChapter>);
-    }
-    if (valid && displayPath === 'additions/progressionCounters.json5') {
-      assertDisjointCounterGroups(data as ProgressionCounterRegistry);
-    }
-    if (valid && displayPath === 'additions/taskIdAliases.json5') {
-      assertTaskIdAliases(data as unknown as TaskIdAliases);
-    }
-
-    return { file: displayPath, valid, errors };
-  } catch (error) {
-    return {
-      file: displayPath,
-      valid: false,
-      errors: [(error as Error).message],
-    };
-  }
+  return checkSource(filePath, displayPath, (data) => schemaErrors(data, displayPath, validators));
 }
 
 /** Task files whose `traderRequirements` may carry synthetic merge identities. */
 const TASK_REQUIREMENT_FILE_PATTERN =
   /^(?:overrides|additions)\/(?:modes\/[^/]+\/)?(?:tasks|tasksAdd)\.json5$/;
 
-/**
- * Cross-check synthetic trader-requirement ids against the entry they identify.
- *
- * The schema pattern proves a synthetic id's *shape*
- * (`overlay.<taskId>.<traderId>.<type>.<method>.<value>`); this proves its
- * *content*. The id is only a stable merge identity if it is derived from the
- * requirement it labels - an id that encodes `level.>=.2` next to
- * `requirementType: 'reputation'` would silently change identity the next time
- * it is regenerated from the fields, turning a consumer's patch into an append.
- * Duplicate ids within one task are rejected for the same reason: patch-by-id
- * would collapse them into a single requirement.
- */
+/** Compare a synthetic merge identity with the fields it labels. */
+function checkSyntheticId(
+  taskId: string,
+  requirement: Record<string, unknown>,
+  id: string,
+  path: string,
+  errors: string[]
+): void {
+  if (!id.startsWith(SYNTHETIC_REQUIREMENT_ID_PREFIX)) return;
+
+  // Remove the prefix before decoding fields. `value` is the last field
+  // and may itself contain a '.' (decimals).
+  const encodedFields = id.slice(SYNTHETIC_REQUIREMENT_ID_PREFIX.length);
+  const [encodedTaskId, encodedTraderId, encodedType, encodedMethod, ...valueParts] =
+    encodedFields.split('.');
+  if (
+    valueParts.length >= 3 &&
+    valueParts.at(-2) === 'occurrence' &&
+    /^\d+$/.test(valueParts.at(-1) ?? '')
+  ) {
+    valueParts.splice(-2);
+  }
+  const encodedValue = valueParts.join('.');
+  const traderId = isRecord(requirement.trader) ? requirement.trader.id : undefined;
+
+  const mismatches: Array<[string, unknown, string]> = [
+    ['task id', taskId, encodedTaskId],
+    ['trader.id', traderId, encodedTraderId],
+    ['requirementType', requirement.requirementType, encodedType],
+    ['compareMethod', requirement.compareMethod, encodedMethod],
+    ['value', requirement.value, encodedValue],
+  ];
+
+  for (const [field, actual, encoded] of mismatches) {
+    if (String(actual) !== encoded) {
+      errors.push(
+        `${path}: synthetic id encodes ${field} '${encoded}' but the entry declares '${String(actual)}'`
+      );
+    }
+  }
+}
+
+/** Duplicate IDs would collapse distinct entries when a consumer patches by ID. */
+function traderRequirementErrors(data: unknown): string[] {
+  const errors: string[] = [];
+  if (!isRecord(data)) return errors;
+  for (const [taskId, task] of Object.entries(data)) {
+    if (!isRecord(task) || !Array.isArray(task.traderRequirements)) continue;
+    const seen = new Set<string>();
+    task.traderRequirements.forEach((requirement, index) => {
+      if (!isRecord(requirement) || typeof requirement.id !== 'string') return;
+      const { id } = requirement;
+      const path = `/${taskId}/traderRequirements/${index}/id`;
+      if (seen.has(id)) {
+        errors.push(`${path}: duplicate requirement id '${id}' within the same task`);
+      }
+      seen.add(id);
+      checkSyntheticId(taskId, requirement, id, path, errors);
+    });
+  }
+  return errors;
+}
+
 export function validateTraderRequirementIds(
   filePath: string,
   displayPath: string
 ): SchemaValidationResult {
-  try {
-    const data = loadJson5File(filePath);
-    if (!isRecord(data)) return { file: displayPath, valid: true };
+  return checkSource(filePath, displayPath, traderRequirementErrors);
+}
 
-    const errors: string[] = [];
-
-    for (const [taskId, task] of Object.entries(data)) {
-      if (!isRecord(task) || !Array.isArray(task.traderRequirements)) continue;
-
-      const seen = new Set<string>();
-      task.traderRequirements.forEach((requirement, index) => {
-        if (!isRecord(requirement) || typeof requirement.id !== 'string') return;
-        const { id } = requirement;
-        const path = `/${taskId}/traderRequirements/${index}/id`;
-
-        if (seen.has(id)) {
-          errors.push(`${path}: duplicate requirement id '${id}' within the same task`);
-        }
-        seen.add(id);
-
-        if (!id.startsWith(SYNTHETIC_REQUIREMENT_ID_PREFIX)) return;
-
-        // Remove the prefix before decoding fields. `value` is the last field
-        // and may itself contain a '.' (decimals).
-        const encodedFields = id.slice(SYNTHETIC_REQUIREMENT_ID_PREFIX.length);
-        const [encodedTaskId, encodedTraderId, encodedType, encodedMethod, ...valueParts] =
-          encodedFields.split('.');
-        if (
-          valueParts.length >= 3 &&
-          valueParts.at(-2) === 'occurrence' &&
-          /^\d+$/.test(valueParts.at(-1) ?? '')
-        ) {
-          valueParts.splice(-2);
-        }
-        const encodedValue = valueParts.join('.');
-        const traderId = isRecord(requirement.trader) ? requirement.trader.id : undefined;
-
-        const mismatches: Array<[string, unknown, string]> = [
-          ['task id', taskId, encodedTaskId],
-          ['trader.id', traderId, encodedTraderId],
-          ['requirementType', requirement.requirementType, encodedType],
-          ['compareMethod', requirement.compareMethod, encodedMethod],
-          ['value', requirement.value, encodedValue],
-        ];
-
-        for (const [field, actual, encoded] of mismatches) {
-          if (String(actual) !== encoded) {
-            errors.push(
-              `${path}: synthetic id encodes ${field} '${encoded}' but the entry declares '${String(actual)}'`
-            );
-          }
-        }
-      });
-    }
-
-    return {
-      file: displayPath,
-      valid: errors.length === 0,
-      errors: errors.length ? errors : undefined,
-    };
-  } catch (error) {
-    return {
-      file: displayPath,
-      valid: false,
-      errors: [(error as Error).message],
-    };
-  }
+function taskSourceErrors(
+  data: unknown,
+  displayPath: string,
+  validators: ValidatorCache
+): string[] {
+  const errors = schemaErrors(data, displayPath, validators);
+  if (errors.length || !TASK_REQUIREMENT_FILE_PATTERN.test(displayPath)) return errors;
+  return traderRequirementErrors(data);
 }
 
 /**
@@ -280,41 +285,41 @@ export function validateTaskSourceFile(
   displayPath: string,
   validators: ValidatorCache
 ): SchemaValidationResult {
-  const result = validateFile(filePath, displayPath, validators);
-  if (!result.valid || !TASK_REQUIREMENT_FILE_PATTERN.test(displayPath)) return result;
-
-  const idResult = validateTraderRequirementIds(filePath, displayPath);
-  return idResult.valid ? result : idResult;
+  return checkSource(filePath, displayPath, (data) =>
+    taskSourceErrors(data, displayPath, validators)
+  );
 }
 
-function addJson5Keys(index: Set<string>, relPath: string, root = srcDir): void {
-  const filePath = join(root, relPath);
-  if (!existsSync(filePath)) return;
-  const data = loadJson5File(filePath);
-  if (isRecord(data)) {
-    for (const id of Object.keys(data)) index.add(id);
-  }
+// Use the same sources for standalone indexing and the full validation pass.
+const LOCAL_LOCALE_SOURCES = new Map<string, LocaleEntityType>([
+  ['overrides/tasks.json5', 'tasks'],
+  ['additions/tasksAdd.json5', 'tasks'],
+  ['overrides/items.json5', 'items'],
+  ['additions/itemsAdd.json5', 'items'],
+  ['overrides/traders.json5', 'traders'],
+  ['overrides/maps.json5', 'maps'],
+  ['overrides/modes/regular/prestige.json5', 'prestige'],
+  ['additions/storyChapters.json5', 'storyChapters'],
+]);
+for (const mode of SUPPORTED_GAME_MODES) {
+  LOCAL_LOCALE_SOURCES.set(`overrides/modes/${mode}/tasks.json5`, 'tasks');
+  LOCAL_LOCALE_SOURCES.set(`additions/modes/${mode}/tasksAdd.json5`, 'tasks');
+  LOCAL_LOCALE_SOURCES.set(`overrides/modes/${mode}/maps.json5`, 'maps');
+}
+
+function addLocalIds(index: LocaleEntityIdIndex, file: string, data: unknown): void {
+  const type = LOCAL_LOCALE_SOURCES.get(file);
+  if (!type || !isRecord(data)) return;
+  for (const id of Object.keys(data)) index[type].add(id);
 }
 
 /** Build the local entity ID set locale overrides are allowed to patch. */
 export function buildLocalLocaleEntityIdIndex(root = srcDir): LocaleEntityIdIndex {
   const index = createLocaleEntityIdIndex();
-
-  addJson5Keys(index.tasks, 'overrides/tasks.json5', root);
-  addJson5Keys(index.tasks, 'additions/tasksAdd.json5', root);
-  addJson5Keys(index.items, 'overrides/items.json5', root);
-  addJson5Keys(index.items, 'additions/itemsAdd.json5', root);
-  addJson5Keys(index.traders, 'overrides/traders.json5', root);
-  addJson5Keys(index.maps, 'overrides/maps.json5', root);
-  addJson5Keys(index.prestige, 'overrides/modes/regular/prestige.json5', root);
-  addJson5Keys(index.storyChapters, 'additions/storyChapters.json5', root);
-
-  for (const mode of SUPPORTED_GAME_MODES) {
-    addJson5Keys(index.tasks, `overrides/modes/${mode}/tasks.json5`, root);
-    addJson5Keys(index.tasks, `additions/modes/${mode}/tasksAdd.json5`, root);
-    addJson5Keys(index.maps, `overrides/modes/${mode}/maps.json5`, root);
+  for (const file of LOCAL_LOCALE_SOURCES.keys()) {
+    const filePath = join(root, file);
+    if (existsSync(filePath)) addLocalIds(index, file, loadJson5File(filePath));
   }
-
   return index;
 }
 
@@ -346,36 +351,45 @@ function requireRecordCollection(
   return collection;
 }
 
-async function fetchJsonData(path: string): Promise<unknown> {
-  const payload = await fetchTarkovEnvelope(path);
+async function fetchJsonData(path: string, cache: EndpointCache): Promise<unknown> {
+  const payload = await fetchTarkovEnvelope(path, true, cache);
   if (!isRecord(payload.data) && !Array.isArray(payload.data)) {
     throw new Error(`Invalid json.tarkov.dev response for ${path}: missing data collection`);
   }
   return payload.data;
 }
 
-async function buildTarkovLocaleEntityIdIndex(): Promise<LocaleEntityIdIndex> {
-  const index = createLocaleEntityIdIndex();
+async function fetchModeLocaleIds(
+  mode: GameMode,
+  cache: EndpointCache
+): Promise<LocaleEntityIdIndex> {
+  const [tasksData, itemsData, mapsData, tradersData] = await Promise.all([
+    fetchJsonData(`${mode}/tasks`, cache),
+    fetchJsonData(`${mode}/items`, cache),
+    fetchJsonData(`${mode}/maps`, cache),
+    fetchJsonData(`${mode}/traders`, cache),
+  ]);
 
-  for (const mode of SUPPORTED_GAME_MODES) {
-    const [tasksData, itemsData, mapsData, tradersData] = await Promise.all([
-      fetchJsonData(`${mode}/tasks`),
-      fetchJsonData(`${mode}/items`),
-      fetchJsonData(`${mode}/maps`),
-      fetchJsonData(`${mode}/traders`),
-    ]);
-
-    if (!isRecord(tasksData) || !isRecord(itemsData) || !isRecord(mapsData)) {
-      throw new Error(`Invalid json.tarkov.dev response while loading ${mode} locale data`);
-    }
-
-    addRecordIds(index.tasks, requireRecordCollection(tasksData, 'tasks', `${mode}/tasks`));
-    addRecordIds(index.prestige, tasksData.prestige);
-    addRecordIds(index.items, requireRecordCollection(itemsData, 'items', `${mode}/items`));
-    addRecordIds(index.maps, requireRecordCollection(mapsData, 'maps', `${mode}/maps`));
-    addRecordIds(index.traders, tradersData);
+  if (!isRecord(tasksData) || !isRecord(itemsData) || !isRecord(mapsData)) {
+    throw new Error(`Invalid json.tarkov.dev response while loading ${mode} locale data`);
   }
 
+  const index = createLocaleEntityIdIndex();
+  addRecordIds(index.tasks, requireRecordCollection(tasksData, 'tasks', `${mode}/tasks`));
+  addRecordIds(index.prestige, tasksData.prestige);
+  addRecordIds(index.items, requireRecordCollection(itemsData, 'items', `${mode}/items`));
+  addRecordIds(index.maps, requireRecordCollection(mapsData, 'maps', `${mode}/maps`));
+  addRecordIds(index.traders, tradersData);
+  return index;
+}
+
+async function buildTarkovLocaleEntityIdIndex(): Promise<LocaleEntityIdIndex> {
+  const cache = createEndpointCache();
+  const modes = await Promise.all(
+    SUPPORTED_GAME_MODES.map((mode) => fetchModeLocaleIds(mode, cache))
+  );
+  const index = createLocaleEntityIdIndex();
+  for (const ids of modes) mergeLocaleEntityIdIndex(index, ids);
   return index;
 }
 
@@ -385,38 +399,34 @@ export async function buildLocaleEntityIdIndex(): Promise<LocaleEntityIdIndex> {
   return index;
 }
 
+// Other IDs may be provided exclusively by the upstream catalogs.
+function isLocalLocaleId(type: LocaleEntityType, id: string): boolean {
+  return type === 'storyChapters' || (type === 'tasks' && id.startsWith('placeholder_'));
+}
+
+function localeEntityErrors(data: unknown, index: LocaleEntityIdIndex, offline: boolean): string[] {
+  const errors: string[] = [];
+  if (!isRecord(data)) return errors;
+  for (const type of LOCALE_ENTITY_TYPES) {
+    const patches = data[type];
+    if (!isRecord(patches)) continue;
+    for (const id of Object.keys(patches)) {
+      if (offline && !isLocalLocaleId(type, id)) continue;
+      if (!index[type].has(id)) {
+        errors.push(`/${type}/${id}: locale override references unknown entity ID`);
+      }
+    }
+  }
+  return errors;
+}
+
 export function validateLocaleEntityIds(
   filePath: string,
   displayPath: string,
-  index: LocaleEntityIdIndex
+  index: LocaleEntityIdIndex,
+  offline = false
 ): SchemaValidationResult {
-  try {
-    const data = loadJson5File<LocaleOverlay>(filePath);
-    if (!isRecord(data)) return { file: displayPath, valid: true };
-
-    const errors: string[] = [];
-    for (const type of LOCALE_ENTITY_TYPES) {
-      const patches = data[type];
-      if (!isRecord(patches)) continue;
-      for (const id of Object.keys(patches)) {
-        if (!index[type].has(id)) {
-          errors.push(`/${type}/${id}: locale override references unknown entity ID`);
-        }
-      }
-    }
-
-    return {
-      file: displayPath,
-      valid: errors.length === 0,
-      errors: errors.length ? errors : undefined,
-    };
-  } catch (error) {
-    return {
-      file: displayPath,
-      valid: false,
-      errors: [(error as Error).message],
-    };
-  }
+  return checkSource(filePath, displayPath, (data) => localeEntityErrors(data, index, offline));
 }
 
 function* listSourceJson5Files(directory: string, prefix = ''): Generator<string> {
@@ -433,22 +443,30 @@ function* listSourceJson5Files(directory: string, prefix = ''): Generator<string
 /**
  * Validate all source files
  */
-export async function validateSourceFiles(): Promise<SchemaValidationResult[]> {
+export async function validateSourceFiles(offline = false): Promise<SchemaValidationResult[]> {
   const validators = initializeValidators();
-  const localeIdIndex = await buildLocaleEntityIdIndex();
+  const index = offline ? createLocaleEntityIdIndex() : await buildTarkovLocaleEntityIdIndex();
   // Keep the required-file check even when the recursive walk cannot discover it.
   const files = new Set([
     'suppressions/tasks.json5',
     'previews/untar-control.json',
     ...listSourceJson5Files(srcDir),
   ]);
-  return [...files].map((relativePath) => {
-    const filePath = join(srcDir, relativePath);
-    const result = validateTaskSourceFile(filePath, relativePath, validators);
-    return result.valid && relativePath.startsWith('overrides/locales/')
-      ? validateLocaleEntityIds(filePath, relativePath, localeIdIndex)
-      : result;
-  });
+  // Defer locale references until every local ID is known, preserving discovery order.
+  const locales = new Map<string, unknown>();
+  const results = [...files].map((file) =>
+    checkSource(join(srcDir, file), file, (data) => {
+      addLocalIds(index, file, data);
+      const errors = taskSourceErrors(data, file, validators);
+      if (!errors.length && file.startsWith('overrides/locales/')) locales.set(file, data);
+      return errors;
+    })
+  );
+  return results.map((result) =>
+    locales.has(result.file)
+      ? validationResult(result.file, localeEntityErrors(locales.get(result.file), index, offline))
+      : result
+  );
 }
 
 /**
@@ -478,7 +496,9 @@ export function printResults(results: SchemaValidationResult[]): boolean {
 export async function main(): Promise<void> {
   console.log('Validating source files...\n');
 
-  const results = await validateSourceFiles();
+  const offline = process.argv.includes('--offline');
+  if (offline) console.log('Offline mode: remote locale entity ID checks skipped.');
+  const results = await validateSourceFiles(offline);
   const hasErrors = printResults(results);
 
   console.log('');

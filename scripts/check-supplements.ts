@@ -5,10 +5,15 @@ import { isDirectExecution } from '../src/lib/script-utils.js';
 import {
   translateComparisonValues,
   validateTranslationMap,
-} from '../src/lib/tarkov-api-shared.cjs';
+} from '../src/lib/comparison-records.js';
 import { fetchTarkovEnvelope } from '../src/lib/tarkov-api.js';
-import { comparisonTranslation } from '../src/lib/task-comparison.cjs';
-import { SUPPORTED_GAME_MODES, type GameMode } from '../src/lib/types.js';
+import { comparisonTranslation } from '../src/lib/task-comparison.js';
+import {
+  SUPPORTED_GAME_MODES,
+  type CraftAddition,
+  type GameMode,
+  type SeasonalPerk,
+} from '../src/lib/types.js';
 import {
   validateSeasonalPerks,
   validateProgressionCounters,
@@ -17,9 +22,11 @@ import {
 
 type Counts = Pick<SupplementReport, 'actionable' | 'staleProblems'>;
 type FetchEnvelope = typeof fetchTarkovEnvelope;
-type LoadSupplement = (name: string) => Record<string, unknown>;
+type LoadSupplement = <T = unknown>(name: string) => Record<string, T>;
+type ItemReference = { path: string; id: string };
+type ItemIdsByMode = Partial<Record<GameMode, ReadonlySet<string>>>;
 
-function loadSupplement(sourceDir: string, name: string): Record<string, unknown> {
+function loadSupplement<T>(sourceDir: string, name: string): Record<string, T> {
   const file = join(sourceDir, 'additions', `${name}.json5`);
   return existsSync(file) ? loadJson5File(file) : {};
 }
@@ -110,6 +117,95 @@ async function checkPerks(
   );
 }
 
+function perkItemReferences(perks: Record<string, SeasonalPerk>): ItemReference[] {
+  return Object.entries(perks).flatMap(([id, perk]) =>
+    perk.effects.flatMap(({ effectId, itemFilter }) =>
+      (['allowedItems', 'excludedItems'] as const).flatMap((field) =>
+        (itemFilter?.[field] ?? []).map((item) => ({
+          path: `seasonalPerks.${id}.${effectId}.${field}`,
+          id: item,
+        }))
+      )
+    )
+  );
+}
+
+function craftItemReferences(crafts: Record<string, CraftAddition>): ItemReference[] {
+  return Object.entries(crafts).flatMap(([id, craft]) =>
+    (
+      [
+        ['requiredItems', craft.requiredItems],
+        ['requiredQuestItems', craft.requiredQuestItems ?? []],
+        ['productItem', [craft.productItem]],
+      ] as const
+    ).flatMap(([field, refs]) =>
+      refs.map((ref) => {
+        const path = `craftsAdd.${id}.${field}`;
+        if (!textRecord(ref) || typeof ref.item !== 'string' || !ref.item.trim())
+          throw new Error(`${path}: expected an item ID`);
+        return { path, id: ref.item };
+      })
+    )
+  );
+}
+
+function upstreamItemId(row: unknown, label: string): string {
+  if (!textRecord(row) || typeof row.id !== 'string' || !row.id.trim())
+    throw new Error(`${label}: expected records with item IDs`);
+  return row.id;
+}
+
+function readItemIds(data: unknown, field: string, endpoint: string): Set<string> {
+  const collection = textRecord(data) ? data[field] : undefined;
+  const rows = Array.isArray(collection)
+    ? collection
+    : textRecord(collection)
+      ? Object.values(collection)
+      : undefined;
+  const label = `${endpoint}.${field}`;
+  if (!rows || (field === 'items' && !rows.length))
+    throw new Error(`${label}: expected an upstream item collection`);
+  return new Set(rows.map((row) => upstreamItemId(row, label)));
+}
+
+async function checkSupplementItemReferences(
+  load: LoadSupplement,
+  fetchEnvelope: FetchEnvelope,
+  taskDataByMode: Partial<Record<GameMode, Record<string, unknown>>>,
+  itemIdsByMode: ItemIdsByMode
+): Promise<number> {
+  const perkRefs = perkItemReferences(load<SeasonalPerk>('seasonalPerks'));
+  const craftRefs = craftItemReferences(load<CraftAddition>('craftsAdd'));
+  if (!perkRefs.length && !craftRefs.length) return 0;
+  const fallbackIds = new Set(Object.keys(load('itemsAdd')));
+  const modes = craftRefs.length ? SUPPORTED_GAME_MODES : (['pvp-season'] as const);
+  const reports = await Promise.all(
+    modes.map(async (mode) => {
+      const itemsPath = `${mode}/items`;
+      const tasksPath = `${mode}/tasks`;
+      const [itemIds, taskData] = await Promise.all([
+        itemIdsByMode[mode] ??
+          fetchEnvelope(itemsPath).then(({ data }) => readItemIds(data, 'items', itemsPath)),
+        craftRefs.length
+          ? (taskDataByMode[mode] ?? fetchEnvelope(tasksPath).then(({ data }) => data))
+          : undefined,
+      ]);
+      // The perk resolver uses the inventory catalog. Craft refs also resolve quest items.
+      const items = new Set([...itemIds, ...fallbackIds]);
+      const questItems = craftRefs.length
+        ? readItemIds(taskData, 'questItems', tasksPath)
+        : new Set<string>();
+      const unresolved = craftRefs.filter(({ id }) => !items.has(id) && !questItems.has(id));
+      if (mode === 'pvp-season') unresolved.push(...perkRefs.filter(({ id }) => !items.has(id)));
+      return { mode, unresolved };
+    })
+  );
+  for (const { mode, unresolved } of reports) {
+    for (const { path, id } of unresolved) console.log(`${mode}: ${path}: unresolved item ${id}`);
+  }
+  return reports.reduce((total, { unresolved }) => total + unresolved.length, 0);
+}
+
 async function checkCounterMode(
   mode: string,
   entries: unknown,
@@ -182,7 +278,8 @@ function reportUnsupported(name: string, endpoints: string[], load: LoadSuppleme
 export async function checkSupplements(
   sourceDir = getProjectPaths().srcDir,
   fetchEnvelope: FetchEnvelope = fetchTarkovEnvelope,
-  taskDataByMode: Partial<Record<GameMode, Record<string, unknown>>> = {}
+  taskDataByMode: Partial<Record<GameMode, Record<string, unknown>>> = {},
+  itemIdsByMode: ItemIdsByMode = {}
 ): Promise<Counts> {
   const counts = { actionable: 0, staleProblems: 0 };
   const load: LoadSupplement = (name) => loadSupplement(sourceDir, name);
@@ -190,6 +287,12 @@ export async function checkSupplements(
     'taskIdAliases: NOT COMPARABLE — historical identity ledger; validate mappings against recorded evidence, not current upstream absence'
   );
   await checkPerks(load, fetchEnvelope, counts);
+  counts.actionable += await checkSupplementItemReferences(
+    load,
+    fetchEnvelope,
+    taskDataByMode,
+    itemIdsByMode
+  );
   const counters = load('progressionCounters');
   await Promise.all(
     SUPPORTED_GAME_MODES.map((mode) =>

@@ -32,6 +32,21 @@ describe('story chapters (EFT-sourced)', () => {
 
   it('places corroborated investigations before their follow-up searches', () => {
     for (const [chapterId, earlier, later] of [
+      ['tour', '68c42742aba9a345346af424', '68c427c12529fc8fe8d2ded6'],
+      ['tour', '69bd84d0e08ef0a8d3a85950', '68c427c12529fc8fe8d2ded6'],
+      ['they-are-already-here', '68e2f43f658e1944967717d6', '68e2f412da3da7800550bcca'],
+      ['they-are-already-here', '68e3cfb56d2dff9ad6b618a4', '68bc6cda0fd9f69c1c860815'],
+      ['they-are-already-here', '68e3cfb56d2dff9ad6b618a4', '68bc6cee5d6a14b608a68e4e'],
+      ['the-ticket', '68f7ebabf77d9bba8fd60fae', '68f7ed640efeca1d4e693371'],
+      ['the-ticket', '68f7ed640efeca1d4e693371', '68f7ed9e8ad566b5c5419f46'],
+      ['the-ticket', '68f7ed640efeca1d4e693371', '68f7ef835b65e040bc7a1317'],
+      ['the-ticket', '68f7ed640efeca1d4e693371', '68f7edbd3a999dffc6a47b09'],
+      ['falling-skies', '68f3e4d558b556716299f8de', '68f3e55328d1ce80fa65af1e'],
+      ['falling-skies', '68f3e55328d1ce80fa65af1e', '68c01c6c954650cf2b48bbea'],
+      ['falling-skies', '68c01c6c954650cf2b48bbea', '68b83ecbe7204965a7265865'],
+      ['falling-skies', '68c01c6c954650cf2b48bbea', '678f6eae2ed26c2110cb9909'],
+      ['falling-skies', '68c01c6c954650cf2b48bbea', '678f6edd6b76b693d0f62654'],
+      ['falling-skies', '68c01c6c954650cf2b48bbea', '678f6ec00199b227bbf61473'],
       ['accidental-witness', '68f10c6d450cc4e461d7d95b', '68f0ff6bb0c5f1c1e59ee772'],
       ['accidental-witness', '6907e6e7dfe4440eca8e7c4b', '68f11ad800eefa59290cede0'],
       ['accidental-witness', '6907e6e7dfe4440eca8e7c4b', '68f11af4fdaaf4ef0473e514'],
@@ -43,6 +58,50 @@ describe('story chapters (EFT-sourced)', () => {
       expect(ids).toContain(later);
       expect(ids.indexOf(earlier)).toBeLessThan(ids.indexOf(later));
     }
+  });
+
+  it.each([
+    ['68b5758c09b1506a5cd4e3a3', 'main', '2,000 USD'],
+    ['678fa1b62f3482f90842ff2f', 'main', '2,000 USD to Therapist'],
+    ['68b95c8cf26f696276119422', 'main', '2 Toolsets in raid'],
+    ['678fa38cc5377951addd369f', 'main', '2 Toolsets found in raid'],
+    ['68b95cad7b5e2749d0f9bd46', 'main', '5 Printed circuit boards in raid'],
+    ['678fa3a6a65842dba9d420f8', 'main', '5 Printed circuit boards found in raid'],
+    ['68b95cca591ec8a847687a27', 'main', '3 Rechargeable batteries in raid'],
+    ['678fa3bd675748f2b6d98c7e', 'main', '3 Rechargeable batteries found in raid'],
+    ['68d9bb9ad5c5839176775f2a', 'main', '4 PMC operatives without dying'],
+    ['68d9bbce89faeea65cedb507', 'main', '15 targets without dying'],
+    ['68feac1954fb4abc26e3cc22', 'main', '5,000,000 RUB'],
+    ['68ec69e3234c86444b09d2f2', 'main', '5,000,000 RUB to Mechanic'],
+    ['67bc79d9d5807d6fa5b18466', 'optional', '3 TerraGroup "Blue Folders" materials'],
+    ['67bc79ed0e70fe1ee20ca3eb', 'optional', '3 TerraGroup "Blue Folders" materials'],
+    ['67bc7afbff2e9e386993ea66', 'optional', '15 targets in one raid on Interchange'],
+    ['68e6aa67ad4bcfc1a03333c9', 'optional', '40 Physical Bitcoins'],
+    ['67bc9f527b52304e9e27ee5a', 'optional', '40 Physical Bitcoins to Mechanic'],
+    ['69247e3953de0941eff6df58', 'optional', '5 PMC operatives in one raid on Interchange'],
+    ['6924820dbf8cf5498b05dac2', 'optional', '5 PMC operatives in one raid on Shoreline'],
+    ['69b2d6f684c22c8abf711981', 'optional', "10 targets at the smugglers' territories"],
+    // The quest counter tracks 2,500 EUR even though the helicopter fare is 2,400 EUR.
+    ['69e787cf1a8e0d067c803580', 'optional', '2,500 EUR'],
+    ['69e788a5aa6ebbdbf9fad1ef', 'optional', '2,500 EUR'],
+    ['69e78b1409ffeb5a0cbffff3', 'optional', '2,500 EUR'],
+    ['69bc1365df7ea56ae5b7ec73', 'main', '3 Ultralink satellite communication modules in raid'],
+    [
+      '69bc1373ceb4678a2e393625',
+      'main',
+      '3 Ultralink satellite communication modules found in raid',
+    ],
+    ['69c15a0fb61d78c89b5fe307', 'optional', '5 respirators'],
+    ['69c159ad1ba493f9f60a66fb', 'main', '5 respirators'],
+    ['69c15642d2d74180f90e78bb', 'main', '20 targets on the icebreaker'],
+    ['69c159ef9fa4c0e8f7d74a8e', 'optional', '2 class 5+ ballistic plates'],
+    ['69c158cd9e33113cb865839b', 'main', '2 class 5+ ballistic plates'],
+  ])('shows the quantity and preserves progress type for %s', (id, type, quantity) => {
+    const objective = Object.values(chapters)
+      .flatMap((chapter) => chapter.objectives ?? [])
+      .find((entry) => entry.id === id);
+    expect(objective?.type).toBe(type);
+    expect(objective?.description).toContain(` ${quantity}`);
   });
 
   it('includes the Boreas chapter with real objectives (issue #233)', () => {
@@ -169,6 +228,10 @@ describe('story chapters (EFT-sourced)', () => {
     // The Ticket's coverage is partial today (35 of 88 sub-quests); asserting it
     // keeps the fact machine-checked rather than prose.
     expect(chapters['the-ticket'].referenceCoverage?.partial).toBe(true);
+    // The Labyrinth's 5 sub-quests are all resolved; its hidden XP gate must
+    // not count as missing objective text.
+    expect(chapters['the-labyrinth'].referenceCoverage?.partial).toBe(false);
+    expect(chapters['the-labyrinth'].referenceCoverage?.missingObjectiveTexts).toBeUndefined();
   });
 
   it('keeps the schema ending enums in sync with STORY_ENDINGS', () => {

@@ -3,16 +3,15 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from './test-support.js';
+import { buildItemComparisonIndex } from '../src/lib/comparison-records.js';
+import { fetchCached, readResponseJson } from '../src/lib/endpoint-response.js';
 import {
-  buildItemComparisonIndex,
-  fetchCached,
   adaptReward,
-  getNextTagVersion,
-  isVersionStale,
-  mergeTaskOverride,
-  readResponseJson,
+  normalizeRequiredPrestige,
   resolveReferenceMatrix,
-} from '../src/lib/tarkov-api-shared.cjs';
+} from '../src/lib/task-normalizers.js';
+import { getNextTagVersion, isVersionStale } from '../src/lib/tag-version.js';
+import { indexTaskAdditions, mergeTaskOverride } from '../src/lib/task-overlay.js';
 
 const isolatedGitEnv: NodeJS.ProcessEnv = {
   ...process.env,
@@ -114,6 +113,27 @@ describe('resolveReferenceMatrix', () => {
 
     expect(resolveReferenceMatrix(['item', ['skip']], resolve)).toEqual([[{ id: 'item' }]]);
     expect(resolveReferenceMatrix('item', resolve)).toBeUndefined();
+  });
+});
+
+describe('normalizeRequiredPrestige', () => {
+  it('handles complete inline requirements and rejects unknown prestige metadata', () => {
+    expect(normalizeRequiredPrestige(undefined, 'Prestige II', { prestigeLevel: 2 })).toEqual({
+      name: 'Prestige II',
+      prestigeLevel: 2,
+    });
+    expect(normalizeRequiredPrestige('', 'Prestige II', { prestigeLevel: 2 })).toEqual({
+      id: '',
+      name: 'Unknown prestige requirement',
+      prestigeLevel: -1,
+    });
+  });
+});
+
+describe('indexTaskAdditions', () => {
+  it('indexes by embedded ID while retaining the original addition', () => {
+    const addition = { id: 'task', trader: { name: 'Prapor' } };
+    expect(indexTaskAdditions({ someOtherKey: addition }, 'tasksAdd').get('task')).toBe(addition);
   });
 });
 

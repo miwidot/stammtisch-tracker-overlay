@@ -278,6 +278,80 @@ describe('supplement coverage orchestration', () => {
     return sourceDir;
   }
 
+  it('reports references missing in their mode while resolving craft quest items', async () => {
+    const sourceDir = mkdtempSync(join(tmpdir(), 'supplement-item-references-'));
+    const output = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const additions = join(sourceDir, 'additions');
+    mkdirSync(additions);
+    const save = (name: string, value: unknown) =>
+      writeFileSync(join(additions, `${name}.json5`), JSON.stringify(value));
+    save('seasonalPerks', {
+      perk: {
+        id: 'perk',
+        effects: [
+          {
+            effectId: 'filter',
+            itemFilter: {
+              allowedItems: ['ordinary', 'missing-dogtag'],
+              excludedItems: ['fallback'],
+            },
+          },
+        ],
+      },
+    });
+    save('craftsAdd', {
+      recipe: {
+        requiredItems: [{ item: 'quest-tool', count: 1 }],
+        requiredQuestItems: [{ item: 'fallback' }],
+        productItem: { item: 'quest-result', count: 1 },
+      },
+    });
+    save('itemsAdd', { fallback: { id: 'fallback', name: 'Fallback item' } });
+    const snapshots = {
+      regular: {
+        questItems: { 'quest-tool': { id: 'quest-tool' }, 'quest-result': { id: 'quest-result' } },
+      },
+      pve: { questItems: [{ id: 'quest-tool' }] },
+      'pvp-season': { questItems: [{ id: 'quest-tool' }, { id: 'quest-result' }] },
+    };
+    const fetchEnvelope = vi.fn(async (path: string) => {
+      if (path.endsWith('/items')) return { data: { items: { ordinary: { id: 'ordinary' } } } };
+      if (path === 'pvp-season/season_en') return { data: { dummy: 'Dummy' } };
+      if (path === 'pvp-season/season') return { data: { perks: { personal: [{ id: 'perk' }] } } };
+      if (path === 'endpoints') return { data: { endpoints: [{ name: 'tasks', path: '/tasks' }] } };
+      throw new Error(`Unexpected endpoint ${path}`);
+    });
+    try {
+      expect(await checkSupplements(sourceDir, fetchEnvelope, snapshots)).toEqual({
+        actionable: 2,
+        staleProblems: 0,
+      });
+      expect(output.mock.calls.flat().join('\n')).toContain(
+        'pvp-season: seasonalPerks.perk.filter.allowedItems: unresolved item missing-dogtag'
+      );
+      expect(output.mock.calls.flat().join('\n')).toContain(
+        'pve: craftsAdd.recipe.productItem: unresolved item quest-result'
+      );
+      expect(fetchEnvelope.mock.calls.map(([path]) => path)).not.toContain('pve/tasks');
+
+      save('itemsAdd', {
+        fallback: { id: 'fallback', name: 'Fallback item' },
+        'missing-dogtag': { id: 'missing-dogtag', name: 'Dogtag USEC' },
+      });
+      snapshots.pve.questItems.push({ id: 'quest-result' });
+      expect(await checkSupplements(sourceDir, fetchEnvelope, snapshots)).toEqual({
+        actionable: 0,
+        staleProblems: 0,
+      });
+
+      await expect(
+        checkSupplements(sourceDir, fetchEnvelope, { ...snapshots, pve: {} })
+      ).rejects.toThrow('pve/tasks.questItems');
+    } finally {
+      output.mockRestore();
+      rmSync(sourceDir, { recursive: true });
+    }
+  });
   it('reuses the per-mode task snapshots already fetched by the main audit', async () => {
     const sourceDir = counterSource();
     const output = vi.spyOn(console, 'log').mockImplementation(() => {});

@@ -17,7 +17,7 @@
  *   and flagged for retirement once upstream ships them.
  */
 
-import { compareOverlayFields, type OverlayComparisonDetail } from './overlay-comparison.cjs';
+import { compareOverlayFields, type OverlayComparisonDetail } from './overlay-comparison.js';
 import type { TaskData } from './types.js';
 import { formatValue } from './value-compare.js';
 import { categorizeResults } from './task-validator.js';
@@ -383,7 +383,7 @@ export interface StoryChapterIssue {
  *    unique, objective IDs must be unique across all chapters, and
  *    `chapterRequirements` must name chapters that exist in this file.
  *
- * 2. Quest reference resolution - only runs when `knownQuestIds` is supplied.
+ * 2. Quest reference resolution - each nonempty catalog enables its own check.
  *    Story quests are NOT part of the tarkov.dev task list, so their IDs can
  *    only be resolved against the local EFT reference. Without it, resolution
  *    is skipped rather than reporting every reference as broken.
@@ -391,104 +391,136 @@ export interface StoryChapterIssue {
  * @param chapters - parsed additions/storyChapters.json5
  * @param knownQuestIds - union of EFT reference quest IDs, API task IDs and
  *   overlay task additions. Omit to skip resolution checks.
+ * @param chapterQuestIds - chapter catalog. Pass an empty set when the chapter
+ *   capture is absent. Existing callers may supply one combined set instead.
  */
 export function checkStoryChapterIntegrity(
   chapters: Record<string, unknown>,
-  knownQuestIds?: Set<string>
+  knownQuestIds?: Set<string>,
+  chapterQuestIds = knownQuestIds
 ): StoryChapterIssue[] {
   const issues: StoryChapterIssue[] = [];
   const chapterKeys = new Set(Object.keys(chapters));
   const seenOrder = new Map<number, string>();
   const seenObjectiveIds = new Map<string, string>();
-  const canResolveQuests = knownQuestIds !== undefined && knownQuestIds.size > 0;
+  const sourceQuestIds =
+    knownQuestIds !== undefined && knownQuestIds.size > 0 ? knownQuestIds : undefined;
 
-  for (const [chapterId, rawChapter] of Object.entries(chapters)) {
-    if (!rawChapter || typeof rawChapter !== 'object' || Array.isArray(rawChapter)) continue;
-    const chapter = rawChapter as Record<string, unknown>;
+  for (const [chapterId, chapter] of Object.entries(chapters)) {
+    if (!isEntityRecord(chapter)) continue;
+    checkChapterIdentity(chapterId, chapter, seenOrder, chapterQuestIds, issues);
+    checkChapterRequirements(chapterId, chapter.chapterRequirements, chapterKeys, issues);
+    checkChapterObjectives(chapterId, chapter.objectives, seenObjectiveIds, sourceQuestIds, issues);
+  }
+  return issues;
+}
 
-    if (typeof chapter.id === 'string' && chapter.id !== chapterId) {
+function checkChapterIdentity(
+  chapterId: string,
+  chapter: Record<string, unknown>,
+  seenOrder: Map<number, string>,
+  chapterQuestIds: Set<string> | undefined,
+  issues: StoryChapterIssue[]
+) {
+  if (typeof chapter.id === 'string' && chapter.id !== chapterId) {
+    issues.push({
+      chapterId,
+      kind: 'ID_MISMATCH',
+      message: `id '${chapter.id}' does not match its key '${chapterId}'`,
+    });
+  }
+
+  if (typeof chapter.order === 'number') {
+    const existing = seenOrder.get(chapter.order);
+    if (existing) {
       issues.push({
         chapterId,
-        kind: 'ID_MISMATCH',
-        message: `id '${chapter.id}' does not match its key '${chapterId}'`,
+        kind: 'DUPLICATE_ORDER',
+        message: `order ${chapter.order} already used by '${existing}'`,
       });
-    }
-
-    if (typeof chapter.order === 'number') {
-      const existing = seenOrder.get(chapter.order);
-      if (existing) {
-        issues.push({
-          chapterId,
-          kind: 'DUPLICATE_ORDER',
-          message: `order ${chapter.order} already used by '${existing}'`,
-        });
-      } else {
-        seenOrder.set(chapter.order, chapterId);
-      }
-    }
-
-    const chapterQuestId = chapter.chapterQuestId;
-    if (
-      canResolveQuests &&
-      typeof chapterQuestId === 'string' &&
-      !knownQuestIds!.has(chapterQuestId)
-    ) {
-      issues.push({
-        chapterId,
-        kind: 'MISSING_CHAPTER_QUEST',
-        message: `chapterQuestId '${chapterQuestId}' does not resolve to a known quest`,
-      });
-    }
-
-    for (const requirement of asArray(chapter.chapterRequirements)) {
-      if (!requirement || typeof requirement !== 'object') continue;
-      // Requirements are { id, name } references (see story-chapter.schema.json),
-      // so the referenced chapter key lives on `id`.
-      const ref = (requirement as Record<string, unknown>).id;
-      if (typeof ref === 'string' && !chapterKeys.has(ref)) {
-        issues.push({
-          chapterId,
-          kind: 'UNKNOWN_CHAPTER_REF',
-          message: `chapterRequirements references unknown chapter '${ref}'`,
-        });
-      }
-    }
-
-    for (const objective of asArray(chapter.objectives)) {
-      if (!objective || typeof objective !== 'object') continue;
-      const obj = objective as Record<string, unknown>;
-
-      if (typeof obj.id === 'string') {
-        const owner = seenObjectiveIds.get(obj.id);
-        if (owner) {
-          issues.push({
-            chapterId,
-            kind: 'DUPLICATE_OBJECTIVE_ID',
-            message: `objective id '${obj.id}' already used by chapter '${owner}'`,
-          });
-        } else {
-          seenObjectiveIds.set(obj.id, chapterId);
-        }
-      }
-
-      const sourceQuestId = obj.sourceQuestId;
-      if (
-        canResolveQuests &&
-        typeof sourceQuestId === 'string' &&
-        !knownQuestIds!.has(sourceQuestId)
-      ) {
-        issues.push({
-          chapterId,
-          kind: 'MISSING_SOURCE_QUEST',
-          message: `objective '${String(
-            obj.id ?? obj.description ?? '?'
-          )}' sourceQuestId '${sourceQuestId}' does not resolve to a known quest`,
-        });
-      }
+    } else {
+      seenOrder.set(chapter.order, chapterId);
     }
   }
 
-  return issues;
+  const chapterQuestId = chapter.chapterQuestId;
+  if (
+    chapterQuestIds?.size &&
+    typeof chapterQuestId === 'string' &&
+    !chapterQuestIds.has(chapterQuestId)
+  ) {
+    issues.push({
+      chapterId,
+      kind: 'MISSING_CHAPTER_QUEST',
+      message: `chapterQuestId '${chapterQuestId}' does not resolve to a known quest`,
+    });
+  }
+}
+
+function checkChapterRequirements(
+  chapterId: string,
+  requirements: unknown,
+  chapterKeys: Set<string>,
+  issues: StoryChapterIssue[]
+) {
+  for (const requirement of asArray(requirements)) {
+    if (!requirement || typeof requirement !== 'object') continue;
+    // Requirements are { id, name } references (see story-chapter.schema.json),
+    // so the referenced chapter key lives on `id`.
+    const ref = (requirement as Record<string, unknown>).id;
+    if (typeof ref === 'string' && !chapterKeys.has(ref)) {
+      issues.push({
+        chapterId,
+        kind: 'UNKNOWN_CHAPTER_REF',
+        message: `chapterRequirements references unknown chapter '${ref}'`,
+      });
+    }
+  }
+}
+
+function checkChapterObjectives(
+  chapterId: string,
+  objectives: unknown,
+  seenObjectiveIds: Map<string, string>,
+  knownQuestIds: Set<string> | undefined,
+  issues: StoryChapterIssue[]
+) {
+  for (const objective of asArray(objectives)) {
+    if (!objective || typeof objective !== 'object') continue;
+    const obj = objective as Record<string, unknown>;
+
+    if (typeof obj.id === 'string') {
+      const owner = seenObjectiveIds.get(obj.id);
+      if (owner) {
+        issues.push({
+          chapterId,
+          kind: 'DUPLICATE_OBJECTIVE_ID',
+          message: `objective id '${obj.id}' already used by chapter '${owner}'`,
+        });
+      } else {
+        seenObjectiveIds.set(obj.id, chapterId);
+      }
+    }
+    checkSourceQuest(chapterId, obj, knownQuestIds, issues);
+  }
+}
+
+function checkSourceQuest(
+  chapterId: string,
+  obj: Record<string, unknown>,
+  knownQuestIds: Set<string> | undefined,
+  issues: StoryChapterIssue[]
+) {
+  const sourceQuestId = obj.sourceQuestId;
+  if (knownQuestIds && typeof sourceQuestId === 'string' && !knownQuestIds.has(sourceQuestId)) {
+    issues.push({
+      chapterId,
+      kind: 'MISSING_SOURCE_QUEST',
+      message: `objective '${String(
+        obj.id ?? obj.description ?? '?'
+      )}' sourceQuestId '${sourceQuestId}' does not resolve to a known quest`,
+    });
+  }
 }
 
 function asArray(value: unknown): unknown[] {
@@ -506,6 +538,16 @@ export interface SuppressionStaleness {
   message: string;
 }
 
+function indexObjectiveIds(apiTasks: TaskData[]) {
+  const byId = new Map<string, Set<string>>();
+  for (const task of apiTasks) {
+    const ids = byId.get(task.id) ?? new Set<string>();
+    for (const objective of task.objectives ?? []) ids.add(objective.id);
+    byId.set(task.id, ids);
+  }
+  return byId;
+}
+
 /**
  * Detect suppressions that no longer suppress anything.
  *
@@ -517,13 +559,13 @@ export function checkTaskSuppressionStaleness(
   suppressions: Record<string, unknown>,
   apiTasks: TaskData[]
 ): SuppressionStaleness[] {
-  const byId = new Map(apiTasks.map((task) => [task.id, task]));
+  const byId = indexObjectiveIds(apiTasks);
   const results: SuppressionStaleness[] = [];
 
   for (const [taskId, rawEntry] of Object.entries(suppressions)) {
-    const apiTask = byId.get(taskId);
+    const objectiveIds = byId.get(taskId);
 
-    if (!apiTask) {
+    if (!objectiveIds) {
       results.push({
         taskId,
         stale: true,
@@ -532,11 +574,10 @@ export function checkTaskSuppressionStaleness(
       continue;
     }
 
-    if (!rawEntry || typeof rawEntry !== 'object' || Array.isArray(rawEntry)) continue;
-    const entry = rawEntry as Record<string, unknown>;
+    if (!isEntityRecord(rawEntry)) continue;
 
-    const objectives = entry.objectives;
-    if (!objectives || typeof objectives !== 'object' || Array.isArray(objectives)) {
+    const objectives = rawEntry.objectives;
+    if (!isEntityRecord(objectives)) {
       results.push({
         taskId,
         stale: false,
@@ -545,8 +586,8 @@ export function checkTaskSuppressionStaleness(
       continue;
     }
 
-    for (const objectiveId of Object.keys(objectives as Record<string, unknown>)) {
-      const exists = apiTask.objectives?.some((o) => o.id === objectiveId) ?? false;
+    for (const objectiveId of Object.keys(objectives)) {
+      const exists = objectiveIds.has(objectiveId);
       results.push({
         taskId,
         objectiveId,

@@ -1,4 +1,4 @@
-import { compareOverlayFields, type OverlayComparisonDetail } from './overlay-comparison.cjs';
+import { compareOverlayFields, type OverlayComparisonDetail } from './overlay-comparison.js';
 import { normalizeTaskStatus } from './task-unlocks.js';
 
 type Requirement = Record<string, unknown>;

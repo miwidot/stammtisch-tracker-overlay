@@ -1,5 +1,5 @@
 import { describe, expect, it } from './test-support.js';
-import { mergeTaskOverride } from '../src/lib/tarkov-api-shared.cjs';
+import { mergeTaskOverride } from '../src/lib/task-overlay.js';
 import {
   applyTaskOverride,
   getTaskAdditionsForMode,
@@ -108,6 +108,36 @@ describe('apply-overlay example', () => {
     );
 
     expect(task?.map).toBeNull();
+  });
+
+  it('keeps upstream and shared reward categories when a mode clears another category', () => {
+    const finishRewards = {
+      items: [{ item: { name: 'Roubles' }, count: 400000 }],
+      offerUnlock: [{ trader: { name: 'Prapor' }, level: 4, item: { name: 'TKPD' } }],
+      skillLevelReward: [{ name: 'Charisma', level: 2 }],
+    };
+    const traderStanding = [{ trader: { name: 'Prapor' }, standing: 1.5 }];
+    const override = getTaskOverrideForMode(
+      'task-1',
+      {
+        tasks: { 'task-1': { finishRewards: { traderStanding } } },
+        modes: { regular: { tasks: { 'task-1': { finishRewards: { items: [] } } } } },
+        $meta: { version: '1.0', generated: '2026-01-01T00:00:00.000Z', sha256: '' },
+      },
+      'regular'
+    );
+    const upstream = {
+      id: 'task-1',
+      name: 'Task',
+      minPlayerLevel: 1,
+      objectives: [],
+      finishRewards,
+    };
+
+    expect(applyTaskOverride(upstream, override)).toMatchObject({
+      finishRewards: { ...finishRewards, items: [], traderStanding },
+    });
+    expect(upstream.finishRewards.items).toHaveLength(1);
   });
 
   it('rejects disabled additions that collide with an API task', () => {

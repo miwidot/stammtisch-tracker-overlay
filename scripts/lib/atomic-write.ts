@@ -56,3 +56,8 @@ export function writeFileExclusiveSync(file: string, data: string | Buffer): boo
     }
   }
 }
+
+/** Remove a published file or sidecar, allowing a concurrent removal. */
+export function removeFileIfPresent(file: string): void {
+  rmSync(file, { force: true });
+}

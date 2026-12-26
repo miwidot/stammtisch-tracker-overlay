@@ -314,12 +314,21 @@ Light - Getting Acquainted", and it and the Make Amends re-entry chain are
 restored in `src/additions/tasksAdd.json5` from tarkov.dev's last archived
 definitions (see
 [tarkov-data-manager#886](https://github.com/the-hideout/tarkov-data-manager/issues/886)).
-The restored entry keeps upstream's Knock-Knock
-(`625d7005a4eb80027c4f2e09`) prerequisite. To keep that reference resolvable,
-the seven retired tasks of the old chain (Network Provider - Part 1 through
-Knock-Knock) are re-added there with `disabled: true`; consumers that filter
-disabled tasks see Getting Acquainted as unknown until the real "To the Light"
-predecessor IDs are known.
+Regular and Seasonal PvP require completing The Other Side before Getting
+Acquainted. The [SPT BE quest template](https://github.com/SP-Tushonka/server-csharp/blob/2ed6fc3a592f9029d5ebbdcee3a949c62b5e1ba9/Libraries/SPTushonka.Server.Assets/SPT_Data/database/templates/quests.json)
+for EFT 1.3.5.1 explicitly requires it, and the in-game chains agree in both PvP
+modes. The prerequisite uses The Other Side's published overlay ID to preserve
+existing task and objective progress.
+
+PvE uses the same prerequisite, but it is unverified there: no current PvE
+template is available. A current PvE player report
+([TarkovTracker#1586](https://github.com/tarkovtracker-org/TarkovTracker/issues/1586))
+shows Getting Acquainted stuck behind the retired Knock-Knock
+(`625d7005a4eb80027c4f2e09`) after the reporter completed the live chain. That
+contradicts the older 1.1 PvE template, which still listed Knock-Knock, and The
+Other Side is the best available replacement. If a current PvE capture shows a
+different start condition, use that instead. The seven retired tasks of the old
+chain stay present with `disabled: true` so older references still resolve.
 
 The chapter-level `questUnlocks` entries that previously pointed at this task
 were removed from `src/additions/storyChapters.json5` along with it, so the

@@ -21,10 +21,10 @@
  *                 or overlay-authored entities — cannot verify, keep it
  */
 
-import { comparisonTranslation } from './task-comparison.cjs';
+import { comparisonTranslation } from './task-comparison.js';
 import type { LocaleOverlay } from './types.js';
-import { compareOverlayFields } from './overlay-comparison.cjs';
-import { validObjectiveCollection } from './tarkov-api-shared.cjs';
+import { compareOverlayFields } from './overlay-comparison.js';
+import { validObjectiveCollection } from './comparison-records.js';
 import type { LocaleBundle, TranslationMap } from './tarkov-api.js';
 
 export type LocaleVerdict = 'STALE' | 'NEEDED' | 'REMOVED' | 'UNVERIFIABLE';
