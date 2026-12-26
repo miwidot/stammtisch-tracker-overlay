@@ -201,10 +201,11 @@ describe('verified faction and loyalty corrections', () => {
       ['5a27b7d686f77460d847e6a6', 'BEAR', 2],
       ['68ee1c18b4e5bc9a68018cd7', 'Any', 4],
     ] as const) {
+      expect(tasks[id]?.factionName).toBeUndefined();
       const upstream = {
         id,
         name: 'Test',
-        factionName: 'Any',
+        factionName: faction,
         objectives: [],
         minPlayerLevel: 0,
         otherRequirements: [

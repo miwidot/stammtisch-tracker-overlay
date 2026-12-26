@@ -26,11 +26,21 @@ export function getProjectPaths() {
   return { libDir, rootDir, srcDir, distDir, schemasDir };
 }
 
+/** Read a local file without decoding its bytes. */
+export function readFileBytes(filePath: string): Buffer {
+  return readFileSync(filePath);
+}
+
+/** Read a local UTF-8 text file. */
+export function readFileText(filePath: string): string {
+  return readFileSync(filePath, 'utf-8');
+}
+
 /**
  * Load and parse a JSON5 file
  */
 export function loadJson5File<T = Record<string, unknown>>(filePath: string): T {
-  const content = readFileSync(filePath, 'utf-8');
+  const content = readFileText(filePath);
   try {
     return JSON5.parse(content) as T;
   } catch (error) {
@@ -43,7 +53,7 @@ export function loadJson5File<T = Record<string, unknown>>(filePath: string): T 
  * Load and parse a JSON file
  */
 export function loadJsonFile<T = unknown>(filePath: string): T {
-  const content = readFileSync(filePath, 'utf-8');
+  const content = readFileText(filePath);
   return JSON.parse(content) as T;
 }
 

@@ -40,7 +40,7 @@ import {
   type GameMode,
 } from '../src/lib/index.js';
 import { referenceDirectory, resolveReferenceWriteDirectory } from './local-reference.js';
-import { readQuestArray } from './eft-compare.js';
+import { readQuestArray } from './lib/eft-reference.js';
 import { definitionsHash } from './lib/quest-definitions.js';
 
 const SESSION_MODES: Partial<Record<GameMode, string>> = {

@@ -43,13 +43,13 @@ export function resolveOutputFilePath(output?: string): string | undefined {
   return trimmed;
 }
 
-export type CacheMetadata = {
+type CacheMetadata = {
   fetchedAt: string;
   taskCount: number;
   gameMode: 'regular' | 'pve' | 'both';
 };
 
-export type ApiCache = {
+type ApiCache = {
   meta: CacheMetadata;
   tasks: ExtendedTaskData[];
 };
@@ -82,7 +82,7 @@ export function saveApiCache(
   fs.writeFileSync(API_CACHE_FILE, JSON.stringify(cache, null, 2));
 }
 
-export type WikiCache = {
+type WikiCache = {
   fetchedAt: string;
   title: string;
   wikitext: string;

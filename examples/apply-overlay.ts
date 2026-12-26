@@ -8,12 +8,13 @@
 import {
   FETCH_TIMEOUT_MS,
   MAX_RESPONSE_BYTES,
-  fetchTarkovEnvelope,
+  fetchTasks,
   mergeTaskOverride,
   readResponseJson,
   runDirectly,
   selectTaskAdditions,
   verifyOverlaySha256,
+  type TaskRewards,
 } from '../src/lib/index.js';
 
 // Types
@@ -36,6 +37,7 @@ interface Task {
   minPlayerLevel: number;
   map?: TarkovMap | null;
   objectives: TaskObjective[];
+  finishRewards?: TaskRewards;
 }
 
 interface TaskAddition {
@@ -71,6 +73,7 @@ interface TaskOverride {
   objectivesAdd?: ObjectiveAdd[];
   /** Upstream objective IDs to drop. */
   objectivesRemove?: string[];
+  finishRewards?: TaskRewards;
 }
 
 interface Edition {
@@ -108,134 +111,16 @@ type GameMode = 'regular' | 'pve' | 'pvp-season';
 
 const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-/**
- * Fetch tasks from the json.tarkov.dev static endpoints.
- *
- * The legacy api.tarkov.dev/graphql endpoint has been superseded by static
- * per-mode JSON files. Each endpoint returns `{ data, translations }` where
- * entity references are plain id strings and english strings resolve through a
- * sibling `_en` endpoint. This example resolves only the fields it displays
- * (task name, map name, objective item names); a full consumer would resolve
- * traders, prestige, rewards, etc. the same way (see src/lib/tarkov-api.ts).
- */
-async function fetchTasksFromTarkovDev(gameMode: GameMode = 'regular'): Promise<Task[]> {
-  const get = async (path: string): Promise<Record<string, unknown>> => {
-    const optionalItemsTranslation = gameMode === 'pvp-season' && path === 'items_en';
-    let payload;
-    try {
-      payload = await fetchTarkovEnvelope(`${gameMode}/${path}`, !optionalItemsTranslation);
-    } catch (error) {
-      if (
-        optionalItemsTranslation &&
-        error instanceof Error &&
-        /request failed: 404\b/.test(error.message)
-      ) {
-        return {};
-      }
-      throw error;
-    }
-    const data = payload.data;
-    if (!isRecord(data)) {
-      // Translation endpoints (*_en) may legitimately be empty; the core
-      // tasks/items/maps endpoints carry the data this example depends on, so
-      // missing or non-object `data` there is a contract failure, not content.
-      if (path.endsWith('_en')) return {};
-      throw new Error(`tarkov.dev response for "${path}" had no "data" object`);
-    }
-    return data;
-  };
-
-  const [tasksData, itemsData, mapsData, tasksEn, itemsEn, mapsEn] = await Promise.all([
-    get('tasks'),
-    get('items'),
-    get('maps'),
-    get('tasks_en'),
-    get('items_en'),
-    get('maps_en'),
-  ]);
-
-  const getCollection = (data: Record<string, unknown>, key: string): Record<string, unknown> => {
-    if (!isRecord(data[key])) {
-      throw new Error(`tarkov.dev response did not include a valid data.${key} object`);
-    }
-    return data[key];
-  };
-  const items = getCollection(itemsData, 'items') as Record<string, { name?: string }>;
-  const maps = getCollection(mapsData, 'maps') as Record<string, { name?: string }>;
-  const tasks = getCollection(tasksData, 'tasks');
-
-  const translate = (map: Record<string, string>, key: unknown): string =>
-    typeof key === 'string' && !UNSAFE_KEYS.has(key) && Object.hasOwn(map, key)
-      ? typeof map[key] === 'string'
-        ? map[key]
-        : key
-      : typeof key === 'string'
-        ? key
-        : '';
-
-  // Return undefined for unresolved references so dangling ids are dropped by
-  // the `.filter(Boolean)` paths below instead of surfacing blank names.
-  const resolveMap = (id: unknown): TarkovMap | undefined => {
-    if (typeof id !== 'string') return undefined;
-    const map = Object.hasOwn(maps, id) && isRecord(maps[id]) ? maps[id] : undefined;
-    const nameKey = map?.name;
-    if (typeof nameKey !== 'string') return undefined;
-    return { id, name: translate(mapsEn as Record<string, string>, nameKey) };
-  };
-
-  const resolveItem = (id: unknown): { id: string; name: string } | undefined => {
-    if (typeof id !== 'string') return undefined;
-    const item = Object.hasOwn(items, id) && isRecord(items[id]) ? items[id] : undefined;
-    const nameKey = item?.name;
-    if (typeof nameKey !== 'string') return undefined;
-    return { id, name: translate(itemsEn as Record<string, string>, nameKey) };
-  };
-
-  const result: Task[] = [];
-  const seenIds = new Set<string>();
-  for (const [sourceKey, raw] of Object.entries(tasks)) {
-    if (!isRecord(raw) || typeof raw.id !== 'string' || raw.id.length === 0) {
-      throw new Error(`tarkov.dev response task '${sourceKey}' has no valid id`);
-    }
-    if (seenIds.has(raw.id)) {
-      throw new Error(`tarkov.dev response contains duplicate task id '${raw.id}'`);
-    }
-    seenIds.add(raw.id);
-
-    const objectives = Array.isArray(raw.objectives)
-      ? raw.objectives.map((value, index) => {
-          if (!isRecord(value) || typeof value.id !== 'string' || value.id.length === 0) {
-            throw new Error(`tarkov.dev task '${raw.id}' objective ${index} has no valid id`);
-          }
-          return {
-            id: value.id,
-            description: translate(tasksEn as Record<string, string>, value.description),
-            count: typeof value.count === 'number' ? value.count : undefined,
-            maps: Array.isArray(value.maps)
-              ? value.maps.map(resolveMap).filter((m): m is TarkovMap => Boolean(m))
-              : undefined,
-            items: Array.isArray(value.items)
-              ? value.items
-                  .map(resolveItem)
-                  .filter((i): i is { id: string; name: string } => Boolean(i))
-              : undefined,
-          };
-        })
-      : [];
-
-    result.push({
-      id: raw.id,
-      name: translate(tasksEn as Record<string, string>, raw.name),
-      minPlayerLevel: typeof raw.minPlayerLevel === 'number' ? raw.minPlayerLevel : 0,
-      map: resolveMap(raw.map),
-      objectives,
-    });
-  }
-  return result;
+/** Load normalized tasks, including rewards, and supply the display defaults. */
+async function fetchTasksFromTarkovDev(gameMode: GameMode): Promise<Task[]> {
+  return (await fetchTasks(gameMode)).map((task) => ({
+    ...task,
+    minPlayerLevel: task.minPlayerLevel ?? 0,
+    objectives: (task.objectives ?? []).map((objective) => ({
+      ...objective,
+      description: objective.description ?? '',
+    })),
+  }));
 }
 
 /**
@@ -261,8 +146,14 @@ async function fetchOverlay(): Promise<Overlay> {
   return overlay as Overlay;
 }
 
-/** Keys applied separately (objectives) or never copied onto the task. */
-const NON_FIELD_KEYS = new Set(['objectives', 'objectivesAdd', 'objectivesRemove', 'disabled']);
+/** Fields applied separately or never copied onto the task. */
+const NON_FIELD_KEYS = new Set([
+  'objectives',
+  'objectivesAdd',
+  'objectivesRemove',
+  'finishRewards',
+  'disabled',
+]);
 
 /** Patch objectives by ID, drop erroneous upstream ones, then append missing ones. */
 function applyObjectiveOverrides(task: Task, taskOverride: TaskOverride): Task['objectives'] {
@@ -287,7 +178,7 @@ function applyObjectiveOverrides(task: Task, taskOverride: TaskOverride): Task['
 /**
  * Apply overlay corrections to a single task
  *
- * Handles both top-level field corrections and nested objective patches.
+ * Handles top-level corrections, reward categories, and nested objective patches.
  */
 function applyTaskOverride(task: Task, taskOverride: TaskOverride | undefined): Task | null {
   // No override for this task
@@ -315,6 +206,9 @@ function applyTaskOverride(task: Task, taskOverride: TaskOverride | undefined): 
   }
 
   result.objectives = applyObjectiveOverrides(task, taskOverride);
+  if (taskOverride.finishRewards !== undefined) {
+    result.finishRewards = { ...task.finishRewards, ...taskOverride.finishRewards };
+  }
 
   return result;
 }

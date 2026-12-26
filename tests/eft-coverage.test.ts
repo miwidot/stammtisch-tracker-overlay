@@ -333,7 +333,13 @@ describe('compareTask', () => {
       const task = applyTaskOverride(upstream, { finishRewards });
       return compareTask(
         ref(),
-        { ...target(task), upstream, overridden: new Set(['finishRewards']) },
+        {
+          ...target(task),
+          upstream,
+          overridden: new Set(
+            Object.keys(finishRewards ?? {}).map((key) => `finishRewards.${key}`)
+          ),
+        },
         ctx
       );
     };
@@ -352,16 +358,14 @@ describe('compareTask', () => {
       traderStanding: [{ trader: { id: SKIER, name: 'Skier' }, standing: 0.1 }],
       offerUnlock: upstream.finishRewards?.offerUnlock,
     });
-    expect(omitted.find((row) => row.field === `finishRewards.items[${EUR}]`)?.note).toContain(
-      'matching the reference'
-    );
+    expect(omitted.find((row) => row.field === `finishRewards.items[${EUR}]`)).toBeUndefined();
     const upstreamWithout = { ...upstream, finishRewards: { items: [] } };
     const lacking = compareTask(
       ref(),
       {
         ...target(applyTaskOverride(upstreamWithout, { finishRewards: {} })),
         upstream: upstreamWithout,
-        overridden: new Set(['finishRewards']),
+        overridden: new Set(),
       },
       ctx
     );
@@ -380,22 +384,21 @@ describe('compareTask', () => {
     expect(quest?.prerequisites).toEqual([]);
   });
 
-  it('explains reward fields a finishRewards override changes or drops', () => {
+  it('explains an overridden reward and preserves unpatched upstream rewards', () => {
     const upstream = apiTask();
     const task = applyTaskOverride(upstream, {
       finishRewards: { items: [{ item: { id: EUR, name: 'Euros' }, count: 2000 }] },
     });
     const rows = compareTask(
       ref(),
-      { ...target(task), upstream, overridden: new Set(['finishRewards']) },
+      { ...target(task), upstream, overridden: new Set(['finishRewards.items']) },
       ctx
     );
     expect(rows.find((row) => row.field === `finishRewards.items[${EUR}]`)?.note).toContain(
       'matching the reference'
     );
-    expect(rows.find((row) => row.field.startsWith('finishRewards.offerUnlock'))?.note).toContain(
-      'drops'
-    );
+    expect(task.finishRewards?.offerUnlock).toEqual(upstream.finishRewards?.offerUnlock);
+    expect(rows.find((row) => row.field.startsWith('finishRewards.offerUnlock'))).toBeUndefined();
   });
 
   it('flags missing and mismatched gates', () => {
@@ -552,5 +555,49 @@ describe('buildCoverage', () => {
     } finally {
       log.mockRestore();
     }
+  });
+
+  it('keeps untitled automatic helpers out of missing quest results', () => {
+    const automaticQuest = (id: string, extra: Record<string, unknown> = {}) =>
+      normalizeReferenceQuest(
+        rawQuest({
+          _id: id,
+          name: `${id} name`,
+          instantComplete: true,
+          notDisplayedQuest: false,
+          localization: { en: { [`${id} name`]: '' } },
+          rewards: { Started: [], Success: [], Fail: [] },
+          ...extra,
+        })
+      )!;
+    const untitled = automaticQuest('1'.repeat(24));
+    const untranslated = automaticQuest('2'.repeat(24), { localization: undefined });
+    const translatedId = '3'.repeat(24);
+    const translated = automaticQuest(translatedId, {
+      localization: {
+        en: { [`${translatedId} name`]: '' },
+        ru: { [`${translatedId} name`]: 'Quest' },
+      },
+    });
+    const rewarded = automaticQuest('4'.repeat(24), {
+      rewards: { Started: [{ type: 'Item' }], Success: [], Fail: [] },
+    });
+    const manual = automaticQuest('5'.repeat(24), { instantComplete: false });
+
+    const report = buildCoverage(
+      [untitled, untranslated, translated, rewarded, manual],
+      [],
+      {},
+      new Map(),
+      new Set()
+    );
+    expect(report.quests.map((quest) => quest.coverage)).toEqual([
+      'hidden',
+      'missing',
+      'missing',
+      'missing',
+      'missing',
+    ]);
+    expect(report.rows.map((row) => row.taskId)).not.toContain(untitled.id);
   });
 });

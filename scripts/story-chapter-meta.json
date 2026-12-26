@@ -170,10 +170,10 @@
       "69bd8290da9b3f505b1baac9",
       "68cd03317ad9451d1d306448",
       "6895daa6f935f3dbe1de0a9d",
-      "68c427c12529fc8fe8d2ded6",
       "68c42742aba9a345346af424",
       "69bd84d0e08ef0a8d3a85950",
       "69bd84e421fa07eadaa652b5",
+      "68c427c12529fc8fe8d2ded6",
       "68c6a5ed545269faf1c4b157",
       "68dd032d41e6616f5303a146",
       "68de73eb5084448b61a168df",
@@ -346,9 +346,50 @@
     },
     "description": "Investigate the crashed aircraft operation and decide what to do with the armored case.",
     "notes": "Keeping the armored case results in -0.3 Prapor reputation and changes The Ticket routes.",
+    "objectiveDescriptionCorrections": {
+      "68b5758c09b1506a5cd4e3a3": {
+        "description": "Collect the required 2,000 USD",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/Falling_Skies; verified in the pinned PvE quest conditions. FindItem.value = 2000, onlyFoundInRaid = false. Was: Collect the required amount in USD."
+      },
+      "678fa1b62f3482f90842ff2f": {
+        "description": "Hand over 2,000 USD to Therapist",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/Falling_Skies; verified in the pinned PvE quest conditions. HandoverItem.value = 2000, onlyFoundInRaid = false. Was: Hand over the cash to Therapist."
+      },
+      "68b95c8cf26f696276119422": {
+        "description": "Find 2 Toolsets in raid",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/Falling_Skies; verified in the pinned PvE quest conditions. FindItem.value = 2, onlyFoundInRaid = true. Was: Find the item in raid: Toolset."
+      },
+      "678fa38cc5377951addd369f": {
+        "description": "Hand over 2 Toolsets found in raid to Prapor",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/Falling_Skies; verified in the pinned PvE quest conditions. HandoverItem.value = 2, onlyFoundInRaid = true. Was: Hand over the item to Prapor: Toolset."
+      },
+      "68b95cad7b5e2749d0f9bd46": {
+        "description": "Find 5 Printed circuit boards in raid",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/Falling_Skies; verified in the pinned PvE quest conditions. FindItem.value = 5, onlyFoundInRaid = true. Was: Find the item in raid: Printed circuit board."
+      },
+      "678fa3a6a65842dba9d420f8": {
+        "description": "Hand over 5 Printed circuit boards found in raid to Prapor",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/Falling_Skies; verified in the pinned PvE quest conditions. HandoverItem.value = 5, onlyFoundInRaid = true. Was: Hand over the item to Prapor: Printed circuit board."
+      },
+      "68b95cca591ec8a847687a27": {
+        "description": "Find 3 Rechargeable batteries in raid",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/Falling_Skies; verified in the pinned PvE quest conditions. FindItem.value = 3, onlyFoundInRaid = true. Was: Find the item in raid: Rechargeable battery."
+      },
+      "678fa3bd675748f2b6d98c7e": {
+        "description": "Hand over 3 Rechargeable batteries found in raid to Prapor",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/Falling_Skies; verified in the pinned PvE quest conditions. HandoverItem.value = 3, onlyFoundInRaid = true. Was: Hand over the item to Prapor: Rechargeable battery."
+      }
+    },
     "rewards": null,
     "mapUnlocks": [],
-    "traderUnlocks": []
+    "traderUnlocks": [],
+    "objectiveOrder": [
+      "68dfa85efdedf14d640a6ee2",
+      "68f3e4d558b556716299f8de",
+      "68f3e55328d1ce80fa65af1e",
+      "68c01c6c954650cf2b48bbea"
+    ],
+    "objectiveOrderEvidence": "https://escapefromtarkov.fandom.com/wiki/Falling_Skies; PvE 1.3.5.1 stage 678f6bd1e8d46e40ff021605 keeps the G-Wagon objectives and Therapist follow-up hidden until condition 68c01c6c954650cf2b48bbea. The retained Prapor stage 68f3de9e6ca382c0d101a5ea checks the same dialogue variable and requires Prapor loyalty 2 to show its conversation. The wiki corroborates placing that branch before the general conversation and the G-Wagon objectives."
   },
   "batya": {
     "id": "batya",
@@ -363,6 +404,16 @@
     },
     "description": "Investigate the Bogatyr BEAR squad, recover their trail, and coordinate with Lightkeeper and Voevoda.",
     "notes": null,
+    "objectiveDescriptionCorrections": {
+      "68d9bb9ad5c5839176775f2a": {
+        "description": "Eliminate 4 PMC operatives without dying",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/Batya; verified in the pinned PvE quest conditions. CounterCreator.value = 4, Kills target AnyPmc. Was: Eliminate PMC operatives without dying."
+      },
+      "68d9bbce89faeea65cedb507": {
+        "description": "Eliminate any 15 targets without dying",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/Batya; verified in the pinned PvE quest conditions. CounterCreator.value = 15, Kills target Any. Was: Eliminate any target without dying."
+      }
+    },
     "rewards": null,
     "mapUnlocks": [],
     "traderUnlocks": [],
@@ -381,6 +432,16 @@
     },
     "description": "Trace The Unheard's Blue Ice protocol through TerraGroup records, A.P.'s network, and encrypted data.",
     "notes": null,
+    "objectiveDescriptionCorrections": {
+      "68feac1954fb4abc26e3cc22": {
+        "description": "Collect the required 5,000,000 RUB",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/The_Unheard; verified in the pinned PvE quest conditions. FindItem.value = 5000000, onlyFoundInRaid = false. Was: Collect the required amount in RUB."
+      },
+      "68ec69e3234c86444b09d2f2": {
+        "description": "Hand over 5,000,000 RUB to Mechanic",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/The_Unheard; verified in the pinned PvE quest conditions. HandoverItem.value = 5000000, onlyFoundInRaid = false. Was: Hand over the cash to Mechanic."
+      }
+    },
     "rewards": null,
     "mapUnlocks": [],
     "traderUnlocks": []
@@ -403,6 +464,11 @@
     "traderUnlocks": []
   },
   "they-are-already-here": {
+    "objectiveOrderBefore": {
+      "68e2f412da3da7800550bcca": "68bc47ec6de448aac12c22e9",
+      "68e3cfb56d2dff9ad6b618a4": "68bc6cda0fd9f69c1c860815"
+    },
+    "objectiveOrderEvidence": "PvE 1.3.5.1 visibility conditions reveal the book after the first tape, and the belongings and victim objectives after investigating the chalet room.",
     "id": "they-are-already-here",
     "name": "They Are Already Here",
     "normalizedName": "they-are-already-here",
@@ -510,6 +576,10 @@
     "objectiveOrderEvidence": "https://escapefromtarkov.fandom.com/wiki/The_Labyrinth; cached wiki places investigation of lab staff bodies before the locked office and office tape. Preserve existing obtain-before-read report sequence; wiki report ordering is internally inconsistent."
   },
   "the-ticket": {
+    "objectiveOrderBefore": {
+      "68f7ed640efeca1d4e693371": "68f7ed9e8ad566b5c5419f46"
+    },
+    "objectiveOrderEvidence": "PvE 1.3.5.1 visibility conditions reveal the route to the pier, its key and the fuel-depot entrance after accessing the Terminal loading zone.",
     "id": "the-ticket",
     "name": "The Ticket",
     "normalizedName": "the-ticket",
@@ -527,6 +597,36 @@
     },
     "description": "Branches into the storyline's four endings, listed in `endings` with the real ids the client serves in ending_list. The wiki describes the decision points as helping or betraying Mr. Kerman, paying Prapor, or seeking the Lightkeeper; each ending is gated by its own sub-quest.",
     "notes": "The reference capture's mutually exclusive sub-quest completions are emitted at chapter level as `mutuallyExclusiveQuestPairs`. Partial objective progress on both sides is allowed. Only pairs of resolved sub-quests within this chapter are included. Objective coverage is partial (see `referenceCoverage`): the client only returns a story sub-quest template once the player has reached it, so only the endings whose `objectiveCount` is above zero have objective-level evidence here. The armored case choice in Falling Skies affects available optional objectives (Lightkeeper access).",
+    "objectiveDescriptionCorrections": {
+      "67bc79d9d5807d6fa5b18466": {
+        "description": "Obtain 3 TerraGroup \"Blue Folders\" materials",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/The_Ticket; verified in the pinned PvE quest conditions. FindItem.value = 3, onlyFoundInRaid = false. Was: Obtain the item: TerraGroup \"Blue Folders\" materials."
+      },
+      "67bc79ed0e70fe1ee20ca3eb": {
+        "description": "Bring 3 TerraGroup \"Blue Folders\" materials to Lightkeeper",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/The_Ticket; verified in the pinned PvE quest conditions. HandoverItem.value = 3, onlyFoundInRaid = false. Was: Bring the found items to Lightkeeper."
+      },
+      "67bc7afbff2e9e386993ea66": {
+        "description": "Eliminate any 15 targets in one raid on Interchange",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/The_Ticket; verified in the pinned PvE quest conditions. CounterCreator.value = 15, Kills target Any on Interchange, oneSessionOnly = true. Was: Eliminate any target in one raid on Interchange."
+      },
+      "68e6aa67ad4bcfc1a03333c9": {
+        "description": "Obtain 40 Physical Bitcoins to pay for Elektronik's services",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/The_Ticket; verified in the pinned PvE quest conditions. FindItem.value = 40, onlyFoundInRaid = false. Was: Obtain Physical Bitcoins to pay for Elektronik's services."
+      },
+      "67bc9f527b52304e9e27ee5a": {
+        "description": "Hand over 40 Physical Bitcoins to Mechanic",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/The_Ticket; verified in the pinned PvE quest conditions. HandoverItem.value = 40, onlyFoundInRaid = false. Was: Hand over the Physical Bitcoins to Mechanic."
+      },
+      "69247e3953de0941eff6df58": {
+        "description": "Eliminate 5 PMC operatives in one raid on Interchange",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/The_Ticket; verified in the pinned PvE quest conditions. CounterCreator.value = 5, Kills target AnyPmc on Interchange, oneSessionOnly = true. The wiki PvE note confirms this map-specific counter. Was: Eliminate PMC operatives on Interchange (in one raid)."
+      },
+      "6924820dbf8cf5498b05dac2": {
+        "description": "Eliminate 5 PMC operatives in one raid on Shoreline",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/The_Ticket; verified in the pinned PvE quest conditions. CounterCreator.value = 5, Kills target AnyPmc on Shoreline, oneSessionOnly = true. The wiki PvE note confirms this map-specific counter. Was: Eliminate PMC operatives on Shoreline (in one raid)."
+      }
+    },
     "rewards": null,
     "mapUnlocks": [
       {
@@ -555,6 +655,52 @@
     },
     "description": "Investigate Paradigm Shipping's icebreaker \"Boreas\", board it, and recover the hard drives from compartment C-1 for Mechanic.",
     "notes": null,
+    "objectiveDescriptionCorrections": {
+      "69b2d6f684c22c8abf711981": {
+        "description": "Eliminate any 10 targets at the smugglers' territories",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/Boreas; verified in the pinned PvE quest conditions. CounterCreator.value = 10, Kills target Any in zone q14_10_kill_ice. Was: Eliminate any target at the smugglers' territories."
+      },
+      "69e787cf1a8e0d067c803580": {
+        "description": "Bring 2,500 EUR for the icebreaker evacuation objective",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/Boreas; verified in the pinned PvE quest conditions. FindItem.value = 2500, onlyFoundInRaid = false. The wiki lists 2,400 EUR for evacuation, the helicopter fare. The FindItem counter tracks 2,500 EUR. Was: Bring Euros to pay for the evacuation from the icebreaker."
+      },
+      "69e788a5aa6ebbdbf9fad1ef": {
+        "description": "Bring 2,500 EUR for the icebreaker evacuation objective",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/Boreas; verified in the pinned PvE quest conditions. FindItem.value = 2500, onlyFoundInRaid = false. The wiki lists 2,400 EUR for evacuation, the helicopter fare. The FindItem counter tracks 2,500 EUR. Was: Bring Euros to pay for the evacuation from the icebreaker."
+      },
+      "69e78b1409ffeb5a0cbffff3": {
+        "description": "Bring 2,500 EUR for the icebreaker evacuation objective",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/Boreas; verified in the pinned PvE quest conditions. FindItem.value = 2500, onlyFoundInRaid = false. The wiki lists 2,400 EUR for evacuation, the helicopter fare. The FindItem counter tracks 2,500 EUR. Was: Bring Euros to pay for the evacuation from the icebreaker."
+      },
+      "69bc1365df7ea56ae5b7ec73": {
+        "description": "Find 3 Ultralink satellite communication modules in raid",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/Boreas; verified in the pinned PvE quest conditions. FindItem.value = 3, onlyFoundInRaid = true. Was: Find the item in raid: Ultralink satellite communication module."
+      },
+      "69bc1373ceb4678a2e393625": {
+        "description": "Hand over 3 Ultralink satellite communication modules found in raid to Mechanic",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/Boreas; verified in the pinned PvE quest conditions. HandoverItem.value = 3, onlyFoundInRaid = true. Was: Hand over the Ultralink satellite modules to Mechanic."
+      },
+      "69c15a0fb61d78c89b5fe307": {
+        "description": "Obtain 5 respirators for the BTR driver",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/Boreas; verified in the pinned PvE quest conditions. FindItem.value = 5, onlyFoundInRaid = false. Was: Obtain respirators for the BTR driver."
+      },
+      "69c159ad1ba493f9f60a66fb": {
+        "description": "Hand over 5 respirators to the BTR driver",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/Boreas; verified in the pinned PvE quest conditions. HandoverItem.value = 5, onlyFoundInRaid = false. Was: Hand over the respirators to the BTR driver."
+      },
+      "69c15642d2d74180f90e78bb": {
+        "description": "Eliminate any 20 targets on the icebreaker",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/Boreas; verified in the pinned PvE quest conditions. CounterCreator.value = 20, Kills target Any on Icebreaker. Was: Eliminate any target on the icebreaker."
+      },
+      "69c159ef9fa4c0e8f7d74a8e": {
+        "description": "Obtain 2 class 5+ ballistic plates for the BTR driver",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/Boreas; verified in the pinned PvE quest conditions. FindItem.value = 2, onlyFoundInRaid = false. Was: Obtain class 5+ ballistic plates."
+      },
+      "69c158cd9e33113cb865839b": {
+        "description": "Hand over 2 class 5+ ballistic plates to the BTR driver",
+        "evidence": "https://escapefromtarkov.fandom.com/wiki/Boreas; verified in the pinned PvE quest conditions. HandoverItem.value = 2, onlyFoundInRaid = false. Was: Hand over class 5 or higher ballistic plates to the BTR driver."
+      }
+    },
     "rewards": null,
     "mapUnlocks": [],
     "traderUnlocks": []

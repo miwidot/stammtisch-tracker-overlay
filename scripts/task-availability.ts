@@ -15,6 +15,7 @@
 import { existsSync, mkdirSync, writeFileSync } from 'fs';
 import { dirname, join, resolve } from 'path';
 import {
+  createEndpointCache,
   deriveTaskUnlockDefinition,
   fetchTaskModeData,
   getProjectPaths,
@@ -28,7 +29,6 @@ import {
   type OverlayOutput,
   type TaskData,
   type TaskAddition,
-  type TaskOverride,
   type TaskUnlockDefinition,
 } from '../src/lib/index.js';
 
@@ -103,7 +103,9 @@ function requiredOptionValue(argv: string[], index: number, option: string): str
 }
 
 /** Parse command-line options for the availability report generator. */
-function parseArgs(argv: string[]): Options {
+function parseArgs(argv: string[]): Options | undefined {
+  if (argv.includes('--help') || argv.includes('-h')) return undefined;
+
   let modes = [...SUPPORTED_GAME_MODES];
   let out = DEFAULT_OUTPUT_DIR;
   let stdout = false;
@@ -179,20 +181,10 @@ function additionAsTask(addition: TaskAddition): TaskData {
   } as TaskData;
 }
 
-function getTaskAddition(
-  overlay: OverlayOutput | undefined,
-  mode: GameMode,
-  taskId: string
-): TaskAddition | undefined {
-  return selectTaskAdditions(overlay?.tasksAdd, overlay?.modes?.[mode]?.tasksAdd, true).get(taskId);
-}
-
 /** Combine API tasks with shared and mode-specific additions for one mode. */
 function getTasksForMode(
   apiTasks: TaskData[],
-  overlay: OverlayOutput | undefined,
-  mode: GameMode,
-  additions = selectTaskAdditions(overlay?.tasksAdd, overlay?.modes?.[mode]?.tasksAdd, true)
+  additions: ReadonlyMap<string, TaskAddition>
 ): TaskData[] {
   const tasks = new Map<string, TaskData>();
   for (const task of apiTasks) {
@@ -302,11 +294,12 @@ function buildReportTask(
 async function buildReport(
   mode: GameMode,
   overlay: OverlayOutput | undefined,
-  includeDisabled: boolean
+  includeDisabled: boolean,
+  cache = createEndpointCache()
 ): Promise<ModeAvailabilityReport> {
-  const { tasks: apiTasks, access } = await fetchTaskModeData(mode);
+  const { tasks: apiTasks, access } = await fetchTaskModeData(mode, cache);
   const additions = selectTaskAdditions(overlay?.tasksAdd, overlay?.modes?.[mode]?.tasksAdd, true);
-  const tasks = getTasksForMode(apiTasks, overlay, mode, additions);
+  const tasks = getTasksForMode(apiTasks, additions);
   const reportTasks = new Map<string, ReportTask>();
   const effectiveTasks: TaskData[] = [];
   let disabledTaskCount = 0;
@@ -355,24 +348,49 @@ function outputPath(out: string, mode: GameMode, singleMode: boolean): string {
   return join(absolute, `${mode}.json`);
 }
 
+const USAGE = `Usage: npm run tasks:availability -- [options]
+
+  --mode <list>         Comma-separated modes in output order (default: ${SUPPORTED_GAME_MODES.join(',')})
+  --out, --json <path>  Output directory (default: ${DEFAULT_OUTPUT_DIR})
+                        or a .json file for a single mode
+  --stdout              Print JSON instead of writing files (keyed by mode for multiple modes)
+  --include-disabled    Include disabled tasks in the report
+  --no-overlay          Use only upstream data
+  -h, --help            Show this help and exit`;
+
+/** Wait for every mode so the first failure follows request order, even on a slow endpoint. */
+async function buildReports(options: Options, overlay: OverlayOutput | undefined) {
+  const cache = createEndpointCache();
+  const results = await Promise.all(
+    options.modes.map(async (mode) => {
+      try {
+        return { report: await buildReport(mode, overlay, options.includeDisabled, cache) };
+      } catch (error) {
+        return { error };
+      }
+    })
+  );
+  return results.map((result) => {
+    if ('error' in result) throw result.error;
+    return result.report;
+  });
+}
+
 /** Parse options, build reports, and write them to stdout or disk. */
-async function main(): Promise<void> {
-  const options = parseArgs(process.argv.slice(2));
-  const overlay = loadOverlay(options.applyOverlay);
-  // Each mode loads several large upstream collections. Keep mode processing
-  // sequential so a three-mode report does not retain all raw API payloads at
-  // once and create an avoidable memory spike.
-  const reports: ModeAvailabilityReport[] = [];
-  for (const mode of options.modes) {
-    reports.push(await buildReport(mode, overlay, options.includeDisabled));
+async function main(argv = process.argv.slice(2)): Promise<void> {
+  const options = parseArgs(argv);
+  if (!options) {
+    console.log(USAGE);
+    return;
   }
+  const reports = await buildReports(options, loadOverlay(options.applyOverlay));
 
   if (options.stdout) {
     const value =
       reports.length === 1
         ? reports[0]
         : Object.fromEntries(reports.map((report) => [report.$meta.gameMode, report]));
-    process.stdout.write(`${JSON.stringify(value, null, 2)}\n`);
+    console.log(JSON.stringify(value, null, 2));
     return;
   }
 
@@ -386,4 +404,4 @@ async function main(): Promise<void> {
 
 runDirectly(import.meta.url, main);
 
-export { buildReport, getTaskAddition, getTasksForMode, loadOverlay, parseArgs };
+export { buildReport, getTasksForMode, loadOverlay, main, parseArgs };

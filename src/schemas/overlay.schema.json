@@ -27,11 +27,11 @@
     },
     "hideout": {
       "description": "Hideout corrections",
-      "type": "object"
+      "$ref": "entity-overrides.schema.json"
     },
     "items": {
       "description": "Item corrections",
-      "type": "object"
+      "$ref": "entity-overrides.schema.json"
     },
     "itemsAdd": {
       "$ref": "item-additions.schema.json"
@@ -65,7 +65,7 @@
     },
     "traders": {
       "description": "Trader corrections",
-      "type": "object"
+      "$ref": "entity-overrides.schema.json"
     },
     "maps": {
       "$ref": "map-override.schema.json"

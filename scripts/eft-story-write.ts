@@ -38,7 +38,7 @@ import {
   LOCK,
   pendingLockSidecar,
   promoteStoryReferenceLock,
-} from './eft-story-generate.js';
+} from './lib/story-lock.js';
 
 const HEADER =
   '  // Story chapters (Edge of Darkness storyline) - not present in the tarkov.dev API.\n' +
@@ -102,6 +102,7 @@ export function renderStoryChaptersJson5(data: StoryChapterMap): string {
 }
 
 const WRITE_LOCK = join('data', 'eft', 'story-write.lock');
+const ARTIFACT = join('src', 'additions', 'storyChapters.json5');
 
 /**
  * A refusal the writer reports by name so publication can unwind and release the
@@ -180,7 +181,7 @@ function acquireWriteLock(): WriteLock {
   return { fd, reconciled: true };
 }
 
-function publishStory(writeLock: WriteLock): void {
+function loadAndValidateStoryInput() {
   const input = process.argv[2] || 'data/eft/story-final.json';
   const raw = readFileSync(input, 'utf8');
   const data: StoryChapterMap = JSON.parse(raw);
@@ -203,179 +204,185 @@ function publishStory(writeLock: WriteLock): void {
   } catch (error) {
     throw new PublicationRefused((error as Error).message);
   }
-  const out = renderStoryChaptersJson5(data);
-  const dest = join('src', 'additions', 'storyChapters.json5');
-  const inputSha256 = sha256(raw);
+  return {
+    out: renderStoryChaptersJson5(data),
+    inputSha256: sha256(raw),
+    chapters: Object.keys(data).length,
+  };
+}
 
-  // A staged provenance binding is required for every artifact write, and it is
-  // validated *before* the artifact is replaced. The writer cannot show on its
-  // own that a payload came from the pinned capture - only the generator that
-  // read that capture can - so an input with no binding, or one bound to
-  // different bytes, is refused rather than published under the committed lock.
-  // A refusal discovered after the write would leave freshly generated chapters
-  // described by the previous capture's pin, so failing here leaves both the
-  // artifact and the lock untouched.
+// Only the generator can bind the input bytes to the capture it read. Refuse
+// an absent or unusable binding before replacing the artifact.
+function assertStagedProvenance(inputSha256: string): void {
   const staged = inspectStagedReferenceLock(inputSha256);
   if (staged.status !== 'ready') {
-    const reason =
-      staged.status === 'none'
-        ? `no provenance binding has been staged at ${pendingLockSidecar(inputSha256)}`
-        : staged.status === 'mismatched'
-          ? 'the staged binding was generated for a different payload'
-          : 'the staged binding could not be read as a complete lock';
+    const reason = {
+      none: `no provenance binding has been staged at ${pendingLockSidecar(inputSha256)}`,
+      mismatched: 'the staged binding was generated for a different payload',
+      'non-shared': 'a new pin must use a shared story mode',
+      unusable: 'the staged binding could not be read as a complete lock',
+    }[staged.status];
     throw new PublicationRefused(
-      `error: refusing to write ${dest}; ${reason}, so ${LOCK} could not be shown to ` +
+      `error: refusing to write ${ARTIFACT}; ${reason}, so ${LOCK} could not be shown to ` +
         'describe this artifact. Run `npm run eft:story` so the generator stages a binding ' +
         'for the payload it emits.'
     );
   }
+}
 
-  // A same-filesystem hard link preserves rollback without removing the
-  // destination: an interruption before atomic replacement leaves the committed
-  // artifact readable. Rollback must not allocate a full write because ENOSPC
-  // can make every later write fail too. Abort if the snapshot cannot be made.
-  const rollbackDir = mkdtempSync(join(dirname(dest), `.${basename(dest)}-rollback-`));
+function discardSnapshot(rollbackDir: string): void {
+  try {
+    rmSync(rollbackDir, { recursive: true, force: true });
+  } catch (error) {
+    console.error(`warning: could not remove rollback snapshot directory ${rollbackDir}: ${error}`);
+  }
+}
+
+function prepareRollbackSnapshot(rollbackDir: string): string | null {
+  try {
+    if (!statSync(ARTIFACT).isFile()) {
+      throw new Error(`${ARTIFACT} exists but is not a regular file`);
+    }
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
+    throw error;
+  }
+
+  // A sibling hard link keeps the destination readable until atomic replacement
+  // and lets us rename it back even after ENOSPC. Any link failure (including
+  // ENOENT after a successful stat) must abort publication.
   const snapshot = join(rollbackDir, 'previous');
-  const discardSnapshot = (): void => {
-    try {
-      rmSync(rollbackDir, { recursive: true, force: true });
-    } catch (error) {
-      console.error(
-        `warning: could not remove rollback snapshot directory ${rollbackDir}: ${error}`
-      );
-    }
+  linkSync(ARTIFACT, snapshot);
+  return snapshot;
+}
+
+interface RecoveryMetadata {
+  snapshot: string | null;
+  previousPinSha256: string | null;
+  previousArtifactSha256: string | null;
+}
+
+function recordRecoveryMetadata(
+  fd: number,
+  snapshot: string | null,
+  out: string
+): RecoveryMetadata {
+  const previousPinSha256 = fileSha256(LOCK);
+  const previousArtifactSha256 = snapshot ? sha256(readFileSync(snapshot)) : null;
+  // Only project-relative paths and hashes. Append to the PID before replacing
+  // anything so recovery never depends on allocating space after a failure.
+  const metadata = {
+    version: 1,
+    artifact: ARTIFACT,
+    snapshot,
+    artifactSha256: sha256(out),
+    previousArtifactSha256,
+    previousPinSha256,
   };
-  let hasSnapshot = false;
+  writeFileSync(fd, `${JSON.stringify(metadata)}\n`);
+  return metadata;
+}
+
+function assertArtifactOwnership(out: string): void {
   try {
-    if (statSync(dest).isFile()) {
-      hasSnapshot = true;
-    } else {
-      throw new Error(`${dest} exists but is not a regular file`);
+    if (readFileSync(ARTIFACT, 'utf8') !== out) {
+      throw new Error(`${ARTIFACT} contains foreign bytes; leaving it in place`);
     }
   } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
-      discardSnapshot();
-      throw error;
-    }
-    // ENOENT: nothing committed yet, so there is nothing to back up.
+    // A missing destination can safely be restored.
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
   }
-  if (hasSnapshot) {
-    try {
-      linkSync(dest, snapshot);
-    } catch (error) {
-      // In particular, ENOENT here is a failed snapshot, not permission to
-      // publish without rollback: the existing artifact disappeared mid-run.
-      discardSnapshot();
-      throw error;
-    }
-  }
+}
 
-  let previousPinSha256: string | null;
-  let previousArtifactSha256: string | null;
+function restoreArtifact(recovery: RecoveryMetadata, out: string): void {
+  if (fileSha256(LOCK) !== recovery.previousPinSha256) {
+    throw new Error(`${LOCK} no longer matches the previous pin; leaving the artifact in place`);
+  }
+  assertArtifactOwnership(out);
+  const { snapshot, previousArtifactSha256 } = recovery;
+  if (!snapshot) {
+    rmSync(ARTIFACT, { force: true });
+    return;
+  }
+  if (fileSha256(snapshot) !== previousArtifactSha256) {
+    throw new Error(`${snapshot} no longer matches the previous artifact; leaving it in place`);
+  }
+  renameSync(snapshot, ARTIFACT);
+}
+
+function rollback(
+  writeLock: WriteLock,
+  recovery: RecoveryMetadata,
+  out: string,
+  promotion: unknown
+): void {
   try {
-    previousPinSha256 = fileSha256(LOCK);
-    previousArtifactSha256 = hasSnapshot ? sha256(readFileSync(snapshot)) : null;
-    // Fixed project-relative paths and hashes only: no capture details. Failure
-    // to record this metadata aborts while the previous artifact is still intact.
-    writeFileSync(
-      writeLock.fd,
-      `${JSON.stringify({
-        version: 1,
-        artifact: dest,
-        snapshot: hasSnapshot ? snapshot : null,
-        artifactSha256: sha256(out),
-        previousArtifactSha256,
-        previousPinSha256,
-      })}\n`
-    );
-  } catch (error) {
-    discardSnapshot();
-    throw error;
-  }
-
-  // Roll back only this run's publication. If another run has already replaced
-  // the destination with different bytes, restoring our backup would clobber its
-  // artifact while the lock may already name its capture, so leave it alone.
-  const stillOurs = (): boolean => {
-    try {
-      return readFileSync(dest, 'utf8') === out;
-    } catch (error) {
-      if ((error as NodeJS.ErrnoException).code === 'ENOENT') return true;
-      throw error;
-    }
-  };
-  const restore = (): boolean => {
-    if (fileSha256(LOCK) !== previousPinSha256) {
-      throw new Error(`${LOCK} no longer matches the previous pin; leaving the artifact in place`);
-    }
-    if (!stillOurs()) {
-      return false;
-    }
-    if (hasSnapshot) {
-      if (fileSha256(snapshot) !== previousArtifactSha256) {
-        throw new Error(`${snapshot} no longer matches the previous artifact; leaving it in place`);
-      }
-      renameSync(snapshot, dest);
-    } else rmSync(dest, { force: true });
-    return true;
-  };
-
-  const rollback = (promotion: unknown): void => {
-    try {
-      if (!restore()) {
-        throw new Error(`${dest} contains foreign bytes; leaving it in place`);
-      }
-      writeLock.reconciled = true;
-    } catch (error) {
-      throw new RecoveryRequired(promotion, error, hasSnapshot ? snapshot : null);
-    }
-    discardSnapshot();
-  };
-
-  writeLock.reconciled = false;
-  try {
-    writeFileAtomicSync(dest, out);
-  } catch (error) {
-    // The atomic writer leaves the destination intact on write/rename failure;
-    // there is no publication to roll back yet.
+    restoreArtifact(recovery, out);
     writeLock.reconciled = true;
-    discardSnapshot();
-    throw error;
+  } catch (error) {
+    throw new RecoveryRequired(promotion, error, recovery.snapshot);
   }
-  console.log(`wrote ${dest} (${out.length} bytes, ${Object.keys(data).length} chapters)`);
+}
 
-  // The artifact is on disk, so the staged binding can now be promoted. Doing it
-  // here rather than before the write keeps the lock and the data it describes in
-  // step: a failed redirect or a write error above leaves the previous pin
-  // intact, matching the lock's purpose of recording which capture produced the
-  // committed chapters. Only a sidecar the pre-write check found usable and bound
-  // to this input reaches promotion, so this call is expected to succeed; it is
-  // still checked rather than assumed, because the sidecar is a separate file that
-  // could change between the two reads. If it does, the artifact is rolled back so
-  // the pair never disagrees about which capture produced the committed chapters.
+// Promotion rechecks the sidecar because it can change after preflight. Both
+// a refusal and a thrown write error require rollback before we report them.
+function promoteStagedLockOrRollback(
+  writeLock: WriteLock,
+  recovery: RecoveryMetadata,
+  out: string,
+  inputSha256: string
+): void {
   let promoted: boolean;
   try {
     promoted = promoteStoryReferenceLock(inputSha256);
   } catch (error) {
-    rollback(error);
+    rollback(writeLock, recovery, out, error);
     console.error(
-      `error: the source-capture lock could not be updated after ${dest} was written, so the ` +
+      `error: the source-capture lock could not be updated after ${ARTIFACT} was written, so the ` +
         'artifact has been rolled back and the pin left unchanged.'
     );
     throw error;
   }
 
   if (!promoted) {
-    rollback(new Error('the staged provenance binding changed or was refused after publication'));
+    rollback(
+      writeLock,
+      recovery,
+      out,
+      new Error('the staged provenance binding changed or was refused after publication')
+    );
     throw new PublicationRefused(
-      `error: the staged binding at ${pendingLockSidecar(inputSha256)} was refused after ${dest} was ` +
+      `error: the staged binding at ${pendingLockSidecar(inputSha256)} was refused after ${ARTIFACT} was ` +
         'written, so it changed mid-run. The artifact has been rolled back and the ' +
         'source-capture lock left unchanged. Re-run `npm run eft:story`.'
     );
   }
-
   writeLock.reconciled = true;
-  discardSnapshot();
+}
+
+function publishStory(writeLock: WriteLock): void {
+  const { out, inputSha256, chapters } = loadAndValidateStoryInput();
+  assertStagedProvenance(inputSha256);
+
+  const rollbackDir = mkdtempSync(join(dirname(ARTIFACT), `.${basename(ARTIFACT)}-rollback-`));
+  try {
+    const snapshot = prepareRollbackSnapshot(rollbackDir);
+    const recovery = recordRecoveryMetadata(writeLock.fd, snapshot, out);
+
+    writeLock.reconciled = false;
+    try {
+      writeFileAtomicSync(ARTIFACT, out);
+    } catch (error) {
+      // The atomic writer leaves the previous destination intact on failure.
+      writeLock.reconciled = true;
+      throw error;
+    }
+    console.log(`wrote ${ARTIFACT} (${out.length} bytes, ${chapters} chapters)`);
+    promoteStagedLockOrRollback(writeLock, recovery, out, inputSha256);
+  } finally {
+    // Keep the snapshot alongside the write lock if rollback was not confirmed.
+    if (writeLock.reconciled) discardSnapshot(rollbackDir);
+  }
 }
 
 function main(): void {

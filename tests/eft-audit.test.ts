@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from './test-support.js';
 import { mock } from 'node:test';
-import type { EftTask } from '../scripts/eft-compare.js';
+import type { EftTask } from '../scripts/lib/eft-reference.js';
 import * as lib from '../src/lib/index.js';
 import type { TaskData, TaskOverride } from '../src/lib/index.js';
 
@@ -8,7 +8,7 @@ const loadJson5File = vi.fn(lib.loadJson5File);
 mock.module(import.meta.resolve('../src/lib/index.js'), {
   namedExports: { ...lib, loadJson5File },
 });
-const { parseEftTasks } = await import('../scripts/eft-compare.js');
+const { parseEftTasks } = await import('../scripts/lib/eft-reference.js');
 const { classify, buildRows, effectiveOverrides } = await import('../scripts/eft-audit.js');
 
 describe('eft-audit classify (reference -> api -> override)', () => {

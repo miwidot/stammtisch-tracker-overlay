@@ -1,5 +1,10 @@
 import { describe, expect, it } from './test-support.js';
-import { compareOverlayFields, comparisonSummary } from '../src/lib/overlay-comparison.cjs';
+import {
+  compareOverlayFields,
+  comparisonSummary,
+  type OverlayComparisonOptions,
+  type OverlayComparisonStatus,
+} from '../src/lib/overlay-comparison.js';
 
 function row(patch: unknown, upstream: unknown, field: string) {
   const detail = compareOverlayFields(patch, upstream).find((entry) => entry.field === field);
@@ -110,9 +115,12 @@ describe('compareOverlayFields', () => {
     [{ value: {} }, {}, 'unverified'],
     [{ value: false }, {}, 'unverified'],
     [{ value: null }, {}, 'unverified'],
-  ])('preserves empty, null, false and zero distinctions: %j / %j', (patch, upstream, status) => {
-    expect(row(patch, upstream, 'value').status).toBe(status);
-  });
+  ] satisfies [unknown, unknown, OverlayComparisonStatus][])(
+    'preserves empty, null, false and zero distinctions: %j / %j',
+    (patch, upstream, status) => {
+      expect(row(patch, upstream, 'value').status).toBe(status);
+    }
+  );
 
   it('checks unordered primitive membership, cardinality, types and duplicates', () => {
     expect(row({ values: [1, '1', false] }, { values: [false, '1', 1] }, 'values').status).toBe(
@@ -247,7 +255,7 @@ describe('compareOverlayFields', () => {
     const details = compareOverlayFields(
       { id: 'a', metadata: { version: 1 } },
       { id: 'a', metadata: { version: 1 } },
-      { identityFields: ['id'], ignoreFields: ['metadata'] }
+      { identityFields: ['id'], ignoreFields: ['metadata'] } satisfies OverlayComparisonOptions
     );
     expect(details.find((entry) => entry.field === 'id')).toMatchObject({
       status: 'same',

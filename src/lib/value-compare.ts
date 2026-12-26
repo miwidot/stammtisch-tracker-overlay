@@ -80,53 +80,67 @@ export function compareSubset(
     return valuesEqual(overrideValue, apiValue);
   }
 
-  if (Array.isArray(overrideValue)) {
-    if (!Array.isArray(apiValue)) return false;
-    if (options.arrayMode !== 'subset') {
-      return valuesEqual(overrideValue, apiValue);
+  return Array.isArray(overrideValue)
+    ? compareArrays(overrideValue, apiValue, options)
+    : compareObjectFields(overrideValue as Record<string, unknown>, apiValue, options);
+}
+
+function compareArrays(
+  overrideValue: unknown[],
+  apiValue: unknown,
+  options: CompareOptions
+): boolean {
+  if (!Array.isArray(apiValue)) return false;
+  if (options.arrayMode !== 'subset') {
+    return valuesEqual(overrideValue, apiValue);
+  }
+  if (overrideValue.length === 0) return true;
+  // More override entries than api entries can never map to distinct targets.
+  if (overrideValue.length > apiValue.length) return false;
+
+  const candidates: number[][] = overrideValue.map((entry) => {
+    const matches: number[] = [];
+    for (let j = 0; j < apiValue.length; j += 1) {
+      if (compareSubset(entry, apiValue[j], options)) matches.push(j);
     }
-    if (overrideValue.length === 0) return true;
-    // More override entries than api entries can never map to distinct targets.
-    if (overrideValue.length > apiValue.length) return false;
+    return matches;
+  });
+  return matchesDistinctEntries(candidates, apiValue.length);
+}
 
-    // Each override entry must map to a DISTINCT api entry. Greedy first-match
-    // can fail when candidates overlap; naive backtracking is factorial. Use
-    // Kuhn's algorithm (augmenting paths) for maximum bipartite matching, which
-    // is polynomial O(V*E) and keeps strict validation predictable.
-    const candidates: number[][] = overrideValue.map((entry) => {
-      const matches: number[] = [];
-      for (let j = 0; j < apiValue.length; j += 1) {
-        if (compareSubset(entry, apiValue[j], options)) matches.push(j);
+/** Kuhn's augmenting paths let a later entry displace an earlier, less specific match. */
+function matchesDistinctEntries(candidates: number[][], apiCount: number): boolean {
+  // An entry with no candidate can never be matched - fail fast.
+  if (candidates.some((c) => c.length === 0)) return false;
+
+  const apiMatchedBy = new Array<number>(apiCount).fill(-1);
+  const augment = (entryIndex: number, seen: boolean[]): boolean => {
+    for (const j of candidates[entryIndex]) {
+      if (seen[j]) continue;
+      seen[j] = true;
+      if (apiMatchedBy[j] === -1 || augment(apiMatchedBy[j], seen)) {
+        apiMatchedBy[j] = entryIndex;
+        return true;
       }
-      return matches;
-    });
-    // An entry with no candidate can never be matched - fail fast.
-    if (candidates.some((c) => c.length === 0)) return false;
-
-    const apiMatchedBy = new Array<number>(apiValue.length).fill(-1);
-    const augment = (entryIndex: number, seen: boolean[]): boolean => {
-      for (const j of candidates[entryIndex]) {
-        if (seen[j]) continue;
-        seen[j] = true;
-        if (apiMatchedBy[j] === -1 || augment(apiMatchedBy[j], seen)) {
-          apiMatchedBy[j] = entryIndex;
-          return true;
-        }
-      }
-      return false;
-    };
-
-    for (let i = 0; i < overrideValue.length; i += 1) {
-      const seen = new Array<boolean>(apiValue.length).fill(false);
-      if (!augment(i, seen)) return false;
     }
+    return false;
+  };
 
-    return true;
+  for (let i = 0; i < candidates.length; i += 1) {
+    const seen = new Array<boolean>(apiCount).fill(false);
+    if (!augment(i, seen)) return false;
   }
 
+  return true;
+}
+
+function compareObjectFields(
+  overrideObject: Record<string, unknown>,
+  apiValue: unknown,
+  options: CompareOptions
+): boolean {
   if (!apiValue || typeof apiValue !== 'object' || Array.isArray(apiValue)) return false;
 
-  const overrideObject = overrideValue as Record<string, unknown>;
   const apiObject = apiValue as Record<string, unknown>;
 
   for (const key of Object.keys(overrideObject)) {

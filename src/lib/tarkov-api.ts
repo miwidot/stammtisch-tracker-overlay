@@ -19,11 +19,14 @@
  * Note: resolving objective/reward item names requires the `items` payload,
  * which is large. Endpoint reads are deduped within a single `fetchTasks` or
  * `fetchTaskModeData` call so concurrent reads only download each file once.
- * Across calls the cache is not shared.
+ * Calls are isolated unless given the same run-scoped cache.
  */
 
 import { SYNTHETIC_REQUIREMENT_ID_PREFIX } from './types.js';
-import { registerTaskComparison } from './task-comparison.cjs';
+import {
+  registerTaskComparison,
+  type TaskComparisonContext as Context,
+} from './task-comparison.js';
 import type {
   TaskData,
   TaskObjective,
@@ -43,21 +46,23 @@ import {
   buildItemComparisonIndex,
   comparisonRecords,
   validateTranslationMap,
+} from './comparison-records.js';
+import {
   createTaskNormalizers,
   buildTaskContext as buildSharedTaskContext,
-  fetchCached,
   mapOptionalArray,
-  readResponseJson,
   resolveDialogueTraderRefs as resolveSharedDialogueTraderRefs,
-} from './tarkov-api-shared.cjs';
+} from './task-normalizers.js';
+import { fetchCached, MAX_RESPONSE_BYTES, readResponseJson } from './endpoint-response.js';
 
 const TARKOV_JSON_BASE = 'https://json.tarkov.dev';
 const DEFAULT_MAX_RETRIES = 3;
 const MAX_BACKOFF_MS = 5000;
 /** Bound one upstream exchange so maintenance commands cannot wait forever. */
+export { MAX_RESPONSE_BYTES } from './endpoint-response.js';
+
 export const FETCH_TIMEOUT_MS = 30_000;
 /** Keep malformed or unexpectedly large upstream payloads from exhausting memory. */
-export const MAX_RESPONSE_BYTES = 32 * 1024 * 1024;
 /**
  * Identify the overlay to json.tarkov.dev. A descriptive UA is required in
  * practice: Cloudflare challenges browser-mimicking UAs (e.g. "Mozilla/5.0")
@@ -156,8 +161,11 @@ function translate(map: TranslationMap, key: unknown): string | undefined {
 /** Wait for the bounded retry backoff interval. */
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
-/** Per-call endpoint cache. Dedupes concurrent reads within one fetchTasks call. */
-type EndpointCache = Map<string, Promise<TarkovEnvelope>>;
+/** Share this cache only within a single run. Failed requests are evicted. */
+export function createEndpointCache(): EndpointCache {
+  return new Map();
+}
+export type EndpointCache = Map<string, Promise<TarkovEnvelope>>;
 
 /** Thrown for malformed payloads; not worth retrying since a retry won't fix shape. */
 class EnvelopeValidationError extends Error {}
@@ -198,10 +206,13 @@ function isFatalResponseError(error: unknown): error is Error & { fatal: true } 
   return error instanceof Error && isRecord(error) && error.fatal === true;
 }
 
-/** Fetch one endpoint with bounded retries, timeout, and optional 404 handling. */
-async function fetchEnvelopeOnce(path: string, retryNotFound = true): Promise<TarkovEnvelope> {
-  let lastError: Error | null = null;
-  for (let attempt = 1; attempt <= DEFAULT_MAX_RETRIES; attempt += 1) {
+/** Share individual requests. A missing translation can be optional for only one caller. */
+async function fetchEnvelope(
+  cache: EndpointCache,
+  path: string,
+  retryNotFound = true
+): Promise<TarkovEnvelope> {
+  async function fetchEnvelopeOnce(): Promise<TarkovEnvelope> {
     const controller = new AbortController();
     let timedOut = false;
     const timeout = setTimeout(() => {
@@ -220,36 +231,36 @@ async function fetchEnvelopeOnce(path: string, retryNotFound = true): Promise<Ta
       }
       return validateEnvelope(await readResponseJson(response, path, MAX_RESPONSE_BYTES), path);
     } catch (error) {
-      // Malformed payloads and expected missing optional translations fail fast.
-      lastError = timedOut
-        ? new Error(`tarkov.dev request timed out after ${FETCH_TIMEOUT_MS}ms (${path})`)
-        : normalizeFetchError(error, retryNotFound);
-      if (attempt === DEFAULT_MAX_RETRIES) break;
-      await sleep(Math.min(1000 * 2 ** (attempt - 1), MAX_BACKOFF_MS));
+      if (timedOut)
+        throw new Error(`tarkov.dev request timed out after ${FETCH_TIMEOUT_MS}ms (${path})`);
+      throw error;
     } finally {
       clearTimeout(timeout);
     }
   }
-  throw lastError ?? new Error(`Failed to fetch ${path}`);
+
+  for (let attempt = 1; ; attempt++) {
+    let envelope: TarkovEnvelope;
+    try {
+      envelope = await fetchCached(cache, path, fetchEnvelopeOnce);
+    } catch (error) {
+      const failure = normalizeFetchError(error, retryNotFound);
+      if (attempt >= DEFAULT_MAX_RETRIES) throw failure;
+      await sleep(Math.min(1000 * 2 ** (attempt - 1), MAX_BACKOFF_MS));
+      continue;
+    }
+    // Callers may enrich nested records. Keep those writes out of other adapters.
+    return structuredClone(envelope);
+  }
 }
 
-/** Fetch an endpoint envelope, deduping concurrent reads within one call. */
-function fetchEnvelope(
-  cache: EndpointCache,
-  path: string,
-  retryNotFound = true
-): Promise<TarkovEnvelope> {
-  return fetchCached(cache, path, (requestedPath) =>
-    fetchEnvelopeOnce(requestedPath, retryNotFound)
-  );
-}
-
-/** Fetch one validated json.tarkov.dev envelope without sharing cache state. */
+/** Fetch one validated json.tarkov.dev envelope with an optional run-scoped cache. */
 export async function fetchTarkovEnvelope(
   path: string,
-  retryNotFound = true
+  retryNotFound = true,
+  cache: EndpointCache = createEndpointCache()
 ): Promise<TarkovEnvelope> {
-  return fetchEnvelope(new Map(), path, retryNotFound);
+  return fetchEnvelope(cache, path, retryNotFound);
 }
 
 /** Fetch an `_<locale>` endpoint and return its flat translation map. */
@@ -279,23 +290,8 @@ async function fetchTranslations(
   }
 }
 
-/** Shared lookups + translation maps used by the adapters. */
-type Context = {
-  itemsById: Map<string, JsonRecord>;
-  questItemsById: Map<string, JsonRecord>;
-  tasksById: Map<string, JsonRecord>;
-  mapsById: Map<string, JsonRecord>;
-  tradersById: Map<string, JsonRecord>;
-  prestigeById: Map<string, JsonRecord>;
-  itemsEn: TranslationMap;
-  tasksEn: TranslationMap;
-  mapsEn: TranslationMap;
-  tradersEn: TranslationMap;
-};
-
 const normalizers = createTaskNormalizers({ isRecord, compact, stringId, translate });
 const {
-  resolveItemRef,
   resolveItemRefs,
   resolveMapRef,
   resolveTraderRef,
@@ -498,9 +494,9 @@ async function buildContext(
 export async function fetchRawEntities(
   mode: GameMode,
   endpoint: string,
-  collectionKey?: string
+  collectionKey?: string,
+  cache: EndpointCache = createEndpointCache()
 ): Promise<Map<string, Record<string, unknown>>> {
-  const cache: EndpointCache = new Map();
   const envelope = await fetchEnvelope(cache, `${mode}/${endpoint}`);
   // Some endpoints (e.g. crafts) return the collection directly under `data`
   // as a top-level array rather than an id-keyed object. A top-level array
@@ -554,11 +550,13 @@ function validatedMapLookup(collection: unknown, mode: GameMode): Map<string, Js
 }
 
 /** Map audit inputs: retain raw IDs/coordinates and resolve names through maps_en. */
-export async function fetchMapValidationData(mode: GameMode): Promise<{
+export async function fetchMapValidationData(
+  mode: GameMode,
+  cache: EndpointCache = createEndpointCache()
+): Promise<{
   maps: Map<string, Record<string, unknown>>;
   translations: TranslationMap;
 }> {
-  const cache: EndpointCache = new Map();
   const [envelope, translations] = await Promise.all([
     fetchEnvelope(cache, `${mode}/maps`),
     fetchTranslations(cache, mode, 'maps'),
@@ -647,8 +645,11 @@ async function fetchModeAccessDataWithCache(
 }
 
 /** Fetch map-entry and trader metadata for one mode. */
-export async function fetchModeAccessData(gameMode?: GameMode): Promise<ModeAccessData> {
-  return fetchModeAccessDataWithCache(gameMode ?? 'regular', new Map());
+export async function fetchModeAccessData(
+  gameMode?: GameMode,
+  cache: EndpointCache = createEndpointCache()
+): Promise<ModeAccessData> {
+  return fetchModeAccessDataWithCache(gameMode ?? 'regular', cache);
 }
 
 /** Task data and static access metadata fetched with one shared endpoint cache. */
@@ -658,9 +659,11 @@ export interface TaskModeData {
 }
 
 /** Fetch the task report inputs without downloading shared endpoints twice. */
-export async function fetchTaskModeData(gameMode?: GameMode): Promise<TaskModeData> {
+export async function fetchTaskModeData(
+  gameMode?: GameMode,
+  cache: EndpointCache = createEndpointCache()
+): Promise<TaskModeData> {
   const mode: GameMode = gameMode ?? 'regular';
-  const cache: EndpointCache = new Map();
   const [snapshot, access] = await Promise.all([
     fetchTaskSnapshot(mode, cache),
     fetchModeAccessDataWithCache(mode, cache),
@@ -771,14 +774,18 @@ export interface TaskDataWithRequirementCounts {
 
 /** Fetch adapted tasks and raw trader-requirement ID diagnostics together. */
 export async function fetchTasksWithRequirementCounts(
-  gameMode?: GameMode
+  gameMode?: GameMode,
+  cache: EndpointCache = createEndpointCache()
 ): Promise<TaskDataWithRequirementCounts> {
-  return fetchTaskSnapshot(gameMode ?? 'regular', new Map());
+  return fetchTaskSnapshot(gameMode ?? 'regular', cache);
 }
 
 /** Fetch all tasks for a game mode from json.tarkov.dev. */
-export async function fetchTasks(gameMode?: GameMode): Promise<TaskData[]> {
-  return (await fetchTaskSnapshot(gameMode ?? 'regular', new Map())).tasks;
+export async function fetchTasks(
+  gameMode?: GameMode,
+  cache: EndpointCache = createEndpointCache()
+): Promise<TaskData[]> {
+  return (await fetchTaskSnapshot(gameMode ?? 'regular', cache)).tasks;
 }
 
 /**
@@ -811,9 +818,12 @@ export interface LocaleBundle {
  * Fetch the core entity endpoints plus the `_<locale>` translation maps for a
  * game mode, returning the raw lookups the locale-override validator needs.
  */
-export async function fetchLocaleBundle(gameMode?: GameMode, locale = 'en'): Promise<LocaleBundle> {
+export async function fetchLocaleBundle(
+  gameMode?: GameMode,
+  locale = 'en',
+  cache: EndpointCache = createEndpointCache()
+): Promise<LocaleBundle> {
   const mode: GameMode = gameMode ?? 'regular';
-  const cache: EndpointCache = new Map();
 
   const [
     tasksEnvelope,
@@ -927,17 +937,14 @@ export function findTaskById(tasks: TaskData[], taskId: string): TaskData | unde
   return tasks.find((t) => t.id === taskId);
 }
 
-/** Fetch all upstream item identities and English fields used by adoption checks. */
-export async function fetchItemValidationData(mode: GameMode): Promise<Map<string, JsonRecord>> {
-  return (await fetchItemValidationSnapshot(mode)).items;
-}
-
 /** The index and raw catalog share the same upstream exchange and source revision. */
-export async function fetchItemValidationSnapshot(mode: GameMode): Promise<{
+export async function fetchItemValidationSnapshot(
+  mode: GameMode,
+  cache: EndpointCache = createEndpointCache()
+): Promise<{
   items: Map<string, JsonRecord>;
   data: JsonRecord;
 }> {
-  const cache: EndpointCache = new Map();
   const [items, tasks, itemsEn, tasksEn] = await Promise.all([
     fetchEnvelope(cache, `${mode}/items`),
     fetchEnvelope(cache, `${mode}/tasks`),

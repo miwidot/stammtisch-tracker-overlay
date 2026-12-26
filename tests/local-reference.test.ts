@@ -3,7 +3,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, expect, test } from './test-support.js';
 import { referenceDirectory, resolveReferenceDirectory } from '../scripts/local-reference.js';
-import { findReferenceFile, parseModeArgs } from '../scripts/eft-compare.js';
+import { findReferenceFile } from '../scripts/lib/eft-reference.js';
+import { parseModeArgs } from '../scripts/lib/eft-cli.js';
 
 const original = process.cwd();
 const dirs: string[] = [];

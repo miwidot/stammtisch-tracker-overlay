@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadJson5File } from '../src/lib/file-loader.js';
 import {
+  type EndpointCache,
   fetchItemValidationSnapshot,
   fetchRawEntities,
   fetchTarkovEnvelope,
@@ -12,7 +13,7 @@ import {
   type AdditionContractContext,
   type AdditionSection,
 } from '../src/lib/addition-contracts.js';
-import { comparisonRecords } from '../src/lib/tarkov-api-shared.cjs';
+import { comparisonRecords } from '../src/lib/comparison-records.js';
 
 type RecordData = Record<string, unknown>;
 type Catalog = Map<string, RecordData>;
@@ -50,14 +51,15 @@ function includeAlias(catalog: Catalog, key: string, entry: RecordData): void {
 
 export async function fetchContractContext(
   mode: GameMode,
-  tasks: TaskData[]
+  tasks: TaskData[],
+  cache?: EndpointCache
 ): Promise<AdditionContractContext> {
   const [itemData, stations, crafts, traders, maps] = await Promise.all([
-    fetchItemValidationSnapshot(mode),
-    fetchRawEntities(mode, 'hideout'),
-    fetchRawEntities(mode, 'crafts'),
-    fetchRawEntities(mode, 'traders'),
-    fetchRawEntities(mode, 'maps', 'maps'),
+    fetchItemValidationSnapshot(mode, cache),
+    fetchRawEntities(mode, 'hideout', undefined, cache),
+    fetchRawEntities(mode, 'crafts', undefined, cache),
+    fetchRawEntities(mode, 'traders', undefined, cache),
+    fetchRawEntities(mode, 'maps', 'maps', cache),
   ]);
   const categories = itemData.data.categories;
   return {
@@ -106,8 +108,8 @@ function modeSections(sourceDir: string, mode: GameMode): Record<AdditionSection
   };
 }
 
-async function perkCatalog(): Promise<Catalog> {
-  const data = (await fetchTarkovEnvelope('pvp-season/season')).data as RecordData;
+async function perkCatalog(cache?: EndpointCache): Promise<Catalog> {
+  const data = (await fetchTarkovEnvelope('pvp-season/season', true, cache)).data as RecordData;
   const collections = perkGroups(data?.perks);
   if (!collections.every(Array.isArray)) throw new Error('Invalid seasonal perk groups');
   const records = comparisonRecords(collections.flat(), 'seasonal perks');
@@ -123,12 +125,10 @@ function perkGroups(groups: unknown): unknown[] {
 async function checkModeContracts(
   sourceDir: string,
   mode: GameMode,
-  tasksByMode: TasksByMode,
-  getContext: typeof fetchContractContext,
+  context: AdditionContractContext,
   getPerks: typeof perkCatalog
 ): Promise<number> {
   const entries = modeSections(sourceDir, mode);
-  const context = await getContext(mode, tasksByMode[mode] ?? []);
   context.itemsAdd = includeAdditions(new Map(), entries.itemsAdd);
   context.tasksAdd = includeAdditions(new Map(), entries.tasksAdd);
   if (Object.keys(entries.seasonalPerks).length) context.perks = await getPerks();
@@ -155,11 +155,21 @@ export async function checkAdditionContracts(
   sourceDir: string,
   tasksByMode: TasksByMode,
   getContext = fetchContractContext,
-  getPerks = perkCatalog
+  getPerks = perkCatalog,
+  cache?: EndpointCache
 ): Promise<{ actionable: number; staleProblems: number; upstreamProblems: number }> {
   let actionable = 0;
-  for (const mode of SUPPORTED_GAME_MODES) {
-    actionable += await checkModeContracts(sourceDir, mode, tasksByMode, getContext, getPerks);
+  // Fetch independently, then emit diagnostics in the stable mode order.
+  const contexts = await Promise.allSettled(
+    SUPPORTED_GAME_MODES.map(async (mode) => ({
+      mode,
+      context: await getContext(mode, tasksByMode[mode] ?? [], cache),
+    }))
+  );
+  for (const result of contexts) {
+    if (result.status === 'rejected') throw result.reason;
+    const { mode, context } = result.value;
+    actionable += await checkModeContracts(sourceDir, mode, context, () => getPerks(cache));
   }
   return { actionable, staleProblems: 0, upstreamProblems: 0 };
 }

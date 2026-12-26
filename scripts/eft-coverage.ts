@@ -15,7 +15,7 @@
  *                  report prints the placeholder -> real id mapping and the
  *                  objective mapping matched by text (issue #507 ledger)
  *     story        referenced by storyChapters (checked by eft:story)
- *     hidden       `notDisplayedQuest` helper quest with no overlay entry
+ *     hidden       hidden or untitled automatic helper with no overlay entry
  *     missing      visible quest that no source represents (add it)
  *
  *   Fields compared for upstream / addition / placeholder quests:
@@ -74,11 +74,11 @@ import { normalizeTaskStatus } from '../src/lib/task-unlocks.js';
 import { effectiveOverrides } from './eft-audit.js';
 import {
   findReferenceFile,
-  parseModeArgs,
   readQuestArray,
   referenceAppVersion,
   requireMatchingReferenceMode,
-} from './eft-compare.js';
+} from './lib/eft-reference.js';
+import { parseModeArgs } from './lib/eft-cli.js';
 import { canonicalQuestId, loadSiblingLocale, questText } from './lib/quest-definitions.js';
 
 // ---------------------------------------------------------------------------
@@ -237,6 +237,32 @@ function ownReader<T>(table: Record<string, T>, key: unknown): T | undefined {
   return typeof key === 'string' && Object.hasOwn(table, key) ? table[key] : undefined;
 }
 
+/** Some internal automatic records leave notDisplayedQuest false. */
+function isUntitledAutomaticHelper(
+  quest: RawRecord,
+  titleKeys: string[],
+  locale: RawRecord
+): boolean {
+  if (quest.instantComplete !== true || !isRecord(quest.rewards)) return false;
+  if (
+    !Array.isArray(quest.rewards.Success) ||
+    !Object.values(quest.rewards).every((bucket) => Array.isArray(bucket) && bucket.length === 0)
+  ) {
+    return false;
+  }
+  const rawTitle = asString(quest.name)?.trim();
+  if (rawTitle && !titleKeys.includes(rawTitle)) return false;
+
+  // Require an explicitly blank localized title. Missing translations alone
+  // cannot distinguish an internal helper from an incomplete reference.
+  const localization = isRecord(quest.localization) ? Object.values(quest.localization) : [];
+  const titles = [locale, ...localization]
+    .filter(isRecord)
+    .flatMap((strings) => titleKeys.map((key) => strings[key]))
+    .filter((value) => typeof value === 'string');
+  return titles.length > 0 && titles.every((title) => title.trim() === '');
+}
+
 /** Normalize one raw quest template into the fields this check compares. */
 export function normalizeReferenceQuest(
   quest: RawRecord,
@@ -247,13 +273,14 @@ export function normalizeReferenceQuest(
   if (!rawId || !id) return null;
   const text = questText(quest, locale);
   const conditions = isRecord(quest.conditions) ? quest.conditions : {};
+  const titleKeys = [`${id} name`, `${rawId} name`];
 
   const ref: RefQuest = {
     id,
-    name: text(`${id} name`) ?? text(`${rawId} name`),
+    name: text(titleKeys[0]) ?? text(titleKeys[1]),
     traderId: refId(quest.traderId),
     mapId: questMapId(asString(quest.location)),
-    hidden: quest.notDisplayedQuest === true,
+    hidden: quest.notDisplayedQuest === true || isUntitledAutomaticHelper(quest, titleKeys, locale),
     prerequisites: [],
     loyalty: [],
     globalVariables: [],
@@ -333,7 +360,8 @@ function mergeTraderRequirements(
 
 /**
  * Apply a task override the way INTEGRATION.md documents it: top-level fields
- * replace, objectives patch by id, objectivesRemove drops upstream objectives,
+ * replace, finishRewards merge by category, objectives patch by id,
+ * objectivesRemove drops upstream objectives,
  * objectivesAdd appends, and traderRequirements patch by id (an empty array
  * clears).
  */
@@ -344,6 +372,7 @@ export function applyTaskOverride(task: TaskData, override: TaskOverride | undef
     objectivesAdd,
     objectivesRemove,
     traderRequirements,
+    finishRewards,
     ...fields
   } = override;
   const removed = new Set(objectivesRemove ?? []);
@@ -360,6 +389,9 @@ export function applyTaskOverride(task: TaskData, override: TaskOverride | undef
       task.traderRequirements,
       traderRequirements
     );
+  }
+  if (finishRewards !== undefined) {
+    merged.finishRewards = { ...task.finishRewards, ...finishRewards };
   }
   return merged;
 }
@@ -751,19 +783,8 @@ function compareObjectives(ref: RefQuest, target: Target, push: Push): void {
 interface RewardContext {
   rewards: TaskRewards;
   upstream: TaskRewards;
-  replaced: boolean;
+  itemsOverridden: boolean;
   baseOf: (id: string | undefined) => string | undefined;
-}
-
-/** Note for a reward field that a whole-object finishRewards override drops. */
-function droppedRewardNote(
-  rc: RewardContext,
-  key: keyof TaskRewards,
-  upstreamHas = ((rc.upstream[key] as unknown[] | undefined) ?? []).length > 0
-): string | undefined {
-  return rc.replaced && rc.rewards[key] === undefined && upstreamHas
-    ? `the finishRewards override omits ${key}, so the documented top-level merge drops upstream's value`
-    : undefined;
 }
 
 /** Sum reward item counts by base item template. */
@@ -772,20 +793,6 @@ function itemCounts(rc: RewardContext, rewards: TaskRewards): Map<string, number
   for (const reward of rewards.items ?? [])
     sumInto(out, rc.baseOf(reward?.item?.id), reward?.count);
   return out;
-}
-
-/** Why an overridden item reward differs: upstream already matched, or the override dropped it. */
-function itemRewardNote(
-  rc: RewardContext,
-  upstream: Map<string, number>,
-  tpl: string,
-  expected: number | undefined
-): string | undefined {
-  if (!rc.replaced) return undefined;
-  if (upstream.has(tpl) && upstream.get(tpl) === expected) {
-    return `tarkov.dev serves ${expected}, matching the reference; the override changes it`;
-  }
-  return droppedRewardNote(rc, 'items', upstream.has(tpl));
 }
 
 function compareItemRewards(ref: RefQuest, rc: RewardContext, push: Push): void {
@@ -799,8 +806,10 @@ function compareItemRewards(ref: RefQuest, rc: RewardContext, push: Push): void 
       expected,
       items.get(tpl),
       'warning',
-      'finishRewards',
-      itemRewardNote(rc, upstream, tpl, expected)
+      'finishRewards.items',
+      rc.itemsOverridden && expected !== undefined && upstream.get(tpl) === expected
+        ? `tarkov.dev serves ${expected}, matching the reference; the override changes it`
+        : undefined
     );
   }
 }
@@ -822,8 +831,7 @@ function compareStandingRewards(ref: RefQuest, rc: RewardContext, push: Push): v
       expected,
       standing.get(trader),
       'warning',
-      'finishRewards',
-      droppedRewardNote(rc, 'traderStanding')
+      'finishRewards.traderStanding'
     );
   }
 }
@@ -840,8 +848,7 @@ function compareOfferRewards(ref: RefQuest, rc: RewardContext, push: Push): void
       label(ref.rewards.offerUnlocks.has(tpl)),
       label(offers.has(tpl)),
       'warning',
-      'finishRewards',
-      droppedRewardNote(rc, 'offerUnlock')
+      'finishRewards.offerUnlock'
     );
   }
 }
@@ -851,7 +858,7 @@ function compareRewards(ref: RefQuest, target: Target, ctx: Context, push: Push)
   const rc: RewardContext = {
     rewards: (target.task.finishRewards ?? {}) as TaskRewards,
     upstream: (target.upstream?.finishRewards ?? {}) as TaskRewards,
-    replaced: target.overridden.has('finishRewards'),
+    itemsOverridden: target.overridden.has('finishRewards.items'),
     baseOf: (id) => (id === undefined ? undefined : (ctx.presetBase.get(id) ?? id)),
   };
   compareItemRewards(ref, rc, push);
@@ -919,6 +926,7 @@ function upstreamTarget(api: TaskData, override: TaskOverride | undefined): Targ
     overridden: new Set([
       ...Object.keys(override ?? {}),
       ...Object.keys(override?.objectives ?? {}).map((id) => `objectives.${id}`),
+      ...Object.keys(override?.finishRewards ?? {}).map((key) => `finishRewards.${key}`),
     ]),
   };
 }

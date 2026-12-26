@@ -39,7 +39,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
           cache: 'npm'
@@ -53,14 +53,8 @@ jobs:
       - name: Check formatting on Windows
         run: npm run format:check
 
-      - name: Audit dependencies
-        run: npm run audit:dependencies
-
-      - name: Typecheck
-        run: npm run typecheck
-
-      - name: Validate overlay
-        run: npm run validate
+      - name: Validate overlay offline
+        run: npm run validate -- --offline
 
       # Generated dist artifacts are rebuilt by the release workflow after merge, so a PR
       # that changes source data never matches the committed copy; build it here.
@@ -82,7 +76,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
           cache: 'npm'
@@ -142,8 +136,8 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Check shared data JavaScript
-        run: node --check src/lib/tarkov-api-shared.cjs
+      - name: Check tracked JavaScript syntax
+        run: npm run lint:javascript
 
       - name: Validate source files
         run: npm run validate

@@ -135,36 +135,20 @@
         },
         "675c15fbf7da9792a4059871": {
           "taskRequirements": []
-        }
-      }
-    },
-    "pve": {
-      "tasks": {
-        "666314b2a9290f9e0806cca3": {
-          "taskRequirements": [
-            {
-              "task": {
-                "id": "666314b0acf8442f8b0531a1",
-                "name": "Hell on Earth - Part 1"
-              },
-              "status": [
-                "active",
-                "complete"
-              ]
-            }
-          ]
         },
-        "5bc480a686f7741af0342e29": {
-          "taskRequirements": [
+        "6a763df2161e4b45b1015663": {
+          "otherRequirements": [
             {
-              "task": {
-                "id": "5bc47dbf86f7741ee74e93b9",
-                "name": "The Tarkov Shooter - Part 3"
+              "id": "overlay.6a763df2161e4b45b1015663.tour.escape-ground-zero",
+              "type": "storyObjective",
+              "storyChapter": {
+                "id": "tour",
+                "name": "Tour"
               },
-              "status": [
-                "active",
-                "complete"
-              ]
+              "objective": {
+                "id": "6895bc04162304804bdc056e",
+                "name": "Escape Ground Zero"
+              }
             }
           ]
         },
@@ -176,13 +160,973 @@
                 "name": "Chemical - Part 2"
               },
               "status": [
-                "active",
                 "complete"
               ]
             }
           ]
         },
+        "666314b2a9290f9e0806cca3": {
+          "taskRequirements": [
+            {
+              "task": {
+                "id": "666314b0acf8442f8b0531a1",
+                "name": "Hell on Earth - Part 1"
+              },
+              "status": [
+                "complete"
+              ]
+            }
+          ]
+        },
+        "66058ccbc7f3584787181478": {
+          "taskRequirements": [
+            {
+              "task": {
+                "id": "66058cbd9f59e625462acc8e",
+                "name": "Create a Distraction - Part 1 [PVP ZONE]"
+              },
+              "status": [
+                "complete"
+              ]
+            },
+            {
+              "task": {
+                "id": "697877e0c639962b2e0cf24f",
+                "name": "Arena Business [PVP ZONE]"
+              },
+              "status": [
+                "complete"
+              ]
+            }
+          ],
+          "finishRewards": {
+            "items": [
+              {
+                "item": {
+                  "id": "5449016a4bdc2d6f028b456f",
+                  "name": "Roubles"
+                },
+                "count": 50000
+              },
+              {
+                "item": {
+                  "id": "657194c0289dc422160e08d1",
+                  "name": "CQC Osprey MK4A plate carrier (Assault, MTP) Default"
+                },
+                "count": 1
+              },
+              {
+                "item": {
+                  "id": "5c0d1e9386f77440120288b7",
+                  "name": "HK 416A5 5.56x45 assault rifle Default"
+                },
+                "count": 1
+              },
+              {
+                "item": {
+                  "id": "5c05413a0db834001c390617",
+                  "name": "AR-15 5.56x45 HK Steel Maritime STANAG 30-round magazine"
+                },
+                "count": 3
+              },
+              {
+                "item": {
+                  "id": "657024f9bfc87b3a3409323b",
+                  "name": "5.56x45mm MK 318 Mod 0 (SOST) ammo pack (50 pcs)"
+                },
+                "count": 3
+              },
+              {
+                "item": {
+                  "id": "664a5480bfcc521bad3192ca",
+                  "name": "Armband (ARENA)"
+                },
+                "count": 1
+              }
+            ]
+          }
+        },
+        "673f2cd5d3346c2167020484": {
+          "availableDelaySecondsMin": 15,
+          "availableDelaySecondsMax": 15
+        },
+        "673f4e956f1b89c7bc0f56ef": {
+          "availableDelaySecondsMin": 15,
+          "availableDelaySecondsMax": 15
+        },
+        "60e71ccb5688f6424c7bfec4": {
+          "objectives": {
+            "60e8174d0367e10a450f7818": {
+              "description": "Hand over the item: Dogtag BEAR (Level 20 or higher)",
+              "dogTagLevel": 20,
+              "items": [
+                {
+                  "id": "675dc9d37ae1a8792107ca96",
+                  "name": "Dogtag BEAR"
+                },
+                {
+                  "id": "675dcb0545b1a2d108011b2b",
+                  "name": "Dogtag BEAR"
+                },
+                {
+                  "id": "684180bc51bf8645f7067bc8",
+                  "name": "Dogtag BEAR"
+                },
+                {
+                  "id": "684181208d035f60230f63f9",
+                  "name": "Dogtag BEAR"
+                },
+                {
+                  "id": "68f0f60a121d878a2303eedb",
+                  "name": "Dogtag BEAR"
+                },
+                {
+                  "id": "68f0f63c645c14a02104142a",
+                  "name": "Dogtag BEAR"
+                },
+                {
+                  "id": "68fb41120760c7891606613c",
+                  "name": "Dogtag BEAR"
+                },
+                {
+                  "id": "6662e9aca7e0b43baa3d5f74",
+                  "name": "Dogtag BEAR"
+                },
+                {
+                  "id": "68fb412b0760c7891606613e",
+                  "name": "Dogtag BEAR"
+                },
+                {
+                  "id": "6662e9cda7e0b43baa3d5f76",
+                  "name": "Dogtag BEAR"
+                },
+                {
+                  "id": "59f32bb586f774757e1e8442",
+                  "name": "Dogtag BEAR"
+                },
+                {
+                  "id": "6a3549435288a3fe6e085224",
+                  "name": "Double dogtag BEAR"
+                },
+                {
+                  "id": "68f15e26f1aa7e100a0ca208",
+                  "name": "Dogtag BEAR"
+                },
+                {
+                  "id": "68f15cf222c8979ee308f495",
+                  "name": "Dogtag BEAR"
+                },
+                {
+                  "id": "68df9908972cf1e1ec07256a",
+                  "name": "Dogtag BEAR"
+                },
+                {
+                  "id": "68df991142e96f583d042b8a",
+                  "name": "Dogtag BEAR"
+                },
+                {
+                  "id": "68df991dbeba86572e097ceb",
+                  "name": "Dogtag BEAR"
+                },
+                {
+                  "id": "68df9927a38a5e37d80df6c9",
+                  "name": "Dogtag BEAR"
+                },
+                {
+                  "id": "68f153aa7da590b6df0515da",
+                  "name": "Dogtag BEAR"
+                },
+                {
+                  "id": "6aa2d537cfc9b36b300da067",
+                  "name": "Dogtag BEAR"
+                },
+                {
+                  "id": "6aa2d55e0b4e81daf20cd212",
+                  "name": "Dogtag BEAR"
+                },
+                {
+                  "id": "6aa2d585cfc9b36b300da06a",
+                  "name": "Dogtag BEAR"
+                },
+                {
+                  "id": "6aa2d5af0b4e81daf20cd215",
+                  "name": "Dogtag BEAR"
+                },
+                {
+                  "id": "6aa2d5d3667ebebca605d8f6",
+                  "name": "Dogtag BEAR"
+                },
+                {
+                  "id": "6aa2d5ee11d6c6361804dd57",
+                  "name": "Dogtag BEAR"
+                },
+                {
+                  "id": "6a354abe73339990030ca469",
+                  "name": "Marked dogtag BEAR"
+                },
+                {
+                  "id": "6a354aa56632508bd10476dc",
+                  "name": "Marked dogtag BEAR"
+                },
+                {
+                  "id": "6a354a9a9cd7a91b45027a89",
+                  "name": "Marked dogtag BEAR"
+                },
+                {
+                  "id": "6a354a30652075cf460944c6",
+                  "name": "Marked dogtag BEAR"
+                }
+              ]
+            },
+            "60e81795479eef59b01b0bdf": {
+              "description": "Hand over the item: Dogtag USEC (Level 20 or higher)",
+              "dogTagLevel": 20,
+              "items": [
+                {
+                  "id": "6764207f2fa5e32733055c4a",
+                  "name": "Dogtag USEC"
+                },
+                {
+                  "id": "6764202ae307804338014c1a",
+                  "name": "Dogtag USEC"
+                },
+                {
+                  "id": "68418091b5b0c9e4c60f0e7a",
+                  "name": "Dogtag USEC"
+                },
+                {
+                  "id": "684180ee9b6d80d840042e8a",
+                  "name": "Dogtag USEC"
+                },
+                {
+                  "id": "68f0f64f183146ea530330aa",
+                  "name": "Dogtag USEC"
+                },
+                {
+                  "id": "68f0f662859ebec8d501b76a",
+                  "name": "Dogtag USEC"
+                },
+                {
+                  "id": "68fb4143a854bc7ae80fad3e",
+                  "name": "Dogtag USEC"
+                },
+                {
+                  "id": "6662e9f37fa79a6d83730fa0",
+                  "name": "Dogtag USEC"
+                },
+                {
+                  "id": "68fb4157b280c103230e3b3c",
+                  "name": "Dogtag USEC"
+                },
+                {
+                  "id": "6662ea05f6259762c56f3189",
+                  "name": "Dogtag USEC"
+                },
+                {
+                  "id": "59f32c3b86f77472a31742f0",
+                  "name": "Dogtag USEC"
+                },
+                {
+                  "id": "6a3548e72a963bcdd8098649",
+                  "name": "Double dogtag USEC"
+                },
+                {
+                  "id": "68f15e53103c5d9d4f022c78",
+                  "name": "Dogtag USEC"
+                },
+                {
+                  "id": "68f15dbab2b53abd200b9378",
+                  "name": "Dogtag USEC"
+                },
+                {
+                  "id": "68df99975d4e135b130392ca",
+                  "name": "Dogtag USEC"
+                },
+                {
+                  "id": "68df99a614ca2428b2017cd8",
+                  "name": "Dogtag USEC"
+                },
+                {
+                  "id": "68df99b2f716906506098308",
+                  "name": "Dogtag USEC"
+                },
+                {
+                  "id": "68df99c05d4e135b130392cc",
+                  "name": "Dogtag USEC"
+                },
+                {
+                  "id": "5b9b9020e7ef6f5716480215",
+                  "name": "Dogtag USEC"
+                },
+                {
+                  "id": "6ab2d6031c7d617b290dd2b0",
+                  "name": "Dogtag USEC"
+                },
+                {
+                  "id": "6ab2d68819b981e6870f35d3",
+                  "name": "Dogtag USEC"
+                },
+                {
+                  "id": "6ab60a252bc101093f05029f",
+                  "name": "Dogtag USEC"
+                },
+                {
+                  "id": "6ab60a4d5c0779ba1e0aabad",
+                  "name": "Dogtag USEC"
+                },
+                {
+                  "id": "6ab60a57615ae75bdd0e39ce",
+                  "name": "Dogtag USEC"
+                },
+                {
+                  "id": "6ab60a62d60e0dec3e04ff2c",
+                  "name": "Dogtag USEC"
+                },
+                {
+                  "id": "6a354a7e6632508bd10476d8",
+                  "name": "Marked dogtag USEC"
+                },
+                {
+                  "id": "6a354a6f8d465a55c70065c8",
+                  "name": "Marked dogtag USEC"
+                },
+                {
+                  "id": "6a354a077e4ccdbe95005266",
+                  "name": "Marked dogtag USEC"
+                }
+              ]
+            }
+          },
+          "objectivesAdd": [
+            {
+              "id": "6ab4f1aeeb4a3127eba52703",
+              "type": "shoot",
+              "description": "Eliminate PMC operatives",
+              "count": 12,
+              "optional": false,
+              "shotType": "kill",
+              "targetNames": [
+                "any PMC operatives"
+              ]
+            }
+          ]
+        },
+        "6179b4d1bca27a099552e04e": {
+          "objectives": {
+            "61952308aa0f643f9a0ae20f": {
+              "description": "Locate and mark any of the BRDM cars with an MS2000 Marker on Lighthouse",
+              "zones": [
+                {
+                  "map": {
+                    "id": "5704e4dad2720bb55b8b4567",
+                    "name": "Lighthouse"
+                  },
+                  "position": {
+                    "x": 13.14,
+                    "y": 2.79,
+                    "z": -503.23
+                  },
+                  "outline": [
+                    {
+                      "x": 12.01,
+                      "y": 1.29,
+                      "z": -506.4
+                    },
+                    {
+                      "x": 11.28,
+                      "y": 1.29,
+                      "z": -500.44
+                    },
+                    {
+                      "x": 14.26,
+                      "y": 1.29,
+                      "z": -500.07
+                    },
+                    {
+                      "x": 14.99,
+                      "y": 1.29,
+                      "z": -506.03
+                    }
+                  ],
+                  "top": 4.29,
+                  "bottom": 1.29
+                },
+                {
+                  "map": {
+                    "id": "5704e4dad2720bb55b8b4567",
+                    "name": "Lighthouse"
+                  },
+                  "position": {
+                    "x": 8.42,
+                    "y": 7.42,
+                    "z": 173.83
+                  },
+                  "outline": [
+                    {
+                      "x": 7.56,
+                      "y": 5.92,
+                      "z": 170.68
+                    },
+                    {
+                      "x": 6.58,
+                      "y": 5.92,
+                      "z": 176.52
+                    },
+                    {
+                      "x": 9.29,
+                      "y": 5.92,
+                      "z": 176.98
+                    },
+                    {
+                      "x": 10.27,
+                      "y": 5.92,
+                      "z": 171.14
+                    }
+                  ],
+                  "top": 8.92,
+                  "bottom": 5.92
+                },
+                {
+                  "map": {
+                    "id": "5704e4dad2720bb55b8b4567",
+                    "name": "Lighthouse"
+                  },
+                  "position": {
+                    "x": -65.14,
+                    "y": 3.36,
+                    "z": -691.74
+                  },
+                  "outline": [
+                    {
+                      "x": -62.3,
+                      "y": 1.86,
+                      "z": -693.53
+                    },
+                    {
+                      "x": -68.27,
+                      "y": 1.86,
+                      "z": -692.94
+                    },
+                    {
+                      "x": -67.98,
+                      "y": 1.86,
+                      "z": -689.95
+                    },
+                    {
+                      "x": -62.01,
+                      "y": 1.86,
+                      "z": -690.54
+                    }
+                  ],
+                  "top": 4.86,
+                  "bottom": 1.86
+                }
+              ]
+            },
+            "61952325aa0f643f9a0ae212": {
+              "description": "Locate and mark any of the Stryker vehicles with an MS2000 Marker on Lighthouse",
+              "zones": [
+                {
+                  "map": {
+                    "id": "5704e4dad2720bb55b8b4567",
+                    "name": "Lighthouse"
+                  },
+                  "position": {
+                    "x": 66.05,
+                    "y": 2.76,
+                    "z": 516.78
+                  },
+                  "outline": [
+                    {
+                      "x": 68.75,
+                      "y": 1.26,
+                      "z": 513.78
+                    },
+                    {
+                      "x": 62.1,
+                      "y": 1.26,
+                      "z": 515.98
+                    },
+                    {
+                      "x": 63.36,
+                      "y": 1.26,
+                      "z": 519.78
+                    },
+                    {
+                      "x": 70,
+                      "y": 1.26,
+                      "z": 517.58
+                    }
+                  ],
+                  "top": 4.26,
+                  "bottom": 1.26
+                },
+                {
+                  "map": {
+                    "id": "5704e4dad2720bb55b8b4567",
+                    "name": "Lighthouse"
+                  },
+                  "position": {
+                    "x": -41.03,
+                    "y": 10.19,
+                    "z": 16.5
+                  },
+                  "outline": [
+                    {
+                      "x": -42.18,
+                      "y": 8.69,
+                      "z": 12.64
+                    },
+                    {
+                      "x": -43.77,
+                      "y": 8.69,
+                      "z": 19.46
+                    },
+                    {
+                      "x": -39.87,
+                      "y": 8.69,
+                      "z": 20.36
+                    },
+                    {
+                      "x": -38.29,
+                      "y": 8.69,
+                      "z": 13.54
+                    }
+                  ],
+                  "top": 11.69,
+                  "bottom": 8.69
+                },
+                {
+                  "map": {
+                    "id": "5704e4dad2720bb55b8b4567",
+                    "name": "Lighthouse"
+                  },
+                  "position": {
+                    "x": 187.4,
+                    "y": 1.28,
+                    "z": -709.75
+                  },
+                  "outline": [
+                    {
+                      "x": 191.14,
+                      "y": -0.62,
+                      "z": -712.42
+                    },
+                    {
+                      "x": 191.14,
+                      "y": -0.62,
+                      "z": -707.08
+                    },
+                    {
+                      "x": 183.67,
+                      "y": -0.62,
+                      "z": -707.08
+                    },
+                    {
+                      "x": 183.67,
+                      "y": -0.62,
+                      "z": -712.42
+                    }
+                  ],
+                  "top": 3.19,
+                  "bottom": -0.62
+                }
+              ]
+            }
+          },
+          "objectivesRemove": [
+            "6195231dd07bdc6de57b40a5",
+            "6195232a1e972a652931edb6"
+          ]
+        },
+        "5f04886a3937dc337a6b8238": {
+          "objectivesRemove": [
+            "5f04983ffbed7a08077b4367"
+          ]
+        },
+        "5a68663e86f774501078f78a": {
+          "objectivesRemove": [
+            "5a68764c86f77474c4269f3c"
+          ]
+        },
+        "6a45208043b8d7604d00b8d5": {
+          "objectives": {
+            "6a45208043b8d7604d00b8d9": {
+              "description": "Launch a yellow signal flare at the train station on Lighthouse (In one raid)"
+            },
+            "6a45208043b8d7604d00b8d7": {
+              "description": "Eliminate any target at the train station territory on Lighthouse (In one raid)"
+            }
+          }
+        },
+        "66058cc72cee99303f1ba069": {
+          "objectives": {
+            "662bb23200ae352a6d5a415d": {
+              "count": 3
+            },
+            "665493a649bd17856482ba77": {
+              "description": "Failure Condition: Lose 4 matches",
+              "count": 4
+            }
+          },
+          "finishRewards": {
+            "items": [
+              {
+                "item": {
+                  "id": "5449016a4bdc2d6f028b456f",
+                  "name": "Roubles"
+                },
+                "count": 2500000
+              },
+              {
+                "item": {
+                  "id": "5d235b4d86f7742e017bc88a",
+                  "name": "GP coin"
+                },
+                "count": 35
+              },
+              {
+                "item": {
+                  "id": "66572b88ac60f009f270d1dc",
+                  "name": "Locked supply crate (Rare)"
+                },
+                "count": 1
+              }
+            ]
+          }
+        },
+        "69789418b2187365e70bb947": {
+          "objectives": {
+            "6978a28fe2bee676ada49c79": {
+              "count": 2
+            }
+          }
+        },
+        "697895b6c639962b2e0cf268": {
+          "finishRewards": {
+            "traderStanding": [
+              {
+                "trader": {
+                  "id": "6617beeaa9cfa777ca915b7c",
+                  "name": "Ref"
+                },
+                "standing": 0.05
+              }
+            ]
+          }
+        },
+        "5c0d4c12d09282029f539173": {
+          "finishRewards": {
+            "items": [
+              {
+                "item": {
+                  "id": "5e035eb586f774756048ec12",
+                  "name": "Desert Tech MDR 7.62x51 assault rifle Default"
+                },
+                "count": 1
+              },
+              {
+                "item": {
+                  "id": "5696686a4bdc2da3298b456a",
+                  "name": "Dollars"
+                },
+                "count": 2750
+              },
+              {
+                "item": {
+                  "id": "619bdf9cc9546643a67df6f8",
+                  "name": "Armband (UNTAR)"
+                },
+                "count": 1
+              }
+            ]
+          }
+        },
+        "5a27b75b86f7742e97191958": {
+          "finishRewards": {
+            "offerUnlock": []
+          }
+        },
+        "639135bbc115f907b14700a6": {
+          "finishRewards": {
+            "offerUnlock": []
+          }
+        },
+        "59c50a9e86f7745fef66f4ff": {
+          "finishRewards": {
+            "offerUnlock": [
+              {
+                "id": "6a7088c8714275ea3170bfa7",
+                "item": {
+                  "id": "5beed0f50db834001c062b12",
+                  "name": "RPK-16 5.45x39 light machine gun"
+                },
+                "trader": {
+                  "id": "54cb50c76803fa8b248b4571",
+                  "name": "Prapor"
+                },
+                "level": 2
+              },
+              {
+                "id": "6a7088d1da595f3b29c335d1",
+                "item": {
+                  "id": "55d482194bdc2d1d4e8b456b",
+                  "name": "AK-74 5.45x39 6L31 60-round magazine"
+                },
+                "trader": {
+                  "id": "54cb50c76803fa8b248b4571",
+                  "name": "Prapor"
+                },
+                "level": 2
+              }
+            ]
+          }
+        },
+        "5c1141f386f77430ff393792": {
+          "finishRewards": {
+            "offerUnlock": [
+              {
+                "id": "6a6ff2f79a05315d0d5a5e64",
+                "item": {
+                  "id": "65573fa5655447403702a816",
+                  "name": "Granit Br4 ballistic plate"
+                },
+                "trader": {
+                  "id": "5ac3b934156ae10c4430e83c",
+                  "name": "Ragman"
+                },
+                "level": 4
+              },
+              {
+                "id": "6aa2ea12f2311c6a5d538c2b",
+                "item": {
+                  "id": "6a8338846a6ba231700536db",
+                  "name": "Diamond Age NovaSteel Flip Ballistic Mandible (Olive Drab)"
+                },
+                "trader": {
+                  "id": "5ac3b934156ae10c4430e83c",
+                  "name": "Ragman"
+                },
+                "level": 4
+              }
+            ]
+          }
+        },
+        "6942b44f891369fc790e385a": {
+          "finishRewards": {
+            "offerUnlock": [
+              {
+                "id": "6a66aa37c8a5244801c08894",
+                "item": {
+                  "id": "67600929bd0a0549d70993f6",
+                  "name": "Ballistic plate case"
+                },
+                "trader": {
+                  "id": "5a7c2eca46aef81a7ca2145d",
+                  "name": "Mechanic"
+                },
+                "level": 2
+              },
+              {
+                "id": "6aa2b47741a22e211d0331b2",
+                "item": {
+                  "id": "6a8433f15917e01c560716fc",
+                  "name": "DevTac Ronin Reinforced Crown Plate"
+                },
+                "trader": {
+                  "id": "5a7c2eca46aef81a7ca2145d",
+                  "name": "Mechanic"
+                },
+                "level": 4
+              },
+              {
+                "id": "6aa2b48ae849afedd942d78b",
+                "item": {
+                  "id": "6a8433fa2309518e9e03a2ae",
+                  "name": "DevTac Ronin Mandible"
+                },
+                "trader": {
+                  "id": "5a7c2eca46aef81a7ca2145d",
+                  "name": "Mechanic"
+                },
+                "level": 4
+              }
+            ]
+          }
+        },
+        "63a9b229813bba58a50c9ee5": {
+          "finishRewards": {
+            "offerUnlock": [
+              {
+                "id": "63a9f767ad5cc12f22162055",
+                "item": {
+                  "id": "6357c98711fb55120211f7e1",
+                  "name": "M203 40mm underbarrel grenade launcher"
+                },
+                "trader": {
+                  "id": "5935c25fb3acc3127c3d8cd9",
+                  "name": "Peacekeeper"
+                },
+                "level": 3
+              },
+              {
+                "id": "63a9f76dda7999196148ba82",
+                "item": {
+                  "id": "5ede475b549eed7c6d5c18fb",
+                  "name": "40x46mm M386 (HE) grenade"
+                },
+                "trader": {
+                  "id": "5935c25fb3acc3127c3d8cd9",
+                  "name": "Peacekeeper"
+                },
+                "level": 3
+              },
+              {
+                "id": "6a70721d0da5e5d60a894e35",
+                "item": {
+                  "id": "5e00c1ad86f774747333222c",
+                  "name": "Team Wendy EXFIL Ballistic Helmet (Black)"
+                },
+                "trader": {
+                  "id": "5935c25fb3acc3127c3d8cd9",
+                  "name": "Peacekeeper"
+                },
+                "level": 4
+              },
+              {
+                "id": "6aa2ec4357153f1706780830",
+                "item": {
+                  "id": "6a834d1f992762b7bf08ffd2",
+                  "name": "Team Wendy EXFIL Ballistic Mandible (Black)"
+                },
+                "trader": {
+                  "id": "5935c25fb3acc3127c3d8cd9",
+                  "name": "Peacekeeper"
+                },
+                "level": 4
+              }
+            ]
+          }
+        }
+      },
+      "tasksAdd": {
+        "6a764077161e4b45b101566e": {
+          "id": "6a764077161e4b45b101566e",
+          "name": "Honest Review",
+          "normalizedName": "honest-review",
+          "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Honest_Review",
+          "trader": {
+            "id": "656f0f98d80a697f855d34b1",
+            "name": "BTR Driver"
+          },
+          "map": {
+            "id": "5704e4dad2720bb55b8b4567",
+            "name": "Lighthouse"
+          },
+          "experience": 15000,
+          "kappaRequired": false,
+          "factionName": "Any",
+          "availableDelaySecondsMin": 15,
+          "availableDelaySecondsMax": 15,
+          "otherRequirements": [
+            {
+              "id": "overlay.6a764077161e4b45b101566e.tour.escape-ground-zero",
+              "type": "storyObjective",
+              "storyChapter": {
+                "id": "tour",
+                "name": "Tour"
+              },
+              "objective": {
+                "id": "6895bc04162304804bdc056e",
+                "name": "Escape Ground Zero"
+              }
+            }
+          ],
+          "objectives": [
+            {
+              "id": "6a7640eeb85e5647f3dac115",
+              "description": "Scout the intersection at the village on Lighthouse",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "Lighthouse"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "6a76410f25ea8c8932a05eed",
+              "description": "Scout the UN checkpoint at the main road on Lighthouse",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "Lighthouse"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "6a764120b9eb5ecab9aec9de",
+              "description": "Scout the parking between the two main buildings at the water treatment plant on Lighthouse",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "Lighthouse"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "6ab4e58f00619535bdfb9623",
+              "description": "Return to the Hideout",
+              "type": "extract",
+              "exitStatus": [
+                "Survived",
+                "Runner",
+                "Killed",
+                "MissingInAction",
+                "Left"
+              ],
+              "optional": false,
+              "count": 1
+            },
+            {
+              "id": "6a859783f08a23e0f6b74c8d",
+              "description": "Share your feedback with the BTR Driver",
+              "type": "globalVariable",
+              "optional": false
+            }
+          ]
+        }
+      }
+    },
+    "pve": {
+      "tasks": {
+        "6744ab1def61d56e020b5c56": {
+          "taskRequirements": []
+        },
+        "6a763df2161e4b45b1015663": {
+          "otherRequirements": [
+            {
+              "id": "overlay.6a763df2161e4b45b1015663.tour.escape-ground-zero",
+              "type": "storyObjective",
+              "storyChapter": {
+                "id": "tour",
+                "name": "Tour"
+              },
+              "objective": {
+                "id": "6895bc04162304804bdc056e",
+                "name": "Escape Ground Zero"
+              }
+            }
+          ]
+        },
         "673f629c5b555b53460cf827": {
+          "availableDelaySecondsMin": 15,
+          "availableDelaySecondsMax": 15,
           "taskRequirements": [
             {
               "task": {
@@ -211,6 +1155,119 @@
         "67a0970744893b9f3f0d9b68": {
           "taskRequirements": []
         },
+        "5a27b75b86f7742e97191958": {
+          "finishRewards": {
+            "offerUnlock": []
+          }
+        },
+        "639135bbc115f907b14700a6": {
+          "finishRewards": {
+            "offerUnlock": []
+          }
+        },
+        "59c50a9e86f7745fef66f4ff": {
+          "finishRewards": {
+            "offerUnlock": [
+              {
+                "id": "6a7088c8714275ea3170bfa7",
+                "item": {
+                  "id": "5beed0f50db834001c062b12",
+                  "name": "RPK-16 5.45x39 light machine gun"
+                },
+                "trader": {
+                  "id": "54cb50c76803fa8b248b4571",
+                  "name": "Prapor"
+                },
+                "level": 2
+              },
+              {
+                "id": "6a7088d1da595f3b29c335d1",
+                "item": {
+                  "id": "55d482194bdc2d1d4e8b456b",
+                  "name": "AK-74 5.45x39 6L31 60-round magazine"
+                },
+                "trader": {
+                  "id": "54cb50c76803fa8b248b4571",
+                  "name": "Prapor"
+                },
+                "level": 2
+              }
+            ]
+          }
+        },
+        "6179b5eabca27a099552e052": {
+          "finishRewards": {
+            "items": [
+              {
+                "item": {
+                  "id": "5696686a4bdc2da3298b456a",
+                  "name": "Dollars",
+                  "shortName": "USD"
+                },
+                "count": 2750
+              },
+              {
+                "item": {
+                  "id": "60098ad7c2240c0fe85c570a",
+                  "name": "AFAK tactical individual first aid kit",
+                  "shortName": "AFAK"
+                },
+                "count": 4
+              },
+              {
+                "item": {
+                  "id": "69413241b1ce1e5fbb09ed0a",
+                  "name": "CENS ProFlex DX5 tactical earplug"
+                },
+                "count": 1
+              }
+            ],
+            "offerUnlock": [
+              {
+                "id": "62a703ea4de19a4c3422ea67",
+                "item": {
+                  "id": "60098ad7c2240c0fe85c570a",
+                  "name": "AFAK tactical individual first aid kit"
+                },
+                "trader": {
+                  "id": "5935c25fb3acc3127c3d8cd9",
+                  "name": "Peacekeeper"
+                },
+                "level": 4
+              },
+              {
+                "id": "6a7f3a941fd298df7caca9b7",
+                "item": {
+                  "id": "655746010177119f4a097ff7",
+                  "name": "SAPI level III+ ballistic plate"
+                },
+                "trader": {
+                  "id": "5935c25fb3acc3127c3d8cd9",
+                  "name": "Peacekeeper"
+                },
+                "level": 4
+              },
+              {
+                "id": "6a7f3ab93ef7a57a99ee974e",
+                "item": {
+                  "id": "69413241b1ce1e5fbb09ed0a",
+                  "name": "CENS ProFlex DX5 tactical earplug"
+                },
+                "trader": {
+                  "id": "5935c25fb3acc3127c3d8cd9",
+                  "name": "Peacekeeper"
+                },
+                "level": 4
+              }
+            ]
+          }
+        },
+        "6663148ed7f171c4c20226c1": {
+          "objectivesRemove": [
+            "666729738d4b7a9182ad4a89",
+            "66672a1a928cfea6db3ff6cb"
+          ]
+        },
         "66631493312343839d032d22": {
           "objectives": {
             "666733e565831d5bafa18bbb": {
@@ -221,46 +1278,53 @@
             }
           }
         },
-        "5c51aac186f77432ea65c552": {
-          "taskRequirements": [
-            {
-              "task": {
-                "id": "597a0f5686f774273b74f676",
-                "name": "Chemical - Part 4"
-              },
-              "status": [
-                "complete",
-                "failed"
-              ]
+        "6179b4d1bca27a099552e04e": {
+          "objectives": {
+            "61952308aa0f643f9a0ae20f": {
+              "description": "Locate and mark any of the BRDM cars with an MS2000 Marker on Lighthouse"
             },
-            {
-              "task": {
-                "id": "5c0bde0986f77479cf22c2f8",
-                "name": "Shooter Born in Heaven"
-              },
-              "status": [
-                "complete"
-              ]
-            },
-            {
-              "task": {
-                "id": "5bc480a686f7741af0342e29",
-                "name": "The Tarkov Shooter - Part 4"
-              },
-              "status": [
-                "complete"
-              ]
-            },
-            {
-              "task": {
-                "id": "5ae4497b86f7744cf402ed00",
-                "name": "Sew it Good - Part 2"
-              },
-              "status": [
-                "complete"
-              ]
+            "61952325aa0f643f9a0ae212": {
+              "description": "Locate and mark any of the Stryker vehicles with an MS2000 Marker on Lighthouse"
             }
-          ]
+          }
+        },
+        "60e71ccb5688f6424c7bfec4": {
+          "objectives": {
+            "60e8174d0367e10a450f7818": {
+              "description": "Hand over the item: Dogtag BEAR (Level 20 or higher)"
+            },
+            "60e81795479eef59b01b0bdf": {
+              "description": "Hand over the item: Dogtag USEC (Level 20 or higher)"
+            }
+          }
+        },
+        "673f2cd5d3346c2167020484": {
+          "availableDelaySecondsMin": 15,
+          "availableDelaySecondsMax": 15
+        },
+        "673f4e956f1b89c7bc0f56ef": {
+          "availableDelaySecondsMin": 15,
+          "availableDelaySecondsMax": 15
+        },
+        "6740a02a69a58fceba0ff399": {
+          "availableDelaySecondsMin": 15,
+          "availableDelaySecondsMax": 15
+        },
+        "6744a728352b4da8e003eda9": {
+          "availableDelaySecondsMin": 15,
+          "availableDelaySecondsMax": 15
+        },
+        "6744aca8d3346c216702c583": {
+          "availableDelaySecondsMin": 15,
+          "availableDelaySecondsMax": 15
+        },
+        "6745fcded0fbbc74ca0f721d": {
+          "availableDelaySecondsMin": 15,
+          "availableDelaySecondsMax": 15
+        },
+        "6745fdddd3346c216702e0bf": {
+          "availableDelaySecondsMin": 15,
+          "availableDelaySecondsMax": 15
         }
       },
       "tasksAdd": {
@@ -430,6 +1494,359 @@
               }
             ]
           }
+        },
+        "6a764077161e4b45b101566e": {
+          "id": "6a764077161e4b45b101566e",
+          "name": "Honest Review",
+          "normalizedName": "honest-review",
+          "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Honest_Review",
+          "trader": {
+            "id": "656f0f98d80a697f855d34b1",
+            "name": "BTR Driver"
+          },
+          "map": {
+            "id": "5704e4dad2720bb55b8b4567",
+            "name": "Lighthouse"
+          },
+          "experience": 15000,
+          "kappaRequired": false,
+          "factionName": "Any",
+          "availableDelaySecondsMin": 15,
+          "availableDelaySecondsMax": 15,
+          "otherRequirements": [
+            {
+              "id": "overlay.6a764077161e4b45b101566e.tour.escape-ground-zero",
+              "type": "storyObjective",
+              "storyChapter": {
+                "id": "tour",
+                "name": "Tour"
+              },
+              "objective": {
+                "id": "6895bc04162304804bdc056e",
+                "name": "Escape Ground Zero"
+              }
+            }
+          ],
+          "objectives": [
+            {
+              "id": "6a7640eeb85e5647f3dac115",
+              "description": "Scout the intersection at the village on Lighthouse",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "Lighthouse"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "6a76410f25ea8c8932a05eed",
+              "description": "Scout the UN checkpoint at the main road on Lighthouse",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "Lighthouse"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "6a764120b9eb5ecab9aec9de",
+              "description": "Scout the parking between the two main buildings at the water treatment plant on Lighthouse",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "Lighthouse"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "6ab4e58f00619535bdfb9623",
+              "description": "Return to the Hideout",
+              "type": "extract",
+              "exitStatus": [
+                "Survived",
+                "Runner",
+                "Killed",
+                "MissingInAction",
+                "Left"
+              ],
+              "optional": false,
+              "count": 1
+            },
+            {
+              "id": "6a859783f08a23e0f6b74c8d",
+              "description": "Share your feedback with the BTR Driver",
+              "type": "globalVariable",
+              "optional": false
+            }
+          ]
+        },
+        "6a76457a80a94c0cbf0b07ae": {
+          "id": "6a76457a80a94c0cbf0b07ae",
+          "name": "I'm Something of a BTR Myself",
+          "normalizedName": "i-m-something-of-a-btr-myself",
+          "wikiLink": "https://escapefromtarkov.fandom.com/wiki/I'm_Something_of_a_BTR_Myself",
+          "trader": {
+            "id": "656f0f98d80a697f855d34b1",
+            "name": "BTR Driver"
+          },
+          "map": {
+            "id": "5704e4dad2720bb55b8b4567",
+            "name": "Lighthouse"
+          },
+          "experience": 30000,
+          "kappaRequired": false,
+          "factionName": "Any",
+          "taskRequirements": [
+            {
+              "task": {
+                "id": "6a764077161e4b45b101566e",
+                "name": "Honest Review"
+              },
+              "status": [
+                "complete"
+              ]
+            }
+          ],
+          "finishRewards": {
+            "items": [
+              {
+                "item": {
+                  "id": "5c05300686f7746dce784e5d",
+                  "name": "VPX Flash Storage Module"
+                },
+                "count": 2
+              },
+              {
+                "item": {
+                  "id": "5c05308086f7746b2101e90b",
+                  "name": "Virtex programmable processor"
+                },
+                "count": 2
+              },
+              {
+                "item": {
+                  "id": "62a0a16d0b9d3c46de5b6e97",
+                  "name": "Military flash drive"
+                },
+                "count": 2
+              }
+            ]
+          },
+          "objectives": [
+            {
+              "id": "6a76457a80a94c0cbf0b07b4",
+              "description": "Eliminate 15 Scavs with any 7.62x54R caliber weapon on Lighthouse",
+              "type": "shoot",
+              "usingWeapon": [
+                {
+                  "id": "6410733d5dd49d77bd07847e",
+                  "name": "Tokarev AVT-40 7.62x54R automatic rifle"
+                },
+                {
+                  "id": "643ea5b23db6f9f57107d9fd",
+                  "name": "Tokarev SVT-40 7.62x54R rifle"
+                },
+                {
+                  "id": "657857faeff4c850222dff1b",
+                  "name": "Kalashnikov PKTM 7.62x54R Modernized Tank Machine Gun"
+                },
+                {
+                  "id": "64637076203536ad5600c990",
+                  "name": "Kalashnikov PKM 7.62x54R machine gun"
+                },
+                {
+                  "id": "64ca3d3954fc657e230529cc",
+                  "name": "Kalashnikov PKP 7.62x54R infantry machine gun"
+                },
+                {
+                  "id": "5c46fbd72e2216398b5a8c9c",
+                  "name": "SVDS 7.62x54R sniper rifle"
+                },
+                {
+                  "id": "5bfd297f0db834001a669119",
+                  "name": "Mosin 7.62x54R bolt-action rifle (Infantry)"
+                },
+                {
+                  "id": "5ae08f0a5acfc408fb1398a1",
+                  "name": "Mosin 7.62x54R bolt-action rifle (Sniper)"
+                },
+                {
+                  "id": "55801eed4bdc2d89578b4588",
+                  "name": "SV-98 7.62x54R bolt-action sniper rifle"
+                },
+                {
+                  "id": "61f7c9e189e6fb1a5e3ea78d",
+                  "name": "MP-18 7.62x54R single-shot rifle"
+                }
+              ],
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "Lighthouse"
+                }
+              ],
+              "shotType": "kill",
+              "optional": false,
+              "count": 15
+            }
+          ]
+        },
+        "placeholder_i_m_something_of_a_btr_myself": {
+          "id": "placeholder_i_m_something_of_a_btr_myself",
+          "name": "I'm Something of a BTR Myself",
+          "wikiLink": "https://escapefromtarkov.fandom.com/wiki/I'm_Something_of_a_BTR_Myself",
+          "trader": {
+            "id": "656f0f98d80a697f855d34b1",
+            "name": "BTR Driver"
+          },
+          "objectives": [],
+          "disabled": true
+        },
+        "placeholder_pay_the_fare": {
+          "id": "placeholder_pay_the_fare",
+          "name": "Pay the Fare!",
+          "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Pay_the_Fare!",
+          "trader": {
+            "id": "5ac3b934156ae10c4430e83c",
+            "name": "Ragman"
+          },
+          "objectives": [],
+          "disabled": true
+        },
+        "6a8b8266f47489e5720a63b7": {
+          "id": "6a8b8266f47489e5720a63b7",
+          "name": "Pay the Fare!",
+          "normalizedName": "pay-the-fare",
+          "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Pay_the_Fare!",
+          "trader": {
+            "id": "5ac3b934156ae10c4430e83c",
+            "name": "Ragman"
+          },
+          "map": null,
+          "experience": 30000,
+          "kappaRequired": false,
+          "factionName": "Any",
+          "otherRequirements": [
+            {
+              "id": "overlay.6a8b8266f47489e5720a63b7.mechanic-dialogue",
+              "type": "dialogue",
+              "traders": [
+                {
+                  "id": "5a7c2eca46aef81a7ca2145d",
+                  "name": "Mechanic"
+                }
+              ]
+            }
+          ],
+          "finishRewards": {
+            "items": [
+              {
+                "item": {
+                  "id": "6a8c4c7999baf8bd5802f7fe",
+                  "name": "Sudak-Tudak marine repair kit"
+                },
+                "count": 10
+              }
+            ]
+          },
+          "objectives": [
+            {
+              "id": "6a8b85fd472a1ffa20ebc8ad",
+              "description": "Find the item in raid: Pipe grip wrench",
+              "type": "findItem",
+              "items": [
+                {
+                  "id": "619cbfccbedcde2f5b3f7bdd",
+                  "name": "Pipe grip wrench",
+                  "shortName": "PGW"
+                }
+              ],
+              "optional": false,
+              "foundInRaid": true,
+              "count": 1
+            },
+            {
+              "id": "6a8b86196df2936915f4992e",
+              "description": "Hand over the item",
+              "type": "giveItem",
+              "items": [
+                {
+                  "id": "619cbfccbedcde2f5b3f7bdd",
+                  "name": "Pipe grip wrench",
+                  "shortName": "PGW"
+                }
+              ],
+              "optional": false,
+              "count": 1,
+              "foundInRaid": true
+            },
+            {
+              "id": "6a8b86294804952e81f08998",
+              "description": "Find the item in raid: Ratchet wrench",
+              "type": "findItem",
+              "items": [
+                {
+                  "id": "60391afc25aff57af81f7085",
+                  "name": "Ratchet wrench",
+                  "shortName": "Ratchet"
+                }
+              ],
+              "optional": false,
+              "foundInRaid": true,
+              "count": 1
+            },
+            {
+              "id": "6a8b8645c56d6577d750b694",
+              "description": "Hand over the item",
+              "type": "giveItem",
+              "items": [
+                {
+                  "id": "60391afc25aff57af81f7085",
+                  "name": "Ratchet wrench",
+                  "shortName": "Ratchet"
+                }
+              ],
+              "optional": false,
+              "count": 1,
+              "foundInRaid": true
+            },
+            {
+              "id": "6a8b868a95645f8bdf3cb6dc",
+              "description": "Find the item in raid: Electric drill",
+              "type": "findItem",
+              "items": [
+                {
+                  "id": "59e35de086f7741778269d84",
+                  "name": "Electric drill",
+                  "shortName": "Drill"
+                }
+              ],
+              "optional": false,
+              "foundInRaid": true,
+              "count": 1
+            },
+            {
+              "id": "6a8b86a07a27f565f8332f4d",
+              "description": "Hand over the item",
+              "type": "giveItem",
+              "items": [
+                {
+                  "id": "59e35de086f7741778269d84",
+                  "name": "Electric drill",
+                  "shortName": "Drill"
+                }
+              ],
+              "optional": false,
+              "count": 1,
+              "foundInRaid": true
+            }
+          ]
         }
       }
     },
@@ -2953,13 +4370,89 @@
               "count": 1
             }
           ]
+        },
+        "6a764077161e4b45b101566e": {
+          "id": "6a764077161e4b45b101566e",
+          "name": "Honest Review",
+          "normalizedName": "honest-review",
+          "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Honest_Review",
+          "trader": {
+            "id": "656f0f98d80a697f855d34b1",
+            "name": "BTR Driver"
+          },
+          "map": {
+            "id": "5704e4dad2720bb55b8b4567",
+            "name": "Lighthouse"
+          },
+          "experience": 15000,
+          "kappaRequired": false,
+          "factionName": "Any",
+          "availableDelaySecondsMin": 15,
+          "availableDelaySecondsMax": 15,
+          "objectives": [
+            {
+              "id": "6a7640eeb85e5647f3dac115",
+              "description": "Scout the intersection at the village on Lighthouse",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "Lighthouse"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "6a76410f25ea8c8932a05eed",
+              "description": "Scout the UN checkpoint at the main road on Lighthouse",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "Lighthouse"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "6a764120b9eb5ecab9aec9de",
+              "description": "Scout the parking between the two main buildings at the water treatment plant on Lighthouse",
+              "type": "visit",
+              "maps": [
+                {
+                  "id": "5704e4dad2720bb55b8b4567",
+                  "name": "Lighthouse"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "id": "6ab4e58f00619535bdfb9623",
+              "description": "Return to the Hideout",
+              "type": "extract",
+              "exitStatus": [
+                "Survived",
+                "Runner",
+                "Killed",
+                "MissingInAction",
+                "Left"
+              ],
+              "optional": false,
+              "count": 1
+            },
+            {
+              "id": "6a859783f08a23e0f6b74c8d",
+              "description": "Share your feedback with the BTR Driver",
+              "type": "globalVariable",
+              "optional": false
+            }
+          ]
         }
       }
     }
   },
   "tasks": {
     "59ca1a6286f774509a270942": {
-      "factionName": "USEC",
       "traderRequirements": [
         {
           "id": "overlay.59ca1a6286f774509a270942.54cb50c76803fa8b248b4571.level.>=.3",
@@ -3314,46 +4807,6 @@
           ]
         }
       }
-    },
-    "5c51aac186f77432ea65c552": {
-      "taskRequirements": [
-        {
-          "task": {
-            "id": "597a0e5786f77426d66c0636",
-            "name": "Chemical - Part 3"
-          },
-          "status": [
-            "complete"
-          ]
-        },
-        {
-          "task": {
-            "id": "5c0bde0986f77479cf22c2f8",
-            "name": "Shooter Born in Heaven"
-          },
-          "status": [
-            "complete"
-          ]
-        },
-        {
-          "task": {
-            "id": "5bc480a686f7741af0342e29",
-            "name": "The Tarkov Shooter - Part 4"
-          },
-          "status": [
-            "complete"
-          ]
-        },
-        {
-          "task": {
-            "id": "5ae4497b86f7744cf402ed00",
-            "name": "Sew it Good - Part 2"
-          },
-          "status": [
-            "complete"
-          ]
-        }
-      ]
     },
     "6193850f60b34236ee0483de": {
       "traderRequirements": [
@@ -4186,7 +5639,6 @@
       ]
     },
     "5a27b7a786f774579c3eb376": {
-      "factionName": "USEC",
       "traderRequirements": [
         {
           "id": "overlay.5a27b7a786f774579c3eb376.5935c25fb3acc3127c3d8cd9.level.>=.1",
@@ -4201,7 +5653,6 @@
       ]
     },
     "5a27b7d686f77460d847e6a6": {
-      "factionName": "BEAR",
       "traderRequirements": [
         {
           "id": "overlay.5a27b7d686f77460d847e6a6.5935c25fb3acc3127c3d8cd9.level.>=.2",
@@ -6040,24 +7491,6 @@
           ]
         }
       ]
-    },
-    "67af4c1cc0e59d55e2010b97": {
-      "factionName": "BEAR"
-    },
-    "67af4c1a6c3ebfd8e6034916": {
-      "factionName": "BEAR"
-    },
-    "67af4c169d95ad16e004fd86": {
-      "factionName": "BEAR"
-    },
-    "67af4c1991ee75c6d7060a16": {
-      "factionName": "USEC"
-    },
-    "67af4c1405c58dc6f7056667": {
-      "factionName": "USEC"
-    },
-    "67af4c17f4f1fb58a907f8f6": {
-      "factionName": "USEC"
     },
     "5b4794cb86f774598100d5d4": {
       "traderRequirements": [
@@ -8323,8 +9756,18 @@
       "shortName": "BD data",
       "description": "This storage device contains all the data successfully decrypted and extracted from the Black Division rugged laptop by following Mechanic's instructions."
     },
+    "657857faeff4c850222dff1b": {
+      "id": "657857faeff4c850222dff1b",
+      "name": "Kalashnikov PKTM 7.62x54R Modernized Tank Machine Gun",
+      "shortName": "PKTM"
+    },
     "5b9b9020e7ef6f5716480215": {
       "id": "5b9b9020e7ef6f5716480215",
+      "name": "Dogtag USEC",
+      "shortName": "USEC"
+    },
+    "6ab60a4d5c0779ba1e0aabad": {
+      "id": "6ab60a4d5c0779ba1e0aabad",
       "name": "Dogtag USEC",
       "shortName": "USEC"
     }
@@ -11480,8 +12923,8 @@
           "id": "6895bc04162304804bdc056e",
           "type": "main",
           "description": "Escape Ground Zero",
-          "completionPolicy": "tutorial",
           "sourceQuestId": "6895bbb0e7dac53c7c08797b",
+          "completionPolicy": "tutorial",
           "unlocks": [
             {
               "type": "trader",
@@ -11665,12 +13108,6 @@
           ]
         },
         {
-          "id": "68c427c12529fc8fe8d2ded6",
-          "type": "main",
-          "description": "Talk to Skier",
-          "sourceQuestId": "6895bf915bcf5c38e90b83d8"
-        },
-        {
           "id": "68c42742aba9a345346af424",
           "type": "main",
           "description": "Eliminate any 3 targets on Woods",
@@ -11702,6 +13139,12 @@
           "description": "Visit Woods 3 times",
           "sourceQuestId": "6895bf915bcf5c38e90b83d8",
           "parentObjectiveId": "69bd84d0e08ef0a8d3a85950"
+        },
+        {
+          "id": "68c427c12529fc8fe8d2ded6",
+          "type": "main",
+          "description": "Talk to Skier",
+          "sourceQuestId": "6895bf915bcf5c38e90b83d8"
         },
         {
           "id": "68c6a5ed545269faf1c4b157",
@@ -11954,10 +13397,16 @@
           "sourceQuestId": "68dfa85efdedf14d640a6ee0"
         },
         {
-          "id": "68b83ecbe7204965a7265865",
+          "id": "68f3e4d558b556716299f8de",
           "type": "main",
-          "description": "Learn details about the SUV from Therapist",
-          "sourceQuestId": "678f6bd1e8d46e40ff021605"
+          "description": "Reach Loyalty Level 2 with Prapor",
+          "sourceQuestId": "68f3de9e6ca382c0d101a5ea"
+        },
+        {
+          "id": "68f3e55328d1ce80fa65af1e",
+          "type": "main",
+          "description": "Ask Prapor about the fallen plane",
+          "sourceQuestId": "68f3de9e6ca382c0d101a5ea"
         },
         {
           "id": "68c01c6c954650cf2b48bbea",
@@ -11966,10 +13415,34 @@
           "sourceQuestId": "678f6bd1e8d46e40ff021605"
         },
         {
+          "id": "68b83ecbe7204965a7265865",
+          "type": "main",
+          "description": "Learn details about the SUV from Therapist",
+          "sourceQuestId": "678f6bd1e8d46e40ff021605"
+        },
+        {
           "id": "678f6eae2ed26c2110cb9909",
           "type": "main",
           "description": "Retrieve the flash drive from one of the G-Wagon SUVs",
-          "sourceQuestId": "678f6bd1e8d46e40ff021605"
+          "sourceQuestId": "678f6bd1e8d46e40ff021605",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e554d2720bac5b8b456e",
+                "name": "Shoreline"
+              },
+              "positions": [
+                {
+                  "x": 336.641,
+                  "y": -59.253796,
+                  "z": 317.1171
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68c01c6c954650cf2b48bbea"
+          ]
         },
         {
           "id": "678f6edd6b76b693d0f62654",
@@ -11986,26 +13459,14 @@
         {
           "id": "68b5758c09b1506a5cd4e3a3",
           "type": "main",
-          "description": "Collect the required amount in USD",
+          "description": "Collect the required 2,000 USD",
           "sourceQuestId": "678fa1463977eb69290a3a06"
         },
         {
           "id": "678fa1b62f3482f90842ff2f",
           "type": "main",
-          "description": "Hand over the cash to Therapist",
+          "description": "Hand over 2,000 USD to Therapist",
           "sourceQuestId": "678fa1463977eb69290a3a06"
-        },
-        {
-          "id": "68f3e4d558b556716299f8de",
-          "type": "main",
-          "description": "Reach Loyalty Level 2 with Prapor",
-          "sourceQuestId": "68f3de9e6ca382c0d101a5ea"
-        },
-        {
-          "id": "68f3e55328d1ce80fa65af1e",
-          "type": "main",
-          "description": "Ask Prapor about the fallen plane",
-          "sourceQuestId": "68f3de9e6ca382c0d101a5ea"
         },
         {
           "id": "68c022c7b06f776945b14276",
@@ -12029,7 +13490,22 @@
           "id": "678fa00a09dd512f7d493bd0",
           "type": "main",
           "description": "Retrieve the plane's flight recorder",
-          "sourceQuestId": "678f9df57252f8f0ae02f2d6"
+          "sourceQuestId": "678f9df57252f8f0ae02f2d6",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e3c2d2720bac5b8b4567",
+                "name": "Woods"
+              },
+              "positions": [
+                {
+                  "x": -254.771,
+                  "y": 10.369,
+                  "z": -32.96701
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "678fa01c06932e11d6741b80",
@@ -12046,37 +13522,37 @@
         {
           "id": "68b95c8cf26f696276119422",
           "type": "main",
-          "description": "Find the item in raid: Toolset",
+          "description": "Find 2 Toolsets in raid",
           "sourceQuestId": "678fa2fe2e048957490ce617"
         },
         {
           "id": "678fa38cc5377951addd369f",
           "type": "main",
-          "description": "Hand over the item to Prapor: Toolset",
+          "description": "Hand over 2 Toolsets found in raid to Prapor",
           "sourceQuestId": "678fa2fe2e048957490ce617"
         },
         {
           "id": "68b95cad7b5e2749d0f9bd46",
           "type": "main",
-          "description": "Find the item in raid: Printed circuit board",
+          "description": "Find 5 Printed circuit boards in raid",
           "sourceQuestId": "678fa2fe2e048957490ce617"
         },
         {
           "id": "678fa3a6a65842dba9d420f8",
           "type": "main",
-          "description": "Hand over the item to Prapor: Printed circuit board",
+          "description": "Hand over 5 Printed circuit boards found in raid to Prapor",
           "sourceQuestId": "678fa2fe2e048957490ce617"
         },
         {
           "id": "68b95cca591ec8a847687a27",
           "type": "main",
-          "description": "Find the item in raid: Rechargeable battery",
+          "description": "Find 3 Rechargeable batteries in raid",
           "sourceQuestId": "678fa2fe2e048957490ce617"
         },
         {
           "id": "678fa3bd675748f2b6d98c7e",
           "type": "main",
-          "description": "Hand over the item to Prapor: Rechargeable battery",
+          "description": "Hand over 3 Rechargeable batteries found in raid to Prapor",
           "sourceQuestId": "678fa2fe2e048957490ce617"
         },
         {
@@ -12089,13 +13565,43 @@
           "id": "68fd39472a6fa09d4555bdc8",
           "type": "main",
           "description": "Find the pilots' transcript",
-          "sourceQuestId": "679cdd71af268e67ff086be8"
+          "sourceQuestId": "679cdd71af268e67ff086be8",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e554d2720bac5b8b456e",
+                "name": "Shoreline"
+              },
+              "positions": [
+                {
+                  "x": 407.13397,
+                  "y": -53.342697,
+                  "z": -37.722992
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "679cde2cf433587bbd608420",
           "type": "main",
           "description": "Find Elektronik's secure flash drive",
-          "sourceQuestId": "679cdd71af268e67ff086be8"
+          "sourceQuestId": "679cdd71af268e67ff086be8",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e554d2720bac5b8b456e",
+                "name": "Shoreline"
+              },
+              "positions": [
+                {
+                  "x": 409.05518,
+                  "y": -52.593697,
+                  "z": -39.7157
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "679cde277d312130eefb88e7",
@@ -12119,7 +13625,22 @@
           "id": "679cdee4ce3a208fee0ad65a",
           "type": "main",
           "description": "Retrieve the armored case",
-          "sourceQuestId": "679cdee4ce3a208fee0ad657"
+          "sourceQuestId": "679cdee4ce3a208fee0ad657",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e3c2d2720bac5b8b4567",
+                "name": "Woods"
+              },
+              "positions": [
+                {
+                  "x": -248.90295,
+                  "y": 12.005,
+                  "z": -23.860992
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "679cdee4ce3a208fee0ad65b",
@@ -12132,7 +13653,22 @@
           "type": "optional",
           "description": "Find any additional clues",
           "sourceQuestId": "679cdee4ce3a208fee0ad657",
-          "parentObjectiveId": "679cdee4ce3a208fee0ad65a"
+          "parentObjectiveId": "679cdee4ce3a208fee0ad65a",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e3c2d2720bac5b8b4567",
+                "name": "Woods"
+              },
+              "positions": [
+                {
+                  "x": -247.89246,
+                  "y": 12.0086,
+                  "z": -23.612396
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "690177dcaaed5ef80cdcd1ef",
@@ -12179,42 +13715,210 @@
           "id": "68dea804e88b45b0ecefa10d",
           "type": "main",
           "description": "Locate the traces of the BEAR special squad",
-          "sourceQuestId": "68d6894a05ab6c954c01f65e"
+          "sourceQuestId": "68d6894a05ab6c954c01f65e",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "56f40101d2720b2a4d8b45d6",
+                "name": "Customs"
+              },
+              "positions": [
+                {
+                  "x": 500.3034,
+                  "y": 15.617701,
+                  "z": 90.53766
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "5704e3c2d2720bac5b8b4567",
+                "name": "Woods"
+              },
+              "positions": [
+                {
+                  "x": 195.07996,
+                  "y": 11.189,
+                  "z": -603.867
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "5704e4dad2720bb55b8b4567",
+                "name": "Lighthouse"
+              },
+              "positions": [
+                {
+                  "x": -61.2256,
+                  "y": 39.3823,
+                  "z": 450.4611
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "5704e5fad2720bc05b8b4567",
+                "name": "Reserve"
+              },
+              "positions": [
+                {
+                  "x": -63.763,
+                  "y": 2.7927,
+                  "z": 9.183014
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68cad2c2abcd16d97906a2d2",
           "type": "optional",
           "description": "Locate and obtain the Bogatyr squad patch",
           "sourceQuestId": "68caba2ae86db94cdc051418",
-          "parentObjectiveId": "690e753e2abdafe866160a6a"
+          "parentObjectiveId": "690e753e2abdafe866160a6a",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "56f40101d2720b2a4d8b45d6",
+                "name": "Customs"
+              },
+              "positions": [
+                {
+                  "x": 500.3034,
+                  "y": 15.617701,
+                  "z": 90.53766
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "5704e3c2d2720bac5b8b4567",
+                "name": "Woods"
+              },
+              "positions": [
+                {
+                  "x": 195.07996,
+                  "y": 11.189,
+                  "z": -603.867
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "5704e4dad2720bb55b8b4567",
+                "name": "Lighthouse"
+              },
+              "positions": [
+                {
+                  "x": -61.2256,
+                  "y": 39.3823,
+                  "z": 450.4611
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "5704e5fad2720bc05b8b4567",
+                "name": "Reserve"
+              },
+              "positions": [
+                {
+                  "x": -63.763,
+                  "y": 2.7927,
+                  "z": 9.183014
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68cad2d7ab591bad52125950",
           "type": "optional",
           "description": "Locate and obtain a dogtag of one of the Bogatyrs",
           "sourceQuestId": "68caba2ae86db94cdc051418",
-          "parentObjectiveId": "690e753e2abdafe866160a6a"
+          "parentObjectiveId": "690e753e2abdafe866160a6a",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e3c2d2720bac5b8b4567",
+                "name": "Woods"
+              },
+              "positions": [
+                {
+                  "x": -440.4347,
+                  "y": 16.5146,
+                  "z": -36.341705
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68cad2ddd5ccb3a7be444363",
           "type": "optional",
           "description": "Locate and obtain a personal item of one of the Bogatyrs",
           "sourceQuestId": "68caba2ae86db94cdc051418",
-          "parentObjectiveId": "690e753e2abdafe866160a6a"
+          "parentObjectiveId": "690e753e2abdafe866160a6a",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e3c2d2720bac5b8b4567",
+                "name": "Woods"
+              },
+              "positions": [
+                {
+                  "x": 29.26892,
+                  "y": 33.6259,
+                  "z": -343.5484
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68cad2e086e6f96ff175b95d",
           "type": "optional",
           "description": "Locate and obtain a keepsake of one of the Bogatyrs",
           "sourceQuestId": "68caba2ae86db94cdc051418",
-          "parentObjectiveId": "690e753e2abdafe866160a6a"
+          "parentObjectiveId": "690e753e2abdafe866160a6a",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dbc024597771384a510d",
+                "name": "Interchange"
+              },
+              "positions": [
+                {
+                  "x": 69.34095,
+                  "y": 27.114,
+                  "z": -297.7966
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68cad2e142b4aa16844f4544",
           "type": "optional",
           "description": "Locate and obtain the squad commander's recorder",
           "sourceQuestId": "68caba2ae86db94cdc051418",
-          "parentObjectiveId": "690e753e2abdafe866160a6a"
+          "parentObjectiveId": "690e753e2abdafe866160a6a",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dbc024597771384a510d",
+                "name": "Interchange"
+              },
+              "positions": [
+                {
+                  "x": 62.36171,
+                  "y": 27.9891,
+                  "z": -303.0113
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "690e753e2abdafe866160a6a",
@@ -12238,31 +13942,109 @@
           "id": "6915bb41efc107ce960110de",
           "type": "main",
           "description": "Figure out what happened to the Bogatyr squad",
-          "sourceQuestId": "6915bb41efc107ce960110d9"
+          "sourceQuestId": "6915bb41efc107ce960110d9",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dbc024597771384a510d",
+                "name": "Interchange"
+              },
+              "positions": [
+                {
+                  "x": -347.67465,
+                  "y": 23.4571,
+                  "z": -42.61618
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "6915bb41efc107ce960110e3",
           "type": "main",
           "description": "Figure out where the Bogatyr squad got ambushed",
-          "sourceQuestId": "6915bb41efc107ce960110d9"
+          "sourceQuestId": "6915bb41efc107ce960110d9",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dbc024597771384a510d",
+                "name": "Interchange"
+              },
+              "positions": [
+                {
+                  "x": -354.526,
+                  "y": 23.207,
+                  "z": -48.093
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "6915bb41efc107ce960110de"
+          ]
         },
         {
           "id": "6915bb41efc107ce960110e5",
           "type": "main",
           "description": "Search the Gnezdo outpost",
-          "sourceQuestId": "6915bb41efc107ce960110d9"
+          "sourceQuestId": "6915bb41efc107ce960110d9",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dbc024597771384a510d",
+                "name": "Interchange"
+              },
+              "positions": [
+                {
+                  "x": -357.484,
+                  "y": 23.91,
+                  "z": -35.97
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "6915bb52dff93d50490eaf58",
           "type": "main",
           "description": "Learn more about the Bogatyr squad's activities",
-          "sourceQuestId": "6915bb52dff93d50490eaf54"
+          "sourceQuestId": "6915bb52dff93d50490eaf54",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dbc024597771384a510d",
+                "name": "Interchange"
+              },
+              "positions": [
+                {
+                  "x": -356.909,
+                  "y": 23.497,
+                  "z": -46.201
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "6915bb52dff93d50490eaf5b",
           "type": "main",
           "description": "Learn more about the Bogatyr squad's members",
-          "sourceQuestId": "6915bb52dff93d50490eaf54"
+          "sourceQuestId": "6915bb52dff93d50490eaf54",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dbc024597771384a510d",
+                "name": "Interchange"
+              },
+              "positions": [
+                {
+                  "x": -339.841,
+                  "y": 23.411,
+                  "z": -50.146
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68cd71414bff4d23910fa1f7",
@@ -12274,20 +14056,71 @@
           "id": "68dbcd420aca9f0b68a4141a",
           "type": "main",
           "description": "Inspect Moreman's body",
-          "sourceQuestId": "68caba2d7d1e2d4df2032efe"
+          "sourceQuestId": "68caba2d7d1e2d4df2032efe",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e3c2d2720bac5b8b4567",
+                "name": "Woods"
+              },
+              "positions": [
+                {
+                  "x": -440.1548,
+                  "y": 15.7821,
+                  "z": -34.463593
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68cd71414bff4d23910fa1f7"
+          ]
         },
         {
           "id": "68dbcd695ac7893559edefe7",
           "type": "main",
           "description": "Obtain more information about the Bogatyr squad",
-          "sourceQuestId": "68caba2d7d1e2d4df2032efe"
+          "sourceQuestId": "68caba2d7d1e2d4df2032efe",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e3c2d2720bac5b8b4567",
+                "name": "Woods"
+              },
+              "positions": [
+                {
+                  "x": -440.13306,
+                  "y": 16.321,
+                  "z": -35.924988
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68cd71414bff4d23910fa1f7"
+          ]
         },
         {
           "id": "68cd72da971ca7fba504335a",
           "type": "optional",
           "description": "Locate and obtain Moreman's phone",
           "sourceQuestId": "68caba2f28ffeb58ad030255",
-          "parentObjectiveId": "68f81b2cf92d7f60dac72678"
+          "parentObjectiveId": "68f81b2cf92d7f60dac72678",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e3c2d2720bac5b8b4567",
+                "name": "Woods"
+              },
+              "positions": [
+                {
+                  "x": -440.13306,
+                  "y": 16.321,
+                  "z": -35.924988
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68f81b2cf92d7f60dac72678",
@@ -12317,7 +14150,25 @@
           "id": "68dbe472fc1cbb19989a792e",
           "type": "main",
           "description": "Find more information about the Bogatyr squad",
-          "sourceQuestId": "68caba33f193c0b4fb01cc2d"
+          "sourceQuestId": "68caba33f193c0b4fb01cc2d",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e3c2d2720bac5b8b4567",
+                "name": "Woods"
+              },
+              "positions": [
+                {
+                  "x": 41.795044,
+                  "y": 36.077,
+                  "z": -331.564
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68cd75f985759834cdb8077e"
+          ]
         },
         {
           "id": "68cd76423e506353c08a0b71",
@@ -12329,31 +14180,106 @@
           "id": "68f9eed31dbc7a9f81001a43",
           "type": "main",
           "description": "Learn more about Voevoda",
-          "sourceQuestId": "68f9eed31dbc7a9f81001a3a"
+          "sourceQuestId": "68f9eed31dbc7a9f81001a3a",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dbc024597771384a510d",
+                "name": "Interchange"
+              },
+              "positions": [
+                {
+                  "x": 72.153,
+                  "y": 33.094,
+                  "z": -302.388
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68f9eed31dbc7a9f81001a49",
           "type": "main",
           "description": "Find the Bogatyr squad's personal notes",
-          "sourceQuestId": "68f9eed31dbc7a9f81001a3a"
+          "sourceQuestId": "68f9eed31dbc7a9f81001a3a",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dbc024597771384a510d",
+                "name": "Interchange"
+              },
+              "positions": [
+                {
+                  "x": 87.353,
+                  "y": 32.593,
+                  "z": -285.476
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68f9ef8a1dbc7a9f81001a92",
           "type": "main",
           "description": "Learn more about Taran",
-          "sourceQuestId": "68f9ef8a1dbc7a9f81001a87"
+          "sourceQuestId": "68f9ef8a1dbc7a9f81001a87",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dbc024597771384a510d",
+                "name": "Interchange"
+              },
+              "positions": [
+                {
+                  "x": 67.921,
+                  "y": 27.2419,
+                  "z": -298.1457
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68f9ef8a1dbc7a9f81001a94",
           "type": "main",
           "description": "Learn more about Strelets",
-          "sourceQuestId": "68f9ef8a1dbc7a9f81001a87"
+          "sourceQuestId": "68f9ef8a1dbc7a9f81001a87",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dbc024597771384a510d",
+                "name": "Interchange"
+              },
+              "positions": [
+                {
+                  "x": 86.2054,
+                  "y": 32.6955,
+                  "z": -286.7695
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68f9ef8a1dbc7a9f81001a98",
           "type": "main",
           "description": "Find Voevoda's personal belongings",
-          "sourceQuestId": "68f9ef8a1dbc7a9f81001a87"
+          "sourceQuestId": "68f9ef8a1dbc7a9f81001a87",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dbc024597771384a510d",
+                "name": "Interchange"
+              },
+              "positions": [
+                {
+                  "x": 62.1,
+                  "y": 28.1191,
+                  "z": -302.994
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68d52f63e94e3689328fc3b0",
@@ -12442,13 +14368,13 @@
         {
           "id": "68d9bb9ad5c5839176775f2a",
           "type": "main",
-          "description": "Eliminate PMC operatives without dying",
+          "description": "Eliminate 4 PMC operatives without dying",
           "sourceQuestId": "68d9b97c42007d9a0a0f901c"
         },
         {
           "id": "68d9bbce89faeea65cedb507",
           "type": "main",
-          "description": "Eliminate any target without dying",
+          "description": "Eliminate any 15 targets without dying",
           "sourceQuestId": "68d9b97ef19ccd1e51002c80"
         },
         {
@@ -12461,7 +14387,22 @@
           "id": "68dbece16a1143e91934617f",
           "type": "main",
           "description": "Locate the traces of the traitors",
-          "sourceQuestId": "68caba3da331c68e8209b55a"
+          "sourceQuestId": "68caba3da331c68e8209b55a",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e4dad2720bb55b8b4567",
+                "name": "Lighthouse"
+              },
+              "positions": [
+                {
+                  "x": -59.3835,
+                  "y": 39.7745,
+                  "z": 458.6492
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68dbed24038b894e38a30aa1",
@@ -12494,14 +14435,57 @@
           "id": "68dbfc3fa283629c9270d9be",
           "type": "main",
           "description": "Figure out how the cultists are connected to the General",
-          "sourceQuestId": "68caba3fcc16a93b26096721"
+          "sourceQuestId": "68caba3fcc16a93b26096721",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "56f40101d2720b2a4d8b45d6",
+                "name": "Customs"
+              },
+              "positions": [
+                {
+                  "x": 182.85265,
+                  "y": 6.4049997,
+                  "z": 185.0715
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "5704e3c2d2720bac5b8b4567",
+                "name": "Woods"
+              },
+              "positions": [
+                {
+                  "x": 192.96704,
+                  "y": 0.3119,
+                  "z": -7.100006
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68fac653495c7aedaef6cd69",
           "type": "optional",
           "description": "Investigate the cultist circle on Shoreline",
           "sourceQuestId": "68caba3fcc16a93b26096721",
-          "parentObjectiveId": "68dbfc3fa283629c9270d9be"
+          "parentObjectiveId": "68dbfc3fa283629c9270d9be",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e554d2720bac5b8b456e",
+                "name": "Shoreline"
+              },
+              "positions": [
+                {
+                  "x": 243.45738,
+                  "y": -63.457695,
+                  "z": 436.4206
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68dc05109075f2e13953ebec",
@@ -12540,7 +14524,22 @@
           "id": "68facc4bd5527594cfda2849",
           "type": "main",
           "description": "Read the agent network deployment report",
-          "sourceQuestId": "68caba4119f13a8d1b0ad3ac"
+          "sourceQuestId": "68caba4119f13a8d1b0ad3ac",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e4dad2720bb55b8b4567",
+                "name": "Lighthouse"
+              },
+              "positions": [
+                {
+                  "x": 442.5211,
+                  "y": 32.6248,
+                  "z": 460.0627
+                }
+              ]
+            }
+          ]
         }
       ],
       "mutuallyExclusiveQuestPairs": [
@@ -12582,37 +14581,223 @@
           "id": "68ec51edb0e734a60d7544bd",
           "type": "main",
           "description": "Learn more about The Unheard",
-          "sourceQuestId": "68ec5135459f4ca1d60c601d"
+          "sourceQuestId": "68ec5135459f4ca1d60c601d",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dc692459777137212e12",
+                "name": "Streets of Tarkov"
+              },
+              "positions": [
+                {
+                  "x": -32.2846,
+                  "y": 7.49,
+                  "z": -118.62691
+                },
+                {
+                  "x": 59.0498,
+                  "y": 0.9265995,
+                  "z": -72.7917
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "65b8d6f5cdde2479cb2a3125",
+                "name": "Ground Zero 21+"
+              },
+              "positions": [
+                {
+                  "x": -12.059028,
+                  "y": 30.693,
+                  "z": 49.785
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68ec5551096cabc6d676bd9c",
           "type": "main",
           "description": "Learn more about The Unheard",
-          "sourceQuestId": "68ec5137062b3169d009eaf9"
+          "sourceQuestId": "68ec5137062b3169d009eaf9",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dc692459777137212e12",
+                "name": "Streets of Tarkov"
+              },
+              "positions": [
+                {
+                  "x": -32.2846,
+                  "y": 7.49,
+                  "z": -118.62691
+                },
+                {
+                  "x": 59.0498,
+                  "y": 0.9265995,
+                  "z": -72.7917
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "65b8d6f5cdde2479cb2a3125",
+                "name": "Ground Zero 21+"
+              },
+              "positions": [
+                {
+                  "x": -12.059028,
+                  "y": 30.693,
+                  "z": 49.785
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "690095af2ee6b9e3fb09b38d",
           "type": "main",
           "description": "Learn more about The Unheard",
-          "sourceQuestId": "69009349b7d28358f80b942c"
+          "sourceQuestId": "69009349b7d28358f80b942c",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dc692459777137212e12",
+                "name": "Streets of Tarkov"
+              },
+              "positions": [
+                {
+                  "x": -32.2846,
+                  "y": 7.49,
+                  "z": -118.62691
+                },
+                {
+                  "x": 59.0498,
+                  "y": 0.9265995,
+                  "z": -72.7917
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "65b8d6f5cdde2479cb2a3125",
+                "name": "Ground Zero 21+"
+              },
+              "positions": [
+                {
+                  "x": -12.059028,
+                  "y": 30.693,
+                  "z": 49.785
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68ec56e7fdf6af65ee217461",
           "type": "main",
           "description": "Learn more about TerraGroup's activities",
-          "sourceQuestId": "67ced00eceefc356a10fd405"
+          "sourceQuestId": "67ced00eceefc356a10fd405",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5b0fc42d86f7744a585f9105",
+                "name": "The Lab"
+              },
+              "positions": [
+                {
+                  "x": -158.096,
+                  "y": 0.858,
+                  "z": -376.678
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "6a294a5b5eb5f9a1700417b7",
+                "name": "The Lab (Dark)"
+              },
+              "positions": [
+                {
+                  "x": -158.096,
+                  "y": 0.858,
+                  "z": -376.678
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68ec571087d1dcf9407e2439",
           "type": "main",
           "description": "Learn more about the \"fuel\" mentioned in the note",
-          "sourceQuestId": "67ced00eceefc356a10fd405"
+          "sourceQuestId": "67ced00eceefc356a10fd405",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5b0fc42d86f7744a585f9105",
+                "name": "The Lab"
+              },
+              "positions": [
+                {
+                  "x": -141.278,
+                  "y": 4.6622,
+                  "z": -404.12
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "6a294a5b5eb5f9a1700417b7",
+                "name": "The Lab (Dark)"
+              },
+              "positions": [
+                {
+                  "x": -141.278,
+                  "y": 4.6622,
+                  "z": -404.12
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68ec56e7fdf6af65ee217461"
+          ]
         },
         {
           "id": "68ec579e6fee9c2b91240914",
           "type": "main",
           "description": "Find more information about the special catalyst shipment",
-          "sourceQuestId": "67ced00fd47d32692302aca6"
+          "sourceQuestId": "67ced00fd47d32692302aca6",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "55f2d3fd4bdc2d5f408b4567",
+                "name": "Factory"
+              },
+              "positions": [
+                {
+                  "x": -4.7786007,
+                  "y": 0.8344,
+                  "z": -16.535301
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "59fc81d786f774390775787e",
+                "name": "Night Factory"
+              },
+              "positions": [
+                {
+                  "x": -4.7786007,
+                  "y": 0.8344,
+                  "z": -16.535301
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "67e560b517db48126aa3489b",
@@ -12624,7 +14809,25 @@
           "id": "690963f5722bb1c0bb8747ec",
           "type": "main",
           "description": "Obtain Rzhevsky's personal belongings",
-          "sourceQuestId": "67ced012152372f12708b7b6"
+          "sourceQuestId": "67ced012152372f12708b7b6",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dc692459777137212e12",
+                "name": "Streets of Tarkov"
+              },
+              "positions": [
+                {
+                  "x": 22.765999,
+                  "y": 3.5569997,
+                  "z": 357.55
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "67e560b517db48126aa3489b"
+          ]
         },
         {
           "id": "68ec65d9ea92f36f080dca1f",
@@ -12642,31 +14845,178 @@
           "id": "68ec65ef83e462b8d58bd965",
           "type": "main",
           "description": "Take the hard drive from Rzhevsky's car",
-          "sourceQuestId": "68ec64b49012da9779025825"
+          "sourceQuestId": "68ec64b49012da9779025825",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dc692459777137212e12",
+                "name": "Streets of Tarkov"
+              },
+              "positions": [
+                {
+                  "x": 22.765999,
+                  "y": 3.5569997,
+                  "z": 357.55
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68ec664b7c14902b2619508d",
           "type": "main",
           "description": "Locate and obtain the documents on the Blue Ice fuel catalyst research",
-          "sourceQuestId": "67ced014c43709665f0fbe46"
+          "sourceQuestId": "67ced014c43709665f0fbe46",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "55f2d3fd4bdc2d5f408b4567",
+                "name": "Factory"
+              },
+              "positions": [
+                {
+                  "x": -24.003004,
+                  "y": -1.811,
+                  "z": 46.435005
+                },
+                {
+                  "x": -21.835234,
+                  "y": -1.7129999,
+                  "z": 44.37488
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "59fc81d786f774390775787e",
+                "name": "Night Factory"
+              },
+              "positions": [
+                {
+                  "x": -24.003004,
+                  "y": -1.811,
+                  "z": 46.435005
+                },
+                {
+                  "x": -21.835234,
+                  "y": -1.7129999,
+                  "z": 44.37488
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68ec665bcd1c8c1d5fa37586",
           "type": "main",
           "description": "Find as much information as possible about the plans of The Unheard",
-          "sourceQuestId": "67ced014c43709665f0fbe46"
+          "sourceQuestId": "67ced014c43709665f0fbe46",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "55f2d3fd4bdc2d5f408b4567",
+                "name": "Factory"
+              },
+              "positions": [
+                {
+                  "x": -23.227406,
+                  "y": -1.851,
+                  "z": 45.164528
+                },
+                {
+                  "x": -19.689466,
+                  "y": -1.907,
+                  "z": 48.838123
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "59fc81d786f774390775787e",
+                "name": "Night Factory"
+              },
+              "positions": [
+                {
+                  "x": -23.227406,
+                  "y": -1.851,
+                  "z": 45.164528
+                },
+                {
+                  "x": -19.689466,
+                  "y": -1.907,
+                  "z": 48.838123
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68ec672d4ef38889a15a14df",
           "type": "main",
           "description": "Learn more about A.P.'s activities",
-          "sourceQuestId": "67ced0157844ea90d80fd6a5"
+          "sourceQuestId": "67ced0157844ea90d80fd6a5",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5b0fc42d86f7744a585f9105",
+                "name": "The Lab"
+              },
+              "positions": [
+                {
+                  "x": -214.6199,
+                  "y": 0.3823,
+                  "z": -311.0731
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "6a294a5b5eb5f9a1700417b7",
+                "name": "The Lab (Dark)"
+              },
+              "positions": [
+                {
+                  "x": -214.6199,
+                  "y": 0.3823,
+                  "z": -311.0731
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68ec673ae7240106cfdb33ce",
           "type": "main",
           "description": "Learn more about A.P.'s role",
-          "sourceQuestId": "67ced0157844ea90d80fd6a5"
+          "sourceQuestId": "67ced0157844ea90d80fd6a5",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5b0fc42d86f7744a585f9105",
+                "name": "The Lab"
+              },
+              "positions": [
+                {
+                  "x": -210.2018,
+                  "y": 1.4261,
+                  "z": -307.1745
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "6a294a5b5eb5f9a1700417b7",
+                "name": "The Lab (Dark)"
+              },
+              "positions": [
+                {
+                  "x": -210.2018,
+                  "y": 1.4261,
+                  "z": -307.1745
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68ec674cb90b000b931f25c6",
@@ -12685,7 +15035,22 @@
           "type": "optional",
           "description": "Find out which room A.P. was assigned to",
           "sourceQuestId": "67ced017029b9dbe190f3c77",
-          "parentObjectiveId": "67e561c8975a2620b00b388f"
+          "parentObjectiveId": "67e561c8975a2620b00b388f",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e554d2720bac5b8b456e",
+                "name": "Shoreline"
+              },
+              "positions": [
+                {
+                  "x": -195.54102,
+                  "y": -2.9655952,
+                  "z": -77.316986
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68ec68e1137e88d6f94cf1fa",
@@ -12697,7 +15062,25 @@
           "id": "68ec690864eb5ad29037c8ca",
           "type": "main",
           "description": "Obtain A.P.'s data storage device",
-          "sourceQuestId": "67ced017029b9dbe190f3c77"
+          "sourceQuestId": "67ced017029b9dbe190f3c77",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e554d2720bac5b8b456e",
+                "name": "Shoreline"
+              },
+              "positions": [
+                {
+                  "x": -283.71912,
+                  "y": 2.8676033,
+                  "z": -88.14191
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "67e561c8975a2620b00b388f"
+          ]
         },
         {
           "id": "68ec69606665411e26746c35",
@@ -12709,7 +15092,22 @@
           "id": "68ec69814fb1c1a2389383ce",
           "type": "main",
           "description": "Take the flash drive from A.P.'s room",
-          "sourceQuestId": "67ced018d1e611aa410235e5"
+          "sourceQuestId": "67ced018d1e611aa410235e5",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e554d2720bac5b8b456e",
+                "name": "Shoreline"
+              },
+              "positions": [
+                {
+                  "x": -283.71912,
+                  "y": 2.8676033,
+                  "z": -88.14191
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68feaf8caa7a8463b8e873a6",
@@ -12720,13 +15118,13 @@
         {
           "id": "68feac1954fb4abc26e3cc22",
           "type": "main",
-          "description": "Collect the required amount in RUB",
+          "description": "Collect the required 5,000,000 RUB",
           "sourceQuestId": "67ced018d1e611aa410235e5"
         },
         {
           "id": "68ec69e3234c86444b09d2f2",
           "type": "main",
-          "description": "Hand over the cash to Mechanic",
+          "description": "Hand over 5,000,000 RUB to Mechanic",
           "sourceQuestId": "67ced018d1e611aa410235e5"
         },
         {
@@ -12769,25 +15167,102 @@
           "id": "68efb30da8559201e9692841",
           "type": "main",
           "description": "Study the TerraGroup documentation in A.P.'s office",
-          "sourceQuestId": "67ced01df816f16d9a00d586"
+          "sourceQuestId": "67ced01df816f16d9a00d586",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dc692459777137212e12",
+                "name": "Streets of Tarkov"
+              },
+              "positions": [
+                {
+                  "x": 143.24998,
+                  "y": 3.2059999,
+                  "z": -34.91011
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "67e56349cefdf8b088f2edc9"
+          ]
         },
         {
           "id": "68efb3141b50f578fd8ce68e",
           "type": "main",
           "description": "Study the role of the Blue Ice catalyst in The Unheard's protocol",
-          "sourceQuestId": "67ced01df816f16d9a00d586"
+          "sourceQuestId": "67ced01df816f16d9a00d586",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dc692459777137212e12",
+                "name": "Streets of Tarkov"
+              },
+              "positions": [
+                {
+                  "x": 140.93707,
+                  "y": 3.9409995,
+                  "z": -34.406044
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "67e56349cefdf8b088f2edc9"
+          ]
         },
         {
           "id": "68efb34a34386cb7350e552a",
           "type": "main",
           "description": "Learn more about The Unheard's protocol",
-          "sourceQuestId": "67ced01df816f16d9a00d586"
+          "sourceQuestId": "67ced01df816f16d9a00d586",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dc692459777137212e12",
+                "name": "Streets of Tarkov"
+              },
+              "positions": [
+                {
+                  "x": -87.287994,
+                  "y": 2.3659992,
+                  "z": 239.539
+                },
+                {
+                  "x": 141.73799,
+                  "y": 3.389,
+                  "z": -34.775
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "67e56349cefdf8b088f2edc9"
+          ]
         },
         {
           "id": "68efb3512b07b367450de5fc",
           "type": "main",
           "description": "Figure out how The Unheard are connected to Tarkov",
-          "sourceQuestId": "67ced01df816f16d9a00d586"
+          "sourceQuestId": "67ced01df816f16d9a00d586",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dc692459777137212e12",
+                "name": "Streets of Tarkov"
+              },
+              "positions": [
+                {
+                  "x": 143.302,
+                  "y": 3.955,
+                  "z": -32.906998
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "67e56349cefdf8b088f2edc9"
+          ]
         }
       ],
       "rewards": null,
@@ -12832,7 +15307,27 @@
           "id": "67dbffc1b68b82b75762d7f9",
           "type": "main",
           "description": "Locate and obtain the device fragment",
-          "sourceQuestId": "67b892b4884d39aaea04ef26"
+          "sourceQuestId": "67b892b4884d39aaea04ef26",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dc692459777137212e12",
+                "name": "Streets of Tarkov"
+              },
+              "positions": [
+                {
+                  "x": 65.651,
+                  "y": 8.205,
+                  "z": 317.266
+                },
+                {
+                  "x": 190.6231,
+                  "y": 0.1277,
+                  "z": 228.5146
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "67dbffd3805e26244091af8e",
@@ -12862,13 +15357,82 @@
           "id": "68e8d7b563fa6ade0f6327e5",
           "type": "main",
           "description": "Find a lead on Item 1156",
-          "sourceQuestId": "67b892bb1c013f0fcb058246"
+          "sourceQuestId": "67b892bb1c013f0fcb058246",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e4dad2720bb55b8b4567",
+                "name": "Lighthouse"
+              },
+              "positions": [
+                {
+                  "x": -81.425,
+                  "y": 19.59,
+                  "z": -77.676
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "5b0fc42d86f7744a585f9105",
+                "name": "The Lab"
+              },
+              "positions": [
+                {
+                  "x": -195.7232,
+                  "y": 4.95687,
+                  "z": -401.0529
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "65b8d6f5cdde2479cb2a3125",
+                "name": "Ground Zero 21+"
+              },
+              "positions": [
+                {
+                  "x": -19.5214,
+                  "y": 30.5539,
+                  "z": 46.3186
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "6a294a5b5eb5f9a1700417b7",
+                "name": "The Lab (Dark)"
+              },
+              "positions": [
+                {
+                  "x": -195.7232,
+                  "y": 4.95687,
+                  "z": -401.0529
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68e8d86c4164b921197ef0af",
           "type": "main",
           "description": "Investigate the Rus Post office",
-          "sourceQuestId": "67b892bd55eaf7b06d011436"
+          "sourceQuestId": "67b892bd55eaf7b06d011436",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dc692459777137212e12",
+                "name": "Streets of Tarkov"
+              },
+              "positions": [
+                {
+                  "x": 51.335,
+                  "y": 1.941,
+                  "z": 113.432
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68e8d8c79a957773413b115f",
@@ -12880,7 +15444,25 @@
           "id": "68e8da01fdb6719b81d22ab9",
           "type": "main",
           "description": "Obtain the blueprint for Item 1156",
-          "sourceQuestId": "67b892bd55eaf7b06d011436"
+          "sourceQuestId": "67b892bd55eaf7b06d011436",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dc692459777137212e12",
+                "name": "Streets of Tarkov"
+              },
+              "positions": [
+                {
+                  "x": 23.383,
+                  "y": 1.271,
+                  "z": 106.101
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68e8d8c79a957773413b115f"
+          ]
         }
       ],
       "mutuallyExclusiveQuestPairs": [
@@ -12917,7 +15499,76 @@
           "id": "68e79e9c013734664b218cb3",
           "type": "main",
           "description": "Learn more about the people leaving strange symbols in Tarkov",
-          "sourceQuestId": "68e79a92aded99fd1a06023c"
+          "sourceQuestId": "68e79a92aded99fd1a06023c",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "56f40101d2720b2a4d8b45d6",
+                "name": "Customs"
+              },
+              "positions": [
+                {
+                  "x": 183.114,
+                  "y": 5.9715,
+                  "z": 182.225
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "5704e3c2d2720bac5b8b4567",
+                "name": "Woods"
+              },
+              "positions": [
+                {
+                  "x": -90.47095,
+                  "y": 12.579,
+                  "z": -716.927
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "5704e554d2720bac5b8b456e",
+                "name": "Shoreline"
+              },
+              "positions": [
+                {
+                  "x": 243.23439,
+                  "y": -63.480495,
+                  "z": 438.24542
+                },
+                {
+                  "x": 245.37697,
+                  "y": -63.594597,
+                  "z": 435.81012
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "5704e5fad2720bc05b8b4567",
+                "name": "Reserve"
+              },
+              "positions": [
+                {
+                  "x": -154.682,
+                  "y": -8.4762,
+                  "z": 71.16101
+                },
+                {
+                  "x": -123.26599,
+                  "y": -13.687,
+                  "z": 30.791016
+                },
+                {
+                  "x": 191.30103,
+                  "y": -6.058,
+                  "z": -227.43498
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68bc19ad0be47ffe301db8a0",
@@ -12929,7 +15580,25 @@
           "id": "68e2f12bed4961f3b619381d",
           "type": "main",
           "description": "Learn more about the cultists' victim from the torture room",
-          "sourceQuestId": "68588ec88b0cb7b6f80f9339"
+          "sourceQuestId": "68588ec88b0cb7b6f80f9339",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e4dad2720bb55b8b4567",
+                "name": "Lighthouse"
+              },
+              "positions": [
+                {
+                  "x": -301.8365,
+                  "y": 0.5618,
+                  "z": -315.2741
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68bc19ad0be47ffe301db8a0"
+          ]
         },
         {
           "id": "68bc344f639c10be50558d6a",
@@ -12945,22 +15614,76 @@
           "parentObjectiveId": "68bc344f639c10be50558d6a"
         },
         {
-          "id": "68e2f412da3da7800550bcca",
-          "type": "main",
-          "description": "Obtain and read the book that the cultists planted with Igor",
-          "sourceQuestId": "68588eca1d2ea426e9085c29"
-        },
-        {
           "id": "68e2f41bf02c52291042a3aa",
           "type": "main",
           "description": "Investigate the victim's apartment",
-          "sourceQuestId": "68588eca1d2ea426e9085c29"
+          "sourceQuestId": "68588eca1d2ea426e9085c29",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dc692459777137212e12",
+                "name": "Streets of Tarkov"
+              },
+              "positions": [
+                {
+                  "x": -55.5792,
+                  "y": 10.0641,
+                  "z": -155.3683
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68bc344f639c10be50558d6a"
+          ]
         },
         {
           "id": "68e2f43f658e1944967717d6",
           "type": "main",
           "description": "Obtain the victim's first audio tape",
-          "sourceQuestId": "68588eca1d2ea426e9085c29"
+          "sourceQuestId": "68588eca1d2ea426e9085c29",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dc692459777137212e12",
+                "name": "Streets of Tarkov"
+              },
+              "positions": [
+                {
+                  "x": -55.169,
+                  "y": 10.0618,
+                  "z": -155.056
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68bc344f639c10be50558d6a"
+          ]
+        },
+        {
+          "id": "68e2f412da3da7800550bcca",
+          "type": "main",
+          "description": "Obtain and read the book that the cultists planted with Igor",
+          "sourceQuestId": "68588eca1d2ea426e9085c29",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dc692459777137212e12",
+                "name": "Streets of Tarkov"
+              },
+              "positions": [
+                {
+                  "x": -56.9195,
+                  "y": 10.5607,
+                  "z": -152.9323
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68e2f43f658e1944967717d6"
+          ]
         },
         {
           "id": "68bc47ec6de448aac12c22e9",
@@ -12985,7 +15708,63 @@
           "id": "68e3b6156e7f1964549c75d4",
           "type": "main",
           "description": "Obtain more information on the Eye of the World",
-          "sourceQuestId": "68588ed2b2a45312020df028"
+          "sourceQuestId": "68588ed2b2a45312020df028",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "56f40101d2720b2a4d8b45d6",
+                "name": "Customs"
+              },
+              "positions": [
+                {
+                  "x": 183.263,
+                  "y": 5.976,
+                  "z": 184.846
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "5704e5fad2720bc05b8b4567",
+                "name": "Reserve"
+              },
+              "positions": [
+                {
+                  "x": -154.96997,
+                  "y": -8.594122,
+                  "z": 76.86499
+                },
+                {
+                  "x": -121.526,
+                  "y": -13.651,
+                  "z": 25.575012
+                },
+                {
+                  "x": 189.42358,
+                  "y": -6.2035,
+                  "z": -227.17848
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "5714dc692459777137212e12",
+                "name": "Streets of Tarkov"
+              },
+              "positions": [
+                {
+                  "x": -132.5416,
+                  "y": 8.7219,
+                  "z": 269.8944
+                },
+                {
+                  "x": 186.3054,
+                  "y": 1.154,
+                  "z": 226.2638
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68bc4e7c6152f6fbaa4f1201",
@@ -12997,7 +15776,30 @@
           "id": "68e3bb8a6e6d760057339232",
           "type": "main",
           "description": "Investigate the area around the Sordi communications tower",
-          "sourceQuestId": "68588ed4257202ddee073e07"
+          "sourceQuestId": "68588ed4257202ddee073e07",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e554d2720bac5b8b456e",
+                "name": "Shoreline"
+              },
+              "positions": [
+                {
+                  "x": -710.00305,
+                  "y": -29.730698,
+                  "z": 106.805
+                },
+                {
+                  "x": 293.81525,
+                  "y": -56.215897,
+                  "z": 121.8376
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68bc4e7c6152f6fbaa4f1201"
+          ]
         },
         {
           "id": "68bc5954ea85c1ca2df2c19c",
@@ -13015,13 +15817,55 @@
           "id": "68e3bbd3c0923a97a98a163c",
           "type": "main",
           "description": "Investigate the cultists' house marked with the Eye of the World",
-          "sourceQuestId": "68588ed4257202ddee073e07"
+          "sourceQuestId": "68588ed4257202ddee073e07",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e3c2d2720bac5b8b4567",
+                "name": "Woods"
+              },
+              "positions": [
+                {
+                  "x": -135.30298,
+                  "y": 10.874,
+                  "z": -684.219
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68bc683e2e2cb4ecf0c534e8"
+          ]
         },
         {
           "id": "68bc6bb66bdc2ed0e15d1762",
           "type": "main",
           "description": "Locate the place marked with the Eye of the World on Lighthouse",
           "sourceQuestId": "68588ed5c7a9b3b530005ec8"
+        },
+        {
+          "id": "68e3cfb56d2dff9ad6b618a4",
+          "type": "main",
+          "description": "Investigate the ransacked cultist room in the chalet",
+          "sourceQuestId": "68588ed5c7a9b3b530005ec8",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e4dad2720bb55b8b4567",
+                "name": "Lighthouse"
+              },
+              "positions": [
+                {
+                  "x": -74.4043,
+                  "y": 21.962,
+                  "z": -67.7018
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68bc6bb66bdc2ed0e15d1762"
+          ]
         },
         {
           "id": "68bc6cda0fd9f69c1c860815",
@@ -13037,16 +15881,28 @@
           "sourceQuestId": "68588ed5c7a9b3b530005ec8"
         },
         {
-          "id": "68e3cfb56d2dff9ad6b618a4",
-          "type": "main",
-          "description": "Investigate the ransacked cultist room in the chalet",
-          "sourceQuestId": "68588ed5c7a9b3b530005ec8"
-        },
-        {
           "id": "68bc6e5e79239e9ac6b14897",
           "type": "main",
           "description": "Locate and obtain the key mentioned in the victim's note",
-          "sourceQuestId": "68588ed5c7a9b3b530005ec8"
+          "sourceQuestId": "68588ed5c7a9b3b530005ec8",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e4dad2720bb55b8b4567",
+                "name": "Lighthouse"
+              },
+              "positions": [
+                {
+                  "x": -94.951,
+                  "y": 18.599,
+                  "z": -16.103
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68e3cfb56d2dff9ad6b618a4"
+          ]
         },
         {
           "id": "68bc6fe3131e42073d622dc1",
@@ -13064,7 +15920,22 @@
           "id": "690413d50750895a590a3bc0",
           "type": "main",
           "description": "Locate and obtain K. Arshavin's pass",
-          "sourceQuestId": "690413d50750895a590a3bbd"
+          "sourceQuestId": "690413d50750895a590a3bbd",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e4dad2720bb55b8b4567",
+                "name": "Lighthouse"
+              },
+              "positions": [
+                {
+                  "x": -94.951,
+                  "y": 18.599,
+                  "z": -16.103
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68bc7db61eac78aabb22522c",
@@ -13106,7 +15977,22 @@
           "id": "6914d59b1bd36f988e0d95be",
           "type": "main",
           "description": "Collect the flash drive from the ARRS station",
-          "sourceQuestId": "6914d59b1bd36f988e0d95bc"
+          "sourceQuestId": "6914d59b1bd36f988e0d95bc",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dbc024597771384a510d",
+                "name": "Interchange"
+              },
+              "positions": [
+                {
+                  "x": -204.2706,
+                  "y": 17.9604,
+                  "z": -363.6267
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "691509592ce11cbec81adf13",
@@ -13124,19 +16010,64 @@
           "id": "6932f2bc6527b555a335e292",
           "type": "main",
           "description": "Collect the flash drive from the ARRS station",
-          "sourceQuestId": "68588edc157cc3165608f2b7"
+          "sourceQuestId": "68588edc157cc3165608f2b7",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dbc024597771384a510d",
+                "name": "Interchange"
+              },
+              "positions": [
+                {
+                  "x": -204.2706,
+                  "y": 17.9604,
+                  "z": -363.6267
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68e5976a0a045554d26a7d8c",
           "type": "main",
           "description": "Investigate ARRS Station 14-4 KORD thoroughly",
-          "sourceQuestId": "68588ede90466842410d7bb8"
+          "sourceQuestId": "68588ede90466842410d7bb8",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dbc024597771384a510d",
+                "name": "Interchange"
+              },
+              "positions": [
+                {
+                  "x": -204.1462,
+                  "y": 18.517,
+                  "z": -356.9037
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "690420e9f34c0074532b1aa2",
           "type": "main",
           "description": "Find a way to disconnect the station from external agents",
-          "sourceQuestId": "68588edf975681ee130def28"
+          "sourceQuestId": "68588edf975681ee130def28",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dbc024597771384a510d",
+                "name": "Interchange"
+              },
+              "positions": [
+                {
+                  "x": -208.9501,
+                  "y": 18.3181,
+                  "z": -356.9626
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "690a144cb3bb1e6f6cb9b95d",
@@ -13202,13 +16133,46 @@
           "id": "68f0f88d1684e5a7eecbac40",
           "type": "main",
           "description": "Read the note on Kozlov's door",
-          "sourceQuestId": "68f0f54bdae477041501acfc"
+          "sourceQuestId": "68f0f54bdae477041501acfc",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "56f40101d2720b2a4d8b45d6",
+                "name": "Customs"
+              },
+              "positions": [
+                {
+                  "x": 231.3822,
+                  "y": 1.3087,
+                  "z": 160.72774
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68f0f7d9a3fa68269236e047"
+          ]
         },
         {
           "id": "68f10c6d450cc4e461d7d95b",
           "type": "main",
           "description": "Find out what Kozlov was involved in",
-          "sourceQuestId": "68f0f54d0a378517c900226e"
+          "sourceQuestId": "68f0f54d0a378517c900226e",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "56f40101d2720b2a4d8b45d6",
+                "name": "Customs"
+              },
+              "positions": [
+                {
+                  "x": 227.4276,
+                  "y": 0.7783,
+                  "z": 160.0569
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68f0ff6bb0c5f1c1e59ee772",
@@ -13222,7 +16186,22 @@
           "type": "optional",
           "description": "Figure out where to get Kozlov's key",
           "sourceQuestId": "68f0f54d0a378517c900226e",
-          "parentObjectiveId": "68f10c6d450cc4e461d7d95b"
+          "parentObjectiveId": "68f10c6d450cc4e461d7d95b",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "56f40101d2720b2a4d8b45d6",
+                "name": "Customs"
+              },
+              "positions": [
+                {
+                  "x": 230.1071,
+                  "y": 0.894052,
+                  "z": 154.58746
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68f10ca30e1534718d91279f",
@@ -13254,20 +16233,94 @@
           "id": "68f1191a5344aa2765f03322",
           "type": "main",
           "description": "Learn more about Skier's accomplice",
-          "sourceQuestId": "68f0f5516871d33422038cd2"
+          "sourceQuestId": "68f0f5516871d33422038cd2",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dc692459777137212e12",
+                "name": "Streets of Tarkov"
+              },
+              "positions": [
+                {
+                  "x": 99.92601,
+                  "y": 0.93600273,
+                  "z": 138.12097
+                },
+                {
+                  "x": 100.66301,
+                  "y": 1.0850029,
+                  "z": 134.97427
+                },
+                {
+                  "x": 102.812,
+                  "y": 1.1290026,
+                  "z": 140.20598
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68f117d2c52671056c769396"
+          ]
         },
         {
           "id": "6907e6e7dfe4440eca8e7c4b",
           "type": "optional",
           "description": "Investigate the apartment",
           "sourceQuestId": "68f0f5516871d33422038cd2",
-          "parentObjectiveId": "68f11ad800eefa59290cede0"
+          "parentObjectiveId": "68f11ad800eefa59290cede0",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dc692459777137212e12",
+                "name": "Streets of Tarkov"
+              },
+              "positions": [
+                {
+                  "x": 99.309006,
+                  "y": 1.5800028,
+                  "z": 138.68698
+                },
+                {
+                  "x": 103.003006,
+                  "y": 1.5840025,
+                  "z": 134.82298
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68f117d2c52671056c769396"
+          ]
         },
         {
           "id": "68f11ad800eefa59290cede0",
           "type": "main",
           "description": "Read the documents in Skier's accomplice's apartment",
-          "sourceQuestId": "68f0f5516871d33422038cd2"
+          "sourceQuestId": "68f0f5516871d33422038cd2",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dc692459777137212e12",
+                "name": "Streets of Tarkov"
+              },
+              "positions": [
+                {
+                  "x": 98.7619,
+                  "y": 1.4140029,
+                  "z": 137.49818
+                },
+                {
+                  "x": 100.26201,
+                  "y": 0.99900293,
+                  "z": 135.49698
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68f117d2c52671056c769396"
+          ]
         },
         {
           "id": "68f11af4fdaaf4ef0473e514",
@@ -13297,13 +16350,49 @@
           "id": "68f3c10b376fa4425ce02422",
           "type": "main",
           "description": "Learn more about Anastasia",
-          "sourceQuestId": "68f0f556dae477041501acfe"
+          "sourceQuestId": "68f0f556dae477041501acfe",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dc692459777137212e12",
+                "name": "Streets of Tarkov"
+              },
+              "positions": [
+                {
+                  "x": 226.78,
+                  "y": 2.6019998,
+                  "z": 223.432
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68f3c0bd71c8131919a831b9"
+          ]
         },
         {
           "id": "68f3c0fa5c45556144c8ae24",
           "type": "main",
           "description": "Investigate the entrance to Anastasia's building",
-          "sourceQuestId": "68f0f556dae477041501acfe"
+          "sourceQuestId": "68f0f556dae477041501acfe",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dc692459777137212e12",
+                "name": "Streets of Tarkov"
+              },
+              "positions": [
+                {
+                  "x": 226.8019,
+                  "y": 2.658001,
+                  "z": 223.5899
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68f3c0bd71c8131919a831b9"
+          ]
         },
         {
           "id": "68f3c1a2c82e41734e534113",
@@ -13315,7 +16404,25 @@
           "id": "68f3c1cc71168ddd4c1889bc",
           "type": "main",
           "description": "Search the ambush spot",
-          "sourceQuestId": "68f0f557ac6ab778470752ad"
+          "sourceQuestId": "68f0f557ac6ab778470752ad",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "56f40101d2720b2a4d8b45d6",
+                "name": "Customs"
+              },
+              "positions": [
+                {
+                  "x": 280.046,
+                  "y": 2.281,
+                  "z": 135.0892
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68f3c1a2c82e41734e534113"
+          ]
         },
         {
           "id": "68f3c383821de27bfba5655d",
@@ -13347,21 +16454,72 @@
           "id": "68f3c48fd6712209faa7b385",
           "type": "main",
           "description": "Investigate Reshala's bunkhouse",
-          "sourceQuestId": "68f0f55b6310272fc402e2dc"
+          "sourceQuestId": "68f0f55b6310272fc402e2dc",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "56f40101d2720b2a4d8b45d6",
+                "name": "Customs"
+              },
+              "positions": [
+                {
+                  "x": 85.7413,
+                  "y": 2.2573,
+                  "z": -102.5802
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68f3c3b9840a2e65ebc7fee1"
+          ]
         },
         {
           "id": "68f3c4a12ae2a7bb9c6a7c8a",
           "type": "optional",
           "description": "Obtain Reshala's work notes",
           "sourceQuestId": "68f0f55b6310272fc402e2dc",
-          "parentObjectiveId": "68f3c48fd6712209faa7b385"
+          "parentObjectiveId": "68f3c48fd6712209faa7b385",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "56f40101d2720b2a4d8b45d6",
+                "name": "Customs"
+              },
+              "positions": [
+                {
+                  "x": 84.0841,
+                  "y": 2.824,
+                  "z": -105.86
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68f3c3b9840a2e65ebc7fee1"
+          ]
         },
         {
           "id": "6907f9955766c2f7c917f84e",
           "type": "optional",
           "description": "Obtain courier Pasha's belongings",
           "sourceQuestId": "68f0f55b6310272fc402e2dc",
-          "parentObjectiveId": "68f3c48fd6712209faa7b385"
+          "parentObjectiveId": "68f3c48fd6712209faa7b385",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "56f40101d2720b2a4d8b45d6",
+                "name": "Customs"
+              },
+              "positions": [
+                {
+                  "x": 83.9509,
+                  "y": 1.9557,
+                  "z": -104.0642
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68f3c5703dba2961fcf0fa76",
@@ -13373,7 +16531,25 @@
           "id": "68f3c5983d4d0d0bb462815c",
           "type": "main",
           "description": "Locate and obtain Kozlov's evidence",
-          "sourceQuestId": "68f0f55ea607c91a6006cebb"
+          "sourceQuestId": "68f0f55ea607c91a6006cebb",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e554d2720bac5b8b456e",
+                "name": "Shoreline"
+              },
+              "positions": [
+                {
+                  "x": 302.37354,
+                  "y": -55.817696,
+                  "z": 118.79
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68f3c5703dba2961fcf0fa76"
+          ]
         }
       ],
       "rewards": null,
@@ -13390,8 +16566,7 @@
       "referenceCoverage": {
         "referencedSubquests": 5,
         "resolvedSubquests": 5,
-        "missingObjectiveTexts": 2,
-        "partial": true
+        "partial": false
       },
       "autoStart": false,
       "chapterRequirements": [],
@@ -13424,7 +16599,22 @@
           "id": "694a79ac3b98590cfb8423b0",
           "type": "main",
           "description": "Figure out what happened to the BEAR squad",
-          "sourceQuestId": "68e3a3d2ff05916c250a898b"
+          "sourceQuestId": "68e3a3d2ff05916c250a898b",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "6733700029c367a3d40b02af",
+                "name": "The Labyrinth"
+              },
+              "positions": [
+                {
+                  "x": 8.548301,
+                  "y": 0.0511,
+                  "z": 3.1995006
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68e4dc6ce8f4a928b9c97683",
@@ -13445,7 +16635,25 @@
           "type": "optional",
           "description": "Locate the traces of the BEAR squad in The Labyrinth",
           "sourceQuestId": "68e3a3d2ff05916c250a898b",
-          "parentObjectiveId": "694a79ac3b98590cfb8423b0"
+          "parentObjectiveId": "694a79ac3b98590cfb8423b0",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "6733700029c367a3d40b02af",
+                "name": "The Labyrinth"
+              },
+              "positions": [
+                {
+                  "x": -12.567916,
+                  "y": 0.1175,
+                  "z": -22.765644
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68e4dc6ce8f4a928b9c97683"
+          ]
         },
         {
           "id": "68e4e506dbb7abb1bc047018",
@@ -13466,7 +16674,25 @@
           "type": "optional",
           "description": "Gather more information about the squad",
           "sourceQuestId": "68e3a3d2ff05916c250a898b",
-          "parentObjectiveId": "694a79ac3b98590cfb8423b0"
+          "parentObjectiveId": "694a79ac3b98590cfb8423b0",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "6733700029c367a3d40b02af",
+                "name": "The Labyrinth"
+              },
+              "positions": [
+                {
+                  "x": 16.563803,
+                  "y": 0.0461,
+                  "z": 4.6572003
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68e4e5235f8c749cfca48679"
+          ]
         },
         {
           "id": "68ffe508dcb52296aa8a4006",
@@ -13486,7 +16712,25 @@
           "id": "68e4e97ed2c83e861e65119c",
           "type": "main",
           "description": "Listen to the audio tape from the office",
-          "sourceQuestId": "68e3a3d2ff05916c250a898b"
+          "sourceQuestId": "68e3a3d2ff05916c250a898b",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "6733700029c367a3d40b02af",
+                "name": "The Labyrinth"
+              },
+              "positions": [
+                {
+                  "x": 8.548301,
+                  "y": 0.0511,
+                  "z": 3.1995006
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68e4e8b45fae2c907a1c4343"
+          ]
         },
         {
           "id": "68ffe3c1a2925d6e5d85cc40",
@@ -13499,13 +16743,43 @@
           "type": "optional",
           "description": "Locate and obtain the Labyrinth facility research report",
           "sourceQuestId": "68e3a3e51edf1ca810009a99",
-          "parentObjectiveId": "68ffd719b3d6b70b0d469760"
+          "parentObjectiveId": "68ffd719b3d6b70b0d469760",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e554d2720bac5b8b456e",
+                "name": "Shoreline"
+              },
+              "positions": [
+                {
+                  "x": -272.2697,
+                  "y": -65.37669,
+                  "z": 480.986
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68ffd719b3d6b70b0d469760",
           "type": "main",
           "description": "Read the Labyrinth facility research report",
-          "sourceQuestId": "68e3a3e51edf1ca810009a99"
+          "sourceQuestId": "68e3a3e51edf1ca810009a99",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e554d2720bac5b8b456e",
+                "name": "Shoreline"
+              },
+              "positions": [
+                {
+                  "x": -272.2697,
+                  "y": -65.37669,
+                  "z": 480.986
+                }
+              ]
+            }
+          ]
         }
       ],
       "rewards": null,
@@ -13527,7 +16801,6 @@
       "referenceCoverage": {
         "referencedSubquests": 88,
         "resolvedSubquests": 35,
-        "missingObjectiveTexts": 2,
         "partial": true
       },
       "autoStart": false,
@@ -13577,7 +16850,27 @@
           "id": "68d9a1a4b21940c70508506e",
           "type": "optional",
           "description": "Find any clues about Prapor's people's intentions",
-          "sourceQuestId": "67bc6acd21692c74e700bc66"
+          "sourceQuestId": "67bc6acd21692c74e700bc66",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e4dad2720bb55b8b4567",
+                "name": "Lighthouse"
+              },
+              "positions": [
+                {
+                  "x": -57.383842,
+                  "y": 39.8674,
+                  "z": 456.27435
+                },
+                {
+                  "x": -55.57206,
+                  "y": 39.5757,
+                  "z": 461.51907
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "68f4de9df50153689f033322",
@@ -13606,13 +16899,13 @@
         {
           "id": "67bc79d9d5807d6fa5b18466",
           "type": "optional",
-          "description": "Obtain the item: TerraGroup \"Blue Folders\" materials",
+          "description": "Obtain 3 TerraGroup \"Blue Folders\" materials",
           "sourceQuestId": "67bc798e612537def10eac17"
         },
         {
           "id": "67bc79ed0e70fe1ee20ca3eb",
           "type": "optional",
-          "description": "Bring the found items to Lightkeeper",
+          "description": "Bring 3 TerraGroup \"Blue Folders\" materials to Lightkeeper",
           "sourceQuestId": "67bc798e612537def10eac17"
         },
         {
@@ -13624,7 +16917,7 @@
         {
           "id": "67bc7afbff2e9e386993ea66",
           "type": "optional",
-          "description": "Eliminate any target in one raid on Interchange",
+          "description": "Eliminate any 15 targets in one raid on Interchange",
           "sourceQuestId": "67bc7abc7801bf5c41017b68"
         },
         {
@@ -13667,7 +16960,55 @@
           "id": "67bc885febc1b9a2446146c2",
           "type": "main",
           "description": "Obtain the experimental signal jammer",
-          "sourceQuestId": "67bc86024e7dbc3aa202431b"
+          "sourceQuestId": "67bc86024e7dbc3aa202431b",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5b0fc42d86f7744a585f9105",
+                "name": "The Lab"
+              },
+              "positions": [
+                {
+                  "x": -231.465,
+                  "y": 4.8372,
+                  "z": -340.676
+                },
+                {
+                  "x": -213.42912,
+                  "y": 1.141,
+                  "z": -305.78516
+                },
+                {
+                  "x": -101.158,
+                  "y": 0.942,
+                  "z": -430.9481
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "6a294a5b5eb5f9a1700417b7",
+                "name": "The Lab (Dark)"
+              },
+              "positions": [
+                {
+                  "x": -231.465,
+                  "y": 4.8372,
+                  "z": -340.676
+                },
+                {
+                  "x": -213.42912,
+                  "y": 1.141,
+                  "z": -305.78516
+                },
+                {
+                  "x": -101.158,
+                  "y": 0.942,
+                  "z": -430.9481
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "67bc886390e71643f037a60f",
@@ -13729,7 +17070,35 @@
           "id": "67bc9970a23671dbdd023d3a",
           "type": "optional",
           "description": "Obtain the Laboratory master pass",
-          "sourceQuestId": "67bc9970a23671dbdd023d38"
+          "sourceQuestId": "67bc9970a23671dbdd023d38",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5b0fc42d86f7744a585f9105",
+                "name": "The Lab"
+              },
+              "positions": [
+                {
+                  "x": -269.087,
+                  "y": 5.2523,
+                  "z": -372.768
+                }
+              ]
+            },
+            {
+              "map": {
+                "id": "6a294a5b5eb5f9a1700417b7",
+                "name": "The Lab (Dark)"
+              },
+              "positions": [
+                {
+                  "x": -269.087,
+                  "y": 5.2523,
+                  "z": -372.768
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "67bc9a1bee1bde80279ca7d4",
@@ -13788,13 +17157,13 @@
         {
           "id": "67bc9f527b52304e9e27ee5a",
           "type": "optional",
-          "description": "Hand over the Physical Bitcoins to Mechanic",
+          "description": "Hand over 40 Physical Bitcoins to Mechanic",
           "sourceQuestId": "67bc9eda1d99d6ebe5014b65"
         },
         {
           "id": "68e6aa67ad4bcfc1a03333c9",
           "type": "optional",
-          "description": "Obtain Physical Bitcoins to pay for Elektronik's services",
+          "description": "Obtain 40 Physical Bitcoins to pay for Elektronik's services",
           "sourceQuestId": "67bc9eda1d99d6ebe5014b65"
         },
         {
@@ -13807,7 +17176,22 @@
           "id": "67bca0d332f7486973bcabbb",
           "type": "optional",
           "description": "Collect the RFID card encryption device",
-          "sourceQuestId": "67bca04f21692c74e700bc72"
+          "sourceQuestId": "67bca04f21692c74e700bc72",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5714dc692459777137212e12",
+                "name": "Streets of Tarkov"
+              },
+              "positions": [
+                {
+                  "x": 226.529,
+                  "y": -3.993,
+                  "z": 56.992
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "67bca11cf4b9a801e92f1958",
@@ -13902,13 +17286,13 @@
         {
           "id": "69247e3953de0941eff6df58",
           "type": "optional",
-          "description": "Eliminate PMC operatives on Interchange (in one raid)",
+          "description": "Eliminate 5 PMC operatives in one raid on Interchange",
           "sourceQuestId": "69247ccc803723e83c0439fd"
         },
         {
           "id": "6924820dbf8cf5498b05dac2",
           "type": "optional",
-          "description": "Eliminate PMC operatives on Shoreline (in one raid)",
+          "description": "Eliminate 5 PMC operatives in one raid on Shoreline",
           "sourceQuestId": "6924820dbf8cf5498b05dac0"
         },
         {
@@ -13967,7 +17351,25 @@
           "description": "Retrieve the Secure container Alpha-1",
           "sourceQuestId": "67bdf8c066ca1d79a202463a",
           "endingId": "68a6e8f1a7455e5e23099ad8",
-          "parentObjectiveId": "68f7eadf2379685b4546303d"
+          "parentObjectiveId": "68f7eadf2379685b4546303d",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "65cc8f81a9aac3e77d0cfd3e",
+                "name": "Terminal"
+              },
+              "positions": [
+                {
+                  "x": 188.28198,
+                  "y": -59.4224,
+                  "z": -246.68597
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68f7eadf2379685b4546303d"
+          ]
         },
         {
           "id": "68f7eb1280b4d1114f1acb5e",
@@ -14009,12 +17411,53 @@
           "parentObjectiveId": "68f7eadf2379685b4546303d"
         },
         {
+          "id": "68f7ed640efeca1d4e693371",
+          "type": "optional",
+          "description": "Access the Terminal loading zone",
+          "sourceQuestId": "67bdf8c066ca1d79a202463a",
+          "endingId": "68a6e8f1a7455e5e23099ad8",
+          "parentObjectiveId": "68f7eadf2379685b4546303d"
+        },
+        {
           "id": "68f7ed9e8ad566b5c5419f46",
           "type": "optional",
           "description": "Figure out how to reach the evacuation zone on the pier",
           "sourceQuestId": "67bdf8c066ca1d79a202463a",
           "endingId": "68a6e8f1a7455e5e23099ad8",
-          "parentObjectiveId": "68f7eadf2379685b4546303d"
+          "parentObjectiveId": "68f7eadf2379685b4546303d",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "65cc8f81a9aac3e77d0cfd3e",
+                "name": "Terminal"
+              },
+              "positions": [
+                {
+                  "x": -258.412,
+                  "y": -59.087,
+                  "z": 339.77002
+                },
+                {
+                  "x": 75.50342,
+                  "y": -59.3632,
+                  "z": -149.16022
+                },
+                {
+                  "x": 126.19397,
+                  "y": -59.616,
+                  "z": -417.664
+                },
+                {
+                  "x": 189.12903,
+                  "y": -59.466,
+                  "z": -243.00098
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68f7ed640efeca1d4e693371"
+          ]
         },
         {
           "id": "68f7ef835b65e040bc7a1317",
@@ -14038,14 +17481,6 @@
           "description": "Access the fuel depot",
           "sourceQuestId": "67bdf8c066ca1d79a202463a",
           "endingId": "68a6e8f1a7455e5e23099ad8"
-        },
-        {
-          "id": "68f7ed640efeca1d4e693371",
-          "type": "optional",
-          "description": "Access the Terminal loading zone",
-          "sourceQuestId": "67bdf8c066ca1d79a202463a",
-          "endingId": "68a6e8f1a7455e5e23099ad8",
-          "parentObjectiveId": "68f7eadf2379685b4546303d"
         },
         {
           "id": "68f7eeb4fc3c24f0eb31ab8f",
@@ -14085,7 +17520,25 @@
           "description": "Figure out how to restore power to the pumping station",
           "sourceQuestId": "67bdf8c066ca1d79a202463a",
           "endingId": "68a6e8f1a7455e5e23099ad8",
-          "parentObjectiveId": "68f7eadf2379685b4546303d"
+          "parentObjectiveId": "68f7eadf2379685b4546303d",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "65cc8f81a9aac3e77d0cfd3e",
+                "name": "Terminal"
+              },
+              "positions": [
+                {
+                  "x": 177.857,
+                  "y": -59.523,
+                  "z": 256.515
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68f7eeb4fc3c24f0eb31ab8f"
+          ]
         },
         {
           "id": "68f8bac80d780029e9a1e4bb",
@@ -14093,7 +17546,25 @@
           "description": "Obtain the diagram of the electrical panels",
           "sourceQuestId": "67bdf8c066ca1d79a202463a",
           "endingId": "68a6e8f1a7455e5e23099ad8",
-          "parentObjectiveId": "68f7eadf2379685b4546303d"
+          "parentObjectiveId": "68f7eadf2379685b4546303d",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "65cc8f81a9aac3e77d0cfd3e",
+                "name": "Terminal"
+              },
+              "positions": [
+                {
+                  "x": 177.84808,
+                  "y": -59.524,
+                  "z": 256.54114
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "68f8babc010865c5d0e0ae19"
+          ]
         },
         {
           "id": "68f174e12488a7ab54dedeb7",
@@ -14163,7 +17634,6 @@
       "referenceCoverage": {
         "referencedSubquests": 38,
         "resolvedSubquests": 22,
-        "missingObjectiveTexts": 2,
         "partial": true
       },
       "autoStart": false,
@@ -14208,7 +17678,22 @@
           "id": "69aaf8f00bd9f1f0803617c6",
           "type": "main",
           "description": "Locate and obtain the Paradigm Shipping documentation",
-          "sourceQuestId": "69aaecdf174ff467ef0acc38"
+          "sourceQuestId": "69aaecdf174ff467ef0acc38",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e4dad2720bb55b8b4567",
+                "name": "Lighthouse"
+              },
+              "positions": [
+                {
+                  "x": 35.6381,
+                  "y": 12.847803,
+                  "z": -846.05145
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "69aaf0bd45c4183bf79bcb31",
@@ -14239,7 +17724,47 @@
           "type": "optional",
           "description": "Locate and obtain the AMG-10 fluid on Reserve",
           "sourceQuestId": "69b2b0cc0a7db6b331031267",
-          "parentObjectiveId": "69b2b143b6449f7050b302ed"
+          "parentObjectiveId": "69b2b143b6449f7050b302ed",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "5704e5fad2720bc05b8b4567",
+                "name": "Reserve"
+              },
+              "positions": [
+                {
+                  "x": -163.518,
+                  "y": -9.223,
+                  "z": -15.284973
+                },
+                {
+                  "x": -136.84998,
+                  "y": -9.145,
+                  "z": -22.442993
+                },
+                {
+                  "x": -133.02002,
+                  "y": -9.038,
+                  "z": -29.815002
+                },
+                {
+                  "x": -128.508,
+                  "y": -4.945,
+                  "z": 26.114014
+                },
+                {
+                  "x": -124.25568,
+                  "y": -4.5758,
+                  "z": 35.271698
+                },
+                {
+                  "x": -116.82703,
+                  "y": -6.923,
+                  "z": 47.955994
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "69b2b143b6449f7050b302ed",
@@ -14262,7 +17787,7 @@
         {
           "id": "69b2d6f684c22c8abf711981",
           "type": "optional",
-          "description": "Eliminate any target at the smugglers' territories",
+          "description": "Eliminate any 10 targets at the smugglers' territories",
           "sourceQuestId": "69b2c6beb8ae58006c084f73"
         },
         {
@@ -14318,7 +17843,7 @@
         {
           "id": "69e787cf1a8e0d067c803580",
           "type": "optional",
-          "description": "Bring Euros to pay for the evacuation from the icebreaker",
+          "description": "Bring 2,500 EUR for the icebreaker evacuation objective",
           "sourceQuestId": "69ba8cd91c440c14bb09a955",
           "parentObjectiveId": "69ba8d651b499fbada0cd5ae"
         },
@@ -14390,7 +17915,25 @@
           "type": "optional",
           "description": "Inspect the crew living quarters in the icebreaker superstructure",
           "sourceQuestId": "69baaaae8f45d6b3fa020ade",
-          "parentObjectiveId": "69bab59e8e59c8f34c271c22"
+          "parentObjectiveId": "69bab59e8e59c8f34c271c22",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "69af492a4819ea4ba10a69c5",
+                "name": "Icebreaker"
+              },
+              "positions": [
+                {
+                  "x": -10.963701,
+                  "y": 27.3713,
+                  "z": 29.156105
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "69bab59e8e59c8f34c271c22"
+          ]
         },
         {
           "id": "69bab5d9a808cc922348458b",
@@ -14414,7 +17957,7 @@
         {
           "id": "69e788a5aa6ebbdbf9fad1ef",
           "type": "optional",
-          "description": "Bring Euros to pay for the evacuation from the icebreaker",
+          "description": "Bring 2,500 EUR for the icebreaker evacuation objective",
           "sourceQuestId": "69baaaae8f45d6b3fa020ade",
           "parentObjectiveId": "69baae00923698875e7b2941"
         },
@@ -14541,19 +18084,73 @@
           "id": "69bc102d23d5c5d97d6bdf42",
           "type": "main",
           "description": "Search the servers in compartment C-1",
-          "sourceQuestId": "69bbfae89ce356593c0e2f35"
+          "sourceQuestId": "69bbfae89ce356593c0e2f35",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "69af492a4819ea4ba10a69c5",
+                "name": "Icebreaker"
+              },
+              "positions": [
+                {
+                  "x": -4.012201,
+                  "y": 34.8468,
+                  "z": 30.685802
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "69bbfe405997a15939caf7c4"
+          ]
         },
         {
           "id": "69bc101598f575dac79155a7",
           "type": "main",
           "description": "Search the area near the workstation in compartment C-1",
-          "sourceQuestId": "69bbfae89ce356593c0e2f35"
+          "sourceQuestId": "69bbfae89ce356593c0e2f35",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "69af492a4819ea4ba10a69c5",
+                "name": "Icebreaker"
+              },
+              "positions": [
+                {
+                  "x": -1.1245004,
+                  "y": 35.0498,
+                  "z": 29.427105
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "69bbfe405997a15939caf7c4"
+          ]
         },
         {
           "id": "69bc101d3367f489d59e77ca",
           "type": "main",
           "description": "Search the shelves in compartment C-1",
-          "sourceQuestId": "69bbfae89ce356593c0e2f35"
+          "sourceQuestId": "69bbfae89ce356593c0e2f35",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "69af492a4819ea4ba10a69c5",
+                "name": "Icebreaker"
+              },
+              "positions": [
+                {
+                  "x": -3.0112014,
+                  "y": 35.4981,
+                  "z": 31.055103
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "69bbfe405997a15939caf7c4"
+          ]
         },
         {
           "id": "69bc0b6069651f9af0993d2c",
@@ -14571,7 +18168,7 @@
         {
           "id": "69e78b1409ffeb5a0cbffff3",
           "type": "optional",
-          "description": "Bring Euros to pay for the evacuation from the icebreaker",
+          "description": "Bring 2,500 EUR for the icebreaker evacuation objective",
           "sourceQuestId": "69bbfae89ce356593c0e2f35",
           "parentObjectiveId": "69bbfae89ce356593c0e2f39"
         },
@@ -14592,18 +18189,36 @@
           "id": "69ea74c990de7d2e5eb02907",
           "type": "main",
           "description": "Inspect the upper decks of the icebreaker superstructure",
-          "sourceQuestId": "69bbfae89ce356593c0e2f35"
+          "sourceQuestId": "69bbfae89ce356593c0e2f35",
+          "possibleLocations": [
+            {
+              "map": {
+                "id": "69af492a4819ea4ba10a69c5",
+                "name": "Icebreaker"
+              },
+              "positions": [
+                {
+                  "x": -5.466201,
+                  "y": 35.8065,
+                  "z": 29.636604
+                }
+              ]
+            }
+          ],
+          "visibilityConditionIds": [
+            "69bbfd1f4a8e7c1bc4896ea2"
+          ]
         },
         {
           "id": "69bc1365df7ea56ae5b7ec73",
           "type": "main",
-          "description": "Find the item in raid: Ultralink satellite communication module",
+          "description": "Find 3 Ultralink satellite communication modules in raid",
           "sourceQuestId": "69bc1265402142259105e144"
         },
         {
           "id": "69bc1373ceb4678a2e393625",
           "type": "main",
-          "description": "Hand over the Ultralink satellite modules to Mechanic",
+          "description": "Hand over 3 Ultralink satellite communication modules found in raid to Mechanic",
           "sourceQuestId": "69bc1265402142259105e144"
         },
         {
@@ -14645,14 +18260,14 @@
         {
           "id": "69c15a0fb61d78c89b5fe307",
           "type": "optional",
-          "description": "Obtain respirators for the BTR driver",
+          "description": "Obtain 5 respirators for the BTR driver",
           "sourceQuestId": "69c151fd9c9149a8dd01a29a",
           "parentObjectiveId": "69c159ad1ba493f9f60a66fb"
         },
         {
           "id": "69c15642d2d74180f90e78bb",
           "type": "main",
-          "description": "Eliminate any target on the icebreaker",
+          "description": "Eliminate any 20 targets on the icebreaker",
           "sourceQuestId": "69c151fd9c9149a8dd01a29a"
         },
         {
@@ -14671,20 +18286,20 @@
         {
           "id": "69c159ef9fa4c0e8f7d74a8e",
           "type": "optional",
-          "description": "Obtain class 5+ ballistic plates",
+          "description": "Obtain 2 class 5+ ballistic plates for the BTR driver",
           "sourceQuestId": "69c151fd9c9149a8dd01a29a",
           "parentObjectiveId": "69c158cd9e33113cb865839b"
         },
         {
           "id": "69c158cd9e33113cb865839b",
           "type": "main",
-          "description": "Hand over class 5 or higher ballistic plates to the BTR driver",
+          "description": "Hand over 2 class 5+ ballistic plates to the BTR driver",
           "sourceQuestId": "69c151fd9c9149a8dd01a29a"
         },
         {
           "id": "69c159ad1ba493f9f60a66fb",
           "type": "main",
-          "description": "Hand over the respirators to the BTR driver",
+          "description": "Hand over 5 respirators to the BTR driver",
           "sourceQuestId": "69c151fd9c9149a8dd01a29a"
         },
         {
@@ -14721,16 +18336,115 @@
     "schemaVersion": 1,
     "modes": {
       "regular": {
-        "tasks": {},
-        "objectives": {}
+        "tasks": {
+          "placeholder_honest_review": "6a764077161e4b45b101566e"
+        },
+        "objectives": {
+          "placeholder_honest_review_obj01": {
+            "id": "6a7640eeb85e5647f3dac115",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj02": {
+            "id": "6a76410f25ea8c8932a05eed",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj03": {
+            "id": "6a764120b9eb5ecab9aec9de",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj04": {
+            "id": "6a859783f08a23e0f6b74c8d",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj05": {
+            "id": "6ab4e58f00619535bdfb9623",
+            "taskId": "6a764077161e4b45b101566e"
+          }
+        }
       },
       "pve": {
-        "tasks": {},
-        "objectives": {}
+        "tasks": {
+          "placeholder_honest_review": "6a764077161e4b45b101566e",
+          "placeholder_i_m_something_of_a_btr_myself": "6a76457a80a94c0cbf0b07ae",
+          "placeholder_pay_the_fare": "6a8b8266f47489e5720a63b7"
+        },
+        "objectives": {
+          "placeholder_honest_review_obj01": {
+            "id": "6a7640eeb85e5647f3dac115",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj02": {
+            "id": "6a76410f25ea8c8932a05eed",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj03": {
+            "id": "6a764120b9eb5ecab9aec9de",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj04": {
+            "id": "6a859783f08a23e0f6b74c8d",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj05": {
+            "id": "6ab4e58f00619535bdfb9623",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_i_m_something_of_a_btr_myself_obj01": {
+            "id": "6a76457a80a94c0cbf0b07b4",
+            "taskId": "6a76457a80a94c0cbf0b07ae"
+          },
+          "placeholder_pay_the_fare_obj01": {
+            "id": "6a8b85fd472a1ffa20ebc8ad",
+            "taskId": "6a8b8266f47489e5720a63b7"
+          },
+          "placeholder_pay_the_fare_obj02": {
+            "id": "6a8b86196df2936915f4992e",
+            "taskId": "6a8b8266f47489e5720a63b7"
+          },
+          "placeholder_pay_the_fare_obj03": {
+            "id": "6a8b86294804952e81f08998",
+            "taskId": "6a8b8266f47489e5720a63b7"
+          },
+          "placeholder_pay_the_fare_obj04": {
+            "id": "6a8b8645c56d6577d750b694",
+            "taskId": "6a8b8266f47489e5720a63b7"
+          },
+          "placeholder_pay_the_fare_obj05": {
+            "id": "6a8b868a95645f8bdf3cb6dc",
+            "taskId": "6a8b8266f47489e5720a63b7"
+          },
+          "placeholder_pay_the_fare_obj06": {
+            "id": "6a8b86a07a27f565f8332f4d",
+            "taskId": "6a8b8266f47489e5720a63b7"
+          }
+        }
       },
       "pvp-season": {
-        "tasks": {},
-        "objectives": {}
+        "tasks": {
+          "placeholder_honest_review": "6a764077161e4b45b101566e"
+        },
+        "objectives": {
+          "placeholder_honest_review_obj01": {
+            "id": "6a7640eeb85e5647f3dac115",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj02": {
+            "id": "6a76410f25ea8c8932a05eed",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj03": {
+            "id": "6a764120b9eb5ecab9aec9de",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj04": {
+            "id": "6a859783f08a23e0f6b74c8d",
+            "taskId": "6a764077161e4b45b101566e"
+          },
+          "placeholder_honest_review_obj05": {
+            "id": "6ab4e58f00619535bdfb9623",
+            "taskId": "6a764077161e4b45b101566e"
+          }
+        }
       }
     }
   },
@@ -15407,8 +19121,8 @@
       "taskRequirements": [
         {
           "task": {
-            "id": "625d7005a4eb80027c4f2e09",
-            "name": "Knock-Knock"
+            "id": "placeholder_to_the_light_the_other_side",
+            "name": "To the Light - The Other Side"
           },
           "status": [
             "complete"
@@ -17685,170 +21399,6 @@
         ]
       }
     },
-    "6aba40a15ef26da1360746b8": {
-      "id": "6aba40a15ef26da1360746b8",
-      "name": "Halloween: Rumors",
-      "normalizedName": "halloween-rumors",
-      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Halloween:_Rumors",
-      "trader": {
-        "id": "58330581ace78e27b8b10cee",
-        "name": "Skier"
-      },
-      "map": {
-        "id": "6a8dd1325e15a5ea2e010820",
-        "name": "Infected Factory"
-      },
-      "minPlayerLevel": 1,
-      "kappaRequired": false,
-      "lightkeeperRequired": false,
-      "factionName": "Any",
-      "experience": 26000,
-      "taskRequirements": [],
-      "objectives": [
-        {
-          "id": "6aba42ae69be4c987df71326",
-          "description": "Visit the Infected Factory",
-          "type": "visit",
-          "maps": [
-            {
-              "id": "6a8dd1325e15a5ea2e010820",
-              "name": "Infected Factory"
-            }
-          ],
-          "optional": false
-        },
-        {
-          "id": "6aba42cb7c802e27296e2815",
-          "description": "Eliminate the infected on Infected Factory",
-          "type": "shoot",
-          "maps": [
-            {
-              "id": "6a8dd1325e15a5ea2e010820",
-              "name": "Infected Factory"
-            }
-          ],
-          "optional": false,
-          "count": 10,
-          "shotType": "kill",
-          "targetNames": [
-            "Infected"
-          ]
-        }
-      ],
-      "finishRewards": {
-        "items": [
-          {
-            "count": 1800,
-            "item": {
-              "id": "569668774bdc2da2298b4568",
-              "name": "Euros",
-              "shortName": "EUR"
-            }
-          },
-          {
-            "count": 1,
-            "item": {
-              "id": "67124dcfa3541f2a1f0e788b",
-              "name": "MPS Auto Assault-12 Gen 2 12ga automatic shotgun",
-              "shortName": "AA-12 Gen 2"
-            }
-          },
-          {
-            "count": 3,
-            "item": {
-              "id": "6709133fa532466d5403fb7c",
-              "name": "AA-12 12ga 20-round drum magazine",
-              "shortName": "AA-12"
-            }
-          },
-          {
-            "count": 4,
-            "item": {
-              "id": "6570247ebfc87b3a34093229",
-              "name": "12/70 SuperFormance HP slug ammo pack (25 pcs)",
-              "shortName": "SFormance"
-            }
-          }
-        ]
-      }
-    },
-    "placeholder_honest_review": {
-      "id": "placeholder_honest_review",
-      "name": "Honest Review",
-      "normalizedName": "honest-review",
-      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Honest_Review",
-      "trader": {
-        "id": "656f0f98d80a697f855d34b1",
-        "name": "BTR Driver"
-      },
-      "map": {
-        "id": "5704e4dad2720bb55b8b4567",
-        "name": "Lighthouse"
-      },
-      "experience": 15000,
-      "kappaRequired": false,
-      "factionName": "Any",
-      "availableDelaySecondsMin": 15,
-      "availableDelaySecondsMax": 15,
-      "objectives": [
-        {
-          "id": "placeholder_honest_review_obj01",
-          "description": "Scout the intersection at the village on Lighthouse",
-          "type": "visit",
-          "maps": [
-            {
-              "id": "5704e4dad2720bb55b8b4567",
-              "name": "Lighthouse"
-            }
-          ],
-          "optional": false
-        },
-        {
-          "id": "placeholder_honest_review_obj02",
-          "description": "Scout the UN checkpoint at the main road on Lighthouse",
-          "type": "visit",
-          "maps": [
-            {
-              "id": "5704e4dad2720bb55b8b4567",
-              "name": "Lighthouse"
-            }
-          ],
-          "optional": false
-        },
-        {
-          "id": "placeholder_honest_review_obj03",
-          "description": "Scout the parking between the two main buildings at the water treatment plant on Lighthouse",
-          "type": "visit",
-          "maps": [
-            {
-              "id": "5704e4dad2720bb55b8b4567",
-              "name": "Lighthouse"
-            }
-          ],
-          "optional": false
-        },
-        {
-          "id": "placeholder_honest_review_obj05",
-          "description": "Return to the Hideout",
-          "type": "extract",
-          "exitStatus": [
-            "Survived",
-            "Runner",
-            "Killed",
-            "MissingInAction",
-            "Left"
-          ],
-          "optional": false,
-          "count": 1
-        },
-        {
-          "id": "placeholder_honest_review_obj04",
-          "description": "Share your feedback with the BTR Driver",
-          "type": "globalVariable",
-          "optional": false
-        }
-      ]
-    },
     "placeholder_i_m_something_of_a_btr_myself": {
       "id": "placeholder_i_m_something_of_a_btr_myself",
       "name": "I'm Something of a BTR Myself",
@@ -17868,7 +21418,7 @@
       "taskRequirements": [
         {
           "task": {
-            "id": "placeholder_honest_review",
+            "id": "6a764077161e4b45b101566e",
             "name": "Honest Review"
           },
           "status": [
@@ -18082,7 +21632,7 @@
       "objectives": [
         {
           "id": "placeholder_to_the_light_a_time_to_gather_stones_obj01",
-          "description": "Hand over 3 found in raid PMC dogtags (Level 30 or higher)",
+          "description": "Hand over 2 found in raid PMC dogtags (Level 30 or higher)",
           "type": "giveItem",
           "items": [
             {
@@ -18313,7 +21863,7 @@
           "dogTagLevel": 30,
           "optional": false,
           "foundInRaid": true,
-          "count": 3
+          "count": 2
         }
       ]
     },
@@ -18963,17 +22513,25 @@
   "traderTaskGroups": {
     "regular": {
       "69c277f3ea6da9c23e07f8d2": 0,
+      "6744a728352b4da8e003eda9": 0,
       "673f629c5b555b53460cf827": 0,
+      "6744aca8d3346c216702c583": 0,
       "69c2a2d004de49c8f0055a3d": 0,
+      "6a764077161e4b45b101566e": 0,
       "673f4e956f1b89c7bc0f56ef": 0,
       "673f5a4976553f78350bdac1": 0,
       "673f6027352b4da8e00322d2": 0,
       "6740a02a69a58fceba0ff399": 0,
+      "6744ab1def61d56e020b5c56": 0,
       "69c27158e350f01390049e77": 0,
       "67a096ed77dd677f600804ba": 0,
       "673f2cd5d3346c2167020484": 0,
       "69c26c07683c9831020018c7": 0,
       "6745fcded0fbbc74ca0f721d": 0,
+      "6744af0969a58fceba101fed": 0,
+      "6745cbee909d2013670a4a55": 0,
+      "66058ccbc7f3584787181478": 0,
+      "66058ccf06ef1d50a60c1f48": 0,
       "5c51aac186f77432ea65c552": 0,
       "6672d9def1c88688a707d042": 0,
       "66631489acf8442f8b05319f": 0,
@@ -18984,6 +22542,8 @@
       "66631493312343839d032d22": 0,
       "60effd818b669d08a35bfad5": 0,
       "63a511ea30d85e10e375b045": 0,
+      "6391372c8ba6894d155e77d7": 0,
+      "64ee99639878a0569d6ec8c9": 0,
       "5d25e2d886f77442734d335e": 0,
       "5d25d2c186f77443e35162e5": 0,
       "5d25e29d86f7740a22516326": 0,
@@ -19040,9 +22600,19 @@
       "6a4532e48e82d8ffea0c3eae": 4,
       "60e71e8ed54b755a3b53eb67": 4,
       "5edab4b1218d181e29451435": 4,
+      "639670029113f06a7c3b2377": 0,
       "63966faeea19ac7ed845db2c": 0,
+      "67a09761e720611a6a01f288": 0,
+      "6396701b9113f06a7c3b2379": 0,
       "63966fbeea19ac7ed845db2e": 0,
       "673f61a066e6a521aa04b62b": 0,
+      "63966fd9ea19ac7ed845db30": 0,
+      "63966ff54c3ef01b6f3ffad8": 0,
+      "63966fe7ea74a47c2d3fc0e6": 0,
+      "6745fdddd3346c216702e0bf": 0,
+      "63966fccac6f8f3c677b9d89": 0,
+      "6396700fea19ac7ed845db32": 0,
+      "63967028c4a91c5cb76abd81": 0,
       "6752f6d83038f7df520c83e8": 0,
       "666314b8312343839d032d24": 0,
       "625d6ffcaa168e51321d69d7": 0,
@@ -19087,6 +22657,7 @@
       "60e71d6d7fcf9c556f325055": 1,
       "669fa39b91b0a8c9680fc467": 2,
       "5f04886a3937dc337a6b8238": 2,
+      "65733403eefc2c312a759ddb": 2,
       "5ae3267986f7742a413592fe": 2,
       "639872f9decada40426d3447": 2,
       "5ac3467986f7741d6224abc2": 2,
@@ -19119,6 +22690,7 @@
       "6942b44f891369fc790e385a": 4,
       "5c0bde0986f77479cf22c2f8": 4,
       "67a09724972c11a3f5077324": 0,
+      "6a764462e432ba0a190a7fe9": 0,
       "5a27bb8386f7741c770d2d0a": 0,
       "5a27bbf886f774333a418eeb": 0,
       "5a27bc1586f7741f6d40fa2f": 0,
@@ -19164,9 +22736,12 @@
       "60e71ccb5688f6424c7bfec4": 4,
       "63a9b229813bba58a50c9ee5": 4,
       "597a171586f77405ba6887d3": 0,
+      "6740a15566e6a521aa051b15": 0,
+      "6740a2c17e3818d5bb0648b6": 0,
       "666314b0acf8442f8b0531a1": 0,
       "666314b2a9290f9e0806cca3": 0,
       "673f348dd3346c21670217e7": 0,
+      "6740a3f4eca8acb2d2055159": 0,
       "666314b4d7f171c4c20226c3": 0,
       "666314bafd5ca9577902e03a": 0,
       "59c512ad86f7741f0d09de9b": 0,
@@ -19192,6 +22767,7 @@
       "59674eb386f774539f14813a": 2,
       "64e7b9bffd30422ed03dad38": 2,
       "64f5aac4b63b74469b6c14c2": 2,
+      "639136d68ba6894d155e77cf": 2,
       "5c0d190cd09282029f5390d8": 2,
       "59675d6c86f7740a842fc482": 2,
       "64f5deac39e45b527a7c4232": 2,
@@ -19205,6 +22781,7 @@
       "669fa3a40c828825de06d6a1": 3,
       "59ca1a6286f774509a270942": 3,
       "60896bca6ee58f38c417d4f2": 3,
+      "6179b5b06e9dd54ac275e409": 3,
       "626bd75c71bd851e971b82a5": 3,
       "66ab970848ddbe9d4a0c49a8": 3,
       "5ede55112c95834b583f052a": 3,
@@ -19218,12 +22795,17 @@
       "67b45467814ab0ffa000c7e7": 4,
       "675c1ff1a757ddd00404f0aa": 4,
       "6740b60c60a98cad1b0e0aa0": 0,
+      "6a959d33b9b22567ed0d0a4e": 0,
       "6663149f1d3ec95634095e75": 0,
       "666314a31cd52e3d040a2e76": 0,
       "66151401efb0539ae10875ae": 0,
+      "6613f3007f6666d56807c929": 0,
       "6615141bfda04449120269a7": 0,
+      "6613f307fca4f2f386029409": 0,
       "666314c5a9290f9e0806cca5": 0,
       "6761ff17cdc36bd66102e9d0": 0,
+      "6761f28a022f60bb320f3e95": 0,
+      "666314a50aa5c7436c00908a": 0,
       "67a0967c003a9986cb0f5ac1": 0,
       "5ae4495086f77443c122bc40": 0,
       "5ae4497b86f7744cf402ed00": 0,
@@ -19231,7 +22813,9 @@
       "5ae4496986f774459e77beb6": 0,
       "666314a1920800278d0f6746": 0,
       "5e383a6386f77465910ce1f3": 0,
+      "5e381b0286f77420e3417a74": 0,
       "5e4d515e86f77438b2195244": 0,
+      "5e4d4ac186f774264f758336": 0,
       "6663149cfd5ca9577902e037": 0,
       "67d03be712fb5f8fd2096332": 0,
       "5ae4493d86f7744b8e15aa8f": 1,
@@ -19254,17 +22838,22 @@
       "5ae449d986f774453a54a7e1": 2,
       "5ae4498786f7744bde357695": 2,
       "608974d01a66564e74191fc0": 3,
+      "6a7af2e48fddc3979d0510b8": 3,
       "639135bbc115f907b14700a6": 3,
       "60e71dc67fcf9c556f325056": 3,
       "66aa61663aa37705c5024277": 3,
       "5b47891f86f7744d1b23c571": 3,
       "608974af4b05530f55550c21": 3,
       "5c112d7e86f7740d6f647486": 3,
+      "6a7b0df31ea00c9a980e2742": 3,
       "5c1141f386f77430ff393792": 4,
+      "66058ccde8e4f17985230807": 0,
       "697877e0c639962b2e0cf24f": 0,
       "66058cb7c7f3584787181476": 0,
       "66058cb9e8e4f17985230805": 0,
       "66058cbd9f59e625462acc8e": 0,
+      "66058cbf2f19c31a5a1337ec": 0,
+      "66058cd19f59e625462acc90": 0,
       "66058cb5ae4719735349b9e8": 0,
       "697895b6c639962b2e0cf268": 0,
       "69788c2bac719606e40b4e77": 0,
@@ -19277,10 +22866,13 @@
       "66058cc72cee99303f1ba069": 0,
       "66058cc9ae4719735349b9ea": 0,
       "69789418b2187365e70bb947": 0,
+      "6a763df2161e4b45b1015663": 0,
       "5979f9ba86f7740f6c3fe9f2": 0,
       "597a0b2986f77426d66c0633": 0,
       "597a0e5786f77426d66c0636": 0,
       "597a0f5686f774273b74f676": 0,
+      "67460662d0fbbc74ca0f7229": 0,
+      "67af4c1d8c9482eca103e477": 0,
       "671a59e43d73dac1360765cc": 0,
       "66058cb22cee99303f1ba067": 0,
       "68400926706e0a55e90b0007": 0,
@@ -19295,10 +22887,15 @@
       "67af4c1405c58dc6f7056667": 0,
       "666314c3acf8442f8b0531a3": 0,
       "674600a366e6a521aa05eb66": 0,
+      "6a763f35ce9a947b4d0918b6": 0,
       "666314bf1cd52e3d040a2e78": 0,
       "6745fae369a58fceba10343d": 0,
       "665eec1f5e47a79f8605565a": 0,
       "665eec4a4dfc83b0ed0a9dca": 0,
+      "67af4c1cc0e59d55e2010b97": 0,
+      "67af4c1991ee75c6d7060a16": 0,
+      "67af4c1a6c3ebfd8e6034916": 0,
+      "67af4c169d95ad16e004fd86": 0,
       "657315e270bb0b8dba00cc48": 1,
       "5979eee086f774311955e614": 1,
       "5b47926a86f7747ccc057c15": 1,
@@ -19327,6 +22924,7 @@
       "6572e876dc0d635f633a5714": 3,
       "5edabd13218d181e29451442": 3,
       "6089743983426423753cd58a": 3,
+      "6a7aef2360157cb5e3029a5f": 3,
       "626bd75d5bef5d7d590bd415": 3,
       "5c0bbaa886f7746941031d82": 4,
       "6764174c86addd02bc033d68": 4,
@@ -19369,6 +22967,7 @@
       "5edab736cc183c769d778bc2": 3,
       "60896e28e4a85c72ef3fa301": 3,
       "626bd75b05f287031503c7f6": 3,
+      "6a7ae35b2dbf91eb050af95a": 3,
       "6179afd0bca27a099552e040": 3,
       "6179ad56c760af5ad2053587": 3,
       "5edaba7c0c502106f869bc02": 3,
@@ -19378,17 +22977,24 @@
     },
     "pve": {
       "69c277f3ea6da9c23e07f8d2": 0,
+      "6744a728352b4da8e003eda9": 0,
       "673f629c5b555b53460cf827": 0,
+      "6744aca8d3346c216702c583": 0,
       "69c2a2d004de49c8f0055a3d": 0,
+      "6a764077161e4b45b101566e": 0,
       "673f4e956f1b89c7bc0f56ef": 0,
       "673f5a4976553f78350bdac1": 0,
+      "6a76457a80a94c0cbf0b07ae": 0,
       "673f6027352b4da8e00322d2": 0,
       "6740a02a69a58fceba0ff399": 0,
+      "6744ab1def61d56e020b5c56": 0,
       "69c27158e350f01390049e77": 0,
       "67a096ed77dd677f600804ba": 0,
       "673f2cd5d3346c2167020484": 0,
       "69c26c07683c9831020018c7": 0,
       "6745fcded0fbbc74ca0f721d": 0,
+      "6744af0969a58fceba101fed": 0,
+      "6745cbee909d2013670a4a55": 0,
       "6834233fecd5cf3a440d855b": 0,
       "683425dd8f5b18d29a05d9d1": 0,
       "5c51aac186f77432ea65c552": 0,
@@ -19401,6 +23007,9 @@
       "66631493312343839d032d22": 0,
       "60effd818b669d08a35bfad5": 0,
       "63a511ea30d85e10e375b045": 0,
+      "6391372c8ba6894d155e77d7": 0,
+      "64ee99639878a0569d6ec8c9": 0,
+      "6a76466e752258ce02073d07": 0,
       "5d25e2d886f77442734d335e": 0,
       "5d25d2c186f77443e35162e5": 0,
       "5d25e29d86f7740a22516326": 0,
@@ -19457,10 +23066,21 @@
       "6a4532e48e82d8ffea0c3eae": 4,
       "60e71e8ed54b755a3b53eb67": 4,
       "5edab4b1218d181e29451435": 4,
+      "639670029113f06a7c3b2377": 0,
       "63966faeea19ac7ed845db2c": 0,
+      "67a09761e720611a6a01f288": 0,
+      "6396701b9113f06a7c3b2379": 0,
       "63966fbeea19ac7ed845db2e": 0,
       "673f61a066e6a521aa04b62b": 0,
+      "6a885ad91006f9d30a0ed61b": 0,
       "683427418f5b18d29a05d9e3": 0,
+      "63966fd9ea19ac7ed845db30": 0,
+      "63966ff54c3ef01b6f3ffad8": 0,
+      "63966fe7ea74a47c2d3fc0e6": 0,
+      "6745fdddd3346c216702e0bf": 0,
+      "63966fccac6f8f3c677b9d89": 0,
+      "6396700fea19ac7ed845db32": 0,
+      "63967028c4a91c5cb76abd81": 0,
       "6752f6d83038f7df520c83e8": 0,
       "666314b8312343839d032d24": 0,
       "625d6ffcaa168e51321d69d7": 0,
@@ -19505,6 +23125,7 @@
       "60e71d6d7fcf9c556f325055": 1,
       "669fa39b91b0a8c9680fc467": 2,
       "5f04886a3937dc337a6b8238": 2,
+      "65733403eefc2c312a759ddb": 2,
       "5ae3267986f7742a413592fe": 2,
       "639872f9decada40426d3447": 2,
       "5ac3467986f7741d6224abc2": 2,
@@ -19537,6 +23158,7 @@
       "6942b44f891369fc790e385a": 4,
       "5c0bde0986f77479cf22c2f8": 4,
       "67a09724972c11a3f5077324": 0,
+      "6a764462e432ba0a190a7fe9": 0,
       "5a27bb8386f7741c770d2d0a": 0,
       "5a27bbf886f774333a418eeb": 0,
       "5a27bc1586f7741f6d40fa2f": 0,
@@ -19582,9 +23204,12 @@
       "60e71ccb5688f6424c7bfec4": 4,
       "63a9b229813bba58a50c9ee5": 4,
       "597a171586f77405ba6887d3": 0,
+      "6740a15566e6a521aa051b15": 0,
+      "6740a2c17e3818d5bb0648b6": 0,
       "666314b0acf8442f8b0531a1": 0,
       "666314b2a9290f9e0806cca3": 0,
       "673f348dd3346c21670217e7": 0,
+      "6740a3f4eca8acb2d2055159": 0,
       "666314b4d7f171c4c20226c3": 0,
       "666314bafd5ca9577902e03a": 0,
       "59c512ad86f7741f0d09de9b": 0,
@@ -19610,6 +23235,7 @@
       "59674eb386f774539f14813a": 2,
       "64e7b9bffd30422ed03dad38": 2,
       "64f5aac4b63b74469b6c14c2": 2,
+      "639136d68ba6894d155e77cf": 2,
       "5c0d190cd09282029f5390d8": 2,
       "59675d6c86f7740a842fc482": 2,
       "64f5deac39e45b527a7c4232": 2,
@@ -19623,6 +23249,7 @@
       "669fa3a40c828825de06d6a1": 3,
       "59ca1a6286f774509a270942": 3,
       "60896bca6ee58f38c417d4f2": 3,
+      "6179b5b06e9dd54ac275e409": 3,
       "626bd75c71bd851e971b82a5": 3,
       "66ab970848ddbe9d4a0c49a8": 3,
       "5ede55112c95834b583f052a": 3,
@@ -19636,11 +23263,16 @@
       "67b45467814ab0ffa000c7e7": 4,
       "675c1ff1a757ddd00404f0aa": 4,
       "6740b60c60a98cad1b0e0aa0": 0,
+      "6a959d33b9b22567ed0d0a4e": 0,
       "6663149f1d3ec95634095e75": 0,
       "666314a31cd52e3d040a2e76": 0,
       "66151401efb0539ae10875ae": 0,
+      "6613f3007f6666d56807c929": 0,
       "6615141bfda04449120269a7": 0,
+      "6613f307fca4f2f386029409": 0,
       "666314c5a9290f9e0806cca5": 0,
+      "666314a50aa5c7436c00908a": 0,
+      "6a8b8266f47489e5720a63b7": 0,
       "67a0967c003a9986cb0f5ac1": 0,
       "5ae4495086f77443c122bc40": 0,
       "5ae4497b86f7744cf402ed00": 0,
@@ -19648,7 +23280,9 @@
       "5ae4496986f774459e77beb6": 0,
       "666314a1920800278d0f6746": 0,
       "5e383a6386f77465910ce1f3": 0,
+      "5e381b0286f77420e3417a74": 0,
       "5e4d515e86f77438b2195244": 0,
+      "5e4d4ac186f774264f758336": 0,
       "6663149cfd5ca9577902e037": 0,
       "67d03be712fb5f8fd2096332": 0,
       "5ae4493d86f7744b8e15aa8f": 1,
@@ -19671,12 +23305,14 @@
       "5ae449d986f774453a54a7e1": 2,
       "5ae4498786f7744bde357695": 2,
       "608974d01a66564e74191fc0": 3,
+      "6a7af2e48fddc3979d0510b8": 3,
       "639135bbc115f907b14700a6": 3,
       "60e71dc67fcf9c556f325056": 3,
       "66aa61663aa37705c5024277": 3,
       "5b47891f86f7744d1b23c571": 3,
       "608974af4b05530f55550c21": 3,
       "5c112d7e86f7740d6f647486": 3,
+      "6a7b0df31ea00c9a980e2742": 3,
       "5c1141f386f77430ff393792": 4,
       "68342446a8d674b5740b31fc": 0,
       "697878057aa1273126030fb0": 0,
@@ -19697,10 +23333,13 @@
       "683421515619c8e2a9031511": 0,
       "68342265a8d674b5740b31f0": 0,
       "697895277d31587eab080266": 0,
+      "6a763df2161e4b45b1015663": 0,
       "5979f9ba86f7740f6c3fe9f2": 0,
       "597a0b2986f77426d66c0633": 0,
       "597a0e5786f77426d66c0636": 0,
       "597a0f5686f774273b74f676": 0,
+      "67460662d0fbbc74ca0f7229": 0,
+      "67af4c1d8c9482eca103e477": 0,
       "671a59e43d73dac1360765cc": 0,
       "6834145ebc1f443d7603c8a7": 0,
       "68400926706e0a55e90b0007": 0,
@@ -19715,10 +23354,15 @@
       "67af4c1405c58dc6f7056667": 0,
       "666314c3acf8442f8b0531a3": 0,
       "674600a366e6a521aa05eb66": 0,
+      "6a763f35ce9a947b4d0918b6": 0,
       "666314bf1cd52e3d040a2e78": 0,
       "6745fae369a58fceba10343d": 0,
       "665eec1f5e47a79f8605565a": 0,
       "665eec4a4dfc83b0ed0a9dca": 0,
+      "67af4c1cc0e59d55e2010b97": 0,
+      "67af4c1991ee75c6d7060a16": 0,
+      "67af4c1a6c3ebfd8e6034916": 0,
+      "67af4c169d95ad16e004fd86": 0,
       "657315e270bb0b8dba00cc48": 1,
       "5979eee086f774311955e614": 1,
       "5b47926a86f7747ccc057c15": 1,
@@ -19747,6 +23391,7 @@
       "6572e876dc0d635f633a5714": 3,
       "5edabd13218d181e29451442": 3,
       "6089743983426423753cd58a": 3,
+      "6a7aef2360157cb5e3029a5f": 3,
       "626bd75d5bef5d7d590bd415": 3,
       "5c0bbaa886f7746941031d82": 4,
       "6764174c86addd02bc033d68": 4,
@@ -19789,6 +23434,7 @@
       "5edab736cc183c769d778bc2": 3,
       "60896e28e4a85c72ef3fa301": 3,
       "626bd75b05f287031503c7f6": 3,
+      "6a7ae35b2dbf91eb050af95a": 3,
       "6179afd0bca27a099552e040": 3,
       "6179ad56c760af5ad2053587": 3,
       "5edaba7c0c502106f869bc02": 3,
@@ -19798,12 +23444,16 @@
     },
     "pvp-season": {
       "69c277f3ea6da9c23e07f8d2": 0,
+      "6744a728352b4da8e003eda9": 0,
       "673f629c5b555b53460cf827": 0,
+      "6744aca8d3346c216702c583": 0,
       "69c2a2d004de49c8f0055a3d": 0,
+      "6a764077161e4b45b101566e": 0,
       "673f4e956f1b89c7bc0f56ef": 0,
       "673f5a4976553f78350bdac1": 0,
       "673f6027352b4da8e00322d2": 0,
       "6740a02a69a58fceba0ff399": 0,
+      "6744ab1def61d56e020b5c56": 0,
       "69c27158e350f01390049e77": 0,
       "67a096ed77dd677f600804ba": 0,
       "673f2cd5d3346c2167020484": 0,
@@ -19819,6 +23469,8 @@
       "66631493312343839d032d22": 0,
       "60effd818b669d08a35bfad5": 0,
       "63a511ea30d85e10e375b045": 0,
+      "6391372c8ba6894d155e77d7": 0,
+      "64ee99639878a0569d6ec8c9": 0,
       "5d25e2d886f77442734d335e": 0,
       "5d25d2c186f77443e35162e5": 0,
       "5d25e29d86f7740a22516326": 0,
@@ -19875,9 +23527,19 @@
       "6a4532e48e82d8ffea0c3eae": 4,
       "60e71e8ed54b755a3b53eb67": 4,
       "5edab4b1218d181e29451435": 4,
+      "639670029113f06a7c3b2377": 0,
       "63966faeea19ac7ed845db2c": 0,
+      "67a09761e720611a6a01f288": 0,
+      "6396701b9113f06a7c3b2379": 0,
       "63966fbeea19ac7ed845db2e": 0,
       "673f61a066e6a521aa04b62b": 0,
+      "63966fd9ea19ac7ed845db30": 0,
+      "63966ff54c3ef01b6f3ffad8": 0,
+      "63966fe7ea74a47c2d3fc0e6": 0,
+      "6745fdddd3346c216702e0bf": 0,
+      "63966fccac6f8f3c677b9d89": 0,
+      "6396700fea19ac7ed845db32": 0,
+      "63967028c4a91c5cb76abd81": 0,
       "6752f6d83038f7df520c83e8": 0,
       "666314b8312343839d032d24": 0,
       "625d6ffcaa168e51321d69d7": 0,
@@ -19922,6 +23584,7 @@
       "60e71d6d7fcf9c556f325055": 1,
       "669fa39b91b0a8c9680fc467": 2,
       "5f04886a3937dc337a6b8238": 2,
+      "65733403eefc2c312a759ddb": 2,
       "5ae3267986f7742a413592fe": 2,
       "639872f9decada40426d3447": 2,
       "5ac3467986f7741d6224abc2": 2,
@@ -19954,6 +23617,7 @@
       "6942b44f891369fc790e385a": 4,
       "5c0bde0986f77479cf22c2f8": 4,
       "67a09724972c11a3f5077324": 0,
+      "6a764462e432ba0a190a7fe9": 0,
       "5a27bb8386f7741c770d2d0a": 0,
       "5a27bbf886f774333a418eeb": 0,
       "5a27bc1586f7741f6d40fa2f": 0,
@@ -19999,9 +23663,12 @@
       "60e71ccb5688f6424c7bfec4": 4,
       "63a9b229813bba58a50c9ee5": 4,
       "597a171586f77405ba6887d3": 0,
+      "6740a15566e6a521aa051b15": 0,
+      "6740a2c17e3818d5bb0648b6": 0,
       "666314b0acf8442f8b0531a1": 0,
       "666314b2a9290f9e0806cca3": 0,
       "673f348dd3346c21670217e7": 0,
+      "6740a3f4eca8acb2d2055159": 0,
       "666314b4d7f171c4c20226c3": 0,
       "666314bafd5ca9577902e03a": 0,
       "59c512ad86f7741f0d09de9b": 0,
@@ -20027,6 +23694,7 @@
       "59674eb386f774539f14813a": 2,
       "64e7b9bffd30422ed03dad38": 2,
       "64f5aac4b63b74469b6c14c2": 2,
+      "639136d68ba6894d155e77cf": 2,
       "5c0d190cd09282029f5390d8": 2,
       "59675d6c86f7740a842fc482": 2,
       "64f5deac39e45b527a7c4232": 2,
@@ -20040,6 +23708,7 @@
       "669fa3a40c828825de06d6a1": 3,
       "59ca1a6286f774509a270942": 3,
       "60896bca6ee58f38c417d4f2": 3,
+      "6179b5b06e9dd54ac275e409": 3,
       "626bd75c71bd851e971b82a5": 3,
       "66ab970848ddbe9d4a0c49a8": 3,
       "5ede55112c95834b583f052a": 3,
@@ -20053,11 +23722,15 @@
       "67b45467814ab0ffa000c7e7": 4,
       "675c1ff1a757ddd00404f0aa": 4,
       "6740b60c60a98cad1b0e0aa0": 0,
+      "6a959d33b9b22567ed0d0a4e": 0,
       "6663149f1d3ec95634095e75": 0,
       "666314a31cd52e3d040a2e76": 0,
       "66151401efb0539ae10875ae": 0,
+      "6613f3007f6666d56807c929": 0,
       "6615141bfda04449120269a7": 0,
+      "6613f307fca4f2f386029409": 0,
       "666314c5a9290f9e0806cca5": 0,
+      "666314a50aa5c7436c00908a": 0,
       "67a0967c003a9986cb0f5ac1": 0,
       "5ae4495086f77443c122bc40": 0,
       "5ae4497b86f7744cf402ed00": 0,
@@ -20065,7 +23738,9 @@
       "5ae4496986f774459e77beb6": 0,
       "666314a1920800278d0f6746": 0,
       "5e383a6386f77465910ce1f3": 0,
+      "5e381b0286f77420e3417a74": 0,
       "5e4d515e86f77438b2195244": 0,
+      "5e4d4ac186f774264f758336": 0,
       "6663149cfd5ca9577902e037": 0,
       "67d03be712fb5f8fd2096332": 0,
       "5ae4493d86f7744b8e15aa8f": 1,
@@ -20088,18 +23763,22 @@
       "5ae449d986f774453a54a7e1": 2,
       "5ae4498786f7744bde357695": 2,
       "608974d01a66564e74191fc0": 3,
+      "6a7af2e48fddc3979d0510b8": 3,
       "639135bbc115f907b14700a6": 3,
       "60e71dc67fcf9c556f325056": 3,
       "66aa61663aa37705c5024277": 3,
       "5b47891f86f7744d1b23c571": 3,
       "608974af4b05530f55550c21": 3,
       "5c112d7e86f7740d6f647486": 3,
+      "6a7b0df31ea00c9a980e2742": 3,
       "5c1141f386f77430ff393792": 4,
       "675c15fbf7da9792a4059871": 0,
+      "6a763df2161e4b45b1015663": 0,
       "5979f9ba86f7740f6c3fe9f2": 0,
       "597a0b2986f77426d66c0633": 0,
       "597a0e5786f77426d66c0636": 0,
       "597a0f5686f774273b74f676": 0,
+      "67af4c1d8c9482eca103e477": 0,
       "671a59e43d73dac1360765cc": 0,
       "68400926706e0a55e90b0007": 0,
       "68400953506db3b4db0700e7": 0,
@@ -20109,9 +23788,14 @@
       "67af4c17f4f1fb58a907f8f6": 0,
       "67af4c1405c58dc6f7056667": 0,
       "666314c3acf8442f8b0531a3": 0,
+      "6a763f35ce9a947b4d0918b6": 0,
       "666314bf1cd52e3d040a2e78": 0,
       "665eec1f5e47a79f8605565a": 0,
       "665eec4a4dfc83b0ed0a9dca": 0,
+      "67af4c1cc0e59d55e2010b97": 0,
+      "67af4c1991ee75c6d7060a16": 0,
+      "67af4c1a6c3ebfd8e6034916": 0,
+      "67af4c169d95ad16e004fd86": 0,
       "657315e270bb0b8dba00cc48": 1,
       "5979eee086f774311955e614": 1,
       "5b47926a86f7747ccc057c15": 1,
@@ -20140,6 +23824,7 @@
       "6572e876dc0d635f633a5714": 3,
       "5edabd13218d181e29451442": 3,
       "6089743983426423753cd58a": 3,
+      "6a7aef2360157cb5e3029a5f": 3,
       "626bd75d5bef5d7d590bd415": 3,
       "5c0bbaa886f7746941031d82": 4,
       "6764174c86addd02bc033d68": 4,
@@ -20182,6 +23867,7 @@
       "5edab736cc183c769d778bc2": 3,
       "60896e28e4a85c72ef3fa301": 3,
       "626bd75b05f287031503c7f6": 3,
+      "6a7ae35b2dbf91eb050af95a": 3,
       "6179afd0bca27a099552e040": 3,
       "6179ad56c760af5ad2053587": 3,
       "5edaba7c0c502106f869bc02": 3,
@@ -22435,8 +26121,8 @@
     }
   },
   "$meta": {
-    "version": "1.195",
-    "generated": "2026-11-28T23:06:40.088Z",
-    "sha256": "2e49942e55e6b2c98882c01ce9b1efb5176f4f07278950a6bbc777b66fdc0f45"
+    "version": "1.235",
+    "generated": "2026-12-23T13:36:22.315Z",
+    "sha256": "4b74883f254ff46337564684701cfe589536d15d9ad34058a8ff2ceb2aed39f7"
   }
 }

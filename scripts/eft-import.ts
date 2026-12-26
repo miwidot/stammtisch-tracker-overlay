@@ -30,7 +30,7 @@ import { basename, join, relative, resolve } from 'path';
 
 import { isDirectExecution, printError, printSuccess } from '../src/lib/index.js';
 import { referenceDirectory, resolveReferenceWriteDirectory } from './local-reference.js';
-import { readQuestArray, referenceAppVersion } from './eft-compare.js';
+import { readQuestArray, referenceAppVersion } from './lib/eft-reference.js';
 
 const MODE_FOLDERS = ['pve', 'pvp', 'pvp-season'];
 const isQuestList = (file: string): boolean => /quest[_-]list/i.test(file);

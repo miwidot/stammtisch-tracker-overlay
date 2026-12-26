@@ -1,4 +1,4 @@
-import { compareOverlayFields, type OverlayComparisonDetail } from './overlay-comparison.cjs';
+import { compareOverlayFields, type OverlayComparisonDetail } from './overlay-comparison.js';
 
 export interface SupplementReport {
   actionable: number;

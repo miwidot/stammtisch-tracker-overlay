@@ -1,7 +1,7 @@
 import type { OverlayOutput } from './types.js';
 
 /** Versioned producer contract consumed by language-neutral catalog builders. */
-export interface NeutralOverlayOutput {
+interface NeutralOverlayOutput {
   [section: string]: unknown;
   schemaVersion: 1;
   $strings: Record<string, Record<string, string>>;

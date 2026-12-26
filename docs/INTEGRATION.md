@@ -42,7 +42,7 @@ async function fetchOverlay() {
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
   if (!response.ok) throw new Error(`Overlay request failed: ${response.status}`);
-  const overlay = await readResponseJson(response, 'overlay', MAX_RESPONSE_BYTES);
+  const overlay = await readResponseJson(response, OVERLAY_URL, MAX_RESPONSE_BYTES, 'overlay');
   if (!verifyOverlaySha256(overlay)) throw new Error('Overlay digest verification failed');
   return overlay;
 }
@@ -194,14 +194,28 @@ that a CDN response is authentic.
 
 ### Basic Merge (Top-Level Fields)
 
-For simple field corrections, use shallow merge:
+Apply simple corrections at the top level and merge `finishRewards` by category.
+An omitted reward category inherits its previous value. A supplied array replaces
+that category, and an empty array clears it. Apply the same rule when combining
+shared and mode-specific corrections.
 
 ```typescript
 function applyOverlay(baseTask: Task, overlay: Overlay): Task {
   const taskOverride = overlay.tasks?.[baseTask.id];
   if (!taskOverride) return baseTask;
 
-  return { ...baseTask, ...taskOverride };
+  const {
+    finishRewards,
+    objectives: _objectives,
+    objectivesAdd: _objectivesAdd,
+    objectivesRemove: _objectivesRemove,
+    ...fields
+  } = taskOverride;
+  const result = { ...baseTask, ...fields };
+  if (finishRewards !== undefined) {
+    result.finishRewards = { ...baseTask.finishRewards, ...finishRewards };
+  }
+  return result;
 }
 ```
 
@@ -210,19 +224,19 @@ function applyOverlay(baseTask: Task, overlay: Overlay): Task {
 Some tasks are marked as `disabled: true` when they've been removed from standard gameplay (event-only quests, removed content, etc.). Filter them out:
 
 ```typescript
-function applyOverlay(baseTask: Task, overlay: Overlay): Task | null {
+function applyActiveTask(baseTask: Task, overlay: Overlay): Task | null {
   const taskOverride = overlay.tasks?.[baseTask.id];
   if (!taskOverride) return baseTask;
 
   // Filter out disabled tasks
   if (taskOverride.disabled === true) return null;
 
-  return { ...baseTask, ...taskOverride };
+  return applyOverlay(baseTask, overlay);
 }
 
 // Usage with filtering
 const activeTasks = tasks
-  .map((task) => applyOverlay(task, overlay))
+  .map((task) => applyActiveTask(task, overlay))
   .filter((task): task is Task => task !== null);
 ```
 
@@ -236,13 +250,7 @@ function applyTaskOverlay(baseTask: Task, overlay: Overlay): Task | null {
   if (!taskOverride) return baseTask;
   if (taskOverride.disabled === true) return null;
 
-  const result = { ...baseTask };
-
-  // Apply top-level fields
-  for (const [key, value] of Object.entries(taskOverride)) {
-    if (key === 'objectives' || key === 'objectivesAdd' || key === 'objectivesRemove') continue; // Handle separately
-    (result as any)[key] = value;
-  }
+  const result = applyOverlay(baseTask, overlay);
 
   // Apply objective patches (ID-keyed object)
   if (taskOverride.objectives && typeof taskOverride.objectives === 'object') {
@@ -351,11 +359,10 @@ function applyTraderRequirements(
 
 ### Migration / compatibility
 
-The new fields (`id`, `requirementType`, `compareMethod`) are additive: existing
-consumers that only read `trader` + `value` keep working, and a wholesale
-`{ ...baseTask, ...override }` replace-array merge is still correct for the
-current data. To benefit from the discriminated schema, migrate the
-`traderRequirements` merge to patch-by-id as shown above. Requirements that were
+The new fields (`id`, `requirementType`, `compareMethod`) are additive. Existing
+consumers that only read `trader` + `value` keep working with a full replacement
+of the `traderRequirements` array. To use the discriminated schema, patch the
+`traderRequirements` entries by ID as shown above. Requirements that were
 mislabeled as Loyalty Level but are actually reputation gates were removed from
 the overlay (upstream already serves the correct discriminated entries), so a
 consumer that switches on `requirementType` will not see them regress.
@@ -478,10 +485,10 @@ non-empty `exclusiveToPerks` cannot be selected together; use upstream exclusion
 when presenting a picker. Raw effects can disagree with upstream display text;
 preserve both rather than deriving multipliers from descriptions.
 
-Effect references (`skillIds`, `itemFilter`, trader ids, etc.) are tarkov.dev ids;
-resolve their display names through upstream data/locale. One `itemFilter`
-references an item upstream does not serve yet; resolve against `itemsAdd` as a
-fallback (see [Resolving Added Items](#resolving-added-items)).
+Effect references (`skillIds`, `itemFilter`, trader IDs, etc.) are tarkov.dev IDs.
+Use upstream data and locale dictionaries for display names. Look up filter
+items in the active mode’s item catalog, then fall back to `itemsAdd`. Both
+upstream omissions are USEC dogtags with entries in `itemsAdd`.
 
 ---
 
@@ -502,7 +509,7 @@ interface Craft {
     attributes?: { tool?: boolean };
   }>;
   productItem: { item: string; count: number; attributes?: Record<string, unknown> };
-  requiredQuestItems?: string[];
+  requiredQuestItems?: { item: string; count?: number; consumed?: boolean }[];
   gameEditions?: string[];
   // Present (as null) on quest-gated crafts whose unlocking task id is unknown;
   // omitted on crafts with no task unlock, matching tarkov.dev.
@@ -554,7 +561,9 @@ interface ItemAddition {
 }
 ```
 
-Resolve item ids upstream first, then fall back to `itemsAdd`:
+Resolve item IDs upstream first, then fall back to `itemsAdd`. For craft inputs
+and outputs, also look up IDs in the same mode’s `tasks.data.questItems` catalog
+and resolve their labels through `tasks_<locale>`:
 
 ```typescript
 // The guide does not define an upstream `Item` type, so the map value uses an
@@ -563,9 +572,10 @@ Resolve item ids upstream first, then fall back to `itemsAdd`:
 function resolveItem(
   id: string,
   apiItemsById: Map<string, { id: string; name: string; [key: string]: unknown }>,
-  overlay: Overlay
+  overlay: Overlay,
+  questItemsById?: ReadonlyMap<string, { id: string; name: string }>
 ) {
-  return apiItemsById.get(id) ?? overlay.itemsAdd?.[id];
+  return apiItemsById.get(id) ?? questItemsById?.get(id) ?? overlay.itemsAdd?.[id];
 }
 ```
 
@@ -580,13 +590,10 @@ Notes and caveats:
   override that shadows good upstream data.
 - These entries are deleted as upstream catches up; `npm run check-overrides`
   flags any that tarkov.dev now serves (`NOW IN API - remove the addition`).
-- **Item-resolution caveat:** 7 of these crafts reference patch 1.1.0.0 items
-  that tarkov.dev does not serve yet in any mode (all 7 products, plus some
-  inputs — the Black Division chain, Moreman's tapes, the topographic intel
-  maps). Resolving those ids against tarkov.dev alone yields nothing, so a naive
-  lookup renders a raw 24-hex id. **Resolve item ids against `itemsAdd` as a
-  fallback** (see [Resolving Added Items](#resolving-added-items)) — it carries
-  the English name/shortName/description for exactly these ids.
+- Some supplemental crafts reference quest items, including Moreman’s phone
+  and the two Sliderkey drives. Their records and names are already available
+  through `tasks` and its locale dictionaries. Other supplemental craft items
+  that are absent from both upstream catalogs use `itemsAdd`.
 
 ---
 
@@ -851,9 +858,9 @@ const heading =
   `traderRequirements`, `otherRequirements` and `progressionCounters` for unlocks.
 - **Missing entry:** A task without an entry has an unknown group, not Essential.
   Show it ungrouped rather than guessing.
-- **Scope:** Values come from 1.1 PvE, PvP and Seasonal quest-list captures, which
-  agreed in every mode where a task appeared. Each mode block covers the tasks
-  tarkov.dev serves in that mode with a captured value. See the header of
+- **Scope:** Values come from client quest lists, including the 1.3.5.1 PvE
+  capture. A captured group can apply across modes that publish the same game
+  ID, including tasks added by the overlay. See the header of
   `src/additions/traderTaskGroups.json5`.
 
 ### Story Chapters
@@ -987,7 +994,7 @@ async function fetchOverlay(): Promise<Overlay> {
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
   if (!response.ok) throw new Error(`Overlay request failed: ${response.status}`);
-  const overlay = await readResponseJson(response, 'overlay', MAX_RESPONSE_BYTES);
+  const overlay = await readResponseJson(response, OVERLAY_URL, MAX_RESPONSE_BYTES, 'overlay');
   if (!verifyOverlaySha256(overlay)) throw new Error('Overlay digest verification failed');
   return overlay as Overlay;
 }
@@ -1104,6 +1111,7 @@ interface TaskOverride {
   objectives?: Record<string, ObjectiveOverride>;
   objectivesAdd?: ObjectiveAdd[];
   objectivesRemove?: string[]; // upstream objective IDs to drop
+  finishRewards?: Task['finishRewards'];
   // ... other fields
 }
 

@@ -4,6 +4,8 @@
 
   // New Beginning (Prestige 5)
   // Proof: https://escapefromtarkov.fandom.com/wiki/New_Beginning_(Prestige_5)
+  // Regular 1.3.5.1.48982 prestige gate targets 68d3eabc22a258476b064851.
+  // Migrate the task and its objective keys together with consumer support for saved progress aliases.
   new_beginning_prestige_5: {
     id: 'new_beginning_prestige_5',
     name: 'New Beginning',
@@ -300,6 +302,8 @@
   },
   // New Beginning (Prestige 6)
   // Proof: https://escapefromtarkov.fandom.com/wiki/New_Beginning_(Prestige_6)
+  // Regular 1.3.5.1.48982 prestige gate targets 68d3eb2b2712147eab000f21.
+  // Migrate the task and its objective keys together with consumer support for saved progress aliases.
   new_beginning_prestige_6: {
     id: 'new_beginning_prestige_6',
     name: 'New Beginning',
@@ -634,21 +638,23 @@
   // The wiki pages linked per entry are current (no {{Historical content}}).
   // Remove these once tarkov.dev serves the IDs again (check-overrides flags it).
   //
-  // Getting Acquainted keeps upstream's only start edge (Knock-Knock,
-  // 625d7005a4eb80027c4f2e09) even though that task is retired; it is re-added
-  // below as a disabled anchor. The wiki reads Getting Acquainted as following
-  // "To the Light - The Other Side", but that quest has no known ID and the wiki
-  // `previous` field is not proof of an unlock edge (AGENTS.md), so the recorded
-  // edge is kept and consumers resolve it as unknown rather than available.
+  // The EFT 1.3.5.1 SPT BE template requires completing The Other Side
+  // (6a88255e8636c03a2d09ba37), matching in-game Regular and Seasonal PvP chains.
+  // PvE uses the same edge: a current PvE report (TarkovTracker#1586) shows
+  // Getting Acquainted stuck behind the retired Knock-Knock after the reporter
+  // completed the live chain, contradicting the older 1.1 PvE template.
+  // Use the published overlay ID for The Other Side so existing completion
+  // and objective marks still apply.
   //
   // Upstream names all three Make Amends hand-ins (6391d90f..., 6391d912...,
   // 6391d914...) just "Make Amends" and they share objective IDs; the
   // "(after <task>)" suffix is an overlay label so each ID keeps a unique name.
   // The other ten "To the Light - ..." quests (Trust but Verify through The Other
-  // Side) have no known task or objective IDs; they are added below as
+  // Side) use placeholder IDs for tracking; they are added below as
   // placeholders (see the placeholder block at the end of this file).
 
   // To the Light - Getting Acquainted
+  // Proof: https://github.com/SP-Tushonka/server-csharp/blob/2ed6fc3a592f9029d5ebbdcee3a949c62b5e1ba9/Libraries/SPTushonka.Server.Assets/SPT_Data/database/templates/quests.json
   // Proof: https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Getting_Acquainted
   '625d700cc48e6c62a440fab5': {
     id: '625d700cc48e6c62a440fab5',
@@ -669,10 +675,12 @@
     factionName: 'Any',
     experience: 32000,
     taskRequirements: [
+      // Was: Knock-Knock (625d7005a4eb80027c4f2e09) in PvE only (mode addition, now removed).
+      // PvE proof: https://github.com/tarkovtracker-org/TarkovTracker/issues/1586
       {
         task: {
-          id: '625d7005a4eb80027c4f2e09',
-          name: 'Knock-Knock',
+          id: 'placeholder_to_the_light_the_other_side',
+          name: 'To the Light - The Other Side',
         },
         status: ['complete'],
       },
@@ -1899,10 +1907,9 @@
   // All seven wiki pages carry {{Historical content}} (issue #365), and
   // tarkov.dev dropped the IDs with the rest of the line (#886 above). They are
   // re-added from the same archived regular-mode data, unchanged except for
-  // `disabled: true`, because Getting Acquainted's only recorded start edge
-  // points at Knock-Knock: an addition may not reference a task that exists
-  // nowhere, while an edge into a disabled task keeps Getting Acquainted
-  // `unknown` for consumers that filter disabled tasks (docs/TASK_AVAILABILITY.md).
+  // `disabled: true`. Getting Acquainted no longer points at Knock-Knock in any
+  // mode, but older saved progress and imports can still name these IDs, so
+  // they stay resolvable as disabled tasks (docs/TASK_AVAILABILITY.md).
   // Consumers must keep filtering these out.
 
   // Network Provider - Part 1
@@ -2969,98 +2976,6 @@
     },
   },
 
-  // Halloween: Rumors (Skier) - event quest; remove when the Halloween event ends
-  // Proof: https://escapefromtarkov.fandom.com/wiki/Halloween:_Rumors
-  // Verified against a 1.3.0.0 pvp-season capture. The wiki ({{Event content}})
-  // states no mode restriction, so this ships for all modes. Start condition:
-  // Level >= 1 only. The follow-up "Halloween: The Best Defense" is not in the
-  // capture and is not added.
-  '6aba40a15ef26da1360746b8': {
-    id: '6aba40a15ef26da1360746b8',
-    name: 'Halloween: Rumors',
-    normalizedName: 'halloween-rumors',
-    wikiLink: 'https://escapefromtarkov.fandom.com/wiki/Halloween:_Rumors',
-    trader: {
-      id: '58330581ace78e27b8b10cee',
-      name: 'Skier',
-    },
-    map: {
-      id: '6a8dd1325e15a5ea2e010820',
-      name: 'Infected Factory',
-    },
-    minPlayerLevel: 1,
-    kappaRequired: false,
-    lightkeeperRequired: false,
-    factionName: 'Any',
-    experience: 26000,
-    taskRequirements: [],
-    objectives: [
-      {
-        id: '6aba42ae69be4c987df71326',
-        description: 'Visit the Infected Factory',
-        type: 'visit',
-        maps: [
-          {
-            id: '6a8dd1325e15a5ea2e010820',
-            name: 'Infected Factory',
-          },
-        ],
-        optional: false,
-      },
-      {
-        id: '6aba42cb7c802e27296e2815',
-        description: 'Eliminate the infected on Infected Factory',
-        type: 'shoot',
-        maps: [
-          {
-            id: '6a8dd1325e15a5ea2e010820',
-            name: 'Infected Factory',
-          },
-        ],
-        optional: false,
-        count: 10,
-        shotType: 'kill',
-        targetNames: ['Infected'],
-      },
-    ],
-    finishRewards: {
-      items: [
-        {
-          count: 1800,
-          item: {
-            id: '569668774bdc2da2298b4568',
-            name: 'Euros',
-            shortName: 'EUR',
-          },
-        },
-        {
-          count: 1,
-          item: {
-            id: '67124dcfa3541f2a1f0e788b',
-            name: 'MPS Auto Assault-12 Gen 2 12ga automatic shotgun',
-            shortName: 'AA-12 Gen 2',
-          },
-        },
-        {
-          count: 3,
-          item: {
-            id: '6709133fa532466d5403fb7c',
-            name: 'AA-12 12ga 20-round drum magazine',
-            shortName: 'AA-12',
-          },
-        },
-        {
-          count: 4,
-          item: {
-            id: '6570247ebfc87b3a34093229',
-            name: '12/70 SuperFormance HP slug ammo pack (25 pcs)',
-            shortName: 'SFormance',
-          },
-        },
-      ],
-    },
-  },
-
   // Placeholder tasks (all modes): quests the wiki
   // documents but no source exposes BSG task/objective IDs for yet. IDs are
   // synthetic and identity-based: task 'placeholder_<wiki title slug>',
@@ -3081,87 +2996,6 @@
   // the wiki loyalty-level gates as traderRequirements with synthetic ids
   // 'overlay.<placeholder id>.<traderId>.level.>=.N'. Replace both with
   // upstream data when the real IDs land; the issue lists each gate.
-
-  // Honest Review
-  // Proof: https://escapefromtarkov.fandom.com/wiki/Honest_Review
-  // Real BSG id 6a764077161e4b45b101566e (1.2.0.0 PvP and 1.3.0.0 pvp-season
-  // captures; objective mapping in #507). Kept as a placeholder until the #507
-  // alias migration lands. Its only start condition is the Escape Ground Zero
-  // tutorial quest (story, not a task) with a 15 s delay, so it stays ungated.
-  placeholder_honest_review: {
-    id: 'placeholder_honest_review',
-    name: 'Honest Review',
-    normalizedName: 'honest-review',
-    wikiLink: 'https://escapefromtarkov.fandom.com/wiki/Honest_Review',
-    trader: {
-      id: '656f0f98d80a697f855d34b1',
-      name: 'BTR Driver',
-    },
-    map: {
-      id: '5704e4dad2720bb55b8b4567',
-      name: 'Lighthouse',
-    },
-    experience: 15000,
-    kappaRequired: false,
-    factionName: 'Any',
-    availableDelaySecondsMin: 15, // Was: unset (capture: availableAfter 15, dispersion 0)
-    availableDelaySecondsMax: 15, // Was: unset
-    objectives: [
-      {
-        id: 'placeholder_honest_review_obj01',
-        description: 'Scout the intersection at the village on Lighthouse',
-        type: 'visit',
-        maps: [
-          {
-            id: '5704e4dad2720bb55b8b4567',
-            name: 'Lighthouse',
-          },
-        ],
-        optional: false,
-      },
-      {
-        id: 'placeholder_honest_review_obj02',
-        description: 'Scout the UN checkpoint at the main road on Lighthouse',
-        type: 'visit',
-        maps: [
-          {
-            id: '5704e4dad2720bb55b8b4567',
-            name: 'Lighthouse',
-          },
-        ],
-        optional: false,
-      },
-      {
-        id: 'placeholder_honest_review_obj03',
-        description: 'Scout the parking between the two main buildings at the water treatment plant on Lighthouse',
-        type: 'visit',
-        maps: [
-          {
-            id: '5704e4dad2720bb55b8b4567',
-            name: 'Lighthouse',
-          },
-        ],
-        optional: false,
-      },
-      {
-        // Added from the captures (6ab4e58f00619535bdfb9623); the wiki lags.
-        // Shown after the three scouting objectives; any raid outcome counts.
-        id: 'placeholder_honest_review_obj05',
-        description: 'Return to the Hideout',
-        type: 'extract',
-        exitStatus: ['Survived', 'Runner', 'Killed', 'MissingInAction', 'Left'],
-        optional: false,
-        count: 1,
-      },
-      {
-        id: 'placeholder_honest_review_obj04',
-        description: 'Share your feedback with the BTR Driver',
-        // Was: untyped objective. A client quest capture identifies this as a GlobalVariableValue. https://github.com/tarkovtracker-org/tarkov-data-overlay/issues/507
-        type: 'globalVariable',
-        optional: false,
-      },
-    ],
-  },
 
   // I'm Something of a BTR Myself
   // Proof: https://escapefromtarkov.fandom.com/wiki/I'm_Something_of_a_BTR_Myself
@@ -3184,7 +3018,7 @@
     taskRequirements: [
       {
         task: {
-          id: 'placeholder_honest_review',
+          id: '6a764077161e4b45b101566e',
           name: 'Honest Review',
         },
         status: ['complete'],
@@ -3349,7 +3183,7 @@
   },
 
   // To the Light - A Time to Gather Stones
-  // Proof: https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_A_Time_to_Gather_Stones
+  // Proof: https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_A_Time_to_Gather_Stones?oldid=368567
   placeholder_to_the_light_a_time_to_gather_stones: {
     id: 'placeholder_to_the_light_a_time_to_gather_stones',
     name: 'To the Light - A Time to Gather Stones',
@@ -3375,7 +3209,7 @@
     objectives: [
       {
         id: 'placeholder_to_the_light_a_time_to_gather_stones_obj01',
-        description: 'Hand over 3 found in raid PMC dogtags (Level 30 or higher)',
+        description: 'Hand over 2 found in raid PMC dogtags (Level 30 or higher)',
         type: 'giveItem',
         // Was: requirement fields missing. Both PMC factions use the same catalog pool as The Punisher - Part 6. https://www.tarkovhead.com/en/quest/regular/to-the-light-a-time-to-gather-stones
         items: [
@@ -3439,7 +3273,7 @@
         dogTagLevel: 30,
         optional: false,
         foundInRaid: true,
-        count: 3,
+        count: 2, // Was: 3.
       },
     ],
   },

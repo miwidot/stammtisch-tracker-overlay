@@ -17,11 +17,11 @@ import {
   comparisonTask,
   type ComparisonTaskData,
   type ComparisonValue,
-} from './task-comparison.cjs';
-import { compareOverlayFields, type OverlayComparisonDetail } from './overlay-comparison.cjs';
+} from './task-comparison.js';
+import { compareOverlayFields, type OverlayComparisonDetail } from './overlay-comparison.js';
 import { compareSubset, formatValue, type CompareOptions } from './value-compare.js';
 import { normalizeTaskStatus } from './task-unlocks.js';
-import { validObjectiveCollection } from './tarkov-api-shared.cjs';
+import { validObjectiveCollection } from './comparison-records.js';
 import { compareRequirementValues } from './requirement-comparison.js';
 
 /** Field validator function signature */
@@ -121,8 +121,8 @@ function rewardRecord(value: unknown): Record<string, unknown> | undefined {
     : undefined;
 }
 
-/** Reward blocks replace upstream, including sibling collections omitted by the patch. */
-function replacementRewards(supplied: unknown, source: unknown): unknown {
+/** A start reward replacement clears omitted upstream collections. */
+function replacementStartRewards(supplied: unknown, source: unknown): unknown {
   const patch = rewardRecord(supplied);
   const upstream = rewardRecord(source);
   if (!patch || !upstream) return supplied;
@@ -134,15 +134,17 @@ function replacementRewards(supplied: unknown, source: unknown): unknown {
   return replacement;
 }
 
-/** Compare a complete reward replacement, including collections it clears upstream. */
+/** Compare supplied reward arrays as replacements and inherit omitted finish categories. */
 function rewardComparison(
   field: 'startRewards' | 'finishRewards',
   override: TaskOverride,
   task: ComparisonTaskData
 ): OverlayComparisonDetail[] {
   const source = task[field];
-  const replacement = replacementRewards(override[field], source);
-  return compareOverlayFields({ [field]: replacement }, { [field]: source });
+  const supplied = override[field];
+  const effectivePatch =
+    field === 'startRewards' ? replacementStartRewards(supplied, source) : supplied;
+  return compareOverlayFields({ [field]: effectivePatch }, { [field]: source });
 }
 
 /** Classify reward replacement evidence without treating removals as stale subsets. */
@@ -153,7 +155,7 @@ function rewardValidator(field: 'startRewards' | 'finishRewards'): FieldValidato
     return {
       field,
       status: root.status === 'same' ? 'fixed' : root.status === 'different' ? 'needed' : 'check',
-      message: `${field}: ${root.status.toUpperCase()} replacement rewards; ${root.reason}`,
+      message: `${field}: ${root.status.toUpperCase()} rewards - ${root.reason}`,
     };
   };
 }
@@ -858,7 +860,7 @@ function validateObjectiveRemovals(
   return [...presence, ...objectiveRemovalConflicts(override)];
 }
 
-/** Build field evidence using replacement semantics for rewards and semantic requirement matching. */
+/** Build field evidence for reward patches and semantic requirement matching. */
 function taskFieldComparison(
   override: TaskOverride,
   task: ComparisonTaskData,
@@ -868,12 +870,11 @@ function taskFieldComparison(
   // not as a field upstream could carry.
   const { objectivesAdd, objectivesRemove: _removed, ...fields } = override;
   let details = compareOverlayFields(fields, task);
-  for (const field of ['startRewards', 'finishRewards'] as const) {
-    if (override[field] === undefined) continue;
-    const replaced = new Set(fieldRows(details, field));
+  if (override.startRewards !== undefined) {
+    const replaced = new Set(fieldRows(details, 'startRewards'));
     details = [
       ...details.filter((row) => !replaced.has(row)),
-      ...rewardComparison(field, override, task),
+      ...rewardComparison('startRewards', override, task),
     ];
   }
   for (const verdict of semantic.filter((row) => row.status === 'fixed')) {

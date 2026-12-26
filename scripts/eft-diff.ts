@@ -38,10 +38,10 @@ import {
   captureTimestamp,
   findQuestListFiles,
   modeFromReferenceFile,
-  parseModeArgs,
   readQuestArray,
   referenceAppVersion,
-} from './eft-compare.js';
+} from './lib/eft-reference.js';
+import { parseModeArgs } from './lib/eft-cli.js';
 import {
   canonicalQuestId,
   diffValues,
